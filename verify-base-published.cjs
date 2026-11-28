@@ -63,14 +63,14 @@ const origin = process.env.BASE_PUBLIC_URL || 'https://xencsj.github.io/portfoli
       }
       const positions=await page.locator('.catalog-product').evaluateAll(cards=>cards.map(card=>{
         const box=el=>{const r=el.getBoundingClientRect();return {top:r.top,width:r.width,height:r.height};};
-        return {image:box(card.querySelector('.base-product-visual')),price:box(card.querySelector(':scope > .base-product-price')),button:box(card.querySelector(':scope > .base-product-cta')),links:box(card.querySelector('.base-product-links'))};
+        return {hasLinks:!!card.querySelector('.base-product-links a, .base-product-links button'),image:box(card.querySelector('.base-product-visual')),price:box(card.querySelector(':scope > .base-product-price')),button:box(card.querySelector(':scope > .base-product-cta')),links:box(card.querySelector('.base-product-links'))};
       }));
       for(let i=0;i<positions.length;i+=3) for(const item of positions.slice(i,i+3)) {
         assert.ok(Math.abs(item.image.width-item.image.height)<1);
         assert.equal(item.button.height,44);
         for(const key of ['price','button']) assert.ok(Math.abs(item[key].top-positions[i][key].top)<1,`${key} alignment`);
-        const linked=positions.slice(i,i+3).filter(card=>card.links.height>0);
-        if(item.links.height>0) assert.ok(Math.abs(item.links.top-linked[0].links.top)<1,'Visible details link alignment');
+        const linked=positions.slice(i,i+3).filter(card=>card.hasLinks);
+        if(item.hasLinks) assert.ok(Math.abs(item.links.top-linked[0].links.top)<1,'Visible details link alignment');
       }
       assert.equal(await page.locator('.catalog-product:not([data-catalog-static]) > .base-product-cta').allTextContents().then(labels=>labels.every(label=>label==='購入する →')),true);
       assert.equal(await page.locator('[data-base-grid]').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),3);
