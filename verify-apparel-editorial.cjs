@@ -6,8 +6,8 @@ const http = require('node:http');
 const assert = require('node:assert/strict');
 const out = process.env.APPAREL_QA_DIR || 'apparel-editorial-qa';
 const expected = JSON.parse(fs.readFileSync('base-products.json','utf8'));
-const ids = [163232279,162561554,159175661,157787639,157783299,156849283,156850693,156851036,156851056];
-const visibleItems = expected.items.filter(item => ids.includes(item.id));
+const ids = [163232279,162561554,159175661,157787639,157783299,156849283,167270162,167236524,167289456,156850693,156851036,156851056];
+const visibleItems = ids.map(id => expected.items.find(item => item.id === id));
 const displayName = item => item.id === 156851036 ? 'K18 Sculpted Choker' : item.id === 156851056 ? 'K18 Sculpted Bangle' : item.name;
 const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpeg':'image/jpeg','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml'};
 const server = http.createServer((req,res) => {
@@ -62,7 +62,7 @@ const server = http.createServer((req,res) => {
       assert.equal(await page.locator('.shop-tabs').count(),1);
       assert.equal(await page.locator('.apparel-editorial-trio').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),3);
       assert.equal(await page.locator('#shop-tab-all').getAttribute('aria-selected'),'true');
-      for(const [category,count] of [['apparel',7],['jewelry',4],['all',11]]) {
+      for(const [category,count] of [['apparel',10],['jewelry',4],['all',14]]) {
         await page.locator(`[data-shop-filter="${category}"]`).click();
         assert.equal(await page.locator('.catalog-product:visible').count(),count);
         assert.equal(await page.locator(`[data-shop-filter="${category}"]`).getAttribute('aria-selected'),'true');
@@ -85,7 +85,7 @@ const server = http.createServer((req,res) => {
       await page.locator('.base-products-store').scrollIntoViewIfNeeded();
       await page.locator('.base-product img').evaluateAll(images=>Promise.all(images.map(image=>image.decode().catch(()=>null))));
       for(const img of await page.locator('.base-product img,.apparel-editorial-trio img,.apparel-media img').all()) {await img.scrollIntoViewIfNeeded();await img.evaluate(i=>i.decode());}
-      assert.equal(await page.locator('.base-product img').count(),11);
+      assert.equal(await page.locator('.base-product img').count(),14);
       await page.locator('[data-base-products]').screenshot({path:`${out}/catalog-${width}.jpg`,type:'jpeg',quality:92});
       await page.evaluate(()=>scrollTo(0,0));
       await page.screenshot({path:`${out}/top-${width}.jpg`,type:'jpeg',quality:92});
@@ -110,7 +110,7 @@ const server = http.createServer((req,res) => {
       }
       await page.locator('.xen-header-toggle').click();assert(await page.locator('.xen-menu').isVisible());
       await page.keyboard.press('Escape');assert(!(await page.locator('.xen-menu').isVisible()));
-      results.push({width,filters:[11,7,4],menu:true,videoActivation:true,...layout,catalog:ids.length+2,purchaseLinks:'nine feed destinations plus verified graphic sweatshirt; editorial visual matches remain pending'});
+      results.push({width,filters:[14,10,4],menu:true,videoActivation:true,...layout,catalog:ids.length+2,purchaseLinks:'twelve feed destinations plus verified graphic sweatshirt; editorial visual matches remain pending'});
       await context.close();
     }
     fs.writeFileSync(`${out}/results.json`,JSON.stringify({base,results},null,2));

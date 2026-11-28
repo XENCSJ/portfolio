@@ -65,12 +65,15 @@ try{
   assert.equal(await card.locator('.music-release-hub').count(),0);
   assert.equal(await card.locator('.sound-artist').textContent(),'XEN');
  }
- // Shared publishing rule: source/provenance data never becomes visitor copy or links.
+ // The explicitly approved Tochu distribution hub is the only public BIG UP link.
  const internalCopy=/BIG\s*UP!?|big-up\.style|TuneCore|DistroKid|配信代行|作品ページ未確認/i;
- assert.doesNotMatch(await page.locator('body').innerText(),internalCopy);
- assert.equal(await page.locator('a[href*="big-up.style"], .music-release-hub, .sound-platform-note').count(),0);
+ const hub=page.locator('#tochu-no-mamade a[href="https://big-up.style/kdZJlANk78"]');
+ assert.equal(await hub.count(),1);
+ assert.equal(await hub.getAttribute('target'),'_blank');
+ assert.doesNotMatch((await page.locator('body').innerText()).replace(await hub.innerText(),''),internalCopy);
+ assert.equal(await page.locator('a[href*="big-up.style"]:not([href="https://big-up.style/kdZJlANk78"]), .music-release-hub, .sound-platform-note').count(),0);
  const accessibleCopy=await page.locator('[aria-label],[title],[alt]').evaluateAll(es=>es.flatMap(e=>['aria-label','title','alt'].map(a=>e.getAttribute(a)||'')).join('\n'));
- assert.doesNotMatch(accessibleCopy,internalCopy);
+ assert.doesNotMatch(accessibleCopy.replace(await hub.getAttribute('aria-label'),''),internalCopy);
  assert.equal(await page.locator('#listen-download').getAttribute('data-release-source-url'),'https://big-up.style/6EmHEAIHB1');
  assert.match(await page.locator('.sound-platform-credits').innerText(),/Apple, Apple Music, and iTunes are trademarks/);
  if([1440,390].includes(width)&&height!==500){

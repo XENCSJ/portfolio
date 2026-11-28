@@ -9,18 +9,22 @@ const configs = [
   ['no-js', chromium, 390, 844]
 ];
 
-async function verify(name, engine, width, height) {
+async function verify(name, engine, width, height, baseURL = base) {
   const browser = await engine.launch();
   try {
     const page = await browser.newPage({ viewport: { width, height },
       reducedMotion: name === 'reduced' ? 'reduce' : 'no-preference',
       javaScriptEnabled: name !== 'no-js' });
-    await page.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
-    await page.goto(base);
+    await page.route('**/*', route => {
+      const request = route.request();
+      if (request.url().startsWith(baseURL) || request.resourceType() === 'image') return route.continue();
+      return route.abort();
+    });
+    await page.goto(baseURL);
     const pinned = require('./news-pinned.json').id;
     const homeIds = expected.filter(record => record.id !== pinned).slice(0, 4).map(record => record.id);
     assert.deepEqual(await page.locator('#xen-news li').evaluateAll(rows => rows.map(row => row.dataset.newsId)), [...homeIds, pinned]);
-    await page.goto(base + 'news.html');
+    await page.goto(baseURL + 'news.html');
     for (let start = 0; start < Math.max(1, expected.length); start += 10) {
       const number = start / 10 + 1;
       if (start) await page.getByRole('link', { name: '次のページ' }).click();
@@ -28,20 +32,28 @@ async function verify(name, engine, width, height) {
       const records = expected.slice(start, start + 10);
       assert.deepEqual(await list.locator('li').evaluateAll(rows => rows.map(row => row.dataset.newsId)), records.map(row => row.id));
       assert.equal(await page.locator('.news-pages [aria-current]').textContent(), String(number));
-      for (const image of await list.locator('img').all()) {
-        await image.scrollIntoViewIfNeeded();
-        await image.evaluate(img => img.decode());
-        assert.ok(await image.evaluate(img => {
-          const frame = img.parentNode.getBoundingClientRect();
-          const text = img.closest('.news-card').querySelector('.news-copy').getBoundingClientRect();
-          return img.naturalWidth > 0 && Math.abs(frame.width / frame.height - 16 / 9) < .01 &&
+      // Slides replace their image nodes. Scroll the stable frame and inspect its current image.
+      for (const record of records) {
+        const frame = list.locator(`[data-news-id="${record.id}"] .news-thumb`);
+        await frame.scrollIntoViewIfNeeded();
+        await page.waitForFunction(id => {
+          const img = document.querySelector(`[data-news-id="${id}"] .news-thumb img:not(.news-slide-next)`);
+          return img && img.complete && img.naturalWidth > 0;
+        }, record.id);
+        assert.ok(await frame.evaluate(element => {
+          const frame = element.getBoundingClientRect();
+          const text = element.closest('.news-card').querySelector('.news-copy').getBoundingClientRect();
+          return Math.abs(frame.width / frame.height - 16 / 9) < .01 &&
             text.left > frame.right && text.right <= innerWidth;
         }));
+        if (record.id === 'video-wnMa_3qzxLM' || record.id === 'video-6lNcVufTY_U') {
+          assert.equal(await frame.locator('img').first().getAttribute('src'), record.thumbnail);
+        }
       }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       if (number === 1) {
         await page.getByRole('heading', {name: /NEWS/}).scrollIntoViewIfNeeded();
-        await page.screenshot({path: 'news-qa/' + name + '.png'});
+        await page.screenshot({path: 'news-qa/' + (baseURL === base ? '' : 'published-') + name + '.png'});
       }
     }
     if (expected.length > 10) {
@@ -53,5 +65,8 @@ async function verify(name, engine, width, height) {
 (async () => {
   fs.mkdirSync('news-qa', {recursive:true});
   for (const config of configs) await verify(...config);
+  if (process.env.GITHUB_EVENT_NAME === 'workflow_dispatch' && process.env.GITHUB_REF === 'refs/heads/main') {
+    for (const config of configs) await verify(...config, 'https://xencsj.github.io/portfolio/');
+  }
   await require('./verify-category-titles.cjs')();
 })().catch(error => { console.error(error); process.exitCode = 1; });

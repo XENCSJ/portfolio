@@ -108,8 +108,9 @@ async function fixedPanel(page, selector, wheelSupported=true) {
     assert.equal(await page.locator('.music-player-drawer[open]').count(),0);
     assert.equal(await page.locator('.music-playback .video-container').count(),5);
     const mvCard = page.locator('#tochu-no-mamade');
-    assert.equal(await mvCard.locator('.video-source').getAttribute('href'), 'https://youtu.be/VkJ_Zfj7FVg');
-    assert.equal(await mvCard.locator('.music-services [data-service="youtube"]').getAttribute('href'), await mvCard.locator('.video-source').getAttribute('href'));
+    assert.equal(await mvCard.locator('.music-playback .video-source').getAttribute('href'), 'https://youtu.be/VkJ_Zfj7FVg');
+    assert.equal(await mvCard.getByRole('link', {name: '途中のままでを聴く：BIG UP! 配信サービス一覧（新しいタブで開く）', exact:true}).getAttribute('href'), 'https://big-up.style/kdZJlANk78');
+    assert.equal(await mvCard.locator('.music-services [data-service="youtube"]').getAttribute('href'), await mvCard.locator('.music-playback .video-source').getAttribute('href'));
     assert.equal(await page.locator('.music-genre-videos .video-container').count(),0);
     assert.equal(await page.locator('#blue-sleep .video-container').count(),2);
     assert.equal(await page.locator('.music-reader-open').count(),4);

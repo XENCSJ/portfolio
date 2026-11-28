@@ -74,7 +74,9 @@ const fixture = {
           assert.equal(card.button.height,44);
           const jewelry = ['base-product-156850693','base-product-156851036','base-product-156851056','lapis-lazuli-ring'].includes(card.id);
           assert.deepEqual(card.order,['base-product-visual','base-product-brand','base-product-name','base-product-price',...(jewelry ? ['base-product-links','base-product-cta'] : ['base-product-cta','base-product-links'])]);
-          for (const key of ['price','button','links']) assert.ok(Math.abs(card[key].top-row[0][key].top)<1, `${key} must align within its row`);
+          for (const key of ['price','button']) assert.ok(Math.abs(card[key].top-row[0][key].top)<1, `${key} must align within its row`);
+          const linked = row.filter(item => item.links.height > 0);
+          if (card.links.height > 0) assert.ok(Math.abs(card.links.top-linked[0].links.top)<1, 'Visible details links must align within their row');
         }
       }
       assert.equal(await page.locator('#base-product-160058456').count(), 0);
