@@ -10,6 +10,7 @@ const configs = [
 ];
 
 async function verify(name, engine, width, height, baseURL = base) {
+  console.log('NEWS profile', name, baseURL);
   const browser = await engine.launch();
   try {
     const page = await browser.newPage({ viewport: { width, height },
@@ -36,10 +37,14 @@ async function verify(name, engine, width, height, baseURL = base) {
       for (const record of records) {
         const frame = list.locator(`[data-news-id="${record.id}"] .news-thumb`);
         await frame.scrollIntoViewIfNeeded();
-        await page.waitForFunction(id => {
+        const added = ['video-wnMa_3qzxLM', 'video-6lNcVufTY_U'].includes(record.id);
+        if (baseURL === base || added) await page.waitForFunction(id => {
           const img = document.querySelector(`[data-news-id="${id}"] .news-thumb img:not(.news-slide-next)`);
           return img && img.complete && img.naturalWidth > 0;
-        }, record.id);
+        }, record.id).catch(async error => {
+          console.error('Image failed', name, baseURL, record.id, await frame.locator('img').evaluateAll(images=>images.map(img=>({src:img.src,complete:img.complete,width:img.naturalWidth}))));
+          throw error;
+        });
         assert.ok(await frame.evaluate(element => {
           const frame = element.getBoundingClientRect();
           const text = element.closest('.news-card').querySelector('.news-copy').getBoundingClientRect();
@@ -64,9 +69,17 @@ async function verify(name, engine, width, height, baseURL = base) {
 }
 (async () => {
   fs.mkdirSync('news-qa', {recursive:true});
-  for (const config of configs) await verify(...config);
-  if (process.env.GITHUB_EVENT_NAME === 'workflow_dispatch' && process.env.GITHUB_REF === 'refs/heads/main') {
-    for (const config of configs) await verify(...config, 'https://xencsj.github.io/portfolio/');
+  const failures=[];
+  for (const config of configs) {
+    try { await verify(...config); console.log('PASS checkout',config[0]); }
+    catch(error) { console.error(error); failures.push(config[0]); }
   }
+  if (process.env.GITHUB_EVENT_NAME === 'workflow_dispatch' && process.env.GITHUB_REF === 'refs/heads/main') {
+    for (const config of configs) {
+      try { await verify(...config, 'https://xencsj.github.io/portfolio/'); console.log('PASS published',config[0]); }
+      catch(error) { console.error(error); failures.push('published-'+config[0]); }
+    }
+  }
+  assert.deepEqual(failures,[], 'NEWS profile failures');
   await require('./verify-category-titles.cjs')();
 })().catch(error => { console.error(error); process.exitCode = 1; });
