@@ -43,7 +43,7 @@ class ProductsTest(unittest.TestCase):
         opener.open.side_effect = [io.BytesIO(json.dumps(page).encode()) for page in [older, newer]]
         items = sync.normalize(sync.fetch_products("TEST-ONLY-TOKEN", opener))
         self.assertEqual(len(items), 101 + len(sync.PINNED_IDS))
-        self.assertEqual(items[0]["id"], sync.PINNED_IDS[0])
+        self.assertEqual(items[0]["id"], max(sync.PINNED_IDS))
         urls = [call.args[0].full_url for call in opener.open.call_args_list]
         self.assertTrue(urls[0].endswith("offset=0"))
         self.assertTrue(urls[1].endswith("offset=100"))

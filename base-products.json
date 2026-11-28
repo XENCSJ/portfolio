@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "selection": "fixed",
-  "source": "BASE API v2",
+  "source": "BASE API v2 + BASE official product pages (2026-11-29 JST additions)",
   "shop_url": "https://xen.official.ec/",
   "updated_at": "2026-11-28T11:19:29Z",
   "public_count": 78,
@@ -103,6 +103,36 @@
       "url": "https://xen.official.ec/items/156851056",
       "image_url": "https://baseec-img-mng.akamaized.net/images/item/origin/7ef7c7ead2c4f94c4d0d3886e7db65c9.png?imformat=generic&q=90&im=Resize,width=640,type=normal",
       "created_at": "2026-09-09T19:09:05Z",
+      "available": true,
+      "sales_status": "item_now_on_sale"
+    },
+    {
+      "id": 167270162,
+      "name": "DONUT PARTY",
+      "price": 12000,
+      "url": "https://xen.official.ec/items/167270162",
+      "image_url": "https://baseec-img-mng.akamaized.net/images/item/origin/7a5f23b86c3edcd370a01cd958930b29.png?imformat=generic&q=90&im=Resize,width=1280,type=normal",
+      "created_at": null,
+      "available": true,
+      "sales_status": "item_now_on_sale"
+    },
+    {
+      "id": 167236524,
+      "name": "LUNCH BOX",
+      "price": 12000,
+      "url": "https://xen.official.ec/items/167236524",
+      "image_url": "https://baseec-img-mng.akamaized.net/images/item/origin/a55dfa126436c890b6c8615fc604335b.png?imformat=generic&q=90&im=Resize,width=1280,type=normal",
+      "created_at": null,
+      "available": true,
+      "sales_status": "item_now_on_sale"
+    },
+    {
+      "id": 167289456,
+      "name": "CHRISTMAS TREATS",
+      "price": 13000,
+      "url": "https://xen.official.ec/items/167289456",
+      "image_url": "https://baseec-img-mng.akamaized.net/images/item/origin/869acbdf088a010cec8509ae34804400.png?imformat=generic&q=90&im=Resize,width=1280,type=normal",
+      "created_at": null,
       "available": true,
       "sales_status": "item_now_on_sale"
     }

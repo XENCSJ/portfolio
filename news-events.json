@@ -657,5 +657,33 @@
       "youtube:nXEr7iRr-Hw"
     ],
     "evidence": "https://www.youtube.com/watch?v=nXEr7iRr-Hw"
+  },
+  {
+    "id": "video-wnMa_3qzxLM",
+    "article": true,
+    "date": "2026-11-28",
+    "publishedAt": "2026-11-28T10:00:13Z",
+    "category": "YOUTUBE",
+    "title": "推しには何万円も使うのにデート代は高い？男の本音【推し活と恋愛】",
+    "url": "https://www.youtube.com/watch?v=wnMa_3qzxLM",
+    "thumbnail": "https://i.ytimg.com/vi/wnMa_3qzxLM/maxresdefault.jpg",
+    "contentIds": [
+      "youtube:wnMa_3qzxLM"
+    ],
+    "evidence": "https://www.youtube.com/watch?v=wnMa_3qzxLM"
+  },
+  {
+    "id": "video-6lNcVufTY_U",
+    "article": true,
+    "date": "2026-11-27",
+    "publishedAt": "2026-11-27T10:00:19Z",
+    "category": "YOUTUBE",
+    "title": "【ちいかわラーメン豚】可愛いのに二郎系！？池袋でちいかわ巡り",
+    "url": "https://www.youtube.com/watch?v=6lNcVufTY_U",
+    "thumbnail": "https://i.ytimg.com/vi/6lNcVufTY_U/maxresdefault.jpg",
+    "contentIds": [
+      "youtube:6lNcVufTY_U"
+    ],
+    "evidence": "https://www.youtube.com/watch?v=6lNcVufTY_U"
   }
 ]

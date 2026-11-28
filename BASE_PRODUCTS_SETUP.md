@@ -73,3 +73,9 @@ The seventh product uses the supplied official URL, verified name, ¥13,000 pric
 ## Jewelry additions (2026-10-23 JST)
 
 The selected catalog now includes the requested K18 SIGNET RING, K18 SCULPTED CHOKER and K18 SCULPTED BANGLE after the existing seven items. Their initial names, prices, images and shop links were verified against the official product pages; creation dates remain null until API refresh. The next successful refresh preserves all ten IDs in the same order. DESIGN's jewelry section links directly to the ring, choker and K18 SCULPTED BANGLE (156851056). All three jewelry products are included in APPAREL as requested.
+
+## Requested additions (2026-11-29 JST)
+
+Added 167270162 (DONUT PARTY, ¥12,000), 167236524 (LUNCH BOX, ¥12,000), and 167289456 (CHRISTMAS TREATS, ¥13,000) to the fixed API selection. All previous records remain in their original feed order. SHOP displays the three additions after the existing apparel and before jewelry; every previous product retains its relative order. The shared card renderer, category filters and animations are reused.
+
+Official product pages verified names, prices, images, descriptions and purchase availability. Each description lists S, M, L, XL and XXL size measurements. No color names or size/color selection controls were present on the public product pages, so no variants are inferred. New creation timestamps remain null until the authenticated API refresh. The previous API refresh timestamp/public count are retained; the mixed source label identifies the manual additions.
