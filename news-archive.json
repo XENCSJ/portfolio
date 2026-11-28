@@ -1,5 +1,35 @@
 [
   {
+    "id": "news-2026-11-29-artworks",
+    "date": "2026-11-29",
+    "category": "ARTWORKS",
+    "publishedAt": "2026-11-28T20:45:35Z",
+    "url": "./artworks.html",
+    "contentIds": [
+      "image:xen-artwork-20261129-01.jpeg",
+      "image:xen-artwork-20261129-02.jpeg",
+      "image:xen-artwork-20261129-03.jpeg",
+      "image:xen-artwork-20261129-04.jpeg",
+      "image:xen-artwork-20261129-05.jpeg",
+      "image:xen-artwork-20261129-06.jpeg",
+      "image:xen-artwork-20261129-07.jpeg",
+      "image:xen-artwork-20261129-08.jpeg",
+      "image:xen-artwork-20261129-09.jpeg",
+      "image:xen-artwork-20261129-10.jpeg",
+      "image:xen-artwork-20261129-11.jpeg",
+      "image:xen-artwork-20261129-12.jpeg",
+      "image:xen-artwork-20261129-13.jpeg",
+      "image:xen-artwork-20261129-14.jpeg"
+    ],
+    "countKnown": true,
+    "count": 14,
+    "title": "新しいアートワークを14作品追加しました。",
+    "body": "",
+    "listed": true,
+    "displayCategory": "NEWS",
+    "thumbnail": "./xen-artwork-20261129-01.jpeg"
+  },
+  {
     "id": "video-wnMa_3qzxLM",
     "date": "2026-11-28",
     "category": "YOUTUBE",

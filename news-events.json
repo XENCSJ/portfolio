@@ -685,5 +685,29 @@
       "youtube:6lNcVufTY_U"
     ],
     "evidence": "https://www.youtube.com/watch?v=6lNcVufTY_U"
+  },
+  {
+    "id": "pages-689d997ffb486bb1307ca60d7a4f5ea4d9ed2b36-artworks",
+    "category": "ARTWORKS",
+    "date": "2026-11-29",
+    "publishedAt": "2026-11-28T20:45:35Z",
+    "url": "./artworks.html",
+    "contentIds": [
+      "image:xen-artwork-20261129-01.jpeg",
+      "image:xen-artwork-20261129-02.jpeg",
+      "image:xen-artwork-20261129-03.jpeg",
+      "image:xen-artwork-20261129-04.jpeg",
+      "image:xen-artwork-20261129-05.jpeg",
+      "image:xen-artwork-20261129-06.jpeg",
+      "image:xen-artwork-20261129-07.jpeg",
+      "image:xen-artwork-20261129-08.jpeg",
+      "image:xen-artwork-20261129-09.jpeg",
+      "image:xen-artwork-20261129-10.jpeg",
+      "image:xen-artwork-20261129-11.jpeg",
+      "image:xen-artwork-20261129-12.jpeg",
+      "image:xen-artwork-20261129-13.jpeg",
+      "image:xen-artwork-20261129-14.jpeg"
+    ],
+    "evidence": "https://github.com/XENCSJ/portfolio/actions/runs/46187952666/job/141112232012"
   }
 ]
