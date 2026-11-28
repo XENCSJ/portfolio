@@ -203,7 +203,7 @@ def index_news_rows(archive):
         categories = [item['category']]
         if item.get('secondaryCategory'):
             categories.append(item['secondaryCategory'])
-        label = ' / '.join(CATEGORY_TITLES.get(c.lower(), {}).get('en', c) for c in categories)
+        label = ' / '.join('YouTube' if c == 'YOUTUBE' else CATEGORY_TITLES.get(c.lower(), {}).get('en', c) for c in categories)
         pin = PIN_SVG if item['id'] == PIN_ID else ''
         body = ''.join(f'<span class="xen-news-body">{html.escape(part)}</span>'
                        for part in item.get('body', '').split('\n\n') if part)
