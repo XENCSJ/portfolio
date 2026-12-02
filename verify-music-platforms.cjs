@@ -1,7 +1,7 @@
 /* node verify-music-platforms.cjs; Chromium + WebKit directory and MUSIC regression. */
 const {chromium,webkit}=require('playwright');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
-const expected=JSON.parse(fs.readFileSync('music-platforms-inventory.json','utf8'));
+const expected=JSON.parse(fs.readFileSync('music-platforms-inventory.json','utf8')).filter(x=>x.href!==null);
 // WebKit rounds SVG naturalWidth/naturalHeight to rendered whole pixels.
 // Check the actual official SVG viewBox / PNG IHDR, not that rounded API value.
 const assetRatios=Object.fromEntries(expected.map(({asset})=>{const b=fs.readFileSync(asset);if(asset.endsWith('.svg')){const v=b.toString().match(/viewBox=["']([^"']+)["']/)[1].trim().split(/[ ,]+/).map(Number);return[asset,v[2]/v[3]];}assert.equal(b.toString('ascii',1,4),'PNG');return[asset,b.readUInt32BE(16)/b.readUInt32BE(20)];}));
@@ -93,9 +93,9 @@ try{
  }
  console.log(`PASS RELEASES ${engineName} ${width}: exact intro, DESIGN typography, 13 verified service URLs, no distributor copy/links, preserved source metadata, unavailable releases stay pending`);
 
- const entries=page.locator('#listen-download .sound-service');assert.equal(await entries.count(),23);
+ const entries=page.locator('#listen-download .sound-service');assert.equal(await entries.count(),14);
  assert.deepEqual(await entries.evaluateAll(es=>es.map(e=>({name:e.querySelector('.sound-service-name').textContent,href:e.getAttribute('href')}))),expected.map(x=>({name:x.name,href:x.href})));
- assert.equal(await page.locator('#sound-streaming .sound-service').count(),12);assert.equal(await page.locator('#sound-download .sound-service').count(),11);
+ assert.equal(await page.locator('#sound-streaming .sound-service').count(),9);assert.equal(await page.locator('#sound-download .sound-service').count(),5);
  for(const group of await page.locator('.sound-platform-group').all()){
   await group.scrollIntoViewIfNeeded();
   await group.locator('img').evaluateAll(imgs=>{imgs.forEach(i=>i.loading='eager')});
@@ -103,12 +103,12 @@ try{
   const columns=await group.locator('.sound-service-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);assert.equal(columns,width>=1000?6:4);
  }
  const states=await entries.evaluateAll(es=>es.map(e=>{const c=getComputedStyle(e),i=e.querySelector('img'),ic=getComputedStyle(i),ir=i.getBoundingClientRect(),r=e.getBoundingClientRect(),n=e.querySelector('.sound-service-name'),nr=n.getBoundingClientRect();return{name:e.querySelector('.sound-service-name').textContent,src:i.getAttribute('src'),dimensions:[ir.width,ir.height,i.naturalWidth,i.naturalHeight],loaded:i.complete&&i.naturalWidth>0,box:[r.width,r.height],border:c.borderTopWidth,bg:c.backgroundColor,shadow:c.boxShadow,radius:c.borderRadius,opacity:c.opacity,filter:ic.filter,fit:ic.objectFit,ratio:ir.width/ir.height,natural:i.naturalWidth/i.naturalHeight,inside:nr.left>=r.left-1&&nr.right<=r.right+1,noTextOverflow:n.scrollWidth<=n.clientWidth+1,href:e.getAttribute('href'),target:e.getAttribute('target'),rel:e.getAttribute('rel'),status:e.querySelector('.sound-service-status')?.textContent};}));
- for(const s of states){assert(s.loaded);assert.equal(s.border,'0px');assert.equal(s.bg,'rgba(0, 0, 0, 0)');assert.equal(s.shadow,'none');assert.equal(s.radius,'0px');assert.equal(s.opacity,'1');assert.equal(s.filter,'none');assert.equal(s.fit,'contain');assert(Math.abs(s.ratio-assetRatios[s.src.replace(/^\.\//,'')])<.02,JSON.stringify({engineName,width,...s}));assert(s.inside&&s.noTextOverflow);assert(s.box[0]>=44&&s.box[1]>=44);if(s.href){assert.equal(s.target,'_blank');assert(s.rel.includes('noopener')&&s.rel.includes('noreferrer'));assert.equal(s.status,undefined);}else assert.equal(s.status,'リンク未確認');}
+ for(const s of states){assert(s.loaded);assert.equal(s.border,'0px');assert.equal(s.bg,'rgba(0, 0, 0, 0)');assert.equal(s.shadow,'none');assert.equal(s.radius,'0px');assert.equal(s.opacity,'1');assert.equal(s.filter,'none');assert.equal(s.fit,'contain');assert(Math.abs(s.ratio-assetRatios[s.src.replace(/^\.\//,'')])<.02,JSON.stringify({engineName,width,...s}));assert(s.inside&&s.noTextOverflow);assert(s.box[0]>=44&&s.box[1]>=44);assert(s.href);assert.equal(s.target,'_blank');assert(s.rel.includes('noopener')&&s.rel.includes('noreferrer'));assert.equal(s.status,undefined);}
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(0, 0, 0)');
 
  const alpha=await page.locator('#listen-download .sound-service-logo img').evaluateAll(imgs=>imgs.map(i=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.drawImage(i,0,0,64,64);const d=x.getImageData(0,0,64,64).data;let transparent=0;for(let k=3;k<d.length;k+=4)if(d[k]<16)transparent++;return{src:i.getAttribute('src'),transparent};}));
  for(const a of alpha){if(/rakuten|kkbox-transparent|dhits|tiktok|oricon-transparent|mumo|rekochoku|mysound-transparent|musicjp/.test(a.src))assert(a.transparent>10,'Missing real alpha: '+a.src);}
- const current=page.url();await page.locator('.sound-service-unverified').first().click();assert.equal(page.url(),current);assert.equal(context.pages().length,1);
+ assert.equal(await page.locator('#listen-download .sound-service-unverified').count(),0);assert.equal(context.pages().length,1);
  await page.locator('#sound-streaming a.sound-service').first().focus();assert.equal(await page.locator('#sound-streaming a.sound-service').first().evaluate(e=>getComputedStyle(e).outlineStyle),'solid');
  // Protect the independent catalogue icons, carousel, genres and reader.
  assert.equal(await page.locator('.sound-release-card').count(),8);assert.equal(await page.locator('.sound-release-card > .music-services .music-service-icon').count(),40);
@@ -154,7 +154,7 @@ try{
  if([1440,390].includes(width)&&height!==500){await page.locator('#listen-download').scrollIntoViewIfNeeded();await page.locator('#listen-download').screenshot({path:`${out}/${engineName}-${width}-listen-download.png`});}
  for(const id of ['sound-streaming','sound-download']){await page.locator('#'+id).scrollIntoViewIfNeeded();await page.locator('#'+id).screenshot({path:`${out}/${engineName}-${width}-${height}-${id}.png`});}
  if(!process.env.MUSIC_BASE_URL && [1440,390].includes(width)&&height!==500){await page.goto(base+'/music-logo-before.html',{waitUntil:'load'});for(const id of ['sound-streaming','sound-download']){const g=page.locator('#'+id);await g.scrollIntoViewIfNeeded();await g.locator('img').evaluateAll(is=>is.forEach(i=>i.loading='eager'));await page.waitForFunction(()=>[...document.querySelectorAll('#listen-download img')].filter(i=>i.loading==='eager').every(i=>i.complete&&i.naturalWidth));await g.screenshot({path:`${out}/${engineName}-${width}-before-${id}.png`});}}
- assert.deepEqual(errors,[]);results.push({engine:engineName,width,height,status:'passed'});console.log(`PASS ${engineName} ${width}x${height}: 23 logos, 14 URLs, 9 disabled, ${width>=1000?6:4} columns; MUSIC regression + four fixed-header song readers`);
+ assert.deepEqual(errors,[]);results.push({engine:engineName,width,height,status:'passed'});console.log(`PASS ${engineName} ${width}x${height}: 14 logos, 14 URLs, 0 disabled, ${width>=1000?6:4} columns; MUSIC regression + four fixed-header song readers`);
 }catch(error){await page.screenshot({path:`${out}/${engineName}-${width}x${height}-failure.png`});throw error;}finally{await context.close();}
 }}finally{await browser.close();}}
 }finally{server.close();fs.writeFileSync(`${out}/results.json`,JSON.stringify(results,null,2));}
