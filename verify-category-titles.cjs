@@ -71,8 +71,8 @@ module.exports = async function verifyCategoryTitles() {
     console.log(device+' MUSIC: begin');
     assert.equal(await page.locator('.sound-category-drawer').count(),3);
     assert.equal(await page.locator('.sound-release-card').count(),8);
-    assert.equal(await page.locator('.sound-release-card .music-service-icon').count(),45);
-    for (const card of await page.locator('.sound-release-card').all()) assert.equal(await card.locator('.music-service-icon').count(),await card.getAttribute('id')==='tochu-no-mamade'?10:5);
+    assert.equal(await page.locator('.sound-release-card .music-service-icon').count(),40);
+    for (const card of await page.locator('.sound-release-card').all()) assert.equal(await card.locator('.music-service-icon').count(),5);
     assert.equal(await page.locator('.music-player-drawer').count(),8);
     assert.equal(await page.locator('#blue-sleep .video-container').count(),2);
     assert.equal(await page.locator('.music-player-drawer[open]').count(),0);

@@ -10,14 +10,9 @@
   const services = [
     {key:'spotify', name:'Spotify', host:'open.spotify.com', path:/^\/(album|track)\/[A-Za-z0-9]+\/?$/},
     {key:'appleMusic', name:'Apple Music', host:'music.apple.com', path:/^\/[a-z]{2}\/album\/[^/]+\/\d+\/?$/},
-    {key:'amazonMusic', name:'Amazon Music', host:'music.amazon.co.jp', path:/^\/albums\/[A-Z0-9]+\/?$/, optional:true, asset:'./xen-platform-amazon.svg'},
     {key:'youtube', name:'YouTube', host:/^(youtu\.be|www\.youtube\.com|youtube\.com)$/},
     {key:'lineMusic', name:'LINE MUSIC', host:'music.line.me', path:/^\/(launch|webapp\/album\/)/},
     {key:'youtubeMusic', name:'YouTube Music', host:'music.youtube.com', path:/^\/(playlist|watch)$/},
-    {key:'awa', name:'AWA', host:'s.awa.fm', path:/^\/album\/[a-zA-Z0-9]+\/?$/, optional:true, asset:'./xen-service-awa.png'},
-    {key:'mora', name:'mora', host:'mora.jp', path:/^\/package\/[a-zA-Z0-9/]+$/, optional:true, asset:'./xen-platform-mora.png'},
-    {key:'mumo', name:'mu-mo', host:'sp-m.mu-mo.net', path:/^\/album\/\d+\/?$/, optional:true, asset:'./xen-platform-mumo.png'},
-    {key:'orimyu', name:'オリミュウストア', host:'music.orimyu.com', path:/^\/php\/cd\/CdTop\.php$/, optional:true, asset:'./xen-platform-oricon-transparent.png'}
   ];
   function validURL(value, service) {
     try {

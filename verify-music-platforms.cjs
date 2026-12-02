@@ -67,7 +67,7 @@ try{
  }
  // The verified direct links replace Tochu's former public distribution hub.
  const tochu=page.locator('#tochu-no-mamade');
- const tochuLinks={"spotify":"https://open.spotify.com/album/2alq6ooFW9pkIDJ47UkbCI","appleMusic":"https://music.apple.com/jp/album/%E9%80%94%E4%B8%AD%E3%81%AE%E3%81%BE%E3%81%BE%E3%81%A7-single/6839118082","amazonMusic":"https://music.amazon.co.jp/albums/B0HSTNHDSP","youtube":"https://youtu.be/VkJ_Zfj7FVg","lineMusic":"https://music.line.me/webapp/album/mb000000000604c79b","youtubeMusic":"https://music.youtube.com/watch?v=1kSBUA2Ffjs","awa":"https://s.awa.fm/album/653abda820d111855f30","mora":"https://mora.jp/package/43000002/bigup14665558/","mumo":"https://sp-m.mu-mo.net/album/2176154/","orimyu":"https://music.orimyu.com/php/cd/CdTop.php?cd=SPC08423154&utm_source=label&utm_medium=label&utm_campaign=label"};
+ const tochuLinks={"spotify":"https://open.spotify.com/album/2alq6ooFW9pkIDJ47UkbCI","appleMusic":"https://music.apple.com/jp/album/%E9%80%94%E4%B8%AD%E3%81%AE%E3%81%BE%E3%81%BE%E3%81%A7-single/6839118082","youtube":"https://youtu.be/VkJ_Zfj7FVg","lineMusic":"https://music.line.me/webapp/album/mb000000000604c79b","youtubeMusic":"https://music.youtube.com/watch?v=1kSBUA2Ffjs"};
  for(const [key,url] of Object.entries(tochuLinks)){
   const service=tochu.locator('.music-services [data-service="'+key+'"]');
   assert.equal(await service.getAttribute('href'),url);
@@ -75,7 +75,7 @@ try{
   assert.equal(await service.getAttribute('target'),'_blank');
   assert.equal(await service.getAttribute('aria-disabled'),null);
  }
- assert.equal(await tochu.locator('.music-services a').count(),10);
+ assert.equal(await tochu.locator('.music-services a').count(),5);
  assert.equal(await tochu.getAttribute('data-release-source-url'),'https://big-up.style/kdZJlANk78');
  const internalCopy=/BIG\s*UP!?|big-up\.style|TuneCore|DistroKid|配信代行|作品ページ未確認/i;
  assert.doesNotMatch(await page.locator('body').innerText(),internalCopy);
@@ -91,7 +91,7 @@ try{
    await card.screenshot({path:`${out}/${engineName}-${width}-${id}-links.png`});
   }
  }
- console.log(`PASS RELEASES ${engineName} ${width}: exact intro, DESIGN typography, 18 verified service URLs, no distributor copy/links, preserved source metadata, unavailable releases stay pending`);
+ console.log(`PASS RELEASES ${engineName} ${width}: exact intro, DESIGN typography, 13 verified service URLs, no distributor copy/links, preserved source metadata, unavailable releases stay pending`);
 
  const entries=page.locator('#listen-download .sound-service');assert.equal(await entries.count(),23);
  assert.deepEqual(await entries.evaluateAll(es=>es.map(e=>({name:e.querySelector('.sound-service-name').textContent,href:e.getAttribute('href')}))),expected.map(x=>({name:x.name,href:x.href})));
@@ -111,7 +111,7 @@ try{
  const current=page.url();await page.locator('.sound-service-unverified').first().click();assert.equal(page.url(),current);assert.equal(context.pages().length,1);
  await page.locator('#sound-streaming a.sound-service').first().focus();assert.equal(await page.locator('#sound-streaming a.sound-service').first().evaluate(e=>getComputedStyle(e).outlineStyle),'solid');
  // Protect the independent catalogue icons, carousel, genres and reader.
- assert.equal(await page.locator('.sound-release-card').count(),8);assert.equal(await page.locator('.sound-release-card > .music-services .music-service-icon').count(),45);
+ assert.equal(await page.locator('.sound-release-card').count(),8);assert.equal(await page.locator('.sound-release-card > .music-services .music-service-icon').count(),40);
  assert(await page.locator('.sound-release-card > .music-services .music-service-icon').evaluateAll(es=>es.every(e=>getComputedStyle(e).color==='rgb(255, 255, 255)')));
  assert.equal(await page.locator('.sound-slide').count(),8);await page.locator('.sound-showcase-stage').focus();const active=await page.locator('.sound-slide[data-position="active"] img').getAttribute('src');await page.keyboard.press('ArrowRight');await page.waitForFunction(src=>document.querySelector('.sound-slide[data-position="active"] img').getAttribute('src')!==src,active);
  const genre=page.locator('.sound-category-drawer').first();await genre.locator('summary').click();await page.waitForFunction(()=>document.querySelector('.sound-category-drawer').open);assert.equal(await page.locator('.music-index-link').count(),8);await genre.locator('summary').click();
