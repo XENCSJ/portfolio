@@ -83,7 +83,7 @@ async function fixedPanel(page, selector, wheelSupported=true) {
     assert.equal(originals.length,8);assert.equal(await page.locator('.sound-slide').count(),8);assert.equal(await page.locator('.sound-category-drawer').count(),3);
     const rows=await page.locator('.sound-release-card > .music-services').evaluateAll(rows=>rows.map(row=>[...row.children].map(li=>({key:li.firstElementChild.dataset.service,name:li.querySelector('.music-service-name').textContent,href:li.firstElementChild.getAttribute('href'),status:li.querySelector('.music-service-status').textContent}))));
     for(const row of rows){assert.deepEqual(row.map(x=>x.name),['Spotify','Apple Music','YouTube','LINE MUSIC','YouTube Music']);for(const x of row)assert.equal(x.status,x.href?'配信中 ↗':'準備中');}
-    assert.deepEqual(rows.map(r=>r.filter(x=>x.href).length),[1,0,0,0,4,5,1,4]);
+    assert.deepEqual(rows.map(r=>r.filter(x=>x.href).length),[4,0,0,0,4,5,1,4]);
     await page.locator('.sound-song-cover,.sound-slide img,.sound-service-logo img').evaluateAll(imgs=>Promise.all(imgs.map(img=>{img.loading='eager';return Promise.race([img.decode(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Image decode timeout: '+img.src)),15000))]);})));
     await squares(page.locator('.sound-release-card .sound-cover-frame'));
     await squares(page.locator('.sound-release-card .sound-song-cover'));
@@ -103,13 +103,26 @@ async function fixedPanel(page, selector, wheelSupported=true) {
     }
 
     assert.equal(await page.locator('.sound-media-accordion').count(),0);assert.equal(await page.locator('.music-playback').count(),5);
-    assert.equal(await page.locator('.music-playback iframe[data-music-src*="spotify"]').count(),3);
-    assert.equal(await page.locator('.music-player-drawer').count(),7);
+    assert.equal(await page.locator('.music-playback iframe[data-music-src*="spotify"]').count(),4);
+    assert.equal(await page.locator('.music-player-drawer').count(),8);
     assert.equal(await page.locator('.music-player-drawer[open]').count(),0);
     assert.equal(await page.locator('.music-playback .video-container').count(),5);
     const mvCard = page.locator('#tochu-no-mamade');
     assert.equal(await mvCard.locator('.music-playback .video-source').getAttribute('href'), 'https://youtu.be/VkJ_Zfj7FVg');
-    assert.equal(await mvCard.getByRole('link', {name: '途中のままでを聴く：BIG UP! 配信サービス一覧（新しいタブで開く）', exact:true}).getAttribute('href'), 'https://big-up.style/kdZJlANk78');
+    assert.equal(await mvCard.locator('a[href*="big-up.style"]').count(),0);
+    assert.equal(await mvCard.getAttribute('data-release-source-url'),'https://big-up.style/kdZJlANk78');
+    const tochuLinks={spotify:'https://open.spotify.com/album/2alq6ooFW9pkIDJ47UkbCI',appleMusic:'https://music.apple.com/jp/album/%E9%80%94%E4%B8%AD%E3%81%AE%E3%81%BE%E3%81%BE%E3%81%A7-single/6839118082?l=en&ls=1&app=music',lineMusic:'https://music.line.me/launch?target=album&item=mb000000000604c79b&cc=JP&v=1'};
+    for(const [service,url] of Object.entries(tochuLinks))assert.equal(await mvCard.locator('.music-services [data-service="'+service+'"]').getAttribute('href'),url);
+    assert.equal(await mvCard.locator('.music-services [data-service="youtubeMusic"]').getAttribute('aria-disabled'),'true');
+    const tochuPlayer=mvCard.locator('.music-player-drawer[data-service="spotify"]');
+    assert.equal(await tochuPlayer.count(),1);
+    const tochuFrame=tochuPlayer.locator('iframe');
+    assert.equal(await tochuFrame.getAttribute('data-music-src'),'https://open.spotify.com/embed/album/2alq6ooFW9pkIDJ47UkbCI?utm_source=generator&si=7e036550719344b4');
+    await tochuPlayer.locator('summary').click();
+    assert.equal(await tochuFrame.getAttribute('src'),await tochuFrame.getAttribute('data-music-src'));
+    assert.equal(await tochuFrame.getAttribute('height'),'152');
+    await tochuPlayer.locator('summary').click();
+    assert.equal(await tochuFrame.getAttribute('src'),null);
     assert.equal(await mvCard.locator('.music-services [data-service="youtube"]').getAttribute('href'), await mvCard.locator('.music-playback .video-source').getAttribute('href'));
     assert.equal(await page.locator('.music-genre-videos .video-container').count(),0);
     assert.equal(await page.locator('#blue-sleep .video-container').count(),2);

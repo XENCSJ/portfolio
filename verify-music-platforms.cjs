@@ -65,15 +65,26 @@ try{
   assert.equal(await card.locator('.music-release-hub').count(),0);
   assert.equal(await card.locator('.sound-artist').textContent(),'XEN');
  }
- // The explicitly approved Tochu distribution hub is the only public BIG UP link.
+ // The verified direct links replace Tochu's former public distribution hub.
+ const tochu=page.locator('#tochu-no-mamade');
+ const tochuLinks={spotify:'https://open.spotify.com/album/2alq6ooFW9pkIDJ47UkbCI',appleMusic:'https://music.apple.com/jp/album/%E9%80%94%E4%B8%AD%E3%81%AE%E3%81%BE%E3%81%BE%E3%81%A7-single/6839118082?l=en&ls=1&app=music',youtube:'https://youtu.be/VkJ_Zfj7FVg',lineMusic:'https://music.line.me/launch?target=album&item=mb000000000604c79b&cc=JP&v=1'};
+ for(const [key,url] of Object.entries(tochuLinks)){
+  const service=tochu.locator('.music-services [data-service="'+key+'"]');
+  assert.equal(await service.getAttribute('href'),url);
+  assert.equal(await service.locator('.music-service-status').textContent(),'配信中 ↗');
+  assert.equal(await service.getAttribute('target'),'_blank');
+  assert.equal(await service.getAttribute('aria-disabled'),null);
+ }
+ const tochuPending=tochu.locator('.music-services [data-service="youtubeMusic"]');
+ assert.equal(await tochuPending.getAttribute('href'),null);
+ assert.equal(await tochuPending.getAttribute('aria-disabled'),'true');
+ assert.equal(await tochuPending.locator('.music-service-status').textContent(),'準備中');
+ assert.equal(await tochu.getAttribute('data-release-source-url'),'https://big-up.style/kdZJlANk78');
  const internalCopy=/BIG\s*UP!?|big-up\.style|TuneCore|DistroKid|配信代行|作品ページ未確認/i;
- const hub=page.locator('#tochu-no-mamade a[href="https://big-up.style/kdZJlANk78"]');
- assert.equal(await hub.count(),1);
- assert.equal(await hub.getAttribute('target'),'_blank');
- assert.doesNotMatch((await page.locator('body').innerText()).replace(await hub.innerText(),''),internalCopy);
- assert.equal(await page.locator('a[href*="big-up.style"]:not([href="https://big-up.style/kdZJlANk78"]), .music-release-hub, .sound-platform-note').count(),0);
+ assert.doesNotMatch(await page.locator('body').innerText(),internalCopy);
+ assert.equal(await page.locator('a[href*="big-up.style"], .music-release-hub, .sound-platform-note').count(),0);
  const accessibleCopy=await page.locator('[aria-label],[title],[alt]').evaluateAll(es=>es.flatMap(e=>['aria-label','title','alt'].map(a=>e.getAttribute(a)||'')).join('\n'));
- assert.doesNotMatch(accessibleCopy.replace(await hub.getAttribute('aria-label'),''),internalCopy);
+ assert.doesNotMatch(accessibleCopy,internalCopy);
  assert.equal(await page.locator('#listen-download').getAttribute('data-release-source-url'),'https://big-up.style/6EmHEAIHB1');
  assert.match(await page.locator('.sound-platform-credits').innerText(),/Apple, Apple Music, and iTunes are trademarks/);
  if([1440,390].includes(width)&&height!==500){
@@ -83,7 +94,7 @@ try{
    await card.screenshot({path:`${out}/${engineName}-${width}-${id}-links.png`});
   }
  }
- console.log(`PASS RELEASES ${engineName} ${width}: exact intro, DESIGN typography, 8 verified service URLs, no distributor copy/links, preserved source metadata, YouTube pending`);
+ console.log(`PASS RELEASES ${engineName} ${width}: exact intro, DESIGN typography, 12 verified service URLs, no distributor copy/links, preserved source metadata, YouTube pending`);
 
  const entries=page.locator('#listen-download .sound-service');assert.equal(await entries.count(),23);
  assert.deepEqual(await entries.evaluateAll(es=>es.map(e=>({name:e.querySelector('.sound-service-name').textContent,href:e.getAttribute('href')}))),expected.map(x=>({name:x.name,href:x.href})));
@@ -107,7 +118,7 @@ try{
  assert(await page.locator('.sound-release-card > .music-services .music-service-icon').evaluateAll(es=>es.every(e=>getComputedStyle(e).color==='rgb(255, 255, 255)')));
  assert.equal(await page.locator('.sound-slide').count(),8);await page.locator('.sound-showcase-stage').focus();const active=await page.locator('.sound-slide[data-position="active"] img').getAttribute('src');await page.keyboard.press('ArrowRight');await page.waitForFunction(src=>document.querySelector('.sound-slide[data-position="active"] img').getAttribute('src')!==src,active);
  const genre=page.locator('.sound-category-drawer').first();await genre.locator('summary').click();await page.waitForFunction(()=>document.querySelector('.sound-category-drawer').open);assert.equal(await page.locator('.music-index-link').count(),8);await genre.locator('summary').click();
- assert.equal(await page.locator('#blue-sleep .video-container').count(),2);assert.equal(await page.locator('.music-player-drawer').count(),7);assert.equal(await page.locator('#blue-sleep .music-player-drawer[data-service="youtube"]').count(),1);
+ assert.equal(await page.locator('#blue-sleep .video-container').count(),2);assert.equal(await page.locator('.music-player-drawer').count(),8);assert.equal(await page.locator('#blue-sleep .music-player-drawer[data-service="youtube"]').count(),1);
  // Album identity is independent of the preserved YouTube video title/URL.
  assert.equal(await page.locator('#nights-awakening-title').textContent(),'PURPLE AWAKE');
  assert.equal(await page.locator('.music-index-link[href="#nights-awakening"] .music-index-title').textContent(),'PURPLE AWAKE');
