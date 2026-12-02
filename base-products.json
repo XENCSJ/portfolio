@@ -3,7 +3,7 @@
   "selection": "fixed",
   "source": "BASE API v2",
   "shop_url": "https://xen.official.ec/",
-  "updated_at": "2026-12-01T05:29:53Z",
+  "updated_at": "2026-12-02T04:20:39Z",
   "public_count": 76,
   "items": [
     {
@@ -49,7 +49,7 @@
     {
       "id": 157787639,
       "name": "しろわし",
-      "price": 18800,
+      "price": 19000,
       "url": "https://xen.official.ec/items/157787639",
       "image_url": "https://baseec-img-mng.akamaized.net/images/item/origin/2c34ddc033b5eca8d4db9278f035ee04.png?imformat=generic&q=90&im=Resize,width=640,type=normal",
       "created_at": "2026-09-16T12:23:24Z",
@@ -59,7 +59,7 @@
     {
       "id": 157783299,
       "name": "たこれお",
-      "price": 18800,
+      "price": 19000,
       "url": "https://xen.official.ec/items/157783299",
       "image_url": "https://baseec-img-mng.akamaized.net/images/item/origin/ceeb0849289438d03fcf47fd12ad0d78.png?imformat=generic&q=90&im=Resize,width=640,type=normal",
       "created_at": "2026-09-16T11:39:59Z",
@@ -79,7 +79,7 @@
     {
       "id": 156850693,
       "name": "XEN K18 SIGNET RING",
-      "price": 378000,
+      "price": 380000,
       "url": "https://xen.official.ec/items/156850693",
       "image_url": "https://baseec-img-mng.akamaized.net/images/item/origin/a93467725505202379d1bdd1dc8328a6.png?imformat=generic&q=90&im=Resize,width=640,type=normal",
       "created_at": "2026-09-09T18:51:07Z",
@@ -89,7 +89,7 @@
     {
       "id": 156851036,
       "name": "XEN K18 SCULPTED CHOKER",
-      "price": 2180000,
+      "price": 2200000,
       "url": "https://xen.official.ec/items/156851036",
       "image_url": "https://baseec-img-mng.akamaized.net/images/item/origin/00f65bb9369aa3b65de378a562a59f32.png?imformat=generic&q=90&im=Resize,width=640,type=normal",
       "created_at": "2026-09-09T19:07:45Z",
@@ -99,7 +99,7 @@
     {
       "id": 156851056,
       "name": "XEN K18 SCULPTED BANGLE",
-      "price": 748000,
+      "price": 750000,
       "url": "https://xen.official.ec/items/156851056",
       "image_url": "https://baseec-img-mng.akamaized.net/images/item/origin/7ef7c7ead2c4f94c4d0d3886e7db65c9.png?imformat=generic&q=90&im=Resize,width=640,type=normal",
       "created_at": "2026-09-09T19:09:05Z",
