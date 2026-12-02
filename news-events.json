@@ -3,13 +3,13 @@
     "id": "legacy-1",
     "date": "2026-10-10",
     "category": "YOUTUBE",
-    "title": "『【異物混入】サンリオ知識ゼロでピューロランドに乗り込んだ』を公開しました。",
+    "title": "『【異物混入】サンリオを知らない男がピューロランドへ！推しはできるのか？初心者目線で完全攻略』を公開しました。",
     "url": "https://youtu.be/5AQmdt1HvXI",
     "contentIds": [
       "youtube:5AQmdt1HvXI"
     ],
     "evidence": "https://www.youtube.com/watch?v=5AQmdt1HvXI",
-    "thumbnail": "https://i.ytimg.com/vi/5AQmdt1HvXI/maxresdefault.jpg?v=20261122"
+    "thumbnail": "https://i.ytimg.com/vi/5AQmdt1HvXI/maxresdefault.jpg?v=20261202"
   },
   {
     "id": "legacy-2",
@@ -32,20 +32,20 @@
       "youtube:IykFCu-sYKk"
     ],
     "evidence": "https://www.youtube.com/watch?v=IykFCu-sYKk",
-    "thumbnail": "https://i.ytimg.com/vi/IykFCu-sYKk/maxresdefault.jpg?v=20261122"
+    "thumbnail": "https://i.ytimg.com/vi/IykFCu-sYKk/maxresdefault.jpg?v=20261202"
   },
   {
     "id": "legacy-4",
     "date": "2026-09-03",
     "category": "YOUTUBE",
-    "title": "『ちいかわって結局なに？知識0で「ちいかわパーク」に行ったら、まんまとハマった』を公開しました。",
+    "title": "『ちいかわって結局なに？知識0でちいかわパークに行ったら、まんまとハマった』を公開しました。",
     "url": "https://youtu.be/Df4ekWvuGng",
     "replacesEventId": "legacy-2",
     "contentIds": [
       "youtube:Df4ekWvuGng"
     ],
     "evidence": "https://www.youtube.com/watch?v=Df4ekWvuGng",
-    "thumbnail": "https://i.ytimg.com/vi/Df4ekWvuGng/maxresdefault.jpg?v=20261122"
+    "thumbnail": "https://i.ytimg.com/vi/Df4ekWvuGng/maxresdefault.jpg?v=20261202"
   },
   {
     "id": "legacy-5",
@@ -536,21 +536,21 @@
       "youtube:VkJ_Zfj7FVg"
     ],
     "evidence": "https://youtu.be/VkJ_Zfj7FVg",
-    "thumbnail": "https://i.ytimg.com/vi/VkJ_Zfj7FVg/maxresdefault.jpg?v=20261122",
+    "thumbnail": "https://i.ytimg.com/vi/VkJ_Zfj7FVg/maxresdefault.jpg?v=20261202",
     "indexTitle": "『途中のままで』MV公開"
   },
   {
     "id": "shibuya-halloween-2026-100-people",
     "date": "2026-11-02",
     "category": "YOUTUBE",
-    "title": "【渋谷ハロウィン2026】仮装した人に片っ端から声をかけた結果",
+    "title": "【渋ハロ2026】仮装した100人に片っ端から声をかけた結果ｗ",
     "url": "https://youtu.be/t2yCr8lV_vM",
     "contentIds": [
       "youtube:t2yCr8lV_vM"
     ],
     "evidence": "https://youtu.be/t2yCr8lV_vM",
-    "thumbnail": "https://i.ytimg.com/vi/t2yCr8lV_vM/maxresdefault.jpg?v=20261122",
-    "indexTitle": "【渋谷ハロウィン2026】仮装した人に片っ端から声をかけた結果"
+    "thumbnail": "https://i.ytimg.com/vi/t2yCr8lV_vM/maxresdefault.jpg?v=20261202",
+    "indexTitle": "【渋ハロ2026】仮装した100人に片っ端から声をかけた結果ｗ"
   },
   {
     "id": "video-JJFrPKjZK8M",
@@ -559,7 +559,7 @@
     "category": "YOUTUBE",
     "title": "【スシロー】人気TOP10を当てるまで帰れま10！予想外の結果に大苦戦www",
     "url": "https://youtu.be/JJFrPKjZK8M",
-    "thumbnail": "https://i.ytimg.com/vi/JJFrPKjZK8M/maxresdefault.jpg?v=20261122",
+    "thumbnail": "https://i.ytimg.com/vi/JJFrPKjZK8M/maxresdefault.jpg?v=20261202",
     "contentIds": [
       "youtube:JJFrPKjZK8M"
     ],
@@ -572,7 +572,7 @@
     "category": "YOUTUBE",
     "title": "「性格が一番」は綺麗事？結局、恋愛は見た目と体の相性で決まるのか",
     "url": "https://youtu.be/olea-dUJQVY",
-    "thumbnail": "https://i.ytimg.com/vi/olea-dUJQVY/maxresdefault.jpg?v=20261122",
+    "thumbnail": "https://i.ytimg.com/vi/olea-dUJQVY/maxresdefault.jpg?v=20261202",
     "contentIds": [
       "youtube:olea-dUJQVY"
     ],
@@ -583,9 +583,9 @@
     "article": true,
     "date": "2026-08-25",
     "category": "YOUTUBE",
-    "title": "【賛否】男は奢るべき？年収5000万は高望み？男2人で恋愛の本音を全部話した",
+    "title": "【賛否】男は奢るべき？年収5000万は高望み？恋愛の本音を全部話した",
     "url": "https://youtu.be/LGXJYua1h5k",
-    "thumbnail": "https://i.ytimg.com/vi/LGXJYua1h5k/maxresdefault.jpg?v=20261122",
+    "thumbnail": "https://i.ytimg.com/vi/LGXJYua1h5k/maxresdefault.jpg?v=20261202",
     "contentIds": [
       "youtube:LGXJYua1h5k"
     ],
@@ -596,9 +596,9 @@
     "article": true,
     "date": "2026-08-17",
     "category": "YOUTUBE",
-    "title": "情緒が安定してる女は、人を本気で好きにならない？男2人で恋愛の本音を語った",
+    "title": "情緒が安定してる女は、人を本気で好きにならない？恋愛の本音を語った",
     "url": "https://youtu.be/JPXQ3pF18jk",
-    "thumbnail": "https://i.ytimg.com/vi/JPXQ3pF18jk/maxresdefault.jpg?v=20261122",
+    "thumbnail": "https://i.ytimg.com/vi/JPXQ3pF18jk/maxresdefault.jpg?v=20261202",
     "contentIds": [
       "youtube:JPXQ3pF18jk"
     ],
@@ -611,7 +611,7 @@
     "category": "YOUTUBE",
     "title": "歌舞伎町では逮捕者の4人に1人が大学生…元スカウトが語る“バイト感覚”の実態",
     "url": "https://youtu.be/ft-aq7ndwNM",
-    "thumbnail": "https://i.ytimg.com/vi/ft-aq7ndwNM/maxresdefault.jpg?v=20261122",
+    "thumbnail": "https://i.ytimg.com/vi/ft-aq7ndwNM/maxresdefault.jpg?v=20261202",
     "contentIds": [
       "youtube:ft-aq7ndwNM"
     ],
@@ -624,7 +624,7 @@
     "category": "YOUTUBE",
     "title": "男は結局、何をすれば垢抜ける？美容に300万円以上使った2人の結論とは",
     "url": "https://youtu.be/U_oZV5Rs0gQ",
-    "thumbnail": "https://i.ytimg.com/vi/U_oZV5Rs0gQ/maxresdefault.jpg?v=20261122",
+    "thumbnail": "https://i.ytimg.com/vi/U_oZV5Rs0gQ/maxresdefault.jpg?v=20261202",
     "contentIds": [
       "youtube:U_oZV5Rs0gQ"
     ],
@@ -638,7 +638,7 @@
     "category": "YOUTUBE",
     "title": "ガチャ嫌いのミニマリストをガシャポンのデパートに連れて行った結果…【池袋】",
     "url": "https://youtu.be/3560Kj1jJ-U",
-    "thumbnail": "https://i.ytimg.com/vi/3560Kj1jJ-U/maxresdefault.jpg?v=20261122",
+    "thumbnail": "https://i.ytimg.com/vi/3560Kj1jJ-U/maxresdefault.jpg?v=20261202",
     "contentIds": [
       "youtube:3560Kj1jJ-U"
     ],
@@ -652,7 +652,7 @@
     "category": "YOUTUBE",
     "title": "【池袋で話題】謎の「壁占い」の指示に従ったら、まさかのミラクル連発…！？",
     "url": "https://youtu.be/nXEr7iRr-Hw",
-    "thumbnail": "https://i.ytimg.com/vi/nXEr7iRr-Hw/maxresdefault.jpg",
+    "thumbnail": "https://i.ytimg.com/vi/nXEr7iRr-Hw/maxresdefault.jpg?v=20261202",
     "contentIds": [
       "youtube:nXEr7iRr-Hw"
     ],
@@ -666,7 +666,7 @@
     "category": "YOUTUBE",
     "title": "推しには何万円も使うのにデート代は高い？男の本音【推し活と恋愛】",
     "url": "https://www.youtube.com/watch?v=wnMa_3qzxLM",
-    "thumbnail": "https://i.ytimg.com/vi/wnMa_3qzxLM/maxresdefault.jpg",
+    "thumbnail": "https://i.ytimg.com/vi/wnMa_3qzxLM/maxresdefault.jpg?v=20261202",
     "contentIds": [
       "youtube:wnMa_3qzxLM"
     ],
@@ -680,7 +680,7 @@
     "category": "YOUTUBE",
     "title": "【ちいかわラーメン豚】可愛いのに二郎系！？池袋でちいかわ巡り",
     "url": "https://www.youtube.com/watch?v=6lNcVufTY_U",
-    "thumbnail": "https://i.ytimg.com/vi/6lNcVufTY_U/maxresdefault.jpg",
+    "thumbnail": "https://i.ytimg.com/vi/6lNcVufTY_U/maxresdefault.jpg?v=20261202",
     "contentIds": [
       "youtube:6lNcVufTY_U"
     ],
