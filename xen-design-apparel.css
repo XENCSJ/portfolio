@@ -42,3 +42,8 @@ body.design-page .design-apparel .base-products-status[hidden] { display:none; }
 @media(prefers-reduced-motion:reduce) {
   body.design-page .design-apparel .base-product-cta { transition:none; }
 }
+/* FOOD PLAY uses the existing character section and image viewer. */
+body.design-page .design-food-play {max-width:760px;margin:32px 0 0 auto;}
+body.design-page .design-food-play .design-visuals {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;}
+body.design-page .design-food-play .gallery-item {min-width:0;aspect-ratio:1;background:#fff;}
+body.design-page .design-food-play .gallery-item img {display:block;width:100%;height:100%;object-fit:contain;}
