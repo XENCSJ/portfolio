@@ -258,12 +258,12 @@
       "xen-artwork-20261129-06.jpeg": "f6982c0e07f07b651741bb6c440f3784af635516",
       "xen-artwork-20261129-07.jpeg": "f50bf747625dc0772553b372d00dccdac3ee6ab1",
       "xen-artwork-20261129-08.jpeg": "cc12c1c75b0b17bff6a6f2b264c101e897ef1783",
-      "xen-artwork-20261129-09.jpeg": "a6d2d34278e593d1a81bbda6c87ac25d6acf1f5e",
-      "xen-artwork-20261129-10.jpeg": "8499d9bbb26c1c01e0cb36a343f2de8cb3164529",
-      "xen-artwork-20261129-11.jpeg": "c12c5e02f3eb443e5b19925e499630cd78228e7b",
-      "xen-artwork-20261129-12.jpeg": "dbd8a5db1798605bd70ce8a23a5be60a99bf5d25",
-      "xen-artwork-20261129-13.jpeg": "113a888674d5426fb2193ce71e9adee1ea127b14",
-      "xen-artwork-20261129-14.jpeg": "188ecd831aebdb82ae1318b6e236bcd4bcb19d1b"
+      "xen-artwork-20261129-09-white.png": "758c4ff3dfaff5ab1cff82302b87e487918b1f61",
+      "xen-artwork-20261129-10-white.png": "7ccc113bef91e885363ab7fe538eea1e2281a0f8",
+      "xen-artwork-20261129-11-white.png": "f7bed03f5323cd25e7cfa296729f1a015e0d6efe",
+      "xen-artwork-20261129-12-white.png": "7dc2cc5d34eda48d6e9cb8094842ddb7e6fd1729",
+      "xen-artwork-20261129-13-white.png": "061cd9ec80cebbc4d9172489db54fdf613be0eab",
+      "xen-artwork-20261129-14-white.png": "a13d2b64a036981c6d6e8893aaf653a36f7a802a"
     }
   },
   "seenPaths": [
@@ -687,11 +687,17 @@
     "xen-artwork-20261129-06.jpeg",
     "xen-artwork-20261129-07.jpeg",
     "xen-artwork-20261129-08.jpeg",
+    "xen-artwork-20261129-09-white.png",
     "xen-artwork-20261129-09.jpeg",
+    "xen-artwork-20261129-10-white.png",
     "xen-artwork-20261129-10.jpeg",
+    "xen-artwork-20261129-11-white.png",
     "xen-artwork-20261129-11.jpeg",
+    "xen-artwork-20261129-12-white.png",
     "xen-artwork-20261129-12.jpeg",
+    "xen-artwork-20261129-13-white.png",
     "xen-artwork-20261129-13.jpeg",
+    "xen-artwork-20261129-14-white.png",
     "xen-artwork-20261129-14.jpeg",
     "xen-header-cart.png",
     "xen-header-logo.png",
@@ -868,6 +874,7 @@
     "051bc8493fb7a7aeb926e31d7908c456ebf2aa66",
     "0541ec8490e0a2a52982660a92f45b97dd57f878",
     "0582476eecdd42f38bdaafe3eda43c5a3cd76aa7",
+    "061cd9ec80cebbc4d9172489db54fdf613be0eab",
     "062617d96d2d528007c3d04127eebc40fb3b62f0",
     "064a62f9299b25046afd0133086461f7e6615c72",
     "067e2b9a111409d0e2407004239db9bdeee32bc4",
@@ -1127,6 +1134,7 @@
     "735c26ba126927258a7f1eed95672264cbd7b6f9",
     "73e88ecf0f37fdc0abd23bd7d8047e8a538ddda6",
     "75234a331de07c0c7179750f16114504f8b4c070",
+    "758c4ff3dfaff5ab1cff82302b87e487918b1f61",
     "75ed258dbbad81de6e3fd96b86699a0287421b3b",
     "760c03c0084e98b9bf853392a21bd56bd8a98bde",
     "7625f04bd1ea256579cc60b02487d26bc1da54df",
@@ -1143,7 +1151,9 @@
     "7b3cf0b7da24c73ee19ba8c2944d7c1988cc58ec",
     "7c43d737ec07cd0da9a6011c93c3f0062057e218",
     "7c9a7562689bff53035af367ebae988ddaa004e1",
+    "7ccc113bef91e885363ab7fe538eea1e2281a0f8",
     "7d1d57f5c4687bc17650878c25bec3423a882fcb",
+    "7dc2cc5d34eda48d6e9cb8094842ddb7e6fd1729",
     "7ec04b0fa82132601fe156b37de3c15b0322d93d",
     "7f3de6535c793d923dd1a93cfe90c92e9a8d2d61",
     "7f75a1dc7de8efce2f99640770470a58ca399052",
@@ -1216,6 +1226,7 @@
     "9ef9e5107b6429136a5e6bbf35f31ee42b8f22a0",
     "9f6f8ed5baae05f8fb1874f014c963561e7d6adc",
     "a0cdba5304d9487b311eb26143f46393fefce712",
+    "a13d2b64a036981c6d6e8893aaf653a36f7a802a",
     "a1a91d2d28e07eba7a96cd6f4eeea78c31eb7a43",
     "a1d3b5c4eaab7ffbd4d75f3474c2342388f9da1c",
     "a203c1ef0327ebf67dd10a378c768f420c367683",
@@ -1414,6 +1425,7 @@
     "f70f58a32eb280d549db8815dc307145288ccdb3",
     "f7255e05df42920b39cc5256910dec1810830477",
     "f7b945c8168654520c71ee3eed0437c36cbdd585",
+    "f7bed03f5323cd25e7cfa296729f1a015e0d6efe",
     "f7f4779e43bd3235e584b822b5f7c19ebf1a5166",
     "f8039bf59309256b492bee0e3b5d42d2bc0d0ea7",
     "f85534df781102eeda122d7d8a6772ca30804fbb",
@@ -1448,7 +1460,8 @@
     "6e082e890e8654dcc421c0e1327158be4ed1853f",
     "5b8fb725314b773d73d332ff2a714f707f5c68c3",
     "04fe59442b62ba375c3009104396e5f29ca48ee4",
-    "689d997ffb486bb1307ca60d7a4f5ea4d9ed2b36"
+    "689d997ffb486bb1307ca60d7a4f5ea4d9ed2b36",
+    "8e1f54617c000eb4080c05f42a6c6a87e2637604"
   ],
   "pending": [
     {
@@ -1474,11 +1487,28 @@
       ],
       "evidence": "https://github.com/XENCSJ/portfolio/actions/runs/39867562680/job/120133827635",
       "reason": "同じ公開で削除も検出。差し替えの可能性があるため管理登録で確認。"
+    },
+    {
+      "id": "pages-8e1f54617c000eb4080c05f42a6c6a87e2637604-artworks",
+      "category": "ARTWORKS",
+      "date": "2026-12-02",
+      "publishedAt": "2026-12-02T02:53:36Z",
+      "url": "./artworks.html",
+      "contentIds": [
+        "image:xen-artwork-20261129-09-white.png",
+        "image:xen-artwork-20261129-10-white.png",
+        "image:xen-artwork-20261129-11-white.png",
+        "image:xen-artwork-20261129-12-white.png",
+        "image:xen-artwork-20261129-13-white.png",
+        "image:xen-artwork-20261129-14-white.png"
+      ],
+      "evidence": "https://github.com/XENCSJ/portfolio/actions/runs/46798292064/job/143178156075",
+      "reason": "同じ公開で削除も検出。差し替えの可能性があるため管理登録で確認。"
     }
   ],
   "lastPublication": {
-    "sha": "689d997ffb486bb1307ca60d7a4f5ea4d9ed2b36",
-    "publishedAt": "2026-11-28T20:45:35Z",
-    "evidence": "https://github.com/XENCSJ/portfolio/actions/runs/46187952666/job/141112232012"
+    "sha": "8e1f54617c000eb4080c05f42a6c6a87e2637604",
+    "publishedAt": "2026-12-02T02:53:36Z",
+    "evidence": "https://github.com/XENCSJ/portfolio/actions/runs/46798292064/job/143178156075"
   }
 }
