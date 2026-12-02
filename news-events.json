@@ -709,5 +709,124 @@
       "image:xen-artwork-20261129-14.jpeg"
     ],
     "evidence": "https://github.com/XENCSJ/portfolio/actions/runs/46187952666/job/141112232012"
+  },
+  {
+    "id": "news-20261202-streaming",
+    "article": true,
+    "date": "2026-12-02",
+    "category": "SOUND",
+    "title": "『途中のままで』各音楽サービスで配信中。",
+    "body": "BIG UP!から各音楽配信サービスへアクセスできます。",
+    "url": "https://big-up.style/kdZJlANk78",
+    "contentIds": [
+      "distribution:big-up:kdZJlANk78"
+    ],
+    "evidence": {
+      "page": "https://big-up.style/kdZJlANk78",
+      "note": "Official page verified the artist XEN and title 途中のままで. Date is the owner-requested announcement date, not the unverified distribution release date."
+    },
+    "thumbnail": "./xen-tochu-no-mamade-cover.jpg"
+  },
+  {
+    "id": "news-20261202-artworks",
+    "article": true,
+    "date": "2026-12-02",
+    "category": "ARTWORKS",
+    "title": "新しいアートワークを19作品追加しました。",
+    "body": "キャラクター、クリスマス、タイポグラフィなどの作品を追加しました。",
+    "url": "./artworks.html",
+    "contentIds": [
+      "image:xen-artwork-20261202-01.png",
+      "image:xen-artwork-20261202-02.png",
+      "image:xen-artwork-20261202-03.png",
+      "image:xen-artwork-20261202-04.png",
+      "image:xen-artwork-20261202-05.png",
+      "image:xen-artwork-20261202-06.png",
+      "image:xen-artwork-20261202-07.png",
+      "image:xen-artwork-20261202-08.png",
+      "image:xen-artwork-20261202-09.png",
+      "image:xen-artwork-20261202-10.png",
+      "image:xen-artwork-20261202-11.png",
+      "image:xen-artwork-20261202-12.png",
+      "image:xen-artwork-20261202-13.png",
+      "image:xen-artwork-20261202-14.png",
+      "image:xen-artwork-20261202-15.png",
+      "image:xen-artwork-20261202-16.png",
+      "image:xen-artwork-20261202-17.png",
+      "image:xen-artwork-20261202-18.png",
+      "image:xen-artwork-20261202-19.png"
+    ],
+    "thumbnail": "./xen-artwork-20261202-18-thumb.webp",
+    "evidence": {
+      "page": "https://xencsj.github.io/portfolio/artworks.html",
+      "previous17Deployment": "https://github.com/XENCSJ/portfolio/actions/runs/46801072116/job/143187822830",
+      "note": "Owner-requested announcement for 17 works published earlier on 2026-12-02 plus two attached typographic works added with this announcement. Existing work replacements are excluded."
+    }
+  },
+  {
+    "id": "news-20261202-apparel",
+    "article": true,
+    "date": "2026-12-02",
+    "category": "APPAREL",
+    "title": "アパレル新作7点を公式ECで公開。",
+    "body": "クリスマスデザインやキャラクター、グラフィックの新作7点をご覧いただけます。",
+    "url": "https://xen.official.ec/",
+    "contentIds": [
+      "base:167438420",
+      "base:167289456",
+      "base:167470220",
+      "base:167444111",
+      "base:167270162",
+      "base:167236524",
+      "base:167334581"
+    ],
+    "thumbnail": "./xen-news-apparel-20261202.webp",
+    "evidence": {
+      "products": [
+        {
+          "available": true,
+          "image": "https://baseec-img-mng.akamaized.net/images/item/origin/a164a68ece54fb99cc89c158b9082511.png?imformat=generic&q=90&im=Resize,width=1200,type=normal",
+          "title": "CHRISTMAS IN SUGAR TOWN",
+          "url": "https://xen.official.ec/items/167438420"
+        },
+        {
+          "available": true,
+          "image": "https://baseec-img-mng.akamaized.net/images/item/origin/869acbdf088a010cec8509ae34804400.png?imformat=generic&q=90&im=Resize,width=1200,type=normal",
+          "title": "CHRISTMAS TREATS",
+          "url": "https://xen.official.ec/items/167289456"
+        },
+        {
+          "available": true,
+          "image": "https://baseec-img-mng.akamaized.net/images/item/origin/d8b18b7659f0618ca6afa49c2fad5b20.png?imformat=generic&q=90&im=Resize,width=1200,type=normal",
+          "title": "AXIS",
+          "url": "https://xen.official.ec/items/167470220"
+        },
+        {
+          "available": true,
+          "image": "https://baseec-img-mng.akamaized.net/images/item/origin/b936224ad6fcfc3fba90d3ac7ecd3b81.png?imformat=generic&q=90&im=Resize,width=1200,type=normal",
+          "title": "ENSŌ - FLOW -",
+          "url": "https://xen.official.ec/items/167444111"
+        },
+        {
+          "available": true,
+          "image": "https://baseec-img-mng.akamaized.net/images/item/origin/7a5f23b86c3edcd370a01cd958930b29.png?imformat=generic&q=90&im=Resize,width=1200,type=normal",
+          "title": "DONUT PARTY",
+          "url": "https://xen.official.ec/items/167270162"
+        },
+        {
+          "available": true,
+          "image": "https://baseec-img-mng.akamaized.net/images/item/origin/a55dfa126436c890b6c8615fc604335b.png?imformat=generic&q=90&im=Resize,width=1200,type=normal",
+          "title": "LUNCH BOX",
+          "url": "https://xen.official.ec/items/167236524"
+        },
+        {
+          "available": true,
+          "image": "https://baseec-img-mng.akamaized.net/images/item/origin/38959c04421b439a2e3cc16768711902.png?imformat=generic&q=90&im=Resize,width=1200,type=normal",
+          "title": "MY OWN SIGNAL",
+          "url": "https://xen.official.ec/items/167334581"
+        }
+      ],
+      "note": "All seven official BASE pages verified on 2026-12-02. Date identifies this announcement, not the individual product release dates."
+    }
   }
 ]
