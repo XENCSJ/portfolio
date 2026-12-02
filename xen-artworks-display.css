@@ -1,0 +1,22 @@
+/* ART GALLERY only: preserve the three columns, separators and motion. */
+body.artworks-page.detail-page .xen-tile-gallery > .gallery-item {
+  align-self: stretch;
+  aspect-ratio: 1 / 1;
+  background: #fff;
+}
+body.artworks-page.detail-page .xen-tile-gallery > .gallery-item::before {
+  padding-top: 100%;
+}
+body.artworks-page.detail-page .xen-tile-gallery > .gallery-item > img {
+  box-sizing: border-box;
+  padding: 6%;
+  object-fit: contain !important;
+  object-position: center;
+  background: #fff;
+}
+body.artworks-page.detail-page .xen-tile-gallery > .artwork-regenerated > img {
+  padding: 0;
+}
+body.artworks-page .image-viewer > img {
+  background: #fff;
+}
