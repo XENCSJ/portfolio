@@ -7,7 +7,7 @@ const results=[];
 const hash=s=>createHash('sha256').update(s).digest('hex');
 // Approved 2026-12-02 content, including Tochu direct service links and Spotify player; motion remains unchanged.
 const main=fs.readFileSync('sound.html','utf8').match(/<main[\s\S]*?<\/main>/)[0].replace(/ data-soft-reveal/g,'');
-assert.equal(hash(main),'fe9c62d7fbcb4cc49fd7c77f2e87a824ca565cfddd9a52dc4e4289f5cdc2bb79');
+assert.equal(hash(main),'c11121a5f91b28df6866d2a02fd68ba767cc4f1200219699a64afc21a0d7f442');
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp'};
 const server=http.createServer((req,res)=>{
  const file=path.resolve('.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));

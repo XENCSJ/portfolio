@@ -82,8 +82,8 @@ async function fixedPanel(page, selector, wheelSupported=true) {
     const originals=await page.locator('.sound-release-card').evaluateAll(cards=>cards.map(c=>({id:c.id,title:c.querySelector('h3').textContent,about:c.querySelector('.song-description')?.innerHTML,lyrics:c.querySelector('.sound-song-lyrics')?.innerHTML,cover:c.querySelector('.sound-song-cover').getAttribute('src')})));
     assert.equal(originals.length,8);assert.equal(await page.locator('.sound-slide').count(),8);assert.equal(await page.locator('.sound-category-drawer').count(),3);
     const rows=await page.locator('.sound-release-card > .music-services').evaluateAll(rows=>rows.map(row=>[...row.children].map(li=>({key:li.firstElementChild.dataset.service,name:li.querySelector('.music-service-name').textContent,href:li.firstElementChild.getAttribute('href'),status:li.querySelector('.music-service-status').textContent}))));
-    for(const row of rows){assert.deepEqual(row.map(x=>x.name),['Spotify','Apple Music','YouTube','LINE MUSIC','YouTube Music']);for(const x of row)assert.equal(x.status,x.href?'配信中 ↗':'準備中');}
-    assert.deepEqual(rows.map(r=>r.filter(x=>x.href).length),[4,0,0,0,4,5,1,4]);
+    for(const [index,row] of rows.entries()){assert.deepEqual(row.map(x=>x.name),index===0?['Spotify','Apple Music','Amazon Music','YouTube','LINE MUSIC','YouTube Music','AWA','mora','mu-mo','オリミュウストア']:['Spotify','Apple Music','YouTube','LINE MUSIC','YouTube Music']);for(const x of row)assert.equal(x.status,x.href?'配信中 ↗':'準備中');}
+    assert.deepEqual(rows.map(r=>r.filter(x=>x.href).length),[10,0,0,0,4,5,1,4]);
     await page.locator('.sound-song-cover,.sound-slide img,.sound-service-logo img').evaluateAll(imgs=>Promise.all(imgs.map(img=>{img.loading='eager';return Promise.race([img.decode(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Image decode timeout: '+img.src)),15000))]);})));
     await squares(page.locator('.sound-release-card .sound-cover-frame'));
     await squares(page.locator('.sound-release-card .sound-song-cover'));
@@ -92,7 +92,7 @@ async function fixedPanel(page, selector, wheelSupported=true) {
     assert.equal(brands.length,23);assert.equal(await page.locator('.sound-service-logo svg').count(),0);
     // Compare pixel dimensions: clientWidth/clientHeight and SVG natural sizes are integer-rounded, especially in WebKit.
     for(const brand of brands){assert(brand.loaded);assert.equal(brand.filter,'none');assert.equal(brand.fit,'contain');assert(brand.width>0&&brand.height>0&&Math.abs(brand.height-brand.width*brand.nh/brand.nw)<=1.1,JSON.stringify(brand));}
-    assert.equal(await page.locator('.sound-release-card > .music-services .music-service-icon').count(),40);
+    assert.equal(await page.locator('.sound-release-card > .music-services .music-service-icon').count(),45);
     assert(await page.locator('.sound-release-card > .music-services .music-service-icon').evaluateAll(icons=>icons.every(i=>getComputedStyle(i).color==='rgb(255, 255, 255)')));
     assert(await page.locator('.sound-slide').evaluateAll(els=>els.every(el=>getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)')));
     if([1440,390].includes(width)){
@@ -111,9 +111,9 @@ async function fixedPanel(page, selector, wheelSupported=true) {
     assert.equal(await mvCard.locator('.music-playback .video-source').getAttribute('href'), 'https://youtu.be/VkJ_Zfj7FVg');
     assert.equal(await mvCard.locator('a[href*="big-up.style"]').count(),0);
     assert.equal(await mvCard.getAttribute('data-release-source-url'),'https://big-up.style/kdZJlANk78');
-    const tochuLinks={spotify:'https://open.spotify.com/album/2alq6ooFW9pkIDJ47UkbCI',appleMusic:'https://music.apple.com/jp/album/%E9%80%94%E4%B8%AD%E3%81%AE%E3%81%BE%E3%81%BE%E3%81%A7-single/6839118082?l=en&ls=1&app=music',lineMusic:'https://music.line.me/launch?target=album&item=mb000000000604c79b&cc=JP&v=1'};
+    const tochuLinks={"spotify":"https://open.spotify.com/album/2alq6ooFW9pkIDJ47UkbCI","appleMusic":"https://music.apple.com/jp/album/%E9%80%94%E4%B8%AD%E3%81%AE%E3%81%BE%E3%81%BE%E3%81%A7-single/6839118082","amazonMusic":"https://music.amazon.co.jp/albums/B0HSTNHDSP","youtube":"https://youtu.be/VkJ_Zfj7FVg","lineMusic":"https://music.line.me/webapp/album/mb000000000604c79b","youtubeMusic":"https://music.youtube.com/watch?v=1kSBUA2Ffjs","awa":"https://s.awa.fm/album/653abda820d111855f30","mora":"https://mora.jp/package/43000002/bigup14665558/","mumo":"https://sp-m.mu-mo.net/album/2176154/","orimyu":"https://music.orimyu.com/php/cd/CdTop.php?cd=SPC08423154&utm_source=label&utm_medium=label&utm_campaign=label"};
     for(const [service,url] of Object.entries(tochuLinks))assert.equal(await mvCard.locator('.music-services [data-service="'+service+'"]').getAttribute('href'),url);
-    assert.equal(await mvCard.locator('.music-services [data-service="youtubeMusic"]').getAttribute('aria-disabled'),'true');
+    assert.equal(await mvCard.locator('.music-services [data-service="youtubeMusic"]').getAttribute('aria-disabled'),null);
     const tochuPlayer=mvCard.locator('.music-player-drawer[data-service="spotify"]');
     assert.equal(await tochuPlayer.count(),1);
     const tochuFrame=tochuPlayer.locator('iframe');

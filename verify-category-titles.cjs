@@ -71,14 +71,14 @@ module.exports = async function verifyCategoryTitles() {
     console.log(device+' MUSIC: begin');
     assert.equal(await page.locator('.sound-category-drawer').count(),3);
     assert.equal(await page.locator('.sound-release-card').count(),8);
-    assert.equal(await page.locator('.sound-release-card .music-service-icon').count(),40);
-    for (const card of await page.locator('.sound-release-card').all()) assert.equal(await card.locator('.music-service-icon').count(),5);
+    assert.equal(await page.locator('.sound-release-card .music-service-icon').count(),45);
+    for (const card of await page.locator('.sound-release-card').all()) assert.equal(await card.locator('.music-service-icon').count(),await card.getAttribute('id')==='tochu-no-mamade'?10:5);
     assert.equal(await page.locator('.music-player-drawer').count(),8);
     assert.equal(await page.locator('#blue-sleep .video-container').count(),2);
     assert.equal(await page.locator('.music-player-drawer[open]').count(),0);
     assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(0, 0, 0)');
     const iconLayout=await page.locator('.music-services').evaluateAll(rows=>rows.every(row=>[...row.children].every(item=>{
-     const r=item.getBoundingClientRect(),icon=item.querySelector('svg'),label=item.querySelector('.music-service-name');
+     const r=item.getBoundingClientRect(),icon=item.querySelector('.music-service-icon'),label=item.querySelector('.music-service-name');
      const a=icon.getBoundingClientRect(),b=label.getBoundingClientRect();
      return getComputedStyle(icon).color==='rgb(255, 255, 255)'&&a.left>=r.left-1&&a.right<=r.right+1&&a.bottom<=b.top+1&&b.left>=r.left-1&&b.right<=r.right+1;
     })));

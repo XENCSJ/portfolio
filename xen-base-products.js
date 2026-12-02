@@ -259,7 +259,7 @@
           const status = section.querySelector('[data-base-status]');
           status.hidden = false;
           status.textContent = '商品情報を読み込めませんでした。';
-          const fallback = element('a', 'base-products-fallback', '公式ストアで見る →');
+          const fallback = element('a', 'base-products-fallback', 'オンラインストアで見る →');
           fallback.href = 'https://xen.official.ec/';
           fallback.target = '_blank';
           fallback.rel = 'noopener noreferrer';

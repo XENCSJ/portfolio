@@ -10,9 +10,14 @@
   const services = [
     {key:'spotify', name:'Spotify', host:'open.spotify.com', path:/^\/(album|track)\/[A-Za-z0-9]+\/?$/},
     {key:'appleMusic', name:'Apple Music', host:'music.apple.com', path:/^\/[a-z]{2}\/album\/[^/]+\/\d+\/?$/},
+    {key:'amazonMusic', name:'Amazon Music', host:'music.amazon.co.jp', path:/^\/albums\/[A-Z0-9]+\/?$/, optional:true, asset:'./xen-platform-amazon.svg'},
     {key:'youtube', name:'YouTube', host:/^(youtu\.be|www\.youtube\.com|youtube\.com)$/},
     {key:'lineMusic', name:'LINE MUSIC', host:'music.line.me', path:/^\/(launch|webapp\/album\/)/},
-    {key:'youtubeMusic', name:'YouTube Music', host:'music.youtube.com', path:/^\/(playlist|watch)$/}
+    {key:'youtubeMusic', name:'YouTube Music', host:'music.youtube.com', path:/^\/(playlist|watch)$/},
+    {key:'awa', name:'AWA', host:'s.awa.fm', path:/^\/album\/[a-zA-Z0-9]+\/?$/, optional:true, asset:'./xen-service-awa.png'},
+    {key:'mora', name:'mora', host:'mora.jp', path:/^\/package\/[a-zA-Z0-9/]+$/, optional:true, asset:'./xen-platform-mora.png'},
+    {key:'mumo', name:'mu-mo', host:'sp-m.mu-mo.net', path:/^\/album\/\d+\/?$/, optional:true, asset:'./xen-platform-mumo.png'},
+    {key:'orimyu', name:'オリミュウストア', host:'music.orimyu.com', path:/^\/php\/cd\/CdTop\.php$/, optional:true, asset:'./xen-platform-oricon-transparent.png'}
   ];
   function validURL(value, service) {
     try {
@@ -46,15 +51,20 @@
     const row = document.createElement('ul');
     row.className = 'music-services'; row.setAttribute('aria-label', '音楽配信サービス');
     services.forEach(service => {
-      const li = document.createElement('li');
       const href = validURL(card.dataset[service.key + 'Url'], service);
+      if (service.optional && !href) return;
+      const li = document.createElement('li');
       const item = document.createElement(href ? 'a' : 'span');
       item.className = 'music-service'; item.dataset.service = service.key;
       const label = service.name + (href ? '（新しいタブで開く）' : '（準備中）');
       item.setAttribute('aria-label', label); item.title = label;
       if (href) { item.href = href; item.target = '_blank'; item.rel = 'noopener noreferrer'; }
       else { item.setAttribute('aria-disabled', 'true'); item.setAttribute('role', 'link'); }
-      const img = serviceIcon(service.key);
+      const img = service.asset ? document.createElement('img') : serviceIcon(service.key);
+      if (service.asset) {
+        img.src = service.asset; img.alt = ''; img.setAttribute('aria-hidden', 'true');
+        img.width = img.height = 28; img.className = 'music-service-icon';
+      }
       const name = document.createElement('span'); name.className = 'music-service-name';
       name.textContent = service.name; name.lang = 'en';
       const status = document.createElement('span'); status.className = 'music-service-status';
