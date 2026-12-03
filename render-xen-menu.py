@@ -83,8 +83,8 @@ def render(path):
         else:
             raise ValueError("Unclosed INDEX directory")
         directory = ('<section class="index" id="creative-index">'
-                     '<h1 class="section-label studio-heading"><span class="title-en">XEN | CREATIVE STUDIO JAPAN</span></h1>'
-                     '<span class="home-ja">ホーム・作品一覧</span>'
+                     '<h1 class="section-label studio-heading"><span class="title-en">XEN CREATIVE INDEX</span></h1>'
+                     '<span class="home-ja">作品と活動</span>'
                      '<nav class="index-directory" aria-label="カテゴリー一覧">' + navigation(path.name, True) + '</nav></section>')
         result = result[:start] + directory + result[end:]
     for asset in ("xen-ui.css", "xen-header.css", "xen-header.js", "xen-footer.css", "xen-sound.css"):

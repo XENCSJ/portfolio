@@ -1,12 +1,12 @@
 {
   "studio": {
     "en": "STUDIO",
-    "ja": "スタジオ",
-    "navigationJa": "スタジオについて"
+    "ja": "スタジオ紹介",
+    "navigationJa": "スタジオ紹介"
   },
   "creator": {
     "en": "CREATOR",
-    "ja": "クリエイター",
+    "ja": "クリエイター紹介",
     "navigationJa": "クリエイター紹介"
   },
   "storybooks": {
