@@ -1019,21 +1019,6 @@
       "preview_bytes": 585922
     },
     {
-      "original": " ABOUT (2).PNG",
-      "original_sha256": "af66c77c480b2311e075bca7a2c5e8b23096507210cdcb9a7807bee5be46a4fb",
-      "preview": "xen-preview-af66c77c480b2311.webp",
-      "original_dimensions": [
-        1792,
-        2400
-      ],
-      "dimensions": [
-        1600,
-        2143
-      ],
-      "original_bytes": 6381432,
-      "preview_bytes": 427708
-    },
-    {
       "original": " ABOUT (6).PNG",
       "original_sha256": "6576910765170e01aa1a00866e0db799132f42ea764b5e970d3cc4b21f511ad3",
       "preview": "xen-preview-6576910765170e01.webp",
