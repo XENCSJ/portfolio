@@ -59,21 +59,32 @@
       // Owner-selected links stay visible until deliberately replaced. No API classification is implied.
       const curated = data.status === 'curated' && data.source === 'owner_selection';
       const age = Date.now() - Date.parse(data.validatedAt);
-      if (data.schemaVersion !== 1 || !Array.isArray(data.items) || data.items.length > 4 || !data.items.every(video => valid(video, curated))) return;
+      if (data.schemaVersion !== 1 || !Array.isArray(data.items) || data.items.length > (curated ? 5 : 4) || !data.items.every(video => valid(video, curated))) return;
       if (!curated && (data.status !== 'verified' || !Number.isFinite(age) || age < -300000 || age > 30*86400000)) return;
       const fragment = document.createDocumentFragment();
       for (const video of data.items) {
         const li = document.createElement('li'); li.className = 'xen-latest-item';
-        const button = document.createElement('button'); button.className = 'xen-latest-play'; button.type = 'button';
-        button.setAttribute('aria-label', `${video.title} を再生`);
+        const membersOnly = curated && video.membersOnly === true;
+        const label = membersOnly ? `【メンバー限定】${video.title}` : video.title;
+        const cover = document.createElement(membersOnly ? 'a' : 'button');
+        cover.className = 'xen-latest-play';
+        if (membersOnly) {
+          cover.href = video.url;
+          cover.target = '_blank';
+          cover.rel = 'noopener';
+          cover.setAttribute('aria-label', `${label} をYouTubeで見る（新しいタブで開く）`);
+        } else {
+          cover.type = 'button';
+          cover.setAttribute('aria-label', `${label} を再生`);
+          cover.addEventListener('click', () => openVideo(video, cover));
+        }
         const img = document.createElement('img'); img.src = video.thumbnail; img.alt = ''; img.width = 640; img.height = 360; img.loading = 'lazy'; img.decoding = 'async';
-        button.append(img);
-        window.XENCinema.decorate(button);
+        cover.append(img);
+        window.XENCinema.decorate(cover);
         window.XENCinema.thumbnail(img,video.id);
-        button.addEventListener('click', () => openVideo(video, button));
         const title = document.createElement('h3'); title.className = 'xen-latest-title';
-        const link = document.createElement('a'); link.href = video.url; link.textContent = video.title; link.title = video.title; link.target = '_blank'; link.rel = 'noopener';
-        title.append(link); li.append(button, title); fragment.append(li);
+        const link = document.createElement('a'); link.href = video.url; link.textContent = label; link.title = label; link.target = '_blank'; link.rel = 'noopener';
+        title.append(link); li.append(cover, title); fragment.append(li);
       }
       grid.replaceChildren(fragment); section.hidden = false;
     } catch { /* Isolate load failures; never disturb the existing page. */ }

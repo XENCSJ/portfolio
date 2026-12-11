@@ -83,13 +83,13 @@ async function fixedPanel(page, selector, wheelSupported=true) {
     assert.equal(originals.length,8);assert.equal(await page.locator('.sound-slide').count(),8);assert.equal(await page.locator('.sound-category-drawer').count(),3);
     const rows=await page.locator('.sound-release-card > .music-services').evaluateAll(rows=>rows.map(row=>[...row.children].map(li=>({key:li.firstElementChild.dataset.service,name:li.querySelector('.music-service-name').textContent,href:li.firstElementChild.getAttribute('href'),status:li.querySelector('.music-service-status').textContent}))));
     for(const [index,row] of rows.entries()){assert.deepEqual(row.map(x=>x.name),['Spotify','Apple Music','YouTube','LINE MUSIC','YouTube Music']);for(const x of row)assert.equal(x.status,x.href?'配信中 ↗':'準備中');}
-    assert.deepEqual(rows.map(r=>r.filter(x=>x.href).length),[5,0,0,0,4,5,1,4]);
+    assert.deepEqual(rows.map(r=>r.filter(x=>x.href).length),[5,0,0,1,4,5,1,4]);
     await page.locator('.sound-song-cover,.sound-slide img,.sound-service-logo img').evaluateAll(imgs=>Promise.all(imgs.map(img=>{img.loading='eager';return Promise.race([img.decode(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Image decode timeout: '+img.src)),15000))]);})));
     await squares(page.locator('.sound-release-card .sound-cover-frame'));
     await squares(page.locator('.sound-release-card .sound-song-cover'));
     await squares(page.locator('.sound-slide,.sound-slide-art,.sound-slide img'));
     const brands=await page.locator('.sound-service-logo img').evaluateAll(imgs=>imgs.map(img=>({src:img.getAttribute('src'),filter:getComputedStyle(img).filter,fit:getComputedStyle(img).objectFit,loaded:img.complete&&img.naturalWidth>0,width:img.clientWidth,height:img.clientHeight,nw:img.naturalWidth,nh:img.naturalHeight})));
-    assert.equal(brands.length,23);assert.equal(await page.locator('.sound-service-logo svg').count(),0);
+    assert.equal(brands.length, JSON.parse(fs.readFileSync('music-platforms-inventory.json','utf8')).filter(service => service.href).length);assert.equal(await page.locator('.sound-service-logo svg').count(),0);
     // Compare pixel dimensions: clientWidth/clientHeight and SVG natural sizes are integer-rounded, especially in WebKit.
     for(const brand of brands){assert(brand.loaded);assert.equal(brand.filter,'none');assert.equal(brand.fit,'contain');assert(brand.width>0&&brand.height>0&&Math.abs(brand.height-brand.width*brand.nh/brand.nw)<=1.1,JSON.stringify(brand));}
     assert.equal(await page.locator('.sound-release-card > .music-services .music-service-icon').count(),40);
@@ -107,6 +107,9 @@ async function fixedPanel(page, selector, wheelSupported=true) {
     assert.equal(await page.locator('.music-player-drawer').count(),8);
     assert.equal(await page.locator('.music-player-drawer[open]').count(),0);
     assert.equal(await page.locator('.music-playback .video-container').count(),5);
+    const sora = page.locator('#sora-ni-tokeru');
+    assert.equal(await sora.locator('.music-services [data-service="youtube"]').getAttribute('href'), 'https://www.youtube.com/watch?v=MW9e26T_niw');
+    assert.equal(await sora.getByRole('link', {name: /Recording Session.*メンバー限定/}).getAttribute('href'), 'https://www.youtube.com/watch?v=zjyORw8Bz4k');
     const mvCard = page.locator('#tochu-no-mamade');
     assert.equal(await mvCard.locator('.music-playback .video-source').getAttribute('href'), 'https://youtu.be/VkJ_Zfj7FVg');
     assert.equal(await mvCard.locator('a[href*="big-up.style"]').count(),0);

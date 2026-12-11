@@ -1,5 +1,92 @@
 [
   {
+    "id": "video-z8sJBNqMuls",
+    "date": "2026-12-11",
+    "category": "YOUTUBE",
+    "publishedAt": "2026-12-11T02:38:59Z",
+    "url": "https://www.youtube.com/watch?v=z8sJBNqMuls",
+    "contentIds": [
+      "youtube:z8sJBNqMuls"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/z8sJBNqMuls/hqdefault.jpg",
+    "count": 1,
+    "title": "メンバー限定｜【11月の活動報告】チャンネルの数字を公開！12月の予定も話します",
+    "body": "",
+    "listed": true,
+    "displayCategory": "YouTube"
+  },
+  {
+    "id": "video-zjyORw8Bz4k",
+    "date": "2026-12-08",
+    "category": "SOUND",
+    "publishedAt": "2026-12-08T09:25:09Z",
+    "url": "https://www.youtube.com/watch?v=zjyORw8Bz4k",
+    "contentIds": [
+      "youtube:zjyORw8Bz4k"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/zjyORw8Bz4k/hqdefault.jpg",
+    "count": 1,
+    "title": "メンバー限定｜XEN / 空に溶ける (Recording Session)",
+    "body": "",
+    "secondaryCategory": "YOUTUBE",
+    "listed": true,
+    "displayCategory": "MUSIC"
+  },
+  {
+    "id": "video-MW9e26T_niw",
+    "date": "2026-12-08",
+    "category": "SOUND",
+    "publishedAt": "2026-12-08T09:23:33Z",
+    "url": "https://www.youtube.com/watch?v=MW9e26T_niw",
+    "contentIds": [
+      "youtube:MW9e26T_niw"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/MW9e26T_niw/hqdefault.jpg",
+    "count": 1,
+    "title": "XEN / 空に溶ける (Official Music Video)",
+    "body": "",
+    "secondaryCategory": "YOUTUBE",
+    "listed": true,
+    "displayCategory": "MUSIC"
+  },
+  {
+    "id": "video-1TGWb06xeH8",
+    "date": "2026-12-07",
+    "category": "YOUTUBE",
+    "publishedAt": "2026-12-07T10:00:18Z",
+    "url": "https://www.youtube.com/watch?v=1TGWb06xeH8",
+    "contentIds": [
+      "youtube:1TGWb06xeH8"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/1TGWb06xeH8/hqdefault.jpg",
+    "count": 1,
+    "title": "夜のポケモンフォレスト、昼間とはまるで別世界だった【ポケパークカントー後編】",
+    "body": "",
+    "listed": true,
+    "displayCategory": "YouTube"
+  },
+  {
+    "id": "video-N4sH_S7m2uQ",
+    "date": "2026-12-05",
+    "category": "YOUTUBE",
+    "publishedAt": "2026-12-05T10:00:36Z",
+    "url": "https://www.youtube.com/watch?v=N4sH_S7m2uQ",
+    "contentIds": [
+      "youtube:N4sH_S7m2uQ"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/N4sH_S7m2uQ/hqdefault.jpg",
+    "count": 1,
+    "title": "カヤツリタウンを歩いてたら見覚えのないやつがいた【ポケパークカントー前編】",
+    "body": "",
+    "listed": true,
+    "displayCategory": "YouTube"
+  },
+  {
     "id": "news-20261202-streaming",
     "date": "2026-12-02",
     "category": "SOUND",

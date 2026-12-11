@@ -3,31 +3,39 @@
   "status": "curated",
   "source": "owner_selection",
   "channelUrl": "https://www.youtube.com/@xen_csj",
-  "selectedAt": "2026-10-21T08:53:03.919Z",
+  "selectedAt": "2026-12-11T06:57:50Z",
   "items": [
     {
-      "id": "Df4ekWvuGng",
-      "title": "ちいかわって結局なに？知識0で「ちいかわパーク」に行ったら、まんまとハマった",
-      "url": "https://www.youtube.com/watch?v=Df4ekWvuGng",
-      "thumbnail": "https://i.ytimg.com/vi/Df4ekWvuGng/hqdefault.jpg"
+      "id": "z8sJBNqMuls",
+      "title": "【11月の活動報告】チャンネルの数字を公開！12月の予定も話します",
+      "url": "https://www.youtube.com/watch?v=z8sJBNqMuls",
+      "thumbnail": "https://i.ytimg.com/vi/z8sJBNqMuls/hqdefault.jpg",
+      "membersOnly": true
     },
     {
-      "id": "5AQmdt1HvXI",
-      "title": "【異物混入】サンリオ知識ゼロでピューロランドに乗り込んだ",
-      "url": "https://www.youtube.com/watch?v=5AQmdt1HvXI",
-      "thumbnail": "https://i.ytimg.com/vi/5AQmdt1HvXI/hqdefault.jpg"
+      "id": "zjyORw8Bz4k",
+      "title": "XEN / 空に溶ける (Recording Session)",
+      "url": "https://www.youtube.com/watch?v=zjyORw8Bz4k",
+      "thumbnail": "https://i.ytimg.com/vi/zjyORw8Bz4k/hqdefault.jpg",
+      "membersOnly": true
     },
     {
-      "id": "IykFCu-sYKk",
-      "title": "女性が言う「普通の男」が全然普通じゃない理由｜令和の恋愛市場",
-      "url": "https://www.youtube.com/watch?v=IykFCu-sYKk",
-      "thumbnail": "https://i.ytimg.com/vi/IykFCu-sYKk/hqdefault.jpg"
+      "id": "MW9e26T_niw",
+      "title": "XEN / 空に溶ける (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=MW9e26T_niw",
+      "thumbnail": "https://i.ytimg.com/vi/MW9e26T_niw/hqdefault.jpg"
     },
     {
-      "id": "olea-dUJQVY",
-      "title": "「性格が一番」は綺麗事？結局、恋愛は見た目と体の相性で決まるのか",
-      "url": "https://www.youtube.com/watch?v=olea-dUJQVY",
-      "thumbnail": "https://i.ytimg.com/vi/olea-dUJQVY/hqdefault.jpg"
+      "id": "1TGWb06xeH8",
+      "title": "夜のポケモンフォレスト、昼間とはまるで別世界だった【ポケパークカントー後編】",
+      "url": "https://www.youtube.com/watch?v=1TGWb06xeH8",
+      "thumbnail": "https://i.ytimg.com/vi/1TGWb06xeH8/hqdefault.jpg"
+    },
+    {
+      "id": "N4sH_S7m2uQ",
+      "title": "カヤツリタウンを歩いてたら見覚えのないやつがいた【ポケパークカントー前編】",
+      "url": "https://www.youtube.com/watch?v=N4sH_S7m2uQ",
+      "thumbnail": "https://i.ytimg.com/vi/N4sH_S7m2uQ/hqdefault.jpg"
     }
   ]
 }
