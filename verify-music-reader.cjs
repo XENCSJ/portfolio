@@ -89,7 +89,7 @@ async function fixedPanel(page, selector, wheelSupported=true) {
     await squares(page.locator('.sound-release-card .sound-song-cover'));
     await squares(page.locator('.sound-slide,.sound-slide-art,.sound-slide img'));
     const brands=await page.locator('.sound-service-logo img').evaluateAll(imgs=>imgs.map(img=>({src:img.getAttribute('src'),filter:getComputedStyle(img).filter,fit:getComputedStyle(img).objectFit,loaded:img.complete&&img.naturalWidth>0,width:img.clientWidth,height:img.clientHeight,nw:img.naturalWidth,nh:img.naturalHeight})));
-    assert.equal(brands.length,23);assert.equal(await page.locator('.sound-service-logo svg').count(),0);
+    assert.equal(brands.length, JSON.parse(fs.readFileSync('music-platforms-inventory.json','utf8')).filter(service => service.href).length);assert.equal(await page.locator('.sound-service-logo svg').count(),0);
     // Compare pixel dimensions: clientWidth/clientHeight and SVG natural sizes are integer-rounded, especially in WebKit.
     for(const brand of brands){assert(brand.loaded);assert.equal(brand.filter,'none');assert.equal(brand.fit,'contain');assert(brand.width>0&&brand.height>0&&Math.abs(brand.height-brand.width*brand.nh/brand.nw)<=1.1,JSON.stringify(brand));}
     assert.equal(await page.locator('.sound-release-card > .music-services .music-service-icon').count(),40);
