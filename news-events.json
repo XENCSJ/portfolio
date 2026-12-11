@@ -840,5 +840,77 @@
       "image:xen-artwork-20261202-19.png"
     ],
     "evidence": "https://github.com/XENCSJ/portfolio/actions/runs/46804631148/job/143199784560"
+  },
+  {
+    "id": "video-N4sH_S7m2uQ",
+    "article": true,
+    "date": "2026-12-05",
+    "publishedAt": "2026-12-05T10:00:36Z",
+    "category": "YOUTUBE",
+    "title": "カヤツリタウンを歩いてたら見覚えのないやつがいた【ポケパークカントー前編】",
+    "url": "https://www.youtube.com/watch?v=N4sH_S7m2uQ",
+    "thumbnail": "https://i.ytimg.com/vi/N4sH_S7m2uQ/hqdefault.jpg",
+    "contentIds": [
+      "youtube:N4sH_S7m2uQ"
+    ],
+    "evidence": "https://www.youtube.com/watch?v=N4sH_S7m2uQ"
+  },
+  {
+    "id": "video-1TGWb06xeH8",
+    "article": true,
+    "date": "2026-12-07",
+    "publishedAt": "2026-12-07T10:00:18Z",
+    "category": "YOUTUBE",
+    "title": "夜のポケモンフォレスト、昼間とはまるで別世界だった【ポケパークカントー後編】",
+    "url": "https://www.youtube.com/watch?v=1TGWb06xeH8",
+    "thumbnail": "https://i.ytimg.com/vi/1TGWb06xeH8/hqdefault.jpg",
+    "contentIds": [
+      "youtube:1TGWb06xeH8"
+    ],
+    "evidence": "https://www.youtube.com/watch?v=1TGWb06xeH8"
+  },
+  {
+    "id": "video-MW9e26T_niw",
+    "article": true,
+    "date": "2026-12-08",
+    "publishedAt": "2026-12-08T09:23:33Z",
+    "category": "SOUND",
+    "title": "XEN / 空に溶ける (Official Music Video)",
+    "url": "https://www.youtube.com/watch?v=MW9e26T_niw",
+    "thumbnail": "https://i.ytimg.com/vi/MW9e26T_niw/hqdefault.jpg",
+    "contentIds": [
+      "youtube:MW9e26T_niw"
+    ],
+    "evidence": "https://www.youtube.com/watch?v=MW9e26T_niw",
+    "secondaryCategory": "YOUTUBE"
+  },
+  {
+    "id": "video-zjyORw8Bz4k",
+    "article": true,
+    "date": "2026-12-08",
+    "publishedAt": "2026-12-08T09:25:09Z",
+    "category": "SOUND",
+    "title": "メンバー限定｜XEN / 空に溶ける (Recording Session)",
+    "url": "https://www.youtube.com/watch?v=zjyORw8Bz4k",
+    "thumbnail": "https://i.ytimg.com/vi/zjyORw8Bz4k/hqdefault.jpg",
+    "contentIds": [
+      "youtube:zjyORw8Bz4k"
+    ],
+    "evidence": "https://www.youtube.com/watch?v=zjyORw8Bz4k",
+    "secondaryCategory": "YOUTUBE"
+  },
+  {
+    "id": "video-z8sJBNqMuls",
+    "article": true,
+    "date": "2026-12-11",
+    "publishedAt": "2026-12-11T02:38:59Z",
+    "category": "YOUTUBE",
+    "title": "メンバー限定｜【11月の活動報告】チャンネルの数字を公開！12月の予定も話します",
+    "url": "https://www.youtube.com/watch?v=z8sJBNqMuls",
+    "thumbnail": "https://i.ytimg.com/vi/z8sJBNqMuls/hqdefault.jpg",
+    "contentIds": [
+      "youtube:z8sJBNqMuls"
+    ],
+    "evidence": "https://www.youtube.com/watch?v=z8sJBNqMuls"
   }
 ]

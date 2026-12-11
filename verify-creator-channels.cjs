@@ -25,7 +25,8 @@ async function run(browser,profile,label){
   assert.equal(await root.locator('.xc-logo-main').getAttribute('src'),'./XEN_logo_fixed_black.svg');
   assert.equal(await root.locator('.xc-logo-main').evaluate(e=>getComputedStyle(e).filter),'brightness(0) invert(1)');
   assert(await root.evaluate(e=>e.previousElementSibling.id==='latest-videos'));
-  assert.equal(await page.locator('#latest-videos .xen-latest-grid > *').count(),4);
+  const latestData = await (await context.request.get(new URL('youtube-latest.json', base).href)).json();
+  assert.equal(await page.locator('#latest-videos .xen-latest-grid > *').count(), latestData.items.length);
   assert(await page.locator('#creation-support').count());
   assert(await page.locator('#concept-project').innerText().then(t=>t.includes('XEN FREQUENCY LOUNGE')));
   for(const img of await root.locator('.xc-logo').all()) {
