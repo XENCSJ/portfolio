@@ -3,6 +3,11 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const {chromium, webkit} = require('playwright');
 const titles = require('./category-titles.json');
+// The compact INDEX orbit uses shorter Japanese labels than the page headings.
+const orbitJapanese = {
+ animation: 'アニメ', sound: '音楽', cinematic: '映像', architecture: '建築',
+ artworks: 'アート', 'sns-management': 'SNS', 'price-list': '料金'
+};
 // Page titles and navigation descriptions serve different roles.
 const navigation = key => key === 'price-list'
  ? {en:'PRICING',ja:'料金案内'}
@@ -11,6 +16,7 @@ module.exports = async function verifyCategoryTitles() {
  const results=[]; fs.mkdirSync('news-qa',{recursive:true});
  for (const [device,engine,width,height] of [['desktop',chromium,1440,1000],['iphone',webkit,390,844],['small-phone',chromium,375,812],['large-phone',chromium,430,932],['tablet',chromium,768,1024]]) {
   const browser=await engine.launch({headless:true,executablePath:process.env[engine===webkit?'WEBKIT_EXECUTABLE_PATH':'CHROMIUM_EXECUTABLE_PATH']});
+  try {
   const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1});
   ctx.setDefaultTimeout(15000);
   const page=await ctx.newPage();
@@ -38,8 +44,9 @@ module.exports = async function verifyCategoryTitles() {
    } else {
     for(const [key,label] of Object.entries(titles)) {
      const ring=page.locator('.orbit > a[href="./'+key+'.html"]');
-     assert.equal(await ring.getAttribute('aria-label'),label.en+'｜'+label.ja);
-     assert.deepEqual((await ring.locator('textPath').allTextContents()).map(x=>x.trim()),[label.en,label.ja]);
+     const ringJa=orbitJapanese[key] || label.ja;
+     assert.equal(await ring.getAttribute('aria-label'),label.en+'｜'+ringJa);
+     assert.deepEqual((await ring.locator('textPath').allTextContents()).map(x=>x.trim()),[label.en,ringJa]);
      const directory=page.locator('.index-directory a[href="./'+key+'.html"]');
      assert.equal((await directory.locator('.index-en').textContent()).trim(),navigation(key).en);
      assert.equal((await directory.locator('.index-ja').textContent()).trim(),navigation(key).ja);
@@ -149,7 +156,9 @@ module.exports = async function verifyCategoryTitles() {
    results.push({device,slug,status:200,titles:true,menu:true});
   }
   assert.deepEqual(errors,[],device+' page errors');
-  await browser.close();
+  } finally {
+   await browser.close();
+  }
  }
  fs.writeFileSync('news-qa/category-results.json',JSON.stringify(results,null,2));
  console.log('CATEGORY CHECKS PASSED: '+results.length+' page/viewport combinations');
