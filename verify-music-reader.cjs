@@ -104,15 +104,20 @@ async function fixedPanel(page, selector, wheelSupported=true) {
 
     assert.equal(await page.locator('.sound-media-accordion').count(),0);assert.equal(await page.locator('.music-playback').count(),6);
     assert.equal(await page.locator('.music-playback iframe[data-music-src*="spotify"]').count(),4);
-    assert.equal(await page.locator('.music-player-drawer').count(),10);
+    assert.equal(await page.locator('.music-player-drawer').count(),11);
     assert.equal(await page.locator('.music-player-drawer[open]').count(),0);
-    assert.equal(await page.locator('.music-playback .video-container').count(),6);
+    assert.equal(await page.locator('.music-playback .video-container').count(),7);
     const sora = page.locator('#sora-ni-tokeru');
-    assert.equal(await sora.locator('.music-services [data-service="youtube"]').getAttribute('href'), 'https://www.youtube.com/watch?v=MW9e26T_niw');
+    const soraMV = 'https://www.youtube.com/watch?v=MW9e26T_niw';
+    assert.equal(await sora.locator('.music-services [data-service="youtube"]').getAttribute('href'), soraMV);
     const soraDrawers = sora.locator('.music-player-drawer');
     assert.deepEqual(await soraDrawers.evaluateAll(drawers => drawers.map(drawer => [
-      drawer.dataset.service, drawer.querySelector('summary').textContent.trim()
-    ])), [['spotify','Spotifyで聴く'], ['youtube','YouTube(メンバー限定)で視聴']]);
+      drawer.dataset.service, drawer.querySelector('summary').id, drawer.querySelector('summary').textContent.trim()
+    ])), [
+      ['spotify','sora-ni-tokeru-spotify-toggle','Spotifyで聴く'],
+      ['youtube','sora-ni-tokeru-youtube-toggle','YouTubeで視聴'],
+      ['youtube','sora-ni-tokeru-members-toggle','YouTube(メンバー限定)で視聴']
+    ]);
     const memberURL = 'https://www.youtube.com/watch?v=zjyORw8Bz4k';
     for (const drawer of await soraDrawers.all()) {
       const toggle = drawer.locator('summary');
@@ -125,6 +130,12 @@ async function fixedPanel(page, selector, wheelSupported=true) {
       if (await drawer.getAttribute('data-service') === 'spotify') {
         assert.match(await panel.innerText(),/準備中/);
         assert.equal(await panel.locator('a').count(),0);
+      } else if (await toggle.getAttribute('id') === 'sora-ni-tokeru-youtube-toggle') {
+        assert.equal(await panel.locator('a.video-source').getAttribute('href'),soraMV);
+        await panel.locator('button.xen-cinema-cover').click();
+        const src = new URL(await panel.locator('iframe').getAttribute('src'));
+        assert.equal(src.pathname,'/embed/MW9e26T_niw');
+        assert.equal(src.searchParams.get('autoplay'),'1');
       } else {
         for (const selector of ['a.xen-cinema-cover','a.video-source']) {
           const link = panel.locator(selector);
@@ -135,6 +146,7 @@ async function fixedPanel(page, selector, wheelSupported=true) {
       await toggle.click();
       await panel.waitFor({state:'hidden'});
       assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+      assert.equal(await panel.locator('iframe').count(),0);
     }
     const mvCard = page.locator('#tochu-no-mamade');
     assert.equal(await mvCard.locator('.music-playback .video-source').getAttribute('href'), 'https://youtu.be/VkJ_Zfj7FVg');

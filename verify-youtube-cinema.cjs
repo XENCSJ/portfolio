@@ -10,7 +10,7 @@ if(!baseline){
   baseline='FETCH_HEAD';
 }
 const latestVideos=JSON.parse(fs.readFileSync('youtube-latest.json','utf8'));
-const pages={storybooks:3,animation:7,sound:6,cinematic:4,apparel:3,creator:latestVideos.items.length};
+const pages={storybooks:3,animation:7,sound:7,cinematic:4,apparel:3,creator:latestVideos.items.length};
 const newAnimations = [
   {id:'shirowashi-sento', video:'SNeJ8CpgBHY', title:'銭湯に白米を持ち込むシロワシ【アニメコント】'},
   {id:'sora-ni-tokeru-mv', video:'MW9e26T_niw', title:'空に溶ける｜オリジナルMV'}
@@ -92,7 +92,7 @@ const layout=()=>({width:document.documentElement.scrollWidth,
       assert.equal(await covers.count(),count);assert.equal(await target.locator('.xen-cinema-icon').count(),count);
       assert.equal(await target.locator('iframe[src*="youtube"]').count(),0);
       if(name==='sound'){
-        assert.equal(await target.locator('button.xen-cinema-cover').count(),5);
+        assert.equal(await target.locator('button.xen-cinema-cover').count(),6);
         assert.equal(await target.locator('#sora-ni-tokeru a.xen-cinema-cover').getAttribute('href'),'https://www.youtube.com/watch?v=zjyORw8Bz4k');
         await target.locator('.music-player-drawer[data-service="youtube"] > summary').first().click();
         shots.after=await target.evaluate(layout);
@@ -102,6 +102,7 @@ const layout=()=>({width:document.documentElement.scrollWidth,
         assert.equal(await works.count(),count);
         const ids = await works.evaluateAll(cards => cards.map(card => card.id));
         assert.deepEqual(ids.slice(0,3),['shirowashi-sento','sora-ni-tokeru-mv','tochu-no-mamade-mv']);
+        assert.equal((await target.locator('#tochu-no-mamade-mv h3').textContent()).trim(),'途中のままで｜オリジナルMV');
         for (const work of await works.all()) {
           const description = work.locator('p.animation-description');
           assert.equal(await description.count(),1);
