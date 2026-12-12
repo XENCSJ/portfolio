@@ -103,8 +103,8 @@ async function fixedPanel(page, selector, wheelSupported=true) {
     }
 
     assert.equal(await page.locator('.sound-media-accordion').count(),0);assert.equal(await page.locator('.music-playback').count(),6);
-    assert.equal(await page.locator('.music-playback iframe[data-music-src*="spotify"]').count(),4);
-    assert.equal(await page.locator('.music-player-drawer').count(),11);
+    assert.equal(await page.locator('.music-playback iframe[data-music-src*="spotify"]').count(),2);
+    assert.equal(await page.locator('.music-player-drawer').count(),8);
     assert.equal(await page.locator('.music-player-drawer[open]').count(),0);
     assert.equal(await page.locator('.music-playback .video-container').count(),7);
     const sora = page.locator('#sora-ni-tokeru');
@@ -114,7 +114,6 @@ async function fixedPanel(page, selector, wheelSupported=true) {
     assert.deepEqual(await soraDrawers.evaluateAll(drawers => drawers.map(drawer => [
       drawer.dataset.service, drawer.querySelector('summary').id, drawer.querySelector('summary').textContent.trim()
     ])), [
-      ['spotify','sora-ni-tokeru-spotify-toggle','Spotifyで聴く'],
       ['youtube','sora-ni-tokeru-youtube-toggle','YouTubeで視聴'],
       ['youtube','sora-ni-tokeru-members-toggle','YouTube(メンバー限定)で視聴']
     ]);
@@ -127,10 +126,7 @@ async function fixedPanel(page, selector, wheelSupported=true) {
       await panel.waitFor({state:'visible'});
       assert.equal(await toggle.getAttribute('aria-expanded'),'true');
       assert.equal(await panel.locator('iframe').count(),0);
-      if (await drawer.getAttribute('data-service') === 'spotify') {
-        assert.match(await panel.innerText(),/準備中/);
-        assert.equal(await panel.locator('a').count(),0);
-      } else if (await toggle.getAttribute('id') === 'sora-ni-tokeru-youtube-toggle') {
+      if (await toggle.getAttribute('id') === 'sora-ni-tokeru-youtube-toggle') {
         assert.equal(await panel.locator('a.video-source').getAttribute('href'),soraMV);
         await panel.locator('button.xen-cinema-cover').click();
         const src = new URL(await panel.locator('iframe').getAttribute('src'));
@@ -155,15 +151,12 @@ async function fixedPanel(page, selector, wheelSupported=true) {
     const tochuLinks={"spotify":"https://open.spotify.com/album/2alq6ooFW9pkIDJ47UkbCI","appleMusic":"https://music.apple.com/jp/album/%E9%80%94%E4%B8%AD%E3%81%AE%E3%81%BE%E3%81%BE%E3%81%A7-single/6839118082","youtube":"https://youtu.be/VkJ_Zfj7FVg","lineMusic":"https://music.line.me/webapp/album/mb000000000604c79b","youtubeMusic":"https://music.youtube.com/watch?v=1kSBUA2Ffjs"};
     for(const [service,url] of Object.entries(tochuLinks))assert.equal(await mvCard.locator('.music-services [data-service="'+service+'"]').getAttribute('href'),url);
     assert.equal(await mvCard.locator('.music-services [data-service="youtubeMusic"]').getAttribute('aria-disabled'),null);
-    const tochuPlayer=mvCard.locator('.music-player-drawer[data-service="spotify"]');
-    assert.equal(await tochuPlayer.count(),1);
-    const tochuFrame=tochuPlayer.locator('iframe');
-    assert.equal(await tochuFrame.getAttribute('data-music-src'),'https://open.spotify.com/embed/album/2alq6ooFW9pkIDJ47UkbCI?utm_source=generator&si=7e036550719344b4');
-    await tochuPlayer.locator('summary').click();
-    assert.equal(await tochuFrame.getAttribute('src'),await tochuFrame.getAttribute('data-music-src'));
-    assert.equal(await tochuFrame.getAttribute('height'),'152');
-    await tochuPlayer.locator('summary').click();
-    assert.equal(await tochuFrame.getAttribute('src'),null);
+    for(const id of ['tochu-no-mamade','sora-ni-tokeru','nova-pulse']){
+      const card=page.locator('#'+id);
+      assert.equal(await card.locator('.music-services [data-service="spotify"]').count(),1);
+      assert.equal(await card.locator('.music-playback [data-service="spotify"]').count(),0);
+      assert.equal(await card.locator('.music-player-drawer[data-service="youtube"]').count(),id==='sora-ni-tokeru'?2:1);
+    }
     assert.equal(await mvCard.locator('.music-services [data-service="youtube"]').getAttribute('href'), await mvCard.locator('.music-playback .video-source').getAttribute('href'));
     assert.equal(await page.locator('.music-genre-videos .video-container').count(),0);
     assert.equal(await page.locator('#blue-sleep .video-container').count(),2);
