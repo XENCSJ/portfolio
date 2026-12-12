@@ -80,7 +80,7 @@ module.exports = async function verifyCategoryTitles() {
     assert.equal(await page.locator('.sound-release-card').count(),8);
     assert.equal(await page.locator('.sound-release-card .music-service-icon').count(),40);
     for (const card of await page.locator('.sound-release-card').all()) assert.equal(await card.locator('.music-service-icon').count(),5);
-    assert.equal(await page.locator('.music-player-drawer').count(),8);
+    assert.equal(await page.locator('.music-player-drawer').count(),10);
     assert.equal(await page.locator('#blue-sleep .video-container').count(),2);
     assert.equal(await page.locator('.music-player-drawer[open]').count(),0);
     assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(0, 0, 0)');
@@ -116,11 +116,21 @@ module.exports = async function verifyCategoryTitles() {
      console.log(device+' MUSIC player '+i);const drawer=drawers.nth(i),summary=drawer.locator('summary');
      await summary.press('Enter');await page.waitForFunction(()=>[...document.querySelectorAll('.music-player-drawer')].every(d=>!d.style.overflow));
      assert.equal(await summary.getAttribute('aria-expanded'),'true');
-     if(await drawer.getAttribute('data-service')==='youtube') {
+     const pending = await drawer.locator('[data-service-placeholder]').count() > 0;
+     if(pending) {
+      assert.equal(await summary.getAttribute('id'),'sora-ni-tokeru-spotify-toggle');
+      assert.equal(await drawer.locator('[data-service-placeholder]').innerText(),'準備中');
+      assert.equal(await drawer.locator('iframe,a').count(),0);
+     } else if(await drawer.getAttribute('data-service')==='youtube') {
       // BLUE SLEEP has two independent videos inside its shared YouTube drawer.
       for(const video of await drawer.locator('.video-container').all()) {
        const bounds=await video.boundingBox();
        assert.ok(Math.abs(bounds.width/bounds.height-16/9)<.01,'YouTube 16:9');
+       if(await video.locator('a.xen-cinema-cover').count()) {
+        assert.equal(await summary.getAttribute('id'),'sora-ni-tokeru-youtube-toggle');
+        assert.equal(await video.locator('a.xen-cinema-cover').getAttribute('href'),'https://www.youtube.com/watch?v=zjyORw8Bz4k');
+        continue;
+       }
        await video.locator('.xen-cinema-cover').click();
        assert.equal(await video.locator('iframe').count(),1,'YouTube mounted');
       }
@@ -128,7 +138,7 @@ module.exports = async function verifyCategoryTitles() {
      await summary.press('Enter');await page.waitForFunction(()=>[...document.querySelectorAll('.music-player-drawer')].every(d=>!d.style.overflow));
      assert.equal(await summary.getAttribute('aria-expanded'),'false');
      assert.equal(await drawer.getAttribute('open'),null);
-     if(await drawer.getAttribute('data-service')==='youtube')assert.equal(await drawer.locator('iframe').count(),0,'closed video stopped');
+     if(pending || await drawer.getAttribute('data-service')==='youtube')assert.equal(await drawer.locator('iframe').count(),0,'closed video stopped');
      else assert.equal(await drawer.locator('iframe').getAttribute('src'),null,'closed Spotify stopped');
     }
     const nova=page.locator('#nova-pulse');

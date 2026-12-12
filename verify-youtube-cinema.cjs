@@ -10,7 +10,11 @@ if(!baseline){
   baseline='FETCH_HEAD';
 }
 const latestVideos=JSON.parse(fs.readFileSync('youtube-latest.json','utf8'));
-const pages={storybooks:3,animation:5,sound:5,cinematic:4,apparel:3,creator:latestVideos.items.length};
+const pages={storybooks:3,animation:7,sound:6,cinematic:4,apparel:3,creator:latestVideos.items.length};
+const newAnimations = [
+  {id:'shirowashi-sento', video:'SNeJ8CpgBHY', title:'銭湯に白米を持ち込むシロワシ【アニメコント】'},
+  {id:'sora-ni-tokeru-mv', video:'MW9e26T_niw', title:'空に溶ける｜オリジナルMV'}
+];
 const old=new Map();
 for(const file of [...Object.keys(pages).map(n=>n+'.html'),'xen-latest-videos.js','youtube-latest.json'])
   old.set(file,execFileSync('git',['show',baseline+':'+file]));
@@ -27,11 +31,11 @@ const server=http.createServer((req,res)=>{
 // Footer dimensions are intentionally verified by verify-footer-symbol.cjs.
 // Keep this comparison focused on unchanged header/main content and media.
 const layout=()=>({width:document.documentElement.scrollWidth,
-  nodes:[...document.querySelectorAll('header,main,main section,main .grid,main .work,main h1,main h2,main h3,main p,.video-container,.xen-latest-play,.xen-latest-title')].filter(e=>!e.closest('#tochu-no-mamade-mv[hidden], #latest-videos[hidden]')).map(e=>{
+  nodes:[...document.querySelectorAll('header,main,main section,main .grid,main .work,main h1,main h2,main h3,main p,main .animation-subtitle,.video-container,.xen-latest-play,.xen-latest-title')].filter(e=>!e.closest('.animation-page .work[hidden], #latest-videos[hidden]')).map(e=>{
     const r=e.getBoundingClientRect(),viewportCoordinates=getComputedStyle(e).position==='fixed'||!e.getClientRects().length;
     // A navigation-only ID on the existing heading does not change its layout.
     const id=e.matches('h3#breathing-architecture')?'':e.id;
-    return [e.tagName,id,r.x+(viewportCoordinates?0:scrollX),r.y+(viewportCoordinates?0:scrollY),r.width,r.height].map(v=>typeof v==='number'?Math.round(v*100)/100:v);
+    return [e.matches('.animation-subtitle')?'subtitle':e.tagName,id,r.x+(viewportCoordinates?0:scrollX),r.y+(viewportCoordinates?0:scrollY),r.width,r.height].map(v=>typeof v==='number'?Math.round(v*100)/100:v);
   })});
 (async()=>{
   await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
@@ -62,17 +66,22 @@ const layout=()=>({width:document.documentElement.scrollWidth,
         // Remove only that addition here to keep the original-page comparison strict.
         if(name==='creator')await page.locator('#youtube-channels, .xen-discovery-entry').evaluateAll(es=>es.forEach(e=>e.remove()));
         await page.evaluate(()=>scrollTo(0,0));await page.waitForTimeout(150);
-        const newMV = page.locator('#tochu-no-mamade-mv');
-        if(name==='animation' && await newMV.count()){
-          await newMV.evaluate(el => { el.hidden = true; el.style.display = 'none'; });
+        // Compare the surrounding grid separately from the two additions and shortened MV.
+        const changedWorks = page.locator('#shirowashi-sento, #sora-ni-tokeru-mv, #tochu-no-mamade-mv');
+        if(name==='animation'){
+          await changedWorks.evaluateAll(works => {
+            for (const work of works) { work.hidden = true; work.style.display = 'none'; }
+          });
         }
         // Compare the surrounding layout independently of the changing latest-video selection.
         const latestSection=page.locator('#latest-videos');
         if(name==='creator')await latestSection.evaluate(el=>{el.hidden=true;});
         shots[mode]=await page.evaluate(layout);
         if(name==='creator')await latestSection.evaluate(el=>{el.hidden=false;});
-        if(name==='animation' && await newMV.count()){
-          await newMV.evaluate(el => { el.hidden = false; el.style.removeProperty('display'); });
+        if(name==='animation'){
+          await changedWorks.evaluateAll(works => {
+            for (const work of works) { work.hidden = false; work.style.removeProperty('display'); }
+          });
         }
         assert.equal(shots[mode].width<=width,true,name+' overflow');
         assert.deepEqual(errors,[],name+' script errors');
@@ -83,14 +92,32 @@ const layout=()=>({width:document.documentElement.scrollWidth,
       assert.equal(await covers.count(),count);assert.equal(await target.locator('.xen-cinema-icon').count(),count);
       assert.equal(await target.locator('iframe[src*="youtube"]').count(),0);
       if(name==='sound'){
+        assert.equal(await target.locator('button.xen-cinema-cover').count(),5);
+        assert.equal(await target.locator('#sora-ni-tokeru a.xen-cinema-cover').getAttribute('href'),'https://www.youtube.com/watch?v=zjyORw8Bz4k');
         await target.locator('.music-player-drawer[data-service="youtube"] > summary').first().click();
         shots.after=await target.evaluate(layout);
       }
       if(name==='animation'){
-        assert.equal(await target.locator('main .work').first().getAttribute('id'),'tochu-no-mamade-mv');
+        const works = target.locator('main .work');
+        assert.equal(await works.count(),count);
+        const ids = await works.evaluateAll(cards => cards.map(card => card.id));
+        assert.deepEqual(ids.slice(0,3),['shirowashi-sento','sora-ni-tokeru-mv','tochu-no-mamade-mv']);
+        for (const work of await works.all()) {
+          const description = work.locator('p.animation-description');
+          assert.equal(await description.count(),1);
+          const length = Array.from((await description.textContent()).trim()).length;
+          assert(length >= 80 && length <= 120, 'Unexpected description length: ' + length);
+        }
+        for (const {id,video,title} of newAnimations) {
+          const work = target.locator('#' + id);
+          assert.equal((await work.locator('h3').textContent()).trim(),title);
+          assert.equal(await work.locator('a.video-source').getAttribute('href'),'https://youtu.be/' + video);
+          assert((await work.locator('.xen-cinema-cover img').getAttribute('src')).includes('/vi/' + video + '/'));
+        }
         shots.after=await target.evaluate(layout);
+        assert(shots.after.width <= width, 'Animation cards overflow');
       }
-      const playable=name==='creator'?target.locator('button.xen-latest-play'):covers;
+      const playable=name==='creator'?target.locator('button.xen-latest-play'):target.locator('button.xen-cinema-cover');
       if(name==='creator'){
         const memberLinks=target.locator('a.xen-latest-play');
         const members=latestVideos.items.filter(v=>v.membersOnly===true);
@@ -104,6 +131,14 @@ const layout=()=>({width:document.documentElement.scrollWidth,
       assert.equal(url.searchParams.get('autoplay'),'1');assert.equal(url.searchParams.has('mute'),false);
       if(name!=='creator'){
         const r=await frame.boundingBox();assert.equal(r.width,bounds.width);assert.equal(r.height,bounds.height);
+        if(name==='animation'){
+          assert.equal(url.pathname,'/embed/' + newAnimations[0].video);
+          const mv = target.locator('#sora-ni-tokeru-mv');
+          await mv.locator('button.xen-cinema-cover').click();
+          const mvURL = new URL(await mv.locator('.video-container iframe').getAttribute('src'));
+          assert.equal(mvURL.pathname,'/embed/' + newAnimations[1].video);
+          assert.equal(mvURL.searchParams.get('autoplay'),'1');
+        }
         await target.evaluate(()=>scrollTo(0,0));
         assert.deepEqual(await target.evaluate(layout),shots.after,'playback preserves outside layout');
       }else{

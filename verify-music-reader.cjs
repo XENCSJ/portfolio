@@ -102,14 +102,40 @@ async function fixedPanel(page, selector, wheelSupported=true) {
      await page.locator('.sound-platform-group').last().scrollIntoViewIfNeeded();await shot(page,label+'-download');
     }
 
-    assert.equal(await page.locator('.sound-media-accordion').count(),0);assert.equal(await page.locator('.music-playback').count(),5);
+    assert.equal(await page.locator('.sound-media-accordion').count(),0);assert.equal(await page.locator('.music-playback').count(),6);
     assert.equal(await page.locator('.music-playback iframe[data-music-src*="spotify"]').count(),4);
-    assert.equal(await page.locator('.music-player-drawer').count(),8);
+    assert.equal(await page.locator('.music-player-drawer').count(),10);
     assert.equal(await page.locator('.music-player-drawer[open]').count(),0);
-    assert.equal(await page.locator('.music-playback .video-container').count(),5);
+    assert.equal(await page.locator('.music-playback .video-container').count(),6);
     const sora = page.locator('#sora-ni-tokeru');
     assert.equal(await sora.locator('.music-services [data-service="youtube"]').getAttribute('href'), 'https://www.youtube.com/watch?v=MW9e26T_niw');
-    assert.equal(await sora.getByRole('link', {name: /Recording Session.*メンバー限定/}).getAttribute('href'), 'https://www.youtube.com/watch?v=zjyORw8Bz4k');
+    const soraDrawers = sora.locator('.music-player-drawer');
+    assert.deepEqual(await soraDrawers.evaluateAll(drawers => drawers.map(drawer => [
+      drawer.dataset.service, drawer.querySelector('summary').textContent.trim()
+    ])), [['spotify','Spotifyで聴く'], ['youtube','YouTube(メンバー限定)で視聴']]);
+    const memberURL = 'https://www.youtube.com/watch?v=zjyORw8Bz4k';
+    for (const drawer of await soraDrawers.all()) {
+      const toggle = drawer.locator('summary');
+      const panel = drawer.locator('.music-player-panel');
+      assert.equal(await toggle.getAttribute('aria-controls'),await panel.getAttribute('id'));
+      await toggle.click();
+      await panel.waitFor({state:'visible'});
+      assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+      assert.equal(await panel.locator('iframe').count(),0);
+      if (await drawer.getAttribute('data-service') === 'spotify') {
+        assert.match(await panel.innerText(),/準備中/);
+        assert.equal(await panel.locator('a').count(),0);
+      } else {
+        for (const selector of ['a.xen-cinema-cover','a.video-source']) {
+          const link = panel.locator(selector);
+          assert.equal(await link.getAttribute('href'),memberURL);
+          assert.equal(await link.getAttribute('target'),'_blank');
+        }
+      }
+      await toggle.click();
+      await panel.waitFor({state:'hidden'});
+      assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+    }
     const mvCard = page.locator('#tochu-no-mamade');
     assert.equal(await mvCard.locator('.music-playback .video-source').getAttribute('href'), 'https://youtu.be/VkJ_Zfj7FVg');
     assert.equal(await mvCard.locator('a[href*="big-up.style"]').count(),0);

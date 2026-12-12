@@ -77,6 +77,14 @@ try{
  }
  assert.equal(await tochu.locator('.music-services a').count(),5);
  assert.equal(await tochu.getAttribute('data-release-source-url'),'https://big-up.style/kdZJlANk78');
+ const sora = page.locator('#sora-ni-tokeru .music-services');
+ assert.equal(await sora.locator('a[data-service="youtube"]').getAttribute('href'),'https://www.youtube.com/watch?v=MW9e26T_niw');
+ assert.equal(await sora.locator('a').count(),1);
+ for (const key of ['spotify','appleMusic','lineMusic','youtubeMusic']) {
+  const pending = sora.locator('[data-service="' + key + '"]');
+  assert.equal(await pending.getAttribute('aria-disabled'),'true');
+  assert.equal(await pending.locator('.music-service-status').textContent(),'準備中');
+ }
  const internalCopy=/BIG\s*UP!?|big-up\.style|TuneCore|DistroKid|配信代行|作品ページ未確認/i;
  assert.doesNotMatch(await page.locator('body').innerText(),internalCopy);
  assert.equal(await page.locator('a[href*="big-up.style"], .music-release-hub, .sound-platform-note').count(),0);
@@ -115,7 +123,7 @@ try{
  assert(await page.locator('.sound-release-card > .music-services .music-service-icon').evaluateAll(es=>es.every(e=>getComputedStyle(e).color==='rgb(255, 255, 255)')));
  assert.equal(await page.locator('.sound-slide').count(),8);await page.locator('.sound-showcase-stage').focus();const active=await page.locator('.sound-slide[data-position="active"] img').getAttribute('src');await page.keyboard.press('ArrowRight');await page.waitForFunction(src=>document.querySelector('.sound-slide[data-position="active"] img').getAttribute('src')!==src,active);
  const genre=page.locator('.sound-category-drawer').first();await genre.locator('summary').click();await page.waitForFunction(()=>document.querySelector('.sound-category-drawer').open);assert.equal(await page.locator('.music-index-link').count(),8);await genre.locator('summary').click();
- assert.equal(await page.locator('#blue-sleep .video-container').count(),2);assert.equal(await page.locator('.music-player-drawer').count(),8);assert.equal(await page.locator('#blue-sleep .music-player-drawer[data-service="youtube"]').count(),1);
+ assert.equal(await page.locator('#blue-sleep .video-container').count(),2);assert.equal(await page.locator('.music-player-drawer').count(),10);assert.equal(await page.locator('#blue-sleep .music-player-drawer[data-service="youtube"]').count(),1);
  // Album identity is independent of the preserved YouTube video title/URL.
  assert.equal(await page.locator('#nights-awakening-title').textContent(),'PURPLE AWAKE');
  assert.equal(await page.locator('.music-index-link[href="#nights-awakening"] .music-index-title').textContent(),'PURPLE AWAKE');
