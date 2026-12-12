@@ -926,5 +926,33 @@
       "youtube:SNeJ8CpgBHY"
     ],
     "evidence": "https://www.youtube.com/watch?v=SNeJ8CpgBHY"
+  },
+  {
+    "id": "video-U9ZUXdH7JLg",
+    "article": true,
+    "date": "2026-12-12",
+    "publishedAt": "2026-12-12T07:37:14Z",
+    "category": "YOUTUBE",
+    "title": "メンバー限定｜タコレオとシロワシの声、こうやって録ってます【アニメコント】銭湯に白米を持ち込むシロワシ",
+    "url": "https://www.youtube.com/watch?v=U9ZUXdH7JLg",
+    "thumbnail": "https://i.ytimg.com/vi/U9ZUXdH7JLg/maxresdefault.jpg",
+    "contentIds": [
+      "youtube:U9ZUXdH7JLg"
+    ],
+    "evidence": "https://www.youtube.com/watch?v=U9ZUXdH7JLg"
+  },
+  {
+    "id": "video-x7TjuTEvrRA",
+    "article": true,
+    "date": "2026-12-12",
+    "publishedAt": "2026-12-12T10:00:18Z",
+    "category": "YOUTUBE",
+    "title": "かっぱ寿司の食べ放題は絶対に元が取れない！？限界まで徹底検証",
+    "url": "https://www.youtube.com/watch?v=x7TjuTEvrRA",
+    "thumbnail": "https://i.ytimg.com/vi/x7TjuTEvrRA/maxresdefault.jpg",
+    "contentIds": [
+      "youtube:x7TjuTEvrRA"
+    ],
+    "evidence": "https://www.youtube.com/watch?v=x7TjuTEvrRA"
   }
 ]
