@@ -42,3 +42,18 @@ body#top.shop-page .catalog-product > .base-product-links:empty { min-height:0; 
 @media(prefers-reduced-motion:reduce) {
   body#top.shop-page .catalog-product { animation:none!important;transition:none!important;transform:none!important; }
 }
+
+body#top.shop-page .base-product-character {
+  display:block; min-height:44px; padding:8px 0; font-size:11px; line-height:1.6;
+  color:#c5a059; text-decoration:underline; text-underline-offset:5px; overflow-wrap:anywhere;
+}
+body#top.shop-page .base-product-character:focus-visible { outline:2px solid #c5a059; outline-offset:4px; }
+@media (max-width:650px) {
+  body#top.shop-page .base-product-character { font-size:10px; }
+}
+
+body#top.shop-page .product-caption .shop-editorial-link {
+  display:flex; align-items:center; min-height:44px; font-size:11px; line-height:1.6;
+  color:#c9b58b; letter-spacing:0; text-decoration:underline; text-underline-offset:4px;
+}
+body#top.shop-page .shop-editorial-link:focus-visible { outline:2px solid #c9b58b; outline-offset:4px; }

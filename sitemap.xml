@@ -2,18 +2,20 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://xencsj.github.io/portfolio/</loc><lastmod>2026-12-14</lastmod><!-- content-sha256: 8b5083874cc046a31c64134c55b8de4cee1ae832ba68fa8f07225e21322a0e4c --></url>
   <url><loc>https://xencsj.github.io/portfolio/what-is-xen.html</loc><lastmod>2026-12-14</lastmod><!-- content-sha256: dd4db9b80d034e3e21de048ba71d8d42c87d3f4f7c7236f678c0fe2426db8088 --></url>
+  <url><loc>https://xencsj.github.io/portfolio/shirowashi.html</loc><lastmod>2026-12-14</lastmod><!-- content-sha256: 469d40e570bd8fe257f44158981f781e2e320ede06a2dfa947bc395eecd2d06a --></url>
+  <url><loc>https://xencsj.github.io/portfolio/takoleo.html</loc><lastmod>2026-12-14</lastmod><!-- content-sha256: 2fd913d28fbf553fdeae5e98ba72fc377b8a5e45c3c47f1e0ca8d5e90e7b269b --></url>
   <url><loc>https://xencsj.github.io/portfolio/studio.html</loc><lastmod>2026-12-03</lastmod><!-- content-sha256: 1a0314dddc41eed0955f9403a943c45a00653ec80feefa1d1654c6ac8ea61e8a --></url>
-  <url><loc>https://xencsj.github.io/portfolio/creator.html</loc><lastmod>2026-12-14</lastmod><!-- content-sha256: 1a593a97a44fe97df58ddce54991c77245bddacd9fd6fb28c2415b2042ae3fd0 --></url>
+  <url><loc>https://xencsj.github.io/portfolio/creator.html</loc><lastmod>2026-12-14</lastmod><!-- content-sha256: 52a978aef0493808cc5de0baae0670c9ed0dcc9e9eceec9daeb8066678e9219b --></url>
   <url><loc>https://xencsj.github.io/portfolio/storybooks.html</loc><lastmod>2026-12-03</lastmod><!-- content-sha256: 0fce87bf8dfebfe86790c045ff697fefdb9a43063495e23d188f82a81d7b0182 --></url>
-  <url><loc>https://xencsj.github.io/portfolio/animation.html</loc><lastmod>2026-12-12</lastmod><!-- content-sha256: c5c789ad202af2bb5bff2d065029be04269633f5922a9add35b079f7ccaab2c0 --></url>
+  <url><loc>https://xencsj.github.io/portfolio/animation.html</loc><lastmod>2026-12-14</lastmod><!-- content-sha256: 415cabf6442244438726b7cb052bce71747a9f3488ddcd20aa666965b3a857bf --></url>
   <url><loc>https://xencsj.github.io/portfolio/sound.html</loc><lastmod>2026-12-12</lastmod><!-- content-sha256: 908c8efbb98d232b09ba4e9db91d9997c7826b43052e4642fbc9a4665e37f262 --></url>
   <url><loc>https://xencsj.github.io/portfolio/cinematic.html</loc><lastmod>2026-12-03</lastmod><!-- content-sha256: 534446542bdcff705c19de557e9cd6440ac384bc6fdcf406d51cbc7797da89c9 --></url>
   <url><loc>https://xencsj.github.io/portfolio/snap.html</loc><lastmod>2026-12-03</lastmod><!-- content-sha256: 224e2ab2f078d45ab2c02dd196585c2e2af53981e8624332daa808e7e8ffa37d --></url>
-  <url><loc>https://xencsj.github.io/portfolio/design.html</loc><lastmod>2026-12-03</lastmod><!-- content-sha256: 94156744f2beb4cd8cacd60072dff54c32ac6a9a2bb6bcb974468ebc17e42de4 --></url>
-  <url><loc>https://xencsj.github.io/portfolio/apparel.html</loc><lastmod>2026-12-03</lastmod><!-- content-sha256: e502c992e1dd419c6e0ce7a14701a3be2c34f1bb3513c3fecf78450c1d4f9875 --></url>
+  <url><loc>https://xencsj.github.io/portfolio/design.html</loc><lastmod>2026-12-14</lastmod><!-- content-sha256: 886c9ebaee5320586293352ebd5a5095195d770d34da25a513b4531bc7cfec8e --></url>
+  <url><loc>https://xencsj.github.io/portfolio/apparel.html</loc><lastmod>2026-12-14</lastmod><!-- content-sha256: b5285747a2c74cfd50959dcf88956ca0c2008c892bc2cef805d07bd68240fd46 --></url>
   <url><loc>https://xencsj.github.io/portfolio/architecture.html</loc><lastmod>2026-12-03</lastmod><!-- content-sha256: 8fa97e08ae49cedc18e6d11040b5c5028ac4e5fec38cb0581c29e055fb4bc1a5 --></url>
   <url><loc>https://xencsj.github.io/portfolio/space.html</loc><lastmod>2026-12-03</lastmod><!-- content-sha256: c710f00be35d6f9b544c4bce0602e124cf275c62e2650bf513867871f6e954bd --></url>
-  <url><loc>https://xencsj.github.io/portfolio/artworks.html</loc><lastmod>2026-12-03</lastmod><!-- content-sha256: cf8b58f2efe7d199a24c0be6aa85987d70dd9055f0994967f1d45c2f1cbb4390 --></url>
+  <url><loc>https://xencsj.github.io/portfolio/artworks.html</loc><lastmod>2026-12-14</lastmod><!-- content-sha256: 27d8262f4fdffdb33d95a2aef887df15854ae4c307079cc97a4f084cbcacf1ec --></url>
   <url><loc>https://xencsj.github.io/portfolio/sns-management.html</loc><lastmod>2026-12-03</lastmod><!-- content-sha256: 32def9d3aba3c1d5dd695f930238fa3260e4359f515b9b8bfc3e46fc5fe22a39 --></url>
   <url><loc>https://xencsj.github.io/portfolio/price-list.html</loc><lastmod>2026-12-03</lastmod><!-- content-sha256: 993cd746e5b2fc1defdd3d77f93d1a0b76e4d87ebb61220a335a5180bcc3ba18 --></url>
   <url><loc>https://xencsj.github.io/portfolio/news.html</loc><lastmod>2026-12-12</lastmod><!-- content-sha256: 1ef0d29ac213a550aa3c37a26f64846f281199c192b80519942a22be0225b061 --></url>

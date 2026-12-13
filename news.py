@@ -319,7 +319,10 @@ def sitemap(page_count, generated=None):
                 datetime.strptime(modified, '%Y-%m-%d')
                 previous[location] = (fingerprint, modified)
     today = datetime.now(JST).date().isoformat()
-    paths = ['', 'what-is-xen.html', *(slug + '.html' for slug in CATEGORY_TITLES),
+    # Character profiles have their own canonical URL, separate from DESIGN anchors.
+    characters = [name for name in ('shirowashi.html', 'takoleo.html')
+                  if name in generated or (ROOT / name).is_file()]
+    paths = ['', 'what-is-xen.html', *characters, *(slug + '.html' for slug in CATEGORY_TITLES),
              *(page_name(n) for n in range(1, page_count + 1))]
     urls = []
     for path in paths:

@@ -8,6 +8,12 @@ ROOT = Path(__file__).resolve().parent
 DATA = json.loads((ROOT / 'xen-shop-gallery.json').read_text())
 PRODUCTS = DATA['products']
 CHARACTERS = DATA.get('characters', {})
+CHARACTER_NAMES = {'shirowashi': 'シロワシ', 'takoleo': 'タコレオ'}
+CHARACTER_PHOTOS = {
+    'shirowashi': '胸にシロワシをあしらった白いフルジップパーカーの正面',
+    'takoleo': '胸にタコレオをあしらった黒いフルジップパーカーの正面',
+    'kuro-usagi': 'バナナを抱えるくろうさぎを描いた黒いパーカーの背面',
+}
 
 
 def gallery(key, product, context='shop'):
@@ -17,13 +23,16 @@ def gallery(key, product, context='shop'):
     for n, image in enumerate(images):
         current = n == 0
         label = escape(image['label'])
+        alt = f'{CHARACTER_NAMES.get(key, product["name"])} {image["label"]}'
+        if key in CHARACTER_PHOTOS and n == 1:
+            alt = CHARACTER_PHOTOS[key]
         slides.append(
-            f'<img src="{image["src"]}" alt="{escape(product["name"])} {label}" '
+            f'<img src="{escape(image["src"])}" alt="{escape(alt)}" '
             f'width="{image["width"]}" height="{image["height"]}" loading="lazy" decoding="async" '
             f'class="{"is-current" if current else ""}" aria-hidden="{str(not current).lower()}">')
         thumbs.append(
             f'<button type="button" data-graphic-thumb="{n}" aria-label="{label}を表示" '
-            f'aria-pressed="{str(current).lower()}"><img src="{image["thumbnail"]}" alt="" '
+            f'aria-pressed="{str(current).lower()}"><img src="{escape(image["thumbnail"])}" alt="" '
             f'width="192" height="192" loading="lazy" decoding="async"><span>{n+1}</span></button>')
     return (
         f'<div class="xg-gallery xsg-gallery" data-graphic-gallery aria-label="{escape(product["name"])}の商品画像">'
@@ -39,8 +48,10 @@ def gallery(key, product, context='shop'):
 def character_dialog(key, product):
     ident = f'character-{key}'
     name = escape(product['name'])
+    profile = (f'<a class="xg-crosslink" href="./{key}.html">{CHARACTER_NAMES[key]}を知る <span aria-hidden="true">↗</span></a>'
+               if key in CHARACTER_NAMES else '')
     return (
-        f'<dialog class="xg-dialog xg-shop-dialog" id="{ident}" data-graphic-dialog data-graphic-preserve-cover '
+        f'<dialog class="xg-dialog xg-shop-dialog" data-placement="shop_detail" id="{ident}" data-graphic-dialog data-graphic-preserve-cover '
         f'data-graphic-cover="{product["images"][0]["src"]}" data-graphic-feed-index="1" '
         f'data-product-id="{product["product_id"]}" data-graphic-name="{name}" style="--xg-accent:#c9b58b" aria-labelledby="{ident}-title">'
         '<div class="xg-dialog-bar"><span>SHOP / PRODUCT</span><button class="xg-close" type="button" data-graphic-close '
@@ -48,9 +59,9 @@ def character_dialog(key, product):
         f'<div class="xg-dialog-inner"><h2 id="{ident}-title" tabindex="-1">{name}</h2><div class="xg-detail-grid">'
         '<section class="xg-gallery-section"><h3 class="xg-gallery-heading">GALLERY<span>商品画像</span></h3>'
         f'{gallery(key, product)}</section><div class="xg-detail-copy">'
-        f'<p class="xg-price" data-graphic-price>¥{product["price"]:,} <small>（税込）</small></p>'
+        f'<p class="xg-price" data-graphic-price>価格はストアでご確認ください</p>'
         f'<a class="xg-purchase" data-graphic-purchase href="{product["url"]}" target="_blank" rel="noopener noreferrer">購入する ↗</a>'
-        f'<a class="xg-crosslink" href="./design.html#{key}">キャラクターデザインを見る <span aria-hidden="true">↗</span></a>'
+        f'{profile}<a class="xg-crosslink" href="./design.html#{key}">キャラクターデザインを見る <span aria-hidden="true">↗</span></a>'
         '</div></div></div></dialog>')
 
 
@@ -68,7 +79,7 @@ def render_page(filename, context):
         assert count == 1, key
         text = text.replace(original, updated, 1)
         if context == 'shop':
-            # Only the sweatshirt card is static; the other three use the existing feed renderer.
+            # Of the four graphic items, only the sweatshirt card is static; the other three use the existing feed renderer.
             pattern = rf'(<article\b[^>]*id="base-product-{product["product_id"]}"[\s\S]*?<img )[^>]+>'
         else:
             pattern = rf'(<a href="#graphic-{re.escape(key)}" class="xg-card-link"[^>]*><div class="xg-card-image"><img )[^>]+>'

@@ -55,8 +55,8 @@
   function card(item, isRelated = false) {
     if (!isRelated) return catalogCard(item);
     const article = element('article', 'base-product');
-    if (!isRelated) article.id = `base-product-${item.id}`;
     const link = element('a', 'base-product-link');
+    link.dataset.placement = 'design_products';
     link.href = item.url;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
@@ -67,11 +67,12 @@
     const imageURL = relatedImages[item.id] || item.image_url;
     if (imageURL) {
       const img = document.createElement('img');
-      img.alt = ''; // The adjacent product name labels the same link.
+      img.alt = relatedImages[item.id] ? '黒いパーカーの背面に描かれたタコレオと「ENJOY IT WHILE IT’S HOT.」の文字' :
+        item.id === 157787639 ? '胸にシロワシをあしらった白いフルジップパーカーの正面' : 'くろうさぎのパーカー';
       img.loading = 'lazy';
       img.decoding = 'async';
-      img.width = 640;
-      img.height = 640;
+      img.width = relatedImages[item.id] ? 1280 : 640;
+      img.height = relatedImages[item.id] ? 1536 : 640;
       img.addEventListener('error', () => { img.remove(); }, { once: true });
       img.src = imageURL;
       visual.append(img);
@@ -90,14 +91,9 @@
       copy.append(element('span', 'base-product-state', label));
     }
     // The whole card is one accessible link; do not nest an interactive button.
-    copy.append(element('span', 'base-product-cta', !isRelated && item.available ? '購入する →' : '商品を見る →'));
+    copy.append(element('span', 'base-product-cta', '商品を見る →'));
     link.append(visual, copy);
     article.append(link);
-    if (!isRelated && designTargets[item.id]) {
-      const designLink = element('a', 'base-product-design-link', 'キャラクターデザインを見る →');
-      designLink.href = `./design.html#${designTargets[item.id]}`;
-      article.append(designLink);
-    }
     return article;
   }
   function catalogCard(item) {
@@ -108,6 +104,8 @@
     const jewelry = sculpted || item.id === 156850693;
     const article = element('article', `base-product catalog-product${jewelry ? ' catalog-jewelry' : ''}`);
     article.id = `base-product-${item.id}`;
+    // Reuse the approved character destinations from the HTML even when stock or prices change.
+    const fallback = document.getElementById(article.id);
     article.dataset.shopCategory = jewelry ? 'jewelry' : 'apparel';
     const visual = element('a', 'base-product-visual');
     visual.href = item.url;
@@ -121,8 +119,9 @@
     if (imageURL) {
       const img = document.createElement('img');
       img.src = imageURL;
-      img.alt = title;
-      img.width = img.height = 640;
+      const photo = fallback?.querySelector('.base-product-visual img');
+      img.alt = (photo?.src === imageURL && photo.alt) || title;
+      img.width = img.height = jewelry ? 1280 : 640;
       img.loading = 'lazy';
       img.decoding = 'async';
       img.addEventListener('error', () => { img.remove(); }, { once: true });
@@ -141,6 +140,7 @@
     purchase.setAttribute('aria-label', `${title} 購入する（新しいタブで開く）`);
     const links = element('div', 'base-product-links');
     if (jewelry) links.append(jewelryDesignLink(item, title));
+    fallback?.querySelectorAll('.base-product-character').forEach(link => links.append(link.cloneNode(true)));
     if (designTargets[item.id]) {
       const designLink = element('a', 'base-product-design-link', 'キャラクターデザインを見る →');
       designLink.href = `./design.html#${designTargets[item.id]}`;
@@ -237,7 +237,8 @@
         const grid = section.querySelector('[data-base-grid]');
         // Unreleased local designs have no BASE ID, price or purchase URL.
         // Keep these cards across feed refreshes without adding them to BASE data.
-        const localCards = [...grid.children].filter(node => node.hasAttribute('data-catalog-static'));
+        const localCards = [...grid.children].filter(node =>
+          node.hasAttribute('data-catalog-static') && !node.hasAttribute('data-shop-fallback'));
         grid.replaceChildren(cards, ...localCards);
         // Locally verified collection products keep their position without changing the BASE feed.
         localCards.forEach(card => {
@@ -255,12 +256,24 @@
     } catch (_) {
       // Never erase already rendered cards on a failed refresh.
       roots.forEach(section => {
-        if (!section.querySelector('[data-base-grid] > :not([data-catalog-static])')) {
-          const status = section.querySelector('[data-base-status]');
+        const status = section.querySelector('[data-base-status]');
+        if (section.hasAttribute('data-shop-catalog')) {
+          status.textContent = '全商品と最新の価格・販売状況は、オンラインストアでご確認ください。';
+          status.hidden = false;
+          initializeShop(section);
+          return;
+        }
+        if (section.querySelector('[data-base-grid] a[href]')) {
+          status.hidden = true;
+          return;
+        }
+        const id = section.dataset.relatedProduct;
+        if (Object.hasOwn(designTargets, id)) {
           status.hidden = false;
           status.textContent = '商品情報を読み込めませんでした。';
-          const fallback = element('a', 'base-products-fallback', 'オンラインストアで見る →');
-          fallback.href = 'https://xen.official.ec/';
+          const fallback = element('a', 'base-products-fallback', '商品を見る →');
+          fallback.dataset.placement = 'design_products';
+          fallback.href = `https://xen.official.ec/items/${id}`;
           fallback.target = '_blank';
           fallback.rel = 'noopener noreferrer';
           status.append(document.createTextNode(' '), fallback);

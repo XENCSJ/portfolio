@@ -1,9 +1,10 @@
-/* Resolve the existing portrait anchor after gallery shuffling and image layout.
+/* Resolve artwork links after gallery shuffling and image layout.
    Never alter the gallery's contents, order, randomizer or viewer. */
 (() => {
   const reveal=()=>{
-    if(location.hash!=='#artwork-20261023-03')return;
-    const work=document.getElementById('artwork-20261023-03');if(!work)return;
+    if(!location.hash)return;
+    const target=document.getElementById(location.hash.slice(1));
+    const work=target?.closest('.artwork-gallery .gallery-item');if(!work)return;
     const image=work.querySelector('img');if(image)image.loading='eager';
     requestAnimationFrame(()=>{
       const header=document.getElementById('xen-site-header');

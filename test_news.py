@@ -14,6 +14,19 @@ def publication():
     return {'sha':'published','publishedAt':'2026-10-19T15:01:00Z','evidence':'successful-pages-deployment'}
 
 class NewsTests(unittest.TestCase):
+    def test_character_pages_have_stable_canonical_sitemap_entries(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(news, 'ROOT', Path(directory)):
+            pages = {'shirowashi.html': 'Shiro', 'takoleo.html': 'Tako'}
+            xml = news.sitemap(1, pages)
+            urls = [node.text for node in ET.fromstring(xml).findall('.//{*}loc')]
+            for name, data in pages.items():
+                self.assertEqual(urls.count(news.SITE_URL + name), 1)
+                (news.ROOT / name).write_text(data)
+            self.assertFalse(any('#' in url for url in urls))
+            (news.ROOT / 'sitemap.xml').write_text(xml)
+            self.assertEqual(news.sitemap(1), xml)
+
+
     def test_sitemap_rebuild_does_not_refresh_unchanged_dates(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
