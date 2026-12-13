@@ -5,9 +5,58 @@ const base=process.env.PUBLISHED==='true'?'https://xencsj.github.io/portfolio/':
 const root='http://127.0.0.1:8765/';
 const evidence='index-sitemap-evidence';fs.mkdirSync(evidence,{recursive:true});
 const widths=[375,390,430,768,1024,1280,1440,1920];
-const names=['INDEX','DISCOVER XEN','STUDIO','CREATOR','STORYBOOKS','ANIMATION','MUSIC','CINEMATIC','PHOTOGRAPHY','DESIGN','SHOP','ARCHITECTURE','SPACE','ART GALLERY','SNS MANAGEMENT','PRICING','CONTACT'];
-const hrefs=['index.html','what-is-xen.html','studio.html','creator.html','storybooks.html','animation.html','sound.html','cinematic.html','snap.html','design.html','apparel.html','architecture.html','space.html','artworks.html','sns-management.html','price-list.html','studio.html#contact'];
+const names=['INDEX','NEWS','DISCOVER XEN','STUDIO','CREATOR','DESIGN','ART GALLERY','ANIMATION','MUSIC','STORYBOOKS','ARCHITECTURE','SPACE','PHOTOGRAPHY','CINEMATIC','SHOP','SNS MANAGEMENT','PRICING','CONTACT'];
+const hrefs=['','news.html','what-is-xen.html','studio.html','creator.html','design.html','artworks.html','animation.html','sound.html','storybooks.html','architecture.html','space.html','snap.html','cinematic.html','apparel.html','sns-management.html','price-list.html','studio.html#contact'];
 const results=[];
+const works=hrefs.slice(names.indexOf('DESIGN'),names.indexOf('PRICING')).map(h=>'./'+h);
+const titles=require('./category-titles.json');
+const menuPages=fs.readdirSync('.').filter(f=>!f.startsWith('__') && f.endsWith('.html') && fs.readFileSync(f,'utf8').includes('id="xen-menu"'));
+
+async function checkWorks(page,selector,prefix,file) {
+ const links=page.locator(selector);
+ const rows=await links.evaluateAll((anchors,prefix)=>anchors.map(a=>{
+  const r=a.getBoundingClientRect();
+  return {href:a.getAttribute('href'),en:a.querySelector('.'+prefix+'-en').textContent.trim(),
+   ja:a.querySelector('.'+prefix+'-ja').textContent.trim(),icons:a.querySelectorAll('svg').length,
+   current:a.getAttribute('aria-current'),top:r.top,bottom:r.bottom,
+   fits:r.left>=-1&&r.right<=innerWidth+1&&a.scrollWidth<=a.clientWidth+1};
+ }),prefix);
+ assert.deepEqual(rows.map(r=>r.href),works,file+' '+prefix+' WORKS order');
+ for(const [i,row] of rows.entries()){
+  const t=titles[row.href.slice(2,-5)];
+  assert.deepEqual([row.en,row.ja,row.icons],[t.en,t.navigationJa||t.ja,1],file+' '+row.href);
+  assert.equal(row.current,row.href==='./'+file?'page':null);
+  assert(row.fits && row.bottom>row.top && (!i || row.top>=rows[i-1].bottom-.1),file+' bounds '+row.en);
+ }
+ if(file==='index.html'){
+  await links.first().focus();
+  for(const href of works){
+   assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('href')),href,prefix+' Tab order');
+   await page.keyboard.press('Tab');
+  }
+ }
+}
+
+async function checkMenus(context,label){
+ const p=await context.newPage();
+ // Leave layout, CSS and scripts intact without downloading third-party embeds or galleries.
+ await p.route('**/*',r=>r.request().url().startsWith(base) && !['image','media'].includes(r.request().resourceType())?r.continue():r.abort());
+ for(const file of menuPages){
+  const response=await p.goto(base+file,{waitUntil:'domcontentloaded'});
+  assert.equal(response.status(),200,file);
+  if(file==='index.html')await checkWorks(p,'#index-works-heading + ul a','index',file);
+  const toggle=p.locator('.xen-header-toggle');
+  await toggle.click();
+  await p.locator('#xen-drawer[open]').waitFor();
+  await checkWorks(p,'#xen-menu .xen-menu-items:has(a[href="./design.html"]) a','xen-menu',file);
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),file+' horizontal overflow');
+  await p.keyboard.press('Escape');
+  await p.locator('#xen-drawer[open]').waitFor({state:'detached'});
+  assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+ }
+ console.log('PASS WORKS',label,menuPages.length,'menus, INDEX, order, links, icons, focus, bounds and current page');
+ await p.close();
+}
 async function measure(p){return p.evaluate(()=>{
  const q=s=>document.querySelector(s),rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,b:r.bottom}};
  const props=e=>{const s=getComputedStyle(e);return {font:s.fontSize,family:s.fontFamily,line:s.lineHeight,gap:s.gap,weight:s.fontWeight,color:s.color,width:s.width,height:s.height,stroke:s.strokeWidth}};
@@ -16,11 +65,23 @@ async function measure(p){return p.evaluate(()=>{
 (async()=>{
  for(const engine of [chromium,webkit]){
   const browser=await engine.launch();
+  try {
+   for(const width of [390,1440]){
+    const context=await browser.newContext({viewport:{width,height:width===390?844:1100},isMobile:width===390,hasTouch:width===390,reducedMotion:'reduce'});
+    await checkMenus(context,engine.name()+' '+width);
+    await context.close();
+   }
+  } finally {await browser.close();}
+ }
+ for(const engine of [chromium,webkit]){
+  const browser=await engine.launch();
   for(const width of widths){
    const context=await browser.newContext({viewport:{width,height:width<768?844:1100},isMobile:width<768,hasTouch:width<768,deviceScaleFactor:1,reducedMotion:'reduce'});
    const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-   await page.route('https://www.googletagmanager.com/**',r=>r.abort());
-   await page.goto(root+'__baseline-index.html',{waitUntil:'load'});const before=await measure(page);
+   await context.route('https://www.googletagmanager.com/**',r=>r.abort());
+   // For Pages verification, compare the deployed layout to this checkout, including the new menu order.
+   const reference=process.env.PUBLISHED==='true'?'index.html':'__baseline-index.html';
+   await page.goto(root+reference,{waitUntil:'load'});const before=await measure(page);
    await page.goto(base+'index.html',{waitUntil:'load'});const after=await measure(page);
    assert.deepEqual(after.rows.map(r=>r.name),names);assert.deepEqual(after.rows.map(r=>r.href),hrefs.map(h=>'./'+h));
    assert.equal(after.overflow,false);assert.equal(after.headings.length,2);
@@ -56,7 +117,7 @@ async function measure(p){return p.evaluate(()=>{
     await page.mouse.move(0,0);await page.locator('#creative-index').screenshot({path:`${evidence}/${engine.name()}-${width}-sitemap.png`});
     await page.screenshot({path:`${evidence}/${engine.name()}-${width}-page.png`,fullPage:true});
     // Exercise every sitemap link, with image/media downloads omitted on destination pages only.
-    const destination=await context.newPage();await destination.route('**/*',r=>['image','media','font'].includes(r.request().resourceType())?r.abort():r.continue());
+    const destination=await context.newPage();await destination.route('**/*',r=>r.request().url().startsWith(base)&&!['image','media','font'].includes(r.request().resourceType())?r.continue():r.abort());
     for(const [i,href] of hrefs.entries()){
      await destination.goto(base+'index.html',{waitUntil:'domcontentloaded'});
      const nav=destination.waitForNavigation({waitUntil:'domcontentloaded'});
@@ -75,9 +136,9 @@ async function measure(p){return p.evaluate(()=>{
   await motion.goto(base+'index.html');await motion.waitForTimeout(4500);
   assert.equal(await motion.locator('.center-logo').evaluate(e=>getComputedStyle(e).opacity),'1');assert.equal(await motion.locator('.orbit').evaluate(e=>getComputedStyle(e).animationName),'spin');assert.equal(await motion.locator('.orbit>a').count(),15);
   await motion.locator('.orbit>a[href="./sound.html"]').focus();await motion.keyboard.press('Enter');await motion.waitForURL('**/sound.html');await motion.close();
-  const nojs=await browser.newPage({viewport:{width:390,height:844},javaScriptEnabled:false});await nojs.goto(base+'index.html');assert.equal(await nojs.locator('.index-directory a').count(),17);assert(await nojs.locator('.index-directory a').last().isVisible());await nojs.close();
+  const nojs=await browser.newPage({viewport:{width:390,height:844},javaScriptEnabled:false});await nojs.goto(base+'index.html');assert.equal(await nojs.locator('.index-directory a').count(),hrefs.length);assert(await nojs.locator('.index-directory a').last().isVisible());await nojs.close();
   await browser.close();
  }
- fs.writeFileSync(`${evidence}/results.json`,JSON.stringify({base,results,linkNavigationCases:68,engines:2},null,2));
- console.log('PASS: 16 responsive layouts, 68 actual link navigations, unchanged INDEX hero/news/header/footer, icon/type preservation, confirmed current spacing, keyboard/menu/orbit/no-JS checks. Physical iPhone Safari is not tested.');
+ fs.writeFileSync(`${evidence}/results.json`,JSON.stringify({base,results,linkNavigationCases:4*hrefs.length,engines:2},null,2));
+ console.log('PASS: 16 responsive layouts, '+(4*hrefs.length)+' actual link navigations, unchanged INDEX hero/news/header/footer, icon/type preservation, confirmed current spacing, keyboard/menu/orbit/no-JS checks. Physical iPhone Safari is not tested.');
 })().catch(e=>{console.error(e);process.exit(1)});

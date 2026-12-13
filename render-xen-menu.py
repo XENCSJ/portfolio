@@ -14,7 +14,11 @@ TITLES = json.loads((ROOT / "category-titles.json").read_text())
 def category(slug):
     return (TITLES[slug]["en"], TITLES[slug].get("navigationJa", TITLES[slug].get("navigationJa", TITLES[slug].get("navigationJa", TITLES[slug]["ja"]))), "./" + slug + ".html")
 ABOUT = [("DISCOVER XEN", "XENを知る", "./what-is-xen.html")] + [category(slug) for slug in ("studio", "creator")]
-WORKS = [category(slug) for slug in TITLES if slug not in ("studio", "creator", "price-list")]
+# Keep the WORKS directory and shared menu independent of the INDEX orbit.
+WORKS = [category(slug) for slug in (
+    "design", "artworks", "animation", "sound", "storybooks", "architecture",
+    "space", "snap", "cinematic", "apparel", "sns-management",
+)]
 NEWS = ("NEWS", "お知らせ・最新情報", "./news.html")
 GROUPS = [NEWS, ("ABOUT XEN", "XENについて", ABOUT), ("WORKS", "制作・作品", WORKS),
           ("PRICING", "料金案内", "./price-list.html"),
