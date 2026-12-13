@@ -6,7 +6,13 @@ const assert = require('node:assert/strict');
 const htmlFiles = fs.readdirSync('.').filter(file => file.endsWith('.html'));
 const isNewsPage = file => /^news(?:-\d+)?\.html$/.test(file);
 const pages = htmlFiles.filter(file => fs.readFileSync(file, 'utf8').includes('class="xen-footer-symbol"'));
-assert.equal(pages.filter(file => !isNewsPage(file)).length, 17);
+const requiredPages = [
+  'animation', 'apparel', 'architecture', 'artworks', 'cinematic', 'creator', 'design',
+  'index', 'price-list', 'shirowashi', 'snap', 'sns-management', 'sound', 'space',
+  'storybooks', 'studio', 'studio-logo-review', 'takoleo', 'what-is-xen'
+].map(name => name + '.html');
+assert.deepEqual(pages.filter(file => !isNewsPage(file)).sort(), requiredPages.sort(),
+  'Every portfolio page, including both character profiles, has the shared footer');
 assert.deepEqual(pages.filter(isNewsPage), htmlFiles.filter(isNewsPage), 'Every generated NEWS page has the shared footer');
 const out = 'footer-symbol-evidence';
 fs.mkdirSync(out, {recursive: true});
