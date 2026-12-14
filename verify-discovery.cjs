@@ -67,10 +67,12 @@ async function verifyCreator(page,width,engine){
  }
  await page.locator('#latest-videos').scrollIntoViewIfNeeded();
  const cards=await page.locator('.xen-latest-grid > li').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top};}));
- ok(cards.length===4,'all four latest videos retained');
- if(width<600)ok(Math.abs(cards[0].top-cards[1].top)<1&&cards[2].top>cards[0].top,'mobile latest videos keep two columns');
+ ok(cards.length===6,'six latest videos');
+ const columns=width<=800?2:3;
+ ok(cards.every((c,i)=>Math.abs(c.left-cards[i%columns].left)<1&&Math.abs(c.top-cards[i-i%columns].top)<1&&
+  (!(i%columns)||c.left>cards[i-1].left)&&(i<columns||c.top>cards[i-columns].top)),'responsive latest video grid');
  const media=await page.locator('.xen-latest-play').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return r.width/r.height;}));
- ok(media.length===4&&media.every(r=>Math.abs(r-16/9)<.03),'video thumbnails keep 16:9');
+ ok(media.length===6&&media.every(r=>Math.abs(r-16/9)<.03),'video thumbnails keep 16:9');
  if([390,1440].includes(width)){
   const thumbnails=await page.locator('.xen-latest-grid img').evaluateAll(async es=>Promise.all(es.map(async i=>{try{await i.decode();}catch{}return{src:i.currentSrc,loaded:i.naturalWidth>0};})));
   fs.writeFileSync(`discovery-evidence/${engine}-${width}-thumbnails.json`,JSON.stringify(thumbnails,null,2));

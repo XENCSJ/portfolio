@@ -6,6 +6,36 @@ const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.jso
 const server=http.createServer((req,res)=>{const f=path.resolve('.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!f.startsWith(process.cwd()+path.sep)||!fs.existsSync(f)){res.writeHead(404).end();return;}res.setHeader('Content-Type',types[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(res);});
 const cases=[],names=['main','amber','purple','blue'],handles=['CSJ','AMT','PAW','BLU'];
 async function settled(page){await page.locator('#youtube-channels').evaluate(async e=>{await Promise.all(e.getAnimations({subtree:true}).map(a=>a.finished.catch(()=>{})));});await page.waitForTimeout(50);}
+async function verifyLatest(page,items,width){
+ const grid=page.locator('#latest-videos .xen-latest-grid');
+ await grid.waitFor({state:'visible'});
+ assert.equal(items.length,6,'six latest videos in the published data');
+ assert.equal(new Set(items.map(v=>v.id)).size,6,'unique video IDs');
+ const cards=await grid.evaluate(list=>Array.from(list.children,li=>{
+  const title=li.querySelector('.xen-latest-title a'),cover=li.querySelector('.xen-latest-play');
+  // Layout offsets ignore the staggered entrance transforms.
+  return {title:title.textContent,url:title.href,tag:cover.tagName,href:cover.getAttribute('href'),
+   target:cover.getAttribute('target'),thumbnail:cover.querySelector('img').src,
+   x:li.offsetLeft,y:li.offsetTop,w:li.offsetWidth,h:li.offsetHeight,ratio:cover.offsetWidth/cover.offsetHeight};
+ }));
+ assert.equal(cards.length,6,'six rendered cards');
+ const columns=width<=800?2:3;
+ for(const [i,card] of cards.entries()){
+  const video=items[i],column=i%columns;
+  assert.equal(card.url,'https://www.youtube.com/watch?v='+video.id);
+  assert.equal(card.title,(video.membersOnly?'【メンバー限定】':'')+video.title);
+  assert(card.thumbnail.includes('/vi/'+video.id+'/'),'thumbnail matches video');
+  assert.equal(card.tag,video.membersOnly?'A':'BUTTON');
+  if(video.membersOnly){assert.equal(card.href,card.url);assert.equal(card.target,'_blank');}
+  assert(Math.abs(card.ratio-16/9)<.03,'16:9 cover');
+  assert.equal(card.x,cards[column].x,'aligned columns');
+  assert.equal(card.y,cards[i-column].y,'aligned rows');
+  if(column)assert(card.x>=cards[i-1].x+cards[i-1].w,'no column overlap');
+  if(i>=columns)assert(card.y>=cards[i-columns].y+cards[i-columns].h,'no row overlap');
+ }
+ assert(await grid.evaluate(e=>e.scrollWidth<=e.clientWidth+1&&document.documentElement.scrollWidth<=innerWidth+1),'latest videos overflow');
+ console.log('PASS LATEST VIDEOS',width,columns+' columns',items.map(v=>v.id).join(' '));
+}
 async function run(browser,profile,label){
  const context=await browser.newContext(profile),page=await context.newPage();
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -26,7 +56,7 @@ async function run(browser,profile,label){
   assert.equal(await root.locator('.xc-logo-main').evaluate(e=>getComputedStyle(e).filter),'brightness(0) invert(1)');
   assert(await root.evaluate(e=>e.previousElementSibling.id==='latest-videos'));
   const latestData = await (await context.request.get(new URL('youtube-latest.json', base).href)).json();
-  assert.equal(await page.locator('#latest-videos .xen-latest-grid > *').count(), latestData.items.length);
+  await verifyLatest(page,latestData.items,profile.viewport.width);
   assert(await page.locator('#creation-support').count());
   assert(await page.locator('#concept-project').innerText().then(t=>t.includes('XEN FREQUENCY LOUNGE')));
   for(const img of await root.locator('.xc-logo').all()) {

@@ -43,28 +43,35 @@
     playerSlot.replaceChildren(frame);
     dialog.showModal();
   }
-  function valid(video, curated) {
-    if (!video || !/^[A-Za-z0-9_-]{11}$/.test(video.id) || typeof video.title !== 'string' || !video.title.trim()) return false;
-    if (video.url !== `https://www.youtube.com/watch?v=${video.id}`) return false;
-    if (!curated && (!Number.isFinite(Date.parse(video.publishedAt)) || typeof video.embeddable !== 'boolean' || typeof video.madeForKids !== 'boolean')) return false;
-    try { const u = new URL(video.thumbnail); return u.protocol === 'https:' && ['i.ytimg.com','img.youtube.com'].includes(u.hostname); } catch { return false; }
+  const limit = 6;
+  function valid(video) {
+    return video && typeof video.id === 'string' && /^[A-Za-z0-9_-]{11}$/.test(video.id) &&
+      typeof video.title === 'string' && video.title.trim() && typeof video.membersOnly === 'boolean' &&
+      Number.isFinite(Date.parse(video.publishedAt)) &&
+      video.url === `https://www.youtube.com/watch?v=${video.id}` &&
+      video.thumbnail === `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
   }
-  async function init() {
+  async function loadVideos(cache) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 10000);
     try {
-      const response = await fetch('./youtube-latest.json', {cache:'no-cache', signal:controller.signal});
+      const response = await fetch('./youtube-latest.json', {cache, signal:controller.signal});
       if (!response.ok) throw new Error('Video data unavailable');
       const data = await response.json();
-      // Owner-selected links stay visible until deliberately replaced. No API classification is implied.
-      const curated = data.status === 'curated' && data.source === 'owner_selection';
-      const age = Date.now() - Date.parse(data.validatedAt);
-      if (data.schemaVersion !== 1 || !Array.isArray(data.items) || data.items.length > (curated ? 5 : 4) || !data.items.every(video => valid(video, curated))) return;
-      if (!curated && (data.status !== 'verified' || !Number.isFinite(age) || age < -300000 || age > 30*86400000)) return;
+      if (data.schemaVersion !== 1 || data.source !== 'youtube_playlists' ||
+          data.channelId !== 'UCYuIs5YtItcCox9GrriivLA' || !Array.isArray(data.items) ||
+          data.items.length !== limit || !data.items.every(valid) ||
+          new Set(data.items.map(v => v.id)).size !== limit) throw new Error('Invalid video list');
+      return data.items.sort((a,b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+    } finally { clearTimeout(timeout); }
+  }
+  async function init() {
+    try {
+      const videos = await loadVideos('no-cache').catch(() => loadVideos('force-cache'));
       const fragment = document.createDocumentFragment();
-      for (const video of data.items) {
+      for (const video of videos) {
         const li = document.createElement('li'); li.className = 'xen-latest-item';
-        const membersOnly = curated && video.membersOnly === true;
+        const membersOnly = video.membersOnly;
         const label = membersOnly ? `【メンバー限定】${video.title}` : video.title;
         const cover = document.createElement(membersOnly ? 'a' : 'button');
         cover.className = 'xen-latest-play';
@@ -88,7 +95,6 @@
       }
       grid.replaceChildren(fragment); section.hidden = false;
     } catch { /* Isolate load failures; never disturb the existing page. */ }
-    finally { clearTimeout(timeout); }
   }
   init();
 })();
