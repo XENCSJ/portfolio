@@ -2,7 +2,7 @@ name: Refresh latest YouTube videos
 
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17,47 * * * *'
   workflow_dispatch:
     inputs:
       publish:
@@ -28,6 +28,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /test_youtube_latest.py
+            /update_youtube_latest.py
+            /xen-latest-videos.js
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -35,8 +42,7 @@ jobs:
       - run: node --check xen-latest-videos.js
 
   refresh:
-    # Owner-selected videos remain fixed until OAuth is configured and explicitly enabled.
-    if: github.event_name != 'pull_request' && vars.YOUTUBE_AUTO_UPDATE_ENABLED == 'true'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: checks
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -46,16 +52,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 1
+          ref: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /update_youtube_latest.py
+            /youtube-latest.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Fetch and verify with official YouTube APIs
-        env:
-          YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
-          YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
-          YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN }}
+      - name: Merge XEN CSJ public and members-only video feeds
         run: python update_youtube_latest.py
       - name: Report verified results
         run: |
@@ -63,7 +68,7 @@ jobs:
           import json, os
           data = json.load(open('youtube-latest.json'))
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
-              out.write('Verified public regular videos: ' + str(len(data['items'])) + '\n')
+              out.write('Latest videos including members-only releases: ' + str(len(data['items'])) + '\n')
               for video in data['items']:
                   out.write('\n- ' + video['url'])
           PY
@@ -75,12 +80,13 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          if ! git diff --quiet -- youtube-latest.json; then
-            git add -- youtube-latest.json
-            git commit -m 'Refresh verified latest YouTube videos'
-            git pull --rebase origin main
-            git push origin HEAD:main
+          if git diff --quiet -- youtube-latest.json; then
+            echo 'Six videos unchanged. No publication needed.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
+          git add -- youtube-latest.json
+          git commit -m 'Refresh latest six YouTube videos'
+          git push origin HEAD:main
           # GITHUB_TOKEN pushes alone do not trigger branch-based Pages builds.
           build_url=$(gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .url)
           for attempt in $(seq 1 36); do
