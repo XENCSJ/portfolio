@@ -85,35 +85,6 @@ footer .xen-powered{font-size:10px;color:#999;letter-spacing:.12em;margin:20px 0
 <script defer src="./xen-immersive.js?v=20261023-image-only1"></script>
 <link rel="stylesheet" href="./xen-profile-k18.css?v=20261023-soft-reveal1">
 
-<style id="studio-text-soft-reveal">
-/* STUDIO text only. Logo and MVV retain their existing motion. */
-body#top.studio-page .studio-fusion .studio-fusion-drift {
-  animation:none!important;
-  transform:none;
-}
-body#top.studio-page .studio-fusion.is-running .studio-fusion-entry {
-  animation:studio-text-soft-in 700ms cubic-bezier(.22,1,.36,1) calc(var(--delay) - 1.1s) both;
-}
-body#top.studio-page .studio-fusion.is-paused .studio-fusion-entry {
-  animation-play-state:paused;
-}
-body#top.studio-page .studio-fusion .studio-fusion-item:focus-within .studio-fusion-entry {
-  animation:none;
-  opacity:1;
-  transform:none;
-}
-@keyframes studio-text-soft-in {
-  from { opacity:0; transform:translateY(12px); }
-  to { opacity:1; transform:translateY(0); }
-}
-@media (prefers-reduced-motion:reduce) {
-  body#top.studio-page .studio-fusion .studio-fusion-entry {
-    animation:none!important;
-    opacity:1;
-    transform:none;
-  }
-}
-</style>
 <link rel="stylesheet" href="./xen-studio-logo-motion.css?v=20261023-five1">
 <script defer src="./xen-studio-logo-motion.js?v=20261023-five1"></script>
 <link rel="stylesheet" href="./xen-discovery-entry.css?v=20261025-discovery1">
@@ -196,6 +167,19 @@ body#top.studio-page #studio-services .studio-service-grid > li > a.studio-servi
 #concept-project .gallery-item img {width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:600px){#studio-services .xs-work summary{top:22px}#studio-services .studio-service-link{padding-inline:0;gap:12px}#studio-services .studio-service-text h3{overflow-wrap:anywhere}}
 </style>
+<style id="studio-logo-layout">
+body#top.studio-page #studio-about .studio-fusion {
+  --logo-size:clamp(132px,15vw,186px);
+  height:calc(var(--logo-size) * 2293 / 2232);
+  margin:clamp(32px,4vw,52px) auto;
+}
+body#top.studio-page #studio-about .studio-fusion-logo {
+  left:50%;
+  top:50%;
+  width:var(--logo-size);
+}
+#studio-services #creative-fields {scroll-margin-top:16px}
+</style>
 </head><body id="top" class="xen-noir detail-page video-page studio-page xen-polished xen-detail-unified xen-youtube-unified"><a class="skip-link" href="#main-content">本文へ移動</a><header class="xen-header" id="xen-site-header"><a class="xen-header-home" href="./" aria-label="XEN CREATIVE INDEXへ"><img class="xen-header-logo" src="./xen-header-logo.png" alt="XEN" width="6731" height="1520" fetchpriority="high" decoding="async"></a><a class="xen-header-cart" href="https://xen.official.ec/" target="_blank" rel="noopener noreferrer" aria-label="XENオンラインストア（新しいタブで開く）"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><use href="./xen-shop-icon.svg#cart"></use></svg></a><button class="xen-header-toggle" type="button" aria-label="メニューを開く" aria-controls="xen-menu" aria-expanded="false"><span></span><span></span><span></span></button><nav class="xen-menu" id="xen-menu" aria-label="サイトメニュー" tabindex="-1" hidden>
 <a class="xen-menu-link xen-menu-home" href="./"><span class="xen-menu-en" lang="en">INDEX</span><span class="xen-menu-ja" lang="ja">トップページ</span></a>
 <section class="xen-menu-category"><h2 class="xen-menu-heading"><a class="xen-menu-link xen-menu-category-link" href="./news.html"><span class="xen-menu-en" lang="en">NEWS</span><span class="xen-menu-ja" lang="ja">お知らせ・最新情報</span></a></h2></section>
@@ -206,27 +190,15 @@ body#top.studio-page #studio-services .studio-service-grid > li > a.studio-servi
 </nav></header><main id="main-content" data-studio-version="20261019-contact-unified1">
 <section class="studio-section studio-about" id="studio-about" aria-labelledby="studio-about-title">
 <h1 class="xen-page-title cp-page-label" id="studio-about-title"><span class="title-en" lang="en">STUDIO</span><span class="page-title-ja studio-title-subtitle" lang="ja">スタジオ紹介</span></h1>
-<div class="studio-fusion" id="creative-fields" style="scroll-margin-top:80px" role="group" aria-label="XENと10の制作領域">
+<div class="studio-fusion">
   <div class="studio-fusion-logo"><div class="studio-fusion-logo-enter"><div class="studio-fusion-logo-drift"><img src="./XEN_logo_fixed_black.svg" alt="XEN" width="2232" height="2293" decoding="async"></div></div></div>
-  <ul class="studio-fusion-list" aria-label="制作ページへ" lang="en">
-  <li class="studio-fusion-item studio-fusion-sound"><span class="studio-fusion-entry"><span class="studio-fusion-drift"><a href="./sound.html">MUSIC</a></span></span></li>
-  <li class="studio-fusion-item studio-fusion-animation"><span class="studio-fusion-entry"><span class="studio-fusion-drift"><a href="./animation.html">ANIMATION</a></span></span></li>
-  <li class="studio-fusion-item studio-fusion-storybooks"><span class="studio-fusion-entry"><span class="studio-fusion-drift"><a href="./storybooks.html">STORYBOOKS</a></span></span></li>
-  <li class="studio-fusion-item studio-fusion-cinematic"><span class="studio-fusion-entry"><span class="studio-fusion-drift"><a href="./cinematic.html">CINEMATIC</a></span></span></li>
-  <li class="studio-fusion-item studio-fusion-photography"><span class="studio-fusion-entry"><span class="studio-fusion-drift"><a href="./snap.html">PHOTOGRAPHY</a></span></span></li>
-  <li class="studio-fusion-item studio-fusion-design"><span class="studio-fusion-entry"><span class="studio-fusion-drift"><a href="./design.html">DESIGN</a></span></span></li>
-  <li class="studio-fusion-item studio-fusion-apparel"><span class="studio-fusion-entry"><span class="studio-fusion-drift"><a href="./apparel.html">SHOP</a></span></span></li>
-  <li class="studio-fusion-item studio-fusion-architecture"><span class="studio-fusion-entry"><span class="studio-fusion-drift"><a href="./architecture.html">ARCHITECTURE</a></span></span></li>
-  <li class="studio-fusion-item studio-fusion-space"><span class="studio-fusion-entry"><span class="studio-fusion-drift"><a href="./space.html">SPACE</a></span></span></li>
-  <li class="studio-fusion-item studio-fusion-sns"><span class="studio-fusion-entry"><span class="studio-fusion-drift"><a href="./sns-management.html">SNS MANAGEMENT</a></span></span></li>
-  </ul>
 </div>
 <div class="studio-copy xen-prose-container">
 <p class="xen-description">XEN CSJは、独創性と社会貢献の融合を理念の中心に据えています。独自の感性と創造力を活かし、人々の想いや課題を形にする。表現の領域を超えて、受け取る人にとって意味のある価値を生み出すことを大切にしています。</p>
 </div>
 </section>
 <section class="studio-section" id="studio-services" aria-labelledby="studio-services-title">
-<h2 class="cp-page-label cp-section-heading studio-section-heading" id="studio-services-title"><span lang="en">CREATIVE SERVICES</span><small lang="ja">制作サービス</small></h2>
+<h2 class="cp-page-label cp-section-heading studio-section-heading" id="studio-services-title"><span lang="en" id="creative-fields">CREATIVE SERVICES</span><small lang="ja">制作サービス</small></h2>
 <p class="studio-copy xen-description">目的や世界観に合わせて、さまざまなクリエイティブを制作します。</p>
 <!-- Inline SVG icons: Lucide (https://lucide.dev).
 ISC License
