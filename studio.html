@@ -201,25 +201,120 @@ body#top.studio-page #studio-price .studio-actions {margin-top:14px}
 }
 </style>
 <style id="studio-project-archive">
-#concept-project summary {list-style:none;cursor:pointer;color:#d4bb8c}
-#concept-project summary::-webkit-details-marker {display:none}
+/* Match the lead sentences on CREATOR. */
+body#top.studio-page main { --studio-lead:17px }
+body#top.studio-page main .studio-philosophy-copy,
+body#top.studio-page main .contact-catch,
+body#top.studio-page #studio-mvv .studio-mvv-statement {
+  font-size:var(--studio-lead);font-weight:400;line-height:1.65;letter-spacing:.015em;
+}
+@media (max-width:700px) {
+  body#top.studio-page main { --studio-lead:15px }
+}
+#concept-project {scroll-margin-top:72px}
 #concept-project [id] {scroll-margin-top:106px}
 #concept-project :focus-visible {outline:1px solid #d4bb8c;outline-offset:2px}
-#concept-project {scroll-margin-top:72px}
-#concept-project .cp-project-archive {display:block;margin:26px 0 0;padding:0;border-block:1px solid #37332c}
-#concept-project .cp-project-archive > summary {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;text-align:left}
-#concept-project summary strong,#concept-project summary small {display:block;font-weight:400;letter-spacing:.065em;line-height:1.7}
-#concept-project summary strong {font-size:clamp(14px,2vw,18px);color:#eee}
-#concept-project summary small {font-size:12px;margin-top:4px;color:#bdbdbd}
-#concept-project .cp-disclosure-mark {font-size:20px}
+#concept-project .cp-project-archive,
+#concept-project .project-open {
+  display:block;width:100%;box-sizing:border-box;margin:26px 0 0;padding:0;
+  background:none;border:0;border-block:1px solid #37332c;border-radius:0;
+}
+#concept-project summary,
+#concept-project .project-open {
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  min-height:64px;padding:16px 0;text-align:left;cursor:pointer;
+  color:#c9aa78;list-style:none;font-family:inherit;
+}
+#concept-project summary::-webkit-details-marker {display:none}
+#concept-project :is(summary,.project-open) :is(strong,small) {
+  display:block;font-size:15px;color:#eee;font-weight:400;letter-spacing:.065em;line-height:1.7;
+}
+#concept-project :is(summary,.project-open) small {font-size:12px;margin-top:3px;color:#bdbdbd}
+#concept-project .cp-disclosure-mark {font:400 18px/1 Arial,sans-serif}
 #concept-project details[open] .cp-disclosure-mark {transform:rotate(45deg)}
-#concept-project .cp-project-content {padding:6px 0 26px;text-align:left}
-#concept-project .project-group {display:block;width:100%;max-width:none;margin:0;padding:18px 0;border:0}
-#concept-project h3 {font-weight:400;letter-spacing:.06em;font-size:16px;margin:0 0 16px;color:#e6e0d5}
-#concept-project p {font-size:clamp(14px,1.6vw,16px);line-height:2;color:#c9c9c9;margin:0 0 12px}
-#concept-project .image-gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 18px}
-#concept-project .gallery-item {display:block;position:relative;min-width:0;aspect-ratio:1;overflow:hidden;margin:0}
-#concept-project .gallery-item img {width:100%;height:100%;object-fit:cover;display:block}
+#concept-project .project-open:is(:hover,:focus-visible) strong {color:#dfc593}
+#concept-project > p {font-size:14px;line-height:2;color:#c9c9c9;margin:0 0 12px}
+
+/* The project uses the same overlay pattern as CREATIVE ORIGIN.
+   The wider desktop frame gives the horizontal photographs room. */
+body.studio-page.project-opened {position:fixed;width:100%;overflow:hidden}
+#architecture-dialog {
+  --project-line:#302c27;
+  box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;
+  width:min(1024px,calc(100% - 48px));max-width:none;
+  max-height:calc(100vh - 48px);
+  max-height:calc(100dvh - max(24px,env(safe-area-inset-top)) - max(24px,env(safe-area-inset-bottom)));
+  border:1px solid #8f7956;border-radius:0;color:#eee;background:#000;
+  overflow:hidden;font-family:Arial,"Helvetica Neue","Noto Sans JP",sans-serif;
+  text-align:left;letter-spacing:normal;
+}
+#architecture-dialog:not([open]) {display:none}
+#architecture-dialog[open] {display:flex;flex-direction:column}
+#architecture-dialog::backdrop {background:#000d;backdrop-filter:blur(4px)}
+#architecture-dialog .project-bar {
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  box-sizing:border-box;min-height:57px;padding:6px 22px;
+  flex:0 0 auto;border-bottom:1px solid var(--project-line);
+}
+#architecture-dialog .project-bar > span {font-size:10px;letter-spacing:.15em;color:#c9aa78}
+#architecture-dialog .project-close {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  flex-shrink:0;min-height:44px;padding:2px 6px;min-width:65px;cursor:pointer;
+  border:0;border-radius:0;background:none;color:#eee;font:400 12px/1.5 Arial,sans-serif;
+}
+#architecture-dialog .project-close svg {width:19px;height:19px;color:#c9aa78}
+#architecture-dialog .cp-project-content {
+  min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+  padding:20px 28px 28px;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable;
+}
+#concept-project .cp-project-content {text-align:left}
+#concept-project .project-group {
+  display:block;width:100%;max-width:none;margin:0;padding:0;border:0;
+}
+#concept-project .project-group + .project-group {
+  border-top:1px solid var(--project-line,#302c27);margin-top:25px;padding-top:24px;
+}
+#concept-project .project-group h3 {
+  font-weight:400;letter-spacing:.085em;font-size:14px;line-height:1.7;margin:0 0 16px;color:#fff;
+}
+#concept-project #breathing-architecture {
+  font-size:19px;line-height:1.6;letter-spacing:.05em;text-align:center;margin:6px 0 22px;
+}
+#concept-project .project-group p {color:#bdb9b3;font-size:14px;line-height:2;margin:0}
+#concept-project .project-group p + p {margin-top:12px}
+#concept-project .image-gallery {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;
+  gap:22px;margin:0;padding:0;width:100%;max-width:none;
+}
+#concept-project .image-gallery:not(:last-child) {margin-bottom:18px}
+#concept-project .gallery-item {
+  display:block;position:relative;min-width:0;width:100%;height:auto;max-height:none;
+  aspect-ratio:auto;margin:0;padding:0;border:0;overflow:visible;
+  background:transparent;cursor:zoom-in;
+}
+#concept-project .gallery-item:first-child:nth-last-child(odd) {grid-column:1/-1}
+#concept-project .gallery-item img {
+  width:100%;height:auto;max-height:none;object-fit:contain;display:block;border:0;border-radius:0;
+}
+@media (max-width:767px) {
+  #concept-project :is(summary,.project-open) strong {font-size:14px}
+  #architecture-dialog {
+    width:calc(100% - 20px);max-height:calc(100vh - 24px);
+    max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)));
+  }
+  #architecture-dialog .project-bar {min-height:55px;padding:5px 14px}
+  #architecture-dialog .project-bar > span {font-size:9px}
+  #architecture-dialog .cp-project-content {padding:15px 14px 22px;scrollbar-gutter:auto}
+  #concept-project .image-gallery {grid-template-columns:minmax(0,1fr);gap:20px}
+  #concept-project .project-group + .project-group {margin-top:22px;padding-top:21px}
+  #concept-project .project-group p {font-size:13px}
+  #concept-project #breathing-architecture {font-size:17px;margin:5px 0 18px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #architecture-dialog[open]::backdrop {animation:project-fade .28s ease-out both}
+  #architecture-dialog[open].is-closing::backdrop {animation:project-fade .18s ease-in reverse both}
+}
+@keyframes project-fade {from{background:#0000;backdrop-filter:blur(0)}to{background:#000d;backdrop-filter:blur(4px)}}
 </style>
 <style id="studio-logo-layout">
 body#top.studio-page #studio-about .studio-fusion {
@@ -391,10 +486,18 @@ SOFTWARE.
 </div>
 </div>
 </section>
-<section class="studio-section cp-future" id="concept-project" aria-labelledby="concept-project-title"><h2 class="cp-page-label cp-section-heading studio-section-heading" id="concept-project-title"><span>CONCEPT PROJECT</span><small>未来の構想</small></h2><p class="cp-copy xen-description">創ってきた世界観を、“空間そのもの”として体験できる形へ。それが、光と映像が変化する呼吸する<span class="xen-tail">建築である。</span></p><details class="cp-project-archive"><summary><span><strong>XEN FREQUENCY LOUNGE</strong><small>建築プロジェクトの詳細・作品を見る</small></span><span class="cp-disclosure-mark" aria-hidden="true">＋</span></summary><div class="cp-project-content"><section class="project-group"><h3 id="breathing-architecture">呼吸する建築</h3><div class="image-gallery "><a class="gallery-item" href="./%20ABOUT%20%286%29.PNG" aria-label="光と影が差す壁に立体的なロゴを配したモノクロのデザインを拡大"><img sizes="(max-width: 640px) 33.34vw, 540px" srcset="./xen-creator-sm-1215-30.webp 600w, ./xen-preview-6576910765170e01.webp 1376w" src="./xen-preview-6576910765170e01.webp" alt="光と影が差す壁に立体的なロゴを配したモノクロのデザイン" width="1376" height="768" loading="lazy" decoding="async"></a><a class="gallery-item" href="./%20ABOUT%20%2813%29.jpg" aria-label="立体ロゴとガラス扉を設けた木目の外壁を拡大"><img sizes="(max-width: 640px) 33.34vw, 540px" srcset="./xen-creator-sm-1215-32.webp 600w, ./xen-preview-82b35df26791cf41.webp 1600w" src="./xen-preview-82b35df26791cf41.webp" alt="立体ロゴとガラス扉を設けた木目の外壁" width="1600" height="900" loading="lazy" decoding="async"></a></div></section><section class="project-group" aria-labelledby="creator-lounge"><h3 id="creator-lounge">XEN FREQUENCY LOUNGE</h3><div class="text-graphic creator-copy xen-prose-container"><p class="xen-description">XEN FREQUENCY LOUNGE は、“周波数を体験する”をコンセプトに設計された、カフェ × バー × アート空間のハイブリッド施設。外観はコンクリートとSUSの質感を基調とし、XENロゴが象徴的に浮かび上がるミニマルなファサード。内部に一歩入ると、光・映像・音がゆるやかに変化する没入空間が広がる。空間は時間と共に<span class="xen-tail">表情を変える。</span></p></div></section><section class="project-group"><h3>DAY MODE</h3><div class="image-gallery "><a class="gallery-item" href="./%20ABOUT%20%289%29.jpg" aria-label="緑に囲まれ、天井に鏡面の球体が浮かぶカウンター席を拡大"><img sizes="(max-width: 640px) 33.34vw, 540px" srcset="./xen-creator-sm-1215-36.webp 600w, ./xen-preview-b7ec2073cf85e5af.webp 1600w" src="./xen-preview-b7ec2073cf85e5af.webp" alt="緑に囲まれ、天井に鏡面の球体が浮かぶカウンター席" width="1600" height="900" loading="lazy" decoding="async"></a><a class="gallery-item" href="./%20ABOUT%20%288%29.jpg" aria-label="淡いピンクの壁と鏡面の球体に囲まれたカウンター席を拡大"><img sizes="(max-width: 640px) 33.34vw, 540px" srcset="./xen-creator-sm-1215-39.webp 600w, ./xen-preview-d52cfdf56f6e1099.webp 1600w" src="./xen-preview-d52cfdf56f6e1099.webp" alt="淡いピンクの壁と鏡面の球体に囲まれたカウンター席" width="1600" height="900" loading="lazy" decoding="async"></a><a class="gallery-item" href="./%20ABOUT%20%283%29.jpg" aria-label="海中を思わせる青い光と鏡面の球体に包まれたカウンター席を拡大"><img sizes="(max-width: 640px) 33.34vw, 540px" srcset="./xen-creator-sm-1215-41.webp 600w, ./xen-preview-f047afe4a334ab52.webp 1600w" src="./xen-preview-f047afe4a334ab52.webp" alt="海中を思わせる青い光と鏡面の球体に包まれたカウンター席" width="1600" height="900" loading="lazy" decoding="async"></a></div><div class="text-graphic creator-copy xen-prose-container"><p class="xen-description">自然光に呼応するように、空間全体が青・ターコイズ・ホワイトの寒色へシフト。水面・霧・風をモチーフにした抽象映像がモニターに流れ、天井の小さな星光が上品に揺らめく。深呼吸できる静寂の時間を提供し、カフェとして<span class="xen-tail">機能する。</span></p></div></section><section class="project-group"><h3>NIGHT MODE</h3><div class="image-gallery "><a class="gallery-item" href="./%20ABOUT%20%2816%29.jpg" aria-label="赤紫の光の帯が壁一面に広がるカウンター席を拡大"><img sizes="(max-width: 640px) 33.34vw, 540px" srcset="./xen-creator-sm-1215-27.webp 600w, ./xen-preview-4ca1fa69e5cbfe61.webp 1600w" src="./xen-preview-4ca1fa69e5cbfe61.webp" alt="赤紫の光の帯が壁一面に広がるカウンター席" width="1600" height="900" loading="lazy" decoding="async"></a><a class="gallery-item" href="./%20ABOUT%20%286%29.jpg" aria-label="桃色と紫の光が映り込む鏡面の球体とカウンター席を拡大"><img sizes="(max-width: 640px) 33.34vw, 540px" srcset="./xen-creator-sm-1215-28.webp 600w, ./xen-preview-58921d530a5f5348.webp 1600w" src="./xen-preview-58921d530a5f5348.webp" alt="桃色と紫の光が映り込む鏡面の球体とカウンター席" width="1600" height="900" loading="lazy" decoding="async"></a><a class="gallery-item" href="./%20ABOUT%20%2810%29.jpg" aria-label="黒と金色の光に包まれたカウンター席を拡大"><img sizes="(max-width: 640px) 33.34vw, 540px" srcset="./xen-creator-sm-1215-42.webp 600w, ./xen-preview-fbe59b85f74bb00b.webp 1600w" src="./xen-preview-fbe59b85f74bb00b.webp" alt="黒と金色の光に包まれたカウンター席" width="1600" height="900" loading="lazy" decoding="async"></a></div><div class="text-graphic creator-copy xen-prose-container"><p class="xen-description">夜が訪れると、空間は昼の透明感をそっと手放し、光はゆっくりと温度と色を変えながら、別の表情へ移行する。光と音が段階的に重なり合い、“夜ごとに異なる物語が立ち上がる場所”として<span class="xen-tail">機能する。</span></p></div></section><section class="project-group" aria-labelledby="creator-gallery"><h3 id="creator-gallery">アートギャラリー</h3><div class="image-gallery"><a class="gallery-item" href="./%20ABOUT%20%285%29.jpg" aria-label="中央にシルバーの人形を置いた展示台と鏡面の球体を拡大"><img sizes="(max-width: 640px) 33.34vw, 540px" srcset="./xen-creator-sm-1215-29.webp 600w, ./xen-preview-62156a206cf55ea6.webp 1600w" src="./xen-preview-62156a206cf55ea6.webp" alt="中央にシルバーの人形を置いた展示台と鏡面の球体" width="1600" height="900" loading="lazy" decoding="async"></a><a class="gallery-item" href="./%20ABOUT%20%283%29.png" aria-label="黒い服を並べたシルバーの展示台と鏡面の球体を拡大"><img sizes="(max-width: 640px) 33.34vw, 540px" srcset="./xen-creator-sm-1215-35.webp 600w, ./xen-preview-b244d23c21bdd412.webp 1376w" src="./xen-preview-b244d23c21bdd412.webp" alt="黒い服を並べたシルバーの展示台と鏡面の球体" width="1376" height="768" loading="lazy" decoding="async"></a></div><div class="text-graphic creator-copy xen-prose-container"><p class="xen-description">撮影スタジオ、アパレル、アートギャラリーとして利用できる多機能空間。ミニマルな構成が、それぞれの用途に合わせて静かに<span class="xen-tail">表情を変える。</span></p></div></section>
-<section class="project-group"><h3>アフターパーティー</h3><div class="image-gallery"><a class="gallery-item" href="./%20ABOUT%20%281%29.jpg" aria-label="天井に鏡面の球体を配した青みがかったグレーのカウンター席を拡大"><img sizes="(max-width: 640px) 33.34vw, 540px" srcset="./xen-creator-sm-1215-37.webp 600w, ./xen-preview-cbb7c3090a79114d.webp 1600w" src="./xen-preview-cbb7c3090a79114d.webp" alt="天井に鏡面の球体を配した青みがかったグレーのカウンター席" width="1600" height="900" loading="lazy" decoding="async"></a></div></section><section class="project-group" aria-labelledby="creator-architecture"><h3 id="creator-architecture">特徴的な建築デザイン</h3><div class="text-graphic creator-copy xen-prose-container"><p class="xen-description">壁上段はSUS鏡面パネルで構成し、空間を拡張させる反射設計。天井にはランダム配置された5種サイズのシルバー球体。星のような照明が150点以上点在し、幻想的なグラデーションを形成。カウンターはセンターで発光し、昼夜で色調が変化。抽象映像 × 建築の融合により、“空間そのものが呼吸する”<span class="xen-tail">体験を実現。</span></p></div></section>
+<section class="studio-section cp-future" id="concept-project" aria-labelledby="concept-project-title"><h2 class="cp-page-label cp-section-heading studio-section-heading" id="concept-project-title"><span>CONCEPT PROJECT</span><small>未来の構想</small></h2><p class="cp-copy xen-description">創ってきた世界観を、“空間そのもの”として体験できる形へ。それが、光と映像が変化する呼吸する<span class="xen-tail">建築である。</span></p><details class="cp-project-archive"><summary><span><strong>XEN FREQUENCY LOUNGE</strong><small>建築プロジェクトの詳細・作品を見る</small></span><span class="cp-disclosure-mark" aria-hidden="true">＋</span></summary><div class="cp-project-content"><section class="project-group"><h3 id="breathing-architecture">呼吸する建築</h3><div class="image-gallery"><a class="gallery-item" href="./%20ABOUT%20%286%29.PNG" aria-label="光と影が差す壁に立体的なロゴを配したモノクロのデザインを拡大"><img sizes="(max-width: 767px) calc(100vw - 50px), (max-width: 1072px) calc(50vw - 64px), 472px" srcset="./xen-creator-sm-1215-30.webp 600w, ./xen-preview-6576910765170e01.webp 1376w" src="./xen-preview-6576910765170e01.webp" alt="光と影が差す壁に立体的なロゴを配したモノクロのデザイン" width="1376" height="768" loading="lazy" decoding="async"></a><a class="gallery-item" href="./%20ABOUT%20%2813%29.jpg" aria-label="立体ロゴとガラス扉を設けた木目の外壁を拡大"><img sizes="(max-width: 767px) calc(100vw - 50px), (max-width: 1072px) calc(50vw - 64px), 472px" srcset="./xen-creator-sm-1215-32.webp 600w, ./xen-preview-82b35df26791cf41.webp 1600w" src="./xen-preview-82b35df26791cf41.webp" alt="立体ロゴとガラス扉を設けた木目の外壁" width="1600" height="900" loading="lazy" decoding="async"></a></div></section><section class="project-group" aria-labelledby="creator-lounge"><h3 id="creator-lounge">XEN FREQUENCY LOUNGE</h3><div class="text-graphic creator-copy xen-prose-container"><p class="xen-description">XEN FREQUENCY LOUNGE は、“周波数を体験する”をコンセプトに設計された、カフェ × バー × アート空間のハイブリッド施設。外観はコンクリートとSUSの質感を基調とし、XENロゴが象徴的に浮かび上がるミニマルなファサード。内部に一歩入ると、光・映像・音がゆるやかに変化する没入空間が広がる。空間は時間と共に<span class="xen-tail">表情を変える。</span></p></div></section><section class="project-group"><h3>DAY MODE</h3><div class="image-gallery"><a class="gallery-item" href="./%20ABOUT%20%289%29.jpg" aria-label="緑に囲まれ、天井に鏡面の球体が浮かぶカウンター席を拡大"><img sizes="(max-width: 767px) calc(100vw - 50px), (max-width: 1072px) calc(100vw - 106px), 966px" srcset="./xen-creator-sm-1215-36.webp 600w, ./xen-preview-b7ec2073cf85e5af.webp 1600w" src="./xen-preview-b7ec2073cf85e5af.webp" alt="緑に囲まれ、天井に鏡面の球体が浮かぶカウンター席" width="1600" height="900" loading="lazy" decoding="async"></a><a class="gallery-item" href="./%20ABOUT%20%288%29.jpg" aria-label="淡いピンクの壁と鏡面の球体に囲まれたカウンター席を拡大"><img sizes="(max-width: 767px) calc(100vw - 50px), (max-width: 1072px) calc(50vw - 64px), 472px" srcset="./xen-creator-sm-1215-39.webp 600w, ./xen-preview-d52cfdf56f6e1099.webp 1600w" src="./xen-preview-d52cfdf56f6e1099.webp" alt="淡いピンクの壁と鏡面の球体に囲まれたカウンター席" width="1600" height="900" loading="lazy" decoding="async"></a><a class="gallery-item" href="./%20ABOUT%20%283%29.jpg" aria-label="海中を思わせる青い光と鏡面の球体に包まれたカウンター席を拡大"><img sizes="(max-width: 767px) calc(100vw - 50px), (max-width: 1072px) calc(50vw - 64px), 472px" srcset="./xen-creator-sm-1215-41.webp 600w, ./xen-preview-f047afe4a334ab52.webp 1600w" src="./xen-preview-f047afe4a334ab52.webp" alt="海中を思わせる青い光と鏡面の球体に包まれたカウンター席" width="1600" height="900" loading="lazy" decoding="async"></a></div><div class="text-graphic creator-copy xen-prose-container"><p class="xen-description">自然光に呼応するように、空間全体が青・ターコイズ・ホワイトの寒色へシフト。水面・霧・風をモチーフにした抽象映像がモニターに流れ、天井の小さな星光が上品に揺らめく。深呼吸できる静寂の時間を提供し、カフェとして<span class="xen-tail">機能する。</span></p></div></section><section class="project-group"><h3>NIGHT MODE</h3><div class="image-gallery"><a class="gallery-item" href="./%20ABOUT%20%2816%29.jpg" aria-label="赤紫の光の帯が壁一面に広がるカウンター席を拡大"><img sizes="(max-width: 767px) calc(100vw - 50px), (max-width: 1072px) calc(100vw - 106px), 966px" srcset="./xen-creator-sm-1215-27.webp 600w, ./xen-preview-4ca1fa69e5cbfe61.webp 1600w" src="./xen-preview-4ca1fa69e5cbfe61.webp" alt="赤紫の光の帯が壁一面に広がるカウンター席" width="1600" height="900" loading="lazy" decoding="async"></a><a class="gallery-item" href="./%20ABOUT%20%286%29.jpg" aria-label="桃色と紫の光が映り込む鏡面の球体とカウンター席を拡大"><img sizes="(max-width: 767px) calc(100vw - 50px), (max-width: 1072px) calc(50vw - 64px), 472px" srcset="./xen-creator-sm-1215-28.webp 600w, ./xen-preview-58921d530a5f5348.webp 1600w" src="./xen-preview-58921d530a5f5348.webp" alt="桃色と紫の光が映り込む鏡面の球体とカウンター席" width="1600" height="900" loading="lazy" decoding="async"></a><a class="gallery-item" href="./%20ABOUT%20%2810%29.jpg" aria-label="黒と金色の光に包まれたカウンター席を拡大"><img sizes="(max-width: 767px) calc(100vw - 50px), (max-width: 1072px) calc(50vw - 64px), 472px" srcset="./xen-creator-sm-1215-42.webp 600w, ./xen-preview-fbe59b85f74bb00b.webp 1600w" src="./xen-preview-fbe59b85f74bb00b.webp" alt="黒と金色の光に包まれたカウンター席" width="1600" height="900" loading="lazy" decoding="async"></a></div><div class="text-graphic creator-copy xen-prose-container"><p class="xen-description">夜が訪れると、空間は昼の透明感をそっと手放し、光はゆっくりと温度と色を変えながら、別の表情へ移行する。光と音が段階的に重なり合い、“夜ごとに異なる物語が立ち上がる場所”として<span class="xen-tail">機能する。</span></p></div></section><section class="project-group" aria-labelledby="creator-gallery"><h3 id="creator-gallery">アートギャラリー</h3><div class="image-gallery"><a class="gallery-item" href="./%20ABOUT%20%285%29.jpg" aria-label="中央にシルバーの人形を置いた展示台と鏡面の球体を拡大"><img sizes="(max-width: 767px) calc(100vw - 50px), (max-width: 1072px) calc(50vw - 64px), 472px" srcset="./xen-creator-sm-1215-29.webp 600w, ./xen-preview-62156a206cf55ea6.webp 1600w" src="./xen-preview-62156a206cf55ea6.webp" alt="中央にシルバーの人形を置いた展示台と鏡面の球体" width="1600" height="900" loading="lazy" decoding="async"></a><a class="gallery-item" href="./%20ABOUT%20%283%29.png" aria-label="黒い服を並べたシルバーの展示台と鏡面の球体を拡大"><img sizes="(max-width: 767px) calc(100vw - 50px), (max-width: 1072px) calc(50vw - 64px), 472px" srcset="./xen-creator-sm-1215-35.webp 600w, ./xen-preview-b244d23c21bdd412.webp 1376w" src="./xen-preview-b244d23c21bdd412.webp" alt="黒い服を並べたシルバーの展示台と鏡面の球体" width="1376" height="768" loading="lazy" decoding="async"></a></div><div class="text-graphic creator-copy xen-prose-container"><p class="xen-description">撮影スタジオ、アパレル、アートギャラリーとして利用できる多機能空間。ミニマルな構成が、それぞれの用途に合わせて静かに<span class="xen-tail">表情を変える。</span></p></div></section>
+<section class="project-group"><h3>アフターパーティー</h3><div class="image-gallery"><a class="gallery-item" href="./%20ABOUT%20%281%29.jpg" aria-label="天井に鏡面の球体を配した青みがかったグレーのカウンター席を拡大"><img sizes="(max-width: 767px) calc(100vw - 50px), (max-width: 1072px) calc(100vw - 106px), 966px" srcset="./xen-creator-sm-1215-37.webp 600w, ./xen-preview-cbb7c3090a79114d.webp 1600w" src="./xen-preview-cbb7c3090a79114d.webp" alt="天井に鏡面の球体を配した青みがかったグレーのカウンター席" width="1600" height="900" loading="lazy" decoding="async"></a></div></section><section class="project-group" aria-labelledby="creator-architecture"><h3 id="creator-architecture">特徴的な建築デザイン</h3><div class="text-graphic creator-copy xen-prose-container"><p class="xen-description">壁上段はSUS鏡面パネルで構成し、空間を拡張させる反射設計。天井にはランダム配置された5種サイズのシルバー球体。星のような照明が150点以上点在し、幻想的なグラデーションを形成。カウンターはセンターで発光し、昼夜で色調が変化。抽象映像 × 建築の融合により、“空間そのものが呼吸する”<span class="xen-tail">体験を実現。</span></p></div></section>
 <section class="project-group" aria-labelledby="creator-concept"><h3 id="creator-concept">CONCEPT</h3><div class="text-graphic creator-copy xen-prose-container"><p class="xen-description">“世界観の中に入る建築”。XENが掲げる“周波数（FREQUENCY）”を、光・音・素材・動きで空間そのものへ変換するプロジェクト。日常と非日常の境界をほどき、来訪者に“ひとつの作品の中にいる感覚”を提供する。</p></div></section>
 </div></details>
+<dialog id="architecture-dialog" aria-labelledby="breathing-architecture" aria-modal="true">
+  <div class="project-bar">
+    <span lang="en">CONCEPT PROJECT</span>
+    <button type="button" class="project-close" aria-label="建築プロジェクトを閉じる">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6l12 12M18 6 6 18"/></svg>閉じる
+    </button>
+  </div>
+</dialog>
 </section>
 <section class="studio-section studio-contact" id="contact" aria-labelledby="studio-contact-title">
 <span id="studio-contact" class="studio-contact-alias" aria-hidden="true"></span>
@@ -509,18 +612,103 @@ document.addEventListener('DOMContentLoaded', () => {
 }, {once:true});
 </script>
 <dialog class="image-viewer" id="image-viewer" aria-label="作品画像の拡大表示"><button class="viewer-close" type="button" aria-label="閉じる">×</button><img alt=""><div class="viewer-controls"><button class="viewer-prev" type="button" aria-label="前の作品">←</button><span class="viewer-counter" aria-live="polite"></span><button class="viewer-next" type="button" aria-label="次の作品">→</button></div><a class="viewer-original" href="./%20ABOUT%20%286%29.PNG" target="_blank" rel="noopener noreferrer">元の画像を開く</a></dialog>
-<script>
+<script id="architecture-project-controls">
 (() => {
-  function revealTarget() {
-    const target = document.getElementById(location.hash.slice(1));
-    if (!target) return;
-    const panel = target.closest('details');
-    if (!panel) return;
-    if (!panel.open) panel.open = true;
-    requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+  'use strict';
+  const archive = document.querySelector('#concept-project .cp-project-archive');
+  const content = archive.querySelector('.cp-project-content');
+  const dialog = document.getElementById('architecture-dialog');
+  const target = () => document.getElementById(location.hash.slice(1));
+  // Keep the original disclosure and its links available without modal support.
+  if (typeof dialog.showModal !== 'function') {
+    const reveal = () => {
+      const section = target();
+      if (!section || !content.contains(section)) return;
+      archive.open = true;
+      section.scrollIntoView({block:'start'});
+    };
+    addEventListener('hashchange', reveal);
+    document.addEventListener('DOMContentLoaded', reveal);
+    return;
   }
-  window.addEventListener('hashchange', revealTarget);
-  window.addEventListener('DOMContentLoaded', revealTarget);
+
+  const openButton = document.createElement('button');
+  openButton.type = 'button';
+  openButton.className = 'project-open';
+  openButton.setAttribute('aria-controls', dialog.id);
+  openButton.setAttribute('aria-haspopup', 'dialog');
+  openButton.setAttribute('aria-expanded', 'false');
+  openButton.append(...archive.querySelector('summary').children);
+  openButton.querySelector('.cp-disclosure-mark').textContent = '↗';
+  dialog.append(content);
+  archive.replaceWith(openButton);
+  const closeButton = dialog.querySelector('.project-close');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let pageY = 0, originalTop = '', closing = false, animation;
+  const canAnimate = () => !motion.matches && typeof dialog.animate === 'function';
+
+  function showProject(section) {
+    if (closing) return;
+    if (!dialog.open) {
+      if (document.querySelector('dialog[open]')) return;
+      pageY = window.scrollY;
+      originalTop = document.body.style.top;
+      document.body.style.top = -pageY + 'px';
+      document.body.classList.add('project-opened');
+      dialog.showModal();
+      openButton.setAttribute('aria-expanded','true');
+      closeButton.focus({preventScroll:true});
+      if (canAnimate()) animation = dialog.animate([
+        {opacity:0, transform:'translateY(6px)'}, {opacity:1, transform:'none'}
+      ], {duration:280, easing:'ease-out'});
+    }
+    content.scrollTop = 0;
+    if (section && section.id !== 'breathing-architecture') {
+      content.scrollTop = section.getBoundingClientRect().top - content.getBoundingClientRect().top - 18;
+    }
+  }
+  function finish() {
+    animation?.cancel();
+    animation = null;
+    if (dialog.open) dialog.close();
+    dialog.classList.remove('is-closing');
+    closing = false;
+    document.body.classList.remove('project-opened');
+    document.body.style.top = originalTop;
+    openButton.setAttribute('aria-expanded','false');
+    window.scrollTo({top:pageY,behavior:'instant'});
+    openButton.focus({preventScroll:true});
+  }
+  function dismiss() {
+    if (!dialog.open || closing) return;
+    closing = true;
+    animation?.cancel();
+    if (!canAnimate()) { finish(); return; }
+    dialog.classList.add('is-closing');
+    animation = dialog.animate([
+      {opacity:1, transform:'none'}, {opacity:0, transform:'translateY(6px)'}
+    ], {duration:180,easing:'ease-in'});
+    animation.onfinish = finish;
+  }
+  function visitSection() {
+    const section = target();
+    if (!section || !content.contains(section)) return;
+    if (!dialog.open) openButton.scrollIntoView({block:'center',behavior:'instant'});
+    showProject(section);
+  }
+  openButton.addEventListener('click', () => showProject());
+  closeButton.addEventListener('click', dismiss);
+  dialog.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
+  dialog.addEventListener('close', () => {
+    if (!dialog.open && document.body.classList.contains('project-opened')) finish();
+  });
+  motion.addEventListener('change', () => {
+    if (!motion.matches) return;
+    if (closing) finish(); else animation?.cancel();
+  });
+  window.addEventListener('pagehide', () => { if (dialog.open) finish(); });
+  window.addEventListener('hashchange', visitSection);
+  document.addEventListener('DOMContentLoaded', visitSection);
 })();
 </script>
 </body></html>
