@@ -22,9 +22,53 @@ async function verify(name, engine, width, height, baseURL = base) {
       return route.abort();
     });
     await page.goto(baseURL);
-    const pinned = require('./news-pinned.json').id;
-    const homeIds = expected.filter(record => record.id !== pinned).slice(0, 4).map(record => record.id);
-    assert.deepEqual(await page.locator('#xen-news li').evaluateAll(rows => rows.map(row => row.dataset.newsId)), [...homeIds, pinned]);
+    const homeIds = expected.slice(0, 6).map(record => record.id);
+    assert.deepEqual(await page.locator('#xen-news li').evaluateAll(rows => rows.map(row => row.dataset.newsId)), homeIds);
+    // Exercise the paths a visitor can follow from the latest releases.
+    if (['desktop', 'iphone', 'small-phone'].includes(name)) {
+      const fits = async label => {
+        const [width, viewport] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+        assert.ok(width <= viewport + 1, label + ' horizontal overflow: ' + width + '/' + viewport);
+        console.log('PASS', name, label, viewport);
+      };
+      await fits('INDEX');
+      await page.locator('.xen-header-toggle').click();
+      const drawer = page.locator('#xen-drawer[open]');
+      await drawer.waitFor({state:'visible'});
+      await drawer.locator('.xen-drawer-close').click();
+      await drawer.waitFor({state:'hidden'});
+      const creator = page.locator('.orbit a[href="./creator.html"]');
+      await creator.focus();
+      await creator.press('Enter');
+      await page.waitForURL(baseURL + 'creator.html');
+      const qa = page.locator('#xen-qa details');
+      assert.equal(await qa.count(), 1);
+      assert.equal(await qa.locator('.xen-qa-question').count(), 8);
+      await qa.locator('summary').click();
+      await qa.locator('.xen-qa-answer').first().waitFor({state:'visible'});
+      await fits('menu, orbit, CREATOR Q&A');
+      await qa.locator('summary').click();
+      await page.goto(baseURL + 'sound.html');
+      const genre = page.locator('#music-genre-1-toggle');
+      await genre.click();
+      await page.locator('#j-pop-song-links').waitFor({state:'visible'});
+      await fits('MUSIC genre');
+      await genre.click();
+      await page.locator('#j-pop-song-links').waitFor({state:'hidden'});
+      await page.goto(baseURL + 'artworks.html');
+      await page.locator('.gallery-item').first().click();
+      const viewer = page.locator('#image-viewer[open]');
+      await viewer.waitFor({state:'visible'});
+      await page.waitForFunction(() => document.querySelector('#image-viewer img')?.naturalWidth > 0);
+      await fits('ART GALLERY zoom');
+      await viewer.locator('.viewer-close').click();
+      await viewer.waitFor({state:'hidden'});
+      for (const slug of ['design','animation','shirowashi','takoleo','apparel']) {
+        await page.goto(baseURL + slug + '.html', {waitUntil:'domcontentloaded'});
+        await page.locator('h1').waitFor({state:'visible'});
+        await fits(slug);
+      }
+    }
     await page.goto(baseURL + 'news.html');
     for (let start = 0; start < Math.max(1, expected.length); start += 10) {
       const number = start / 10 + 1;
