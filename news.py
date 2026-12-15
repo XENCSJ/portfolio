@@ -195,10 +195,10 @@ def article_url(item):
 PIN_SVG = '<svg class="xen-news-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m9 3 6 0-1 6 4 4v2H6v-2l4-4-1-6ZM12 15v6"/></svg><span class="xen-news-sr">固定記事</span>'
 
 def index_news_rows(archive):
-    recent = [item for item in archive if item['listed'] and item['id'] != PIN_ID][:4]
-    pinned = [item for item in archive if item['listed'] and item['id'] == PIN_ID]
+    # The archive is already ordered by date and publication time.
+    recent = [item for item in archive if item['listed']][:6]
     rows = []
-    for item in recent + pinned:
+    for item in recent:
         date = item['date']
         categories = [item['category']]
         if item.get('secondaryCategory'):
@@ -252,8 +252,8 @@ def page_name(number):
 SITE_URL = 'https://xencsj.github.io/portfolio/'
 
 def news_metadata(number, items):
-    title = 'NEWS｜XEN CREATIVE INDEX' if number == 1 else f'NEWS（{number}ページ目）｜XEN CREATIVE INDEX'
-    description = 'XENの作品公開、音楽、映像、イベントの最新情報を掲載。'
+    title = 'XENの最新情報｜XEN CREATIVE INDEX' if number == 1 else f'NEWS（{number}ページ目）｜XEN CREATIVE INDEX'
+    description = 'XENの新作アニメやミュージックビデオ、YouTubeの動画公開、オンラインストアや作品の更新情報を日付順に紹介。各記事から関連する作品や掲載ページへ進めます。'
     if number > 1:
         description = f'XENのお知らせ一覧、{number}ページ目。過去の作品公開や活動の記録を掲載。'
     if items:

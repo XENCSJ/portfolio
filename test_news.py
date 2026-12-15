@@ -82,6 +82,14 @@ class NewsTests(unittest.TestCase):
         self.assertEqual(sum('youtube:Df4ekWvuGng' in e.get('contentIds', []) for e in shown), 1)
         self.assertEqual([e['date'] for e in shown], sorted((e['date'] for e in shown), reverse=True))
 
+    def test_home_follows_the_six_latest_listed_news(self):
+        archive = news.articles(news.read('news-events.json'), news.PIN)
+        hidden = dict(archive[0], id='hidden', listed=False)
+        rows = news.index_news_rows([hidden, *archive])
+        self.assertEqual(re.findall(r'data-news-id="([^"]+)"', rows),
+                         [a['id'] for a in news.paginate(archive)[0][:6]])
+        self.assertEqual(news.index_news_rows([hidden]), '')
+
     def test_generated_files_at_limit_and_after_removal(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -100,8 +108,9 @@ class NewsTests(unittest.TestCase):
                     self.assertEqual([len(page) for page in pages], [10]*5)
                     self.assertEqual(len(news.read('news-archive.json')), len(events)+1)
                     index = (root / 'index.html').read_text().split('<!-- NEWS:GENERATED:START -->')[1].split('<!-- NEWS:GENERATED:END -->')[0]
-                    self.assertEqual(index.count('data-news-id='), 5)
-                    self.assertLess(index.index(f'post-{i:02}'), index.index('website-renewal-20261020'))
+                    self.assertEqual(index.count('data-news-id='), 6)
+                    self.assertEqual(re.findall(r'data-news-id="([^"]+)"', index),
+                                     [item['id'] for item in pages[0][:6]])
                     self.assertNotIn('href=""', index)
                     html = (root / 'news-5.html').read_text()
                     self.assertEqual(html.count('data-news-id='), 10)
