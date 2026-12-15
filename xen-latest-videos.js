@@ -1,4 +1,4 @@
-/* Public, prevalidated JSON only. No API credentials or initial player requests. */
+/* Fixed HTML selections or a prevalidated public feed. No API credentials or initial player requests. */
 (() => {
   'use strict';
   const section = document.getElementById('latest-videos');
@@ -42,6 +42,24 @@
     fallback.textContent = '再生できない場合は YouTube で見る ↗';
     playerSlot.replaceChildren(frame);
     dialog.showModal();
+  }
+  // Editorial selections live in the HTML and never depend on the latest feed.
+  if (section.hasAttribute('data-fixed-videos')) {
+    if (!window.XENCinema) return;
+    for (const cover of grid.querySelectorAll('a.xen-latest-play')) {
+      const id = new URL(cover.href).searchParams.get('v');
+      const title = cover.closest('li').querySelector('.xen-latest-title').textContent.trim();
+      const video = {id, title, url:cover.href};
+      window.XENCinema.decorate(cover);
+      window.XENCinema.thumbnail(cover.querySelector('img'), id);
+      cover.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+            event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openVideo(video, cover);
+      });
+    }
+    return;
   }
   const limit = 6;
   function valid(video) {

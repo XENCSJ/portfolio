@@ -234,7 +234,7 @@ body.creator-page #latest-videos .xen-latest-play > .xen-cinema-icon {
 }
 </style>
 <script defer src="./xen-cinema.js?v=20261021-one-tap1"></script>
-<script src="./xen-latest-videos.js?v=20261216-count" defer></script>
+<script src="./xen-latest-videos.js?v=20261216-curated1" defer></script>
 <link rel="stylesheet" href="./xen-prose.css?v=20261019-body14">
 
 <!-- XEN official home-screen and browser icons -->
@@ -396,7 +396,10 @@ body#top.creator-page :is(#connect a,#cp-pickup summary,#cp-pickup a,.xp-fold su
 body#top.creator-page #main-content > section.cp-section {
   display:block;border:0;margin:0;padding:var(--cr-space) 0 0;scroll-margin-top:0;
 }
-body#top.creator-page #main-content > #latest-videos[hidden] {display:none}
+#latest-videos[data-fixed-videos] .xen-latest-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:980px) {
+  #latest-videos[data-fixed-videos] .xen-latest-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+}
 body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading {
   display:flex;flex-flow:row wrap;align-items:baseline;justify-content:flex-start;
   gap:4px var(--cr-gap);min-width:0;
@@ -474,7 +477,6 @@ body#top.creator-page #main-content .cp-jump a {
 }
 body#top.creator-page #main-content .cp-jump a:is(:focus-visible,:hover),
 body#top.creator-page #main-content .cp-jump a[href*="studio.html"] {color:var(--cr-icon)}
-body#top.creator-page #main-content:has(#latest-videos[hidden]) .cp-jump a[href="#latest-videos"] {display:none}
 body#top.creator-page #personal .cp-personal svg {color:var(--cr-icon);width:24px;height:24px;stroke-width:1.3}
 body#top.creator-page #personal .cp-personal h3 {font-size:14px;letter-spacing:.055em;text-transform:uppercase;margin-bottom:4px}
 body#top.creator-page #personal .cp-personal p {font-size:12px;color:#b8b8be}
@@ -583,7 +585,7 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
   <a href="#background">経歴</a>
   <a href="#philosophy">創作への想い</a>
   <a href="#xen-qa">よくある質問</a>
-  <a href="#latest-videos">最新動画</a>
+  <a href="#latest-videos">おすすめ動画</a>
   <a href="#youtube-channels">公式チャンネル</a>
   <a href="./studio.html#contact">制作相談 <span aria-hidden="true">↗</span></a>
  </nav>
@@ -727,9 +729,34 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
 </div>
 </details>
 </section>
-<section class="cp-section" id="latest-videos" data-video-count="3" aria-labelledby="latest-videos-title" hidden>
-  <h2 class="cp-section-heading" id="latest-videos-title"><span lang="en">VIDEOS</span><small lang="ja">最新動画</small></h2>
-  <ul class="xen-latest-grid" aria-label="YouTubeの映像作品"></ul>
+<section class="cp-section" id="latest-videos" data-fixed-videos aria-labelledby="latest-videos-title">
+  <h2 class="cp-section-heading" id="latest-videos-title"><span lang="en">VIDEOS</span><small lang="ja">おすすめ動画</small></h2>
+  <ul class="xen-latest-grid" aria-label="YouTubeのおすすめ動画">
+    <li class="xen-latest-item">
+      <a class="xen-latest-play" href="https://www.youtube.com/watch?v=Df4ekWvuGng" aria-label="ちいかわって結局なに？知識0でちいかわパークに行ったら、まんまとハマった を再生">
+        <img src="https://i.ytimg.com/vi/Df4ekWvuGng/hqdefault.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
+      </a>
+      <h3 class="xen-latest-title"><a href="https://www.youtube.com/watch?v=Df4ekWvuGng" title="ちいかわって結局なに？知識0でちいかわパークに行ったら、まんまとハマった" target="_blank" rel="noopener">ちいかわって結局なに？知識0でちいかわパークに行ったら、まんまとハマった</a></h3>
+    </li>
+    <li class="xen-latest-item">
+      <a class="xen-latest-play" href="https://www.youtube.com/watch?v=5AQmdt1HvXI" aria-label="【異物混入】サンリオを知らない男がピューロランドへ！推しはできるのか？初心者目線で完全攻略 を再生">
+        <img src="https://i.ytimg.com/vi/5AQmdt1HvXI/hqdefault.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
+      </a>
+      <h3 class="xen-latest-title"><a href="https://www.youtube.com/watch?v=5AQmdt1HvXI" title="【異物混入】サンリオを知らない男がピューロランドへ！推しはできるのか？初心者目線で完全攻略" target="_blank" rel="noopener">【異物混入】サンリオを知らない男がピューロランドへ！推しはできるのか？初心者目線で完全攻略</a></h3>
+    </li>
+    <li class="xen-latest-item">
+      <a class="xen-latest-play" href="https://www.youtube.com/watch?v=N4sH_S7m2uQ" aria-label="カヤツリタウンを歩いてたら見覚えのないやつがいた【ポケパークカントー前編】 を再生">
+        <img src="https://i.ytimg.com/vi/N4sH_S7m2uQ/hqdefault.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
+      </a>
+      <h3 class="xen-latest-title"><a href="https://www.youtube.com/watch?v=N4sH_S7m2uQ" title="カヤツリタウンを歩いてたら見覚えのないやつがいた【ポケパークカントー前編】" target="_blank" rel="noopener">カヤツリタウンを歩いてたら見覚えのないやつがいた【ポケパークカントー前編】</a></h3>
+    </li>
+    <li class="xen-latest-item">
+      <a class="xen-latest-play" href="https://www.youtube.com/watch?v=nXEr7iRr-Hw" aria-label="【池袋で話題】謎の「壁占い」の指示に従ったら、まさかのミラクル連発…！？ を再生">
+        <img src="https://i.ytimg.com/vi/nXEr7iRr-Hw/hqdefault.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
+      </a>
+      <h3 class="xen-latest-title"><a href="https://www.youtube.com/watch?v=nXEr7iRr-Hw" title="【池袋で話題】謎の「壁占い」の指示に従ったら、まさかのミラクル連発…！？" target="_blank" rel="noopener">【池袋で話題】謎の「壁占い」の指示に従ったら、まさかのミラクル連発…！？</a></h3>
+    </li>
+  </ul>
   <p class="xen-latest-all"><a href="https://www.youtube.com/@xen_csj/videos" target="_blank" rel="noopener">VIEW ALL VIDEOS ↗</a></p>
 </section>
 <!-- CREATOR YouTube channels -->
