@@ -256,7 +256,6 @@ body.creator-page #latest-videos .xen-latest-play > .xen-cinema-icon {
 <script defer src="./xen-immersive.js?v=20261023-image-only1"></script>
 <link rel="stylesheet" href="./xen-profile-k18.css?v=20261023-soft-reveal1">
 <link rel="stylesheet" href="./xen-creator-channels.css?v=20261026-logo-size">
-<link rel="stylesheet" href="./xen-discovery-entry.css?v=20261025-discovery1">
 <link rel="stylesheet" href="./xen-creative-origin.css?v=20261027-origin-3x2">
 <link rel="stylesheet" href="./xen-discovery.css?v=20261027-together3">
 <link rel="stylesheet" href="./xen-mies.css?v=20261027-mies1">
@@ -358,6 +357,7 @@ body#top.creator-page {
   --cr-caption:11px;
   --cr-gap:16px;
   --cr-air:24px;
+  --cr-lead:17px;
 }
 body#top.creator-page #profile .cp-profile-layout {
   max-width:none;
@@ -403,7 +403,7 @@ body#top.creator-page #main-content > section.cp-section {
 body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading {
   display:flex;flex-flow:row wrap;align-items:baseline;justify-content:flex-start;
   gap:4px var(--cr-gap);min-width:0;
-  margin:0 0 var(--cr-air);padding:0;border:0;border-bottom:var(--cr-rule);
+  margin:0 0 var(--cr-air);padding:0;border:0;border-bottom:var(--cr-rule);border-radius:0;
   font:400 var(--cr-heading)/1.6 Arial,"Helvetica Neue","Noto Sans JP",sans-serif;
   letter-spacing:.1em;color:#fff;text-align:left;
 }
@@ -416,12 +416,13 @@ body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading
   line-height:1.6;letter-spacing:.04em;white-space:nowrap;
 }
 body#top.creator-page #main-content :is(.xp-fold,.xen-qa-disclosure) {display:block;margin:0;padding:0;border:0}
+body#top.creator-page #main-content #discover-xen > a,
 body#top.creator-page #main-content :is(.xp-fold,.xen-qa-disclosure) > summary,
 #cp-pickup .xp-more > summary {
   display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;
   margin:0;padding:0;min-height:46px;cursor:pointer;border:0;border-bottom:var(--cr-rule);
 }
-body#top.creator-page #main-content summary h2.cp-section-heading {
+body#top.creator-page #main-content :is(summary,#discover-xen > a) h2.cp-section-heading {
   width:auto;margin:0;border:0;flex:1;min-width:0;
 }
 body#top.creator-page #main-content :is(.xp-fold,.xen-qa-disclosure)[open] > summary {margin-bottom:var(--cr-air)}
@@ -460,11 +461,30 @@ body#top.creator-page #cp-pickup {
 #cp-pickup .cp-picks h3 {font-size:clamp(16px,1.6vw,20px);font-weight:400;line-height:1.6;text-align:left;margin:0 0 7px;letter-spacing:.025em}
 #cp-pickup .cp-picks :is(.xp-credit,.cp-tagline) {margin:0;color:#b8b8be;line-height:1.85;font-size:13px;letter-spacing:.02em;text-align:left;text-wrap:pretty}
 #cp-pickup .cp-picks .xp-more {margin:8px 0 0;padding:0;border:0}
-#cp-pickup .cp-picks .xp-more > summary {border:0;justify-content:flex-start;gap:10px;color:var(--cr-icon);font-size:12px;letter-spacing:.04em}
-#cp-pickup .cp-picks .xp-more p {text-align:left;text-wrap:pretty}
-#cp-pickup .cp-picks .cp-work-links {margin-top:4px;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6px;border-top:var(--cr-rule)}
-#cp-pickup .cp-picks .cp-work-links a:first-child {grid-column:1/-1;border-bottom:var(--cr-rule)}
-#cp-pickup .cp-picks .cp-work-links a:nth-child(n+2) {border-top:0}
+#cp-pickup .cp-picks .xp-more > summary {
+  color:var(--cr-icon);font-size:12px;letter-spacing:.04em;border:0;justify-content:space-between;
+}
+#cp-pickup .cp-picks .xp-more p {
+  color:#b8b8be;text-align:left;text-wrap:pretty;font-size:13px;line-height:1.9;letter-spacing:.015em;margin:2px 0 0;
+}
+#cp-pickup .cp-picks .cp-more-links {display:flex;align-items:center;flex-wrap:wrap;gap:0 24px;margin:10px 0 0;padding:0;border:0}
+#cp-pickup .cp-picks .cp-more-links a {
+  display:inline-flex;align-items:center;justify-content:flex-start;
+  min-height:44px;margin:0;color:var(--cr-icon);font:400 12px/1.6 Arial,"Helvetica Neue","Noto Sans JP",sans-serif;
+  text-decoration:none;letter-spacing:.015em;
+}
+#cp-pickup .cp-picks .cp-more-links a:is(:hover,:focus-visible) {
+  text-decoration:underline;text-underline-offset:4px;color:#fff;
+}
+@media(max-width:390px) {
+  #cp-pickup .cp-picks .cp-more-links {column-gap:14px}
+  #cp-pickup .cp-picks .cp-more-links a {font-size:11px;letter-spacing:0}
+}
+#cp-pickup .cp-picks .xp-more p a.cp-character {
+  display:inline;white-space:nowrap;font:inherit;letter-spacing:inherit;
+  color:#e3e3e3;text-decoration:underline;text-decoration-color:var(--cr-icon);text-underline-offset:4px;
+}
+#cp-pickup .cp-picks .xp-more p a.cp-character:is(:focus-visible,:hover) {color:var(--cr-icon)}
 
 /* Page index and editorial content. */
 body#top.creator-page #main-content .cp-jump {
@@ -480,11 +500,33 @@ body#top.creator-page #main-content .cp-jump a[href*="studio.html"] {color:var(-
 body#top.creator-page #personal .cp-personal svg {color:var(--cr-icon);width:24px;height:24px;stroke-width:1.3}
 body#top.creator-page #personal .cp-personal h3 {font-size:14px;letter-spacing:.055em;text-transform:uppercase;margin-bottom:4px}
 body#top.creator-page #personal .cp-personal p {font-size:12px;color:#b8b8be}
+body#top.creator-page #main-content .cp-origin-copy h3,
 body#top.creator-page #main-content #philosophy blockquote {
-  font:400 clamp(19px,2.1vw,28px)/1.7 Arial,"Helvetica Neue","Noto Sans JP",sans-serif!important;
-  letter-spacing:.02em;margin:0 0 16px;text-wrap:balance;
+  font:400 var(--cr-lead)/1.65 Arial,"Helvetica Neue","Noto Sans JP",sans-serif!important;
+  letter-spacing:.015em;
+  margin:0 0 10px;
+  color:#f5f5f5;
+  text-align:left;
+  text-wrap:pretty;
 }
-body#top.creator-page #main-content .cp-origin-copy h3 {font-weight:400;letter-spacing:.02em}
+body#top.creator-page #main-content #discover-xen {
+  width:100%;max-width:none;margin:0;padding:0;
+  scroll-margin-top:16px;
+}
+body#top.creator-page #main-content #discover-xen > a {
+  width:100%;padding-block:8px;box-sizing:border-box;text-decoration:none;
+}
+body#top.creator-page #discover-xen .cp-discover-arrow {
+  color:var(--cr-gold);font:400 16px/1 Arial,sans-serif;
+  text-align:center;flex:0 0 18px;
+}
+body#top.creator-page #discover-xen > a:is(:hover,:focus-visible) .cp-discover-arrow {color:#fff}
+body#top.creator-page #discover-xen > a:focus-visible {outline:1px solid var(--cr-icon);outline-offset:2px}
+@media(max-width:385px) {
+  body#top.creator-page #main-content #discover-xen h2.cp-section-heading {
+    flex-direction:column;align-items:flex-start;gap:2px;
+  }
+}
 body#top.creator-page #latest-videos .xen-latest-all {margin-top:16px}
 body#top.creator-page #latest-videos .xen-latest-all a {font-size:11px;letter-spacing:.1em;color:var(--cr-icon)}
 body#top.creator-page #creation-support {max-width:none;width:100%}
@@ -497,7 +539,7 @@ body#top.creator-page #creation-support .support-login {border-color:#414141;bac
 body#top.creator-page #creation-support .support-title .title-en {font-size:clamp(20px,2.1vw,28px);letter-spacing:.02em;font-weight:400}
 body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
 @media (max-width:700px) {
-  body#top.creator-page {--cr-heading:13px;--cr-caption:10px;--cr-gap:12px;--cr-air:20px;--cr-space:48px}
+  body#top.creator-page {--cr-heading:13px;--cr-caption:10px;--cr-lead:15px;--cr-gap:12px;--cr-air:20px;--cr-space:48px}
   body#top.creator-page #profile .cp-profile-layout {grid-template-columns:minmax(0,.34fr) minmax(0,.66fr);gap:clamp(12px,3.6vw,20px)}
   body#top.creator-page #profile .cp-kicker {letter-spacing:.025em}
   body#top.creator-page #connect .creator-connect-links a {gap:8px;min-height:56px}
@@ -505,7 +547,7 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
   body#top.creator-page #connect .creator-connect-label {font-size:clamp(8.5px,2.5vw,11px);letter-spacing:0}
   #cp-pickup .cp-picks {grid-template-columns:minmax(0,1fr);gap:28px}
   #cp-pickup .cp-picks .cp-watch .cp-action,#cp-pickup .cp-picks .cp-watch .cp-genre {font-size:11px}
-  body#top.creator-page #main-content .cp-jump {margin-top:18px}
+  body#top.creator-page #main-content .cp-jump {margin-top:24px}
   body#top.creator-page #personal .cp-personal {gap:22px 8px}
   body#top.creator-page #personal .cp-personal li {gap:8px}
   body#top.creator-page #personal .cp-personal h3 {font-size:clamp(10px,2.8vw,13px);letter-spacing:.02em}
@@ -566,14 +608,13 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
      <h3 id="pickup-sento-title">銭湯に白米を持ち込むシロワシ</h3>
      <p class="xp-credit">シロワシの声｜XEN</p>
     </div>
-  <details class="xp-more"><summary>あらすじと収録の裏側</summary>
-    <p>銭湯の匂いで白米を食べようと、ご飯を持参したシロワシ。風呂上がり、タコレオに持ちかけたお願いとは……。真顔で独自の理屈を語るシロワシと、関西弁でツッコミを入れるタコレオの、ちょっと不思議なアニメコント。</p>
-    <a class="cp-recording" target="_blank" rel="noopener noreferrer" data-work-id="U9ZUXdH7JLg" data-work-type="recording" href="https://youtu.be/U9ZUXdH7JLg">メンバー限定｜収録の裏側を見る</a>
-  <nav class="cp-work-links" aria-label="作品とキャラクター">
-    <a href="./animation.html">アニメ一覧を見る</a>
-    <a href="./shirowashi.html">シロワシを知る</a>
-    <a href="./takoleo.html">タコレオを知る</a>
-  </nav>
+  <details class="xp-more">
+    <summary>あらすじと収録の裏側</summary>
+    <p>銭湯の匂いで白米を食べようと、ご飯を持参した<a class="cp-character" href="./shirowashi.html" aria-label="シロワシを知る">シロワシ</a>。風呂上がり、<a class="cp-character" href="./takoleo.html" aria-label="タコレオを知る">タコレオ</a>に持ちかけたお願いとは……。真顔で独自の理屈を語るシロワシと、関西弁でツッコミを入れるタコレオの、ちょっと不思議なアニメコント。</p>
+    <nav class="cp-more-links" aria-label="作品の関連リンク">
+      <a class="cp-recording" target="_blank" rel="noopener noreferrer" data-work-id="U9ZUXdH7JLg" data-work-type="recording" href="https://youtu.be/U9ZUXdH7JLg">メンバー限定｜収録の裏側を見る</a>
+      <a href="./animation.html">アニメ一覧を見る</a>
+    </nav>
   </details>
    </article>
   </div>
@@ -837,7 +878,13 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
  </details>
 </section>
 <!-- /CREATOR YouTube channels -->
-<aside class="xen-discovery-entry" id="discover-xen" aria-label="DISCOVER XEN — XENをさらに知る"><a href="./what-is-xen.html"><span>DISCOVER XEN</span><small>触れるたびに、XENが見えてくる。</small><b aria-hidden="true">↗</b></a></aside></main><div class="xen-footer-support"><div class="cp-footer-inner"><section class="project-group creation-support" id="creation-support" aria-labelledby="creation-support-title">
+<aside id="discover-xen" aria-labelledby="discover-xen-title">
+  <a href="./what-is-xen.html">
+    <h2 class="cp-section-heading" id="discover-xen-title"><span lang="en">DISCOVER XEN</span><small lang="ja">触れるたびに、XENが見えてくる。</small></h2>
+    <span class="cp-discover-arrow" aria-hidden="true">↗</span>
+  </a>
+</aside>
+</main><div class="xen-footer-support"><div class="cp-footer-inner"><section class="project-group creation-support" id="creation-support" aria-labelledby="creation-support-title">
   <h2 class="cp-section-heading" id="creation-support-title"><span lang="en">SUPPORT</span><small lang="ja">創作活動の支援</small></h2>
   <div class="support-shell">
     <div class="support-top">
