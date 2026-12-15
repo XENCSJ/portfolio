@@ -69,7 +69,10 @@
     try {
       const videos = await loadVideos('no-cache').catch(() => loadVideos('force-cache'));
       const fragment = document.createDocumentFragment();
-      for (const video of videos) {
+      // Keep the full six-item feed validation independent of the page layout.
+      const count = Number(section.dataset.videoCount);
+      const shown = Number.isInteger(count) && count > 0 ? videos.slice(0, count) : videos;
+      for (const video of shown) {
         const li = document.createElement('li'); li.className = 'xen-latest-item';
         const membersOnly = video.membersOnly;
         const label = membersOnly ? `【メンバー限定】${video.title}` : video.title;
