@@ -347,110 +347,169 @@ body.creator-page #latest-videos .xen-latest-play > .xen-cinema-icon {
 <meta name="twitter:description" content="XEN（ゼン）の公式プロフィール。建築設計から映像・音楽・キャラクターデザインへと活動を広げた経緯、創作の原点、シロワシとタコレオに関するQ＆A、公式SNSを紹介します。">
 <link rel="stylesheet" href="./xen-qa.css?v=20261203-2">
 <link rel="stylesheet" href="./xen-pickup.css?v=20261214-1">
-<style id="creator-profile-order">
-body#top.creator-page #connect {padding:0!important;margin:clamp(14px,2.4vw,22px) auto 0!important;width:100%;border:0!important}
-body#top.creator-page #connect .creator-connect-links {display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:0!important;width:100%!important;max-width:336px!important;min-width:0;margin:0 auto!important;padding:0!important;overflow:visible}
-body#top.creator-page #connect .creator-connect-links a {display:flex!important;position:relative;width:100%!important;min-width:0!important;min-height:44px!important;height:44px!important;margin:0!important;padding:0!important;align-items:center!important;justify-content:center!important;overflow:visible}
-body#top.creator-page #connect .creator-connect-links a svg {width:22px!important;height:22px!important;flex:none!important;margin:0!important}
-body#top.creator-page #connect .creator-connect-label {display:none!important}
-@media (hover:hover){body#top.creator-page #connect a:hover .creator-connect-label {display:block!important}}
-body#top.creator-page #connect a:focus-visible .creator-connect-label {display:block!important}
-body#top.creator-page #connect a .creator-connect-label {position:absolute;top:100%;left:50%;transform:translateX(-50%);padding:4px 7px;z-index:4;white-space:nowrap;font-size:11px;line-height:1.4;color:#fff;background:#181818;border:1px solid #414141}
-body#top.creator-page #cp-pickup {margin-top:clamp(14px,2vw,22px);padding-bottom:0}
-#cp-pickup .xp-credit {color:#d4bb8c;font-size:13px;letter-spacing:.06em;line-height:1.7}
-#cp-pickup .xp-more {margin:16px 0 0;padding:0;border:0;border-top:1px solid var(--pick-line)}
-#cp-pickup .xp-more > summary,body.creator-page .xp-fold > summary {cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0}
-#cp-pickup .xp-more > summary {color:#d5d1c9;font-size:13px;letter-spacing:.045em}
-#cp-pickup .xp-more > summary::-webkit-details-marker,.xp-fold > summary::-webkit-details-marker {display:none}
-#cp-pickup .xp-more > summary::after,.xp-fold > summary::after {content:'＋';font:400 18px/1 sans-serif;color:#d4bb8c;flex:none}
-#cp-pickup .xp-more[open] > summary::after,.xp-fold[open] > summary::after {content:'−'}
-#cp-pickup .xp-more p {text-align:left;text-wrap:pretty}
-#cp-pickup .xp-more .cp-work-links {margin-top:4px}
-body#top.creator-page #background,body#top.creator-page #youtube-channels {padding-block:clamp(12px,2.5vw,22px)!important}
-body#top.creator-page .xp-fold {display:block;margin:0;border:0;padding:0}
-body#top.creator-page .xp-fold > summary .cp-section-heading {display:flex!important;align-items:baseline;gap:0 12px;flex-wrap:wrap;margin:0!important;padding:0!important;line-height:1.6;text-align:left}
-body#top.creator-page .xp-fold > summary .cp-section-heading small {display:inline-block!important;margin:0!important;white-space:nowrap}
-.xp-fold[open] > summary {margin-bottom:18px}
+<style id="creator-layout">
+/* CREATOR — shared with the visual language of STUDIO and INDEX. */
+body#top.creator-page {
+  --cr-gold:#c6a15b;
+  --cr-icon:#c9aa78;
+  --cr-rule:1px solid #303030;
+  --cr-space:clamp(48px,6vw,80px);
+  --cr-heading:15px;
+  --cr-caption:11px;
+  --cr-gap:16px;
+  --cr-air:24px;
+}
+body#top.creator-page #profile .cp-profile-layout {
+  max-width:none;
+  grid-template-columns:minmax(0,30%) minmax(0,1fr);
+  gap:clamp(30px,6vw,78px);
+}
+body#top.creator-page #profile .profile-portrait {max-width:none}
+body#top.creator-page #profile .cp-facts dt {color:var(--cr-icon)}
+body#top.creator-page #profile .cp-kicker {letter-spacing:.08em}
+body#top.creator-page #profile .cp-role {font-weight:400;letter-spacing:.015em}
+
+/* Keep all six names visible, even without a mouse. */
+body#top.creator-page #connect {
+  width:100%;margin:clamp(20px,3vw,36px) auto 0;padding:0;border:0;
+}
+body#top.creator-page #connect .creator-connect-links {
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  width:100%;max-width:none;gap:0;margin:0;padding:0;
+}
+body#top.creator-page #connect .creator-connect-links a {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  min-width:0;min-height:64px;padding:6px 0;margin:0;position:relative;
+  color:#f5f5f5;text-decoration:none;border:0;border-radius:0;background:transparent;
+}
+body#top.creator-page #connect a svg {flex:none;width:23px;height:23px;color:inherit;margin:0}
+body#top.creator-page #connect .creator-connect-label {
+  display:block;position:static;color:#d3d3d3;
+  font:400 11px/1.4 Arial,"Helvetica Neue",sans-serif;
+  letter-spacing:.04em;text-align:center;white-space:nowrap;
+}
+body#top.creator-page #connect .creator-connect-links a:is(:hover,:focus-visible),
+body#top.creator-page #connect .creator-connect-links a:is(:hover,:focus-visible) .creator-connect-label {color:var(--cr-icon)}
+body#top.creator-page :is(#connect a,#cp-pickup summary,#cp-pickup a,.xp-fold summary,#xen-qa summary):focus-visible {outline:1px solid var(--cr-icon);outline-offset:2px}
+
+/* White English titles, gold Japanese captions and the same rule as STUDIO. */
+body#top.creator-page #main-content > section.cp-section {
+  display:block;border:0;margin:0;padding:var(--cr-space) 0 0;scroll-margin-top:0;
+}
+body#top.creator-page #main-content > #latest-videos[hidden] {display:none}
+body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading {
+  display:flex;flex-flow:row wrap;align-items:baseline;justify-content:flex-start;
+  gap:4px var(--cr-gap);min-width:0;
+  margin:0 0 var(--cr-air);padding:0;border:0;border-bottom:var(--cr-rule);
+  font:400 var(--cr-heading)/1.6 Arial,"Helvetica Neue","Noto Sans JP",sans-serif;
+  letter-spacing:.1em;color:#fff;text-align:left;
+}
+body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading > span[lang=en] {
+  display:inline-block;font:inherit;letter-spacing:inherit;color:#fff;
+}
+body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading > small[lang=ja] {
+  display:inline-block;margin:0;padding:0;border:0;
+  color:var(--cr-gold);font-size:var(--cr-caption);font-weight:400;
+  line-height:1.6;letter-spacing:.04em;white-space:nowrap;
+}
+body#top.creator-page #main-content :is(.xp-fold,.xen-qa-disclosure) {display:block;margin:0;padding:0;border:0}
+body#top.creator-page #main-content :is(.xp-fold,.xen-qa-disclosure) > summary,
+#cp-pickup .xp-more > summary {
+  display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;
+  margin:0;padding:0;min-height:46px;cursor:pointer;border:0;border-bottom:var(--cr-rule);
+}
+body#top.creator-page #main-content summary h2.cp-section-heading {
+  width:auto;margin:0;border:0;flex:1;min-width:0;
+}
+body#top.creator-page #main-content :is(.xp-fold,.xen-qa-disclosure)[open] > summary {margin-bottom:var(--cr-air)}
+body#top.creator-page #main-content summary::-webkit-details-marker {display:none}
+body#top.creator-page #main-content :is(.xp-more,.xp-fold,.xen-qa-disclosure) > summary::after {
+  content:'＋';font:400 18px/1 Arial,sans-serif;color:var(--cr-gold);flex:none;
+}
+body#top.creator-page #main-content :is(.xp-more,.xp-fold,.xen-qa-disclosure)[open] > summary::after {content:'−'}
+body#top.creator-page #main-content .xen-qa-mark {display:none}
+body#top.creator-page #main-content > :is(#xen-qa,#background,#youtube-channels) {padding-top:calc(var(--cr-space) * .65)}
+body#top.creator-page #main-content :is(#xen-qa,#background,#youtube-channels) + .cp-section {padding-top:calc(var(--cr-space) * .77)}
+body#top.creator-page .xp-fold [id] {scroll-margin-top:36px}
 #youtube-channels .xc-channel .xc-toggle {cursor:default;grid-template-columns:80px minmax(0,1fr);background:transparent}
 #youtube-channels .xc-panel {display:block}
-#connect a:focus-visible,#cp-pickup summary:focus-visible,.xp-fold summary:focus-visible {outline:1px solid #d4bb8c;outline-offset:2px}
-#personal,#background,#youtube-channels,.xp-fold [id] {scroll-margin-top:100px}
-@media(max-width:700px){
- body#top.creator-page #connect .creator-connect-links a svg {width:20px!important;height:20px!important}
- #youtube-channels .xc-channel .xc-toggle {grid-template-columns:56px minmax(0,1fr)}
- body#top.creator-page .xp-fold > summary .cp-section-heading {font-size:clamp(11px,3.5vw,14px)!important;column-gap:8px;letter-spacing:.06em}
- body#top.creator-page .xp-fold > summary .cp-section-heading small {font-size:clamp(10px,2.85vw,12px)!important;letter-spacing:.03em}
+
+/* Featured films — one video link per work, with the action on the genre line. */
+body#top.creator-page #cp-pickup {
+  width:100%;max-width:none;margin:0;padding:calc(var(--cr-space) * .8) 0 0;border:0;
 }
-</style>
-<style id="creator-section-titles">
-/* CREATOR section titles */
-body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading {
-  display:flex!important;
-  flex-flow:row wrap!important;
-  align-items:baseline!important;
-  justify-content:flex-start;
-  gap:3px 14px!important;
-  margin:0 0 22px!important;
-  padding:0!important;
-  min-width:0;
-  border:0;
-  color:#f5f4f2;
-  font-size:clamp(17px,1.7vw,20px)!important;
-  font-weight:500;
-  letter-spacing:.055em;
-  line-height:1.55;
-  text-align:left;
+#cp-pickup .cp-picks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px);align-items:start}
+#cp-pickup .cp-picks .cp-feature {display:block;min-width:0}
+#cp-pickup .cp-picks .cp-watch {width:100%;margin:0;position:relative;display:block}
+#cp-pickup .cp-picks .cp-watch img {width:100%;aspect-ratio:16/9;height:auto;object-fit:cover}
+#cp-pickup .cp-picks .cp-watch .cp-action {
+  display:flex;align-items:center;justify-content:flex-end;gap:7px;
+  background:transparent;color:var(--cr-icon);font-size:12px;font-weight:400;
+  line-height:1.6;letter-spacing:.04em;min-height:44px;
 }
-body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading > span[lang=ja] {
-  color:#f5f4f2; font:inherit; letter-spacing:inherit;
+#cp-pickup .cp-picks .cp-watch .cp-action svg {width:8px;height:10px}
+#cp-pickup .cp-picks .cp-watch:is(:hover,:focus-visible) .cp-action {color:#fff;text-decoration:underline;text-underline-offset:5px}
+#cp-pickup .cp-picks .cp-watch .cp-genre {
+  display:block;background:none;min-height:0;color:#b8b8be;margin-right:auto;
+  font-size:12px;letter-spacing:.05em;text-align:left;font-weight:400;
 }
-body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading > small[lang=en] {
-  display:inline-block!important;
-  padding:0; border:0; margin:0!important;
-  color:#d4bb8c; font-size:11px!important; font-weight:400;
-  letter-spacing:.13em; line-height:1.5; white-space:nowrap;
-}
-body#top.creator-page #main-content summary h2.cp-section-heading {margin:0!important}
-body#top.creator-page #main-content #philosophy {display:block}
-body#top.creator-page #main-content .cp-section {scroll-margin-top:18px}
-body#top.creator-page #main-content :is(#xen-qa,#background,#youtube-channels) {padding-block:clamp(12px,2.5vw,22px)!important}
-body#top.creator-page #xen-qa summary {padding:0;list-style:none;min-height:48px;display:flex;align-items:center;cursor:pointer}
-body#top.creator-page #xen-qa .xen-qa-mark {display:none}
-body#top.creator-page #xen-qa summary::after {content:'＋';margin-left:auto;color:#d4bb8c;font:400 18px/1 sans-serif}
-body#top.creator-page #xen-qa details[open] summary::after {content:'−'}
-body#top.creator-page #latest-videos {border-top:1px solid var(--cp-line);padding-top:clamp(30px,4vw,42px)}
+#cp-pickup .cp-picks .cp-feature-text {padding:0;text-align:left}
+#cp-pickup .cp-picks h3 {font-size:clamp(16px,1.6vw,20px);font-weight:400;line-height:1.6;text-align:left;margin:0 0 7px;letter-spacing:.025em}
+#cp-pickup .cp-picks :is(.xp-credit,.cp-tagline) {margin:0;color:#b8b8be;line-height:1.85;font-size:13px;letter-spacing:.02em;text-align:left;text-wrap:pretty}
+#cp-pickup .cp-picks .xp-more {margin:8px 0 0;padding:0;border:0}
+#cp-pickup .cp-picks .xp-more > summary {border:0;justify-content:flex-start;gap:10px;color:var(--cr-icon);font-size:12px;letter-spacing:.04em}
+#cp-pickup .cp-picks .xp-more p {text-align:left;text-wrap:pretty}
+#cp-pickup .cp-picks .cp-work-links {margin-top:4px;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6px;border-top:var(--cr-rule)}
+#cp-pickup .cp-picks .cp-work-links a:first-child {grid-column:1/-1;border-bottom:var(--cr-rule)}
+#cp-pickup .cp-picks .cp-work-links a:nth-child(n+2) {border-top:0}
+
+/* Page index and editorial content. */
 body#top.creator-page #main-content .cp-jump {
-  justify-content:space-between; flex-wrap:nowrap; align-items:center;
-  gap:0 22px; margin:0; padding:0 0 14px; overflow-x:auto; scrollbar-width:thin;
+  justify-content:space-between;flex-wrap:nowrap;align-items:center;gap:0 22px;
+  margin:30px 0 0;padding:6px 0;overflow-x:auto;scrollbar-width:thin;
+  border-block:var(--cr-rule);
 }
 body#top.creator-page #main-content .cp-jump a {
-  flex:none; color:#d6d5d2; font-size:13px; letter-spacing:.035em;
-  text-decoration:none; white-space:nowrap; gap:4px;
+  flex:none;color:#c5c5ca;font-size:12px;letter-spacing:.045em;text-decoration:none;white-space:nowrap;gap:4px;
 }
-body#top.creator-page #main-content .cp-jump a:is(:focus-visible,:hover) {color:#e3c998;text-decoration:underline}
-body#top.creator-page #main-content:not(:has(#latest-videos:not([hidden]))) .cp-jump a[href="#latest-videos"] {display:none}
-
-/* The preview and full episode have separate YouTube links. */
-body#top.creator-page #cp-pickup {
-  max-width:none; margin-bottom:14px; padding-block:clamp(24px,3vw,36px);
+body#top.creator-page #main-content .cp-jump a:is(:focus-visible,:hover),
+body#top.creator-page #main-content .cp-jump a[href*="studio.html"] {color:var(--cr-icon)}
+body#top.creator-page #main-content:has(#latest-videos[hidden]) .cp-jump a[href="#latest-videos"] {display:none}
+body#top.creator-page #personal .cp-personal svg {color:var(--cr-icon);width:24px;height:24px;stroke-width:1.3}
+body#top.creator-page #personal .cp-personal h3 {font-size:14px;letter-spacing:.055em;text-transform:uppercase;margin-bottom:4px}
+body#top.creator-page #personal .cp-personal p {font-size:12px;color:#b8b8be}
+body#top.creator-page #main-content #philosophy blockquote {
+  font:400 clamp(19px,2.1vw,28px)/1.7 Arial,"Helvetica Neue","Noto Sans JP",sans-serif!important;
+  letter-spacing:.02em;margin:0 0 16px;text-wrap:balance;
 }
-#cp-pickup .cp-picks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,36px);align-items:start}
-#cp-pickup .cp-picks .cp-feature {display:block;min-width:0}
-#cp-pickup .cp-picks .cp-watch {width:100%;margin:0}
-#cp-pickup .cp-picks .cp-feature-text {padding-top:16px;text-align:left}
-#cp-pickup .cp-picks .cp-genre {color:#d4bb8c;font-size:12px;line-height:1.6;letter-spacing:.09em;text-align:left}
-#cp-pickup .cp-picks h3 {font-size:clamp(16px,1.6vw,19px);font-weight:500;line-height:1.6;text-align:left;margin:5px 0 6px;word-break:normal}
-#cp-pickup .cp-picks :is(.xp-credit,.cp-tagline) {margin:0;color:#c4c4c6;line-height:1.75;font-size:13px;letter-spacing:.02em;text-align:left;text-wrap:pretty}
-#cp-pickup .cp-picks .xp-more {margin-top:12px}
-#cp-pickup .cp-picks .cp-work-links {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6px}
-#cp-pickup .cp-picks .cp-work-links a:first-child {grid-column:1/-1;border-bottom:1px solid var(--pick-line)}
-#cp-pickup .cp-picks .cp-work-links a:nth-child(n+2) {border-top:0}
+body#top.creator-page #main-content .cp-origin-copy h3 {font-weight:400;letter-spacing:.02em}
+body#top.creator-page #latest-videos .xen-latest-all {margin-top:16px}
+body#top.creator-page #latest-videos .xen-latest-all a {font-size:11px;letter-spacing:.1em;color:var(--cr-icon)}
+body#top.creator-page #creation-support {max-width:none;width:100%}
+body#top.creator-page #creation-support .support-shell {background:#000;border:0;box-shadow:none;padding:0}
+body#top.creator-page #creation-support .support-shell::before,
+body#top.creator-page #creation-support .support-shell::after {display:none}
+body#top.creator-page #creation-support .support-cta {border-color:#303030}
+body#top.creator-page #creation-support .support-cta strong {color:var(--cr-icon);font-size:15px;letter-spacing:.1em}
+body#top.creator-page #creation-support .support-login {border-color:#414141;background:transparent}
+body#top.creator-page #creation-support .support-title .title-en {font-size:clamp(20px,2.1vw,28px);letter-spacing:.02em;font-weight:400}
+body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
 @media (max-width:700px) {
-  #cp-pickup .cp-picks {grid-template-columns:minmax(0,1fr);gap:24px}
-  #cp-pickup .cp-picks .cp-feature + .cp-feature {border-top:1px solid var(--cp-line);padding-top:24px}
-  #cp-pickup .cp-picks .cp-feature-text {padding-top:12px}
-  body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading {gap:3px 10px!important;margin-bottom:17px!important}
-  body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading > small[lang=en] {font-size:10px!important;letter-spacing:.1em}
+  body#top.creator-page {--cr-heading:13px;--cr-caption:10px;--cr-gap:12px;--cr-air:20px;--cr-space:48px}
+  body#top.creator-page #profile .cp-profile-layout {grid-template-columns:minmax(0,.34fr) minmax(0,.66fr);gap:clamp(12px,3.6vw,20px)}
+  body#top.creator-page #profile .cp-kicker {letter-spacing:.025em}
+  body#top.creator-page #connect .creator-connect-links a {gap:8px;min-height:56px}
+  body#top.creator-page #connect a svg {width:20px;height:20px}
+  body#top.creator-page #connect .creator-connect-label {font-size:clamp(8.5px,2.5vw,11px);letter-spacing:0}
+  #cp-pickup .cp-picks {grid-template-columns:minmax(0,1fr);gap:28px}
+  #cp-pickup .cp-picks .cp-watch .cp-action,#cp-pickup .cp-picks .cp-watch .cp-genre {font-size:11px}
+  body#top.creator-page #main-content .cp-jump {margin-top:18px}
+  body#top.creator-page #personal .cp-personal {gap:22px 8px}
+  body#top.creator-page #personal .cp-personal li {gap:8px}
+  body#top.creator-page #personal .cp-personal h3 {font-size:clamp(10px,2.8vw,13px);letter-spacing:.02em}
+  body#top.creator-page #personal .cp-personal p {font-size:11px}
+  body#top.creator-page #personal .cp-personal svg {width:20px;height:20px}
+  #youtube-channels .xc-channel .xc-toggle {grid-template-columns:56px minmax(0,1fr)}
 }
 </style>
 </head><body id="top" class="xen-noir detail-page creator-page xen-polished"><a class="skip-link" href="#main-content">本文へ移動</a><header class="xen-header" id="xen-site-header"><a class="xen-header-home" href="./" aria-label="XEN CREATIVE INDEXへ"><img class="xen-header-logo" src="./xen-header-logo.png" alt="XEN" width="6731" height="1520" fetchpriority="high" decoding="async"></a><a class="xen-header-cart" href="https://xen.official.ec/" target="_blank" rel="noopener noreferrer" aria-label="XENオンラインストア（新しいタブで開く）"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><use href="./xen-shop-icon.svg#cart"></use></svg></a><button class="xen-header-toggle" type="button" aria-label="メニューを開く" aria-controls="xen-menu" aria-expanded="false"><span></span><span></span><span></span></button><nav class="xen-menu" id="xen-menu" aria-label="サイトメニュー" tabindex="-1" hidden>
@@ -484,15 +543,14 @@ body#top.creator-page #cp-pickup {
   </nav>
 </section>
  <section id="cp-pickup" aria-labelledby="cp-pickup-heading" data-placement="creator_pickup">
-  <h2 class="cp-section-heading" id="cp-pickup-heading"><span lang="ja">作品ピックアップ</span><small lang="en">PICK UP</small></h2>
+  <h2 class="cp-section-heading" id="cp-pickup-heading"><span lang="en">PICK UP</span><small lang="ja">作品ピックアップ</small></h2>
   <div class="cp-picks">
    <article class="cp-feature" aria-labelledby="pickup-train-title">
     <a class="cp-watch" href="https://www.youtube.com/watch?v=BkB7NxpB3jI" target="_blank" rel="noopener noreferrer" data-work-id="BkB7NxpB3jI" data-work-type="animation" aria-label="15秒予告を観る｜世界の果てまで、君と。（YouTube・新しいタブ）">
      <img src="https://i.ytimg.com/vi/BkB7NxpB3jI/maxresdefault.jpg" alt="短編アニメ『世界の果てまで、君と。』の15秒予告" width="1280" height="720" decoding="async">
-     <span><svg width="11" height="12" aria-hidden="true" viewBox="0 0 11 12"><path fill="currentColor" d="M1 0l10 6L1 12z"/></svg>15秒予告を観る</span>
+     <span class="cp-action"><span class="cp-genre">短編アニメ</span><svg width="11" height="12" aria-hidden="true" viewBox="0 0 11 12"><path fill="currentColor" d="M1 0l10 6L1 12z"/></svg>15秒予告を観る</span>
     </a>
     <div class="cp-feature-text">
-     <p class="cp-genre">短編アニメ</p>
      <h3 id="pickup-train-title">世界の果てまで、君と。</h3>
      <p class="cp-tagline">少年の初めての旅は、列車の最後の旅だった。</p>
     </div>
@@ -500,10 +558,9 @@ body#top.creator-page #cp-pickup {
    <article class="cp-feature" aria-labelledby="pickup-sento-title">
    <a class="cp-watch" href="https://youtu.be/SNeJ8CpgBHY" target="_blank" rel="noopener noreferrer" data-work-id="SNeJ8CpgBHY" data-work-type="animation" aria-label="アニメを観る｜銭湯に白米を持ち込むシロワシ【アニメコント】（YouTube・新しいタブ）">
     <img src="https://i.ytimg.com/vi/SNeJ8CpgBHY/maxresdefault.jpg" alt="シロワシとタコレオのアニメコント「銭湯に白米を持ち込むシロワシ」のサムネイル" width="1280" height="720" decoding="async">
-    <span><svg width="11" height="12" aria-hidden="true" viewBox="0 0 11 12"><path fill="currentColor" d="M1 0l10 6L1 12z"/></svg>アニメを観る</span>
+    <span class="cp-action"><span class="cp-genre">アニメコント</span><svg width="11" height="12" aria-hidden="true" viewBox="0 0 11 12"><path fill="currentColor" d="M1 0l10 6L1 12z"/></svg>アニメを観る</span>
    </a>
     <div class="cp-feature-text">
-     <p class="cp-genre">アニメコント</p>
      <h3 id="pickup-sento-title">銭湯に白米を持ち込むシロワシ</h3>
      <p class="xp-credit">シロワシの声｜XEN</p>
     </div>
@@ -533,13 +590,13 @@ body#top.creator-page #cp-pickup {
 </section>
 
 <section class="cp-section cp-about" id="about" aria-labelledby="about-title">
- <h2 class="cp-section-heading" id="about-title"><span lang="ja">XENについて</span><small lang="en">ABOUT</small></h2>
+ <h2 class="cp-section-heading" id="about-title"><span lang="en">ABOUT</span><small lang="ja">XENについて</small></h2>
  <div class="cp-about-layout xen-prose-container"><div class="cp-copy xen-prose-container" data-cp-reveal><p class="xen-description">建築の構成力とエンターテインメントの演出力を融合し、映像・PV・写真・音楽・絵本・空間など、多層的なクリエイティブを展開。XEN | CREATIVE STUDIO JAPAN として、世界観設計から作品制作までを手がけている。</p></div>
 </div>
 </section>
-<section class="cp-section" id="personal" aria-labelledby="personal-title"><h2 class="cp-section-heading" id="personal-title"><span lang="ja">趣味と日常</span><small lang="en">LIFESTYLE</small></h2><ul class="cp-personal"><li data-cp-reveal style="--cp-delay:0ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9v6m12-6v6M3 10v4m18-4v4M6 12h12M3 12h3m12 0h3"/></svg><div><h3>Fitness</h3><p>筋トレ</p></div></li><li data-cp-reveal style="--cp-delay:70ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l2-3h4l2 3h4v14H4V6Z"/><circle cx="12" cy="13" r="4"/></svg><div><h3>Photography</h3><p>カメラ・写真</p></div></li><li data-cp-reveal style="--cp-delay:140ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-6 9 6ZM5 11v8m5-8v8m4-8v8m5-8v8M3 21h18"/></svg><div><h3>Art & Culture</h3><p>美術館・映画</p></div></li><li data-cp-reveal style="--cp-delay:210ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l7-12 4 6 3-4 4 10ZM7 5c-2-2 2-2 0-4m6 4c-2-2 2-2 0-4"/></svg><div><h3>Lifestyle</h3><p>サウナ・アウトドア</p></div></li></ul></section>
+<section class="cp-section" id="personal" aria-labelledby="personal-title"><h2 class="cp-section-heading" id="personal-title"><span lang="en">LIFESTYLE</span><small lang="ja">趣味と日常</small></h2><ul class="cp-personal"><li data-cp-reveal style="--cp-delay:0ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9v6m12-6v6M3 10v4m18-4v4M6 12h12M3 12h3m12 0h3"/></svg><div><h3>Fitness</h3><p>筋トレ</p></div></li><li data-cp-reveal style="--cp-delay:70ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l2-3h4l2 3h4v14H4V6Z"/><circle cx="12" cy="13" r="4"/></svg><div><h3>Photography</h3><p>カメラ・写真</p></div></li><li data-cp-reveal style="--cp-delay:140ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-6 9 6ZM5 11v8m5-8v8m4-8v8m5-8v8M3 21h18"/></svg><div><h3>Art & Culture</h3><p>美術館・映画</p></div></li><li data-cp-reveal style="--cp-delay:210ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l7-12 4 6 3-4 4 10ZM7 5c-2-2 2-2 0-4m6 4c-2-2 2-2 0-4"/></svg><div><h3>Lifestyle</h3><p>サウナ・アウトドア</p></div></li></ul></section>
 <section class="cp-section cp-origin" id="creative-origin" aria-labelledby="creative-origin-title">
-  <h2 class="cp-section-heading" id="creative-origin-title"><span lang="ja">創作の原点</span><small lang="en">ORIGIN</small></h2>
+  <h2 class="cp-section-heading" id="creative-origin-title"><span lang="en">ORIGIN</span><small lang="ja">創作の原点</small></h2>
   <div class="cp-origin-layout">
     <figure class="cp-origin-image" data-soft-reveal>
       <img sizes="(max-width: 640px) 100vw, 760px" srcset="./xen-creator-sm-1215-13.webp 840w, ./creator-creative-origin-barcelona-pavilion.jpeg 1535w" src="./creator-creative-origin-barcelona-pavilion.jpeg" alt="バルセロナチェアが配置されたバルセロナ・パビリオンの室内" width="1535" height="1025" loading="lazy" decoding="async">
@@ -553,7 +610,7 @@ body#top.creator-page #cp-pickup {
   </div>
 </section>
 <section class="cp-section" id="background" aria-labelledby="creator-career">
- <details class="xp-fold"><summary><h2 class="cp-section-heading" id="creator-career"><span lang="ja">経歴</span><small lang="en">CAREER</small></h2></summary>
+ <details class="xp-fold"><summary><h2 class="cp-section-heading" id="creator-career"><span lang="en">CAREER</span><small lang="ja">経歴</small></h2></summary>
  <div class="ce-evolution" data-ce-version="20261030-orthogonal" aria-labelledby="creative-evolution-title">
 <div class="ce2-intro"><h3 id="creative-evolution-title">CREATIVE DEVELOPMENT<span lang="ja">活動の広がり</span></h3></div>
 <p class="ce2-sr" id="ce2-help">画像から各作品ページへ移動できます。スライドショーはポインターを重ねるかキーボードで選択すると停止します。選択中にスペースキーで停止状態を切り替えられます。</p>
@@ -627,13 +684,13 @@ body#top.creator-page #cp-pickup {
  </div>
  </details>
 </section>
-<section class="cp-section cp-philosophy" id="philosophy" aria-labelledby="philosophy-title"><h2 class="cp-section-heading" id="philosophy-title"><span lang="ja">創作への想い</span><small lang="en">PHILOSOPHY</small></h2>
+<section class="cp-section cp-philosophy" id="philosophy" aria-labelledby="philosophy-title"><h2 class="cp-section-heading" id="philosophy-title"><span lang="en">PHILOSOPHY</span><small lang="ja">創作への想い</small></h2>
  <div data-cp-reveal><blockquote class="xen-description">頭の中にあるものを少しずつ形にしていく。</blockquote>
  <div class="cp-copy xen-prose-container"><p class="xen-description">映像、音楽、デザイン、物語。表現の方法は違っても、ものづくりを楽しむ気持ちは変わらない。ひとつの分野にとらわれず、興味を持ったことに挑戦し、自分らしい作品を生み出していく。</p></div></div>
 </section>
 <section class="cp-section xen-qa-section" id="xen-qa" aria-labelledby="xen-qa-title">
 <details class="xen-qa-disclosure">
-<summary><h2 class="cp-section-heading" id="xen-qa-title"><span lang="ja">よくある質問</span><small lang="en">Q&amp;A</small><span class="xen-qa-mark" aria-hidden="true"></span></h2></summary>
+<summary><h2 class="cp-section-heading" id="xen-qa-title"><span lang="en">Q&amp;A</span><small lang="ja">よくある質問</small><span class="xen-qa-mark" aria-hidden="true"></span></h2></summary>
 <div class="xen-qa-list">
 <div class="xen-qa-item">
 <h3 class="xen-qa-question">Q1. XENの読み方は？</h3>
@@ -671,14 +728,14 @@ body#top.creator-page #cp-pickup {
 </details>
 </section>
 <section class="cp-section" id="latest-videos" data-video-count="3" aria-labelledby="latest-videos-title" hidden>
-  <h2 class="cp-section-heading" id="latest-videos-title"><span lang="ja">最新動画</span><small lang="en">VIDEOS</small></h2>
+  <h2 class="cp-section-heading" id="latest-videos-title"><span lang="en">VIDEOS</span><small lang="ja">最新動画</small></h2>
   <ul class="xen-latest-grid" aria-label="YouTubeの映像作品"></ul>
   <p class="xen-latest-all"><a href="https://www.youtube.com/@xen_csj/videos" target="_blank" rel="noopener">VIEW ALL VIDEOS ↗</a></p>
 </section>
 <!-- CREATOR YouTube channels -->
 <section class="cp-section" id="youtube-channels" aria-labelledby="youtube-channels-title">
   
- <details class="xp-fold"><summary><h2 class="cp-section-heading" id="youtube-channels-title"><span lang="ja">公式チャンネル</span><small lang="en">CHANNELS</small></h2></summary>
+ <details class="xp-fold"><summary><h2 class="cp-section-heading" id="youtube-channels-title"><span lang="en">CHANNELS</span><small lang="ja">公式チャンネル</small></h2></summary>
   <div class="xc-channel-list">
     <article class="xc-channel" id="channel-main">
       <div class="xc-toggle" id="channel-main-toggle">
@@ -754,7 +811,7 @@ body#top.creator-page #cp-pickup {
 </section>
 <!-- /CREATOR YouTube channels -->
 <aside class="xen-discovery-entry" id="discover-xen" aria-label="DISCOVER XEN — XENをさらに知る"><a href="./what-is-xen.html"><span>DISCOVER XEN</span><small>触れるたびに、XENが見えてくる。</small><b aria-hidden="true">↗</b></a></aside></main><div class="xen-footer-support"><div class="cp-footer-inner"><section class="project-group creation-support" id="creation-support" aria-labelledby="creation-support-title">
-  <h2 class="cp-section-heading" id="creation-support-title"><span lang="ja">創作活動の支援</span><small lang="en">SUPPORT</small></h2>
+  <h2 class="cp-section-heading" id="creation-support-title"><span lang="en">SUPPORT</span><small lang="ja">創作活動の支援</small></h2>
   <div class="support-shell">
     <div class="support-top">
       <div>
@@ -762,13 +819,13 @@ body#top.creator-page #cp-pickup {
         <div class="support-message"><p class="xen-description">「この創作活動を続けるため、支援いただけると嬉しく思います。」</p></div>
       </div>
       <div class="support-access">
+        <p class="support-destination xen-description" id="support-destination">認証・支援のお手続きはDoneruで行います。</p>
         <h4 class="support-login-title">SNSアカウントでログイン</h4>
         <ul class="support-providers" aria-label="DoneruのSNSログイン">
           <li><a class="support-login support-youtube" href="https://doneru.jp/auth/youtube?type=viewer&amp;inviter=&amp;next=/xen_510" target="_blank" rel="noopener noreferrer" aria-describedby="support-destination support-consent"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M23 7s-.2-1.5-.9-2.2c-.9-.9-1.9-.9-2.4-1C16.3 3.5 12 3.5 12 3.5s-4.3 0-7.7.3c-.5.1-1.5.1-2.4 1C1.2 5.5 1 7 1 7S.7 8.8.7 10.6v2.8C.7 15.2 1 17 1 17s.2 1.5.9 2.2c.9.9 2.1.9 2.6 1 1.9.2 7.5.3 7.5.3s4.3 0 7.7-.3c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.2.9-2.2s.3-1.8.3-3.6v-2.8C23.3 8.8 23 7 23 7ZM9.5 15.5v-7l6.5 3.5Z"/></svg><span>YouTubeでログイン</span><span class="support-arrow" aria-hidden="true">↗</span></a></li>
           <li><a class="support-login support-twitch" href="https://doneru.jp/auth/twitch?type=viewer&amp;inviter=&amp;next=/xen_510" target="_blank" rel="noopener noreferrer" aria-describedby="support-destination support-consent"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2 2 6v14h5v3l3-3h4l8-8V2Zm16 9-4 4h-5l-3 3v-3H5V4h15ZM9 6v6h2V6Zm6 0v6h2V6Z"/></svg><span>Twitchでログイン</span><span class="support-arrow" aria-hidden="true">↗</span></a></li>
           <li><a class="support-login support-x" href="https://doneru.jp/auth/x?type=viewer&amp;inviter=&amp;next=/xen_510" target="_blank" rel="noopener noreferrer" aria-describedby="support-destination support-consent"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l8.2-9.4L.8 2h6.5l4.4 6.7Zm-1.1 18h1.7L6.4 3.9H4.6Z"/></svg><span>Xでログイン</span><span class="support-arrow" aria-hidden="true">↗</span></a></li>
         </ul>
-        <p class="support-destination xen-description" id="support-destination">認証・支援のお手続きはDoneruで行います。</p>
       </div>
     </div>
     <a class="support-cta" href="https://doneru.jp/xen_510/login" target="_blank" rel="noopener noreferrer"><span><strong>BECOME A SUPPORTER</strong><small>XENの創作活動を支援する</small></span><span aria-hidden="true">↗</span></a>
