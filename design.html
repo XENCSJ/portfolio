@@ -52,38 +52,83 @@ footer .xen-powered{font-size:10px;color:#999;letter-spacing:.12em;margin:20px 0
 
 <link rel="stylesheet" href="./xen-detail-refined.css?v=20261021-quiet-luxury">
 <style id="contents-style">
-/* Local contents navigation; existing site navigation is unchanged. */
+/* DESIGN contents and return links */
 body.detail-page main .xen-contents { position:static;inset:auto;z-index:auto;width:100%;max-height:none;overflow:visible;margin:28px 0 36px;padding:20px 0 0;border:0;border-top:1px solid #dedee2;box-shadow:none;background:transparent;animation:none;scroll-margin-top:16px; }
-.xen-contents .contents-heading { margin:0 0 18px;text-align:left;font-size:13px;font-weight:500;line-height:1.6;letter-spacing:.14em;color:#222226; }
-.xen-contents .contents-heading small { display:block;margin-top:5px;font-size:12px;font-weight:400;line-height:1.8;letter-spacing:.06em;color:#6b6b72; }
-.xen-contents .contents-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none; }
-.xen-contents .contents-grid > li { min-width:0; }
-.xen-contents a.contents-link { display:grid;grid-template-columns:20px minmax(0,1fr) 10px;align-items:center;gap:9px;min-height:64px;height:100%;margin:0;padding:12px;border:1px solid #dedee3;background:#fff;color:#303035;font-size:13px;font-weight:400;line-height:1.65;letter-spacing:.015em;text-align:left;text-decoration:none;overflow-wrap:anywhere;transition:color .25s,border-color .25s,background-color .25s; }
-.xen-contents .contents-number { font-size:10px;letter-spacing:.06em;color:#777780;font-variant-numeric:tabular-nums; }
-.xen-contents .contents-arrow { font-size:13px;color:#707078;transition:transform .25s; }
-.xen-contents a.contents-link:is(:hover,:focus-visible) { border-color:#8d8d96;background:#f7f7f8;color:#111; }
-.xen-contents a.contents-link:is(:hover,:focus-visible) .contents-arrow { transform:translateY(2px); }
 .xen-contents a:focus-visible,.contents-return:focus-visible { outline:2px solid #777a83;outline-offset:3px; }
 body.detail-page .contents-return { display:table;min-height:44px;margin:22px 0 0 auto;padding:12px 0;font-size:12px;line-height:1.7;letter-spacing:.025em;color:#62626a;text-decoration:underline;text-underline-offset:5px;transition:color .25s; }
 body.detail-page .contents-return:hover { color:#171719; }
 body.price-list-page main .section > h2[id],body.design-page main .design-project { scroll-margin-top:16px; }
 body.price-list-page main .section > h2:target,body.design-page main .design-project:target h2 { color:#171719; }
-@media(max-width:650px) { .xen-contents .contents-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.xen-contents a.contents-link { min-height:70px;padding:10px;gap:7px;font-size:12px;grid-template-columns:17px minmax(0,1fr) 8px; }body.detail-page main .xen-contents { margin:24px 0 32px;padding-top:18px; } }
 @media(prefers-reduced-motion:reduce) { .xen-contents *,.contents-return { animation:none!important;transition:none!important; } }
-
-.xen-contents .design-contents-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
-.xen-contents .contents-category { border:1px solid #dedee3;background:#fff; }
-.xen-contents .contents-category > a.contents-link { border:0;border-bottom:1px solid #e7e7ea;height:auto;min-height:82px; }
-.xen-contents .contents-en { display:block;font-size:13px;letter-spacing:.08em; }
-.xen-contents .contents-ja { display:block;margin-top:5px;font-size:11px;line-height:1.7;color:#6b6b72; }
-.xen-contents .contents-projects { list-style:none;margin:0;padding:4px 12px 8px; }
-.xen-contents .contents-projects a { position:static;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:9px 0;border:0;border-bottom:1px solid #ededf0;font-size:11px;line-height:1.7;letter-spacing:.015em;color:#55555d;text-decoration:none;overflow-wrap:anywhere;transition:color .25s; }
-.xen-contents .contents-projects li:last-child a { border-bottom:0; }
-.xen-contents .contents-projects a:hover { color:#111; }
-.xen-contents .contents-projects a span { flex-shrink:0;color:#777780; }
-#design-contents .contents-projects .contents-project-label { min-width:0;flex:1;color:inherit; }
-#design-contents .contents-project-description { display:block;margin-top:4px;font-family:inherit;font-size:10px;font-weight:400;line-height:1.8;letter-spacing:normal;color:#777780;white-space:normal;word-break:normal;overflow-wrap:normal;line-break:strict;text-wrap:pretty; }
-
+@media(max-width:650px){body.detail-page main .xen-contents { margin:24px 0 32px;padding-top:18px; }}
+#design-contents.xd-index {
+  --ink:#171717;--soft:#575757;--rule:#dedede;
+  color:var(--ink);font-family:inherit;
+  letter-spacing:normal;text-align:left;
+}
+#design-contents.xd-index *{box-sizing:border-box}
+#design-contents.xd-index .xd-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:1.25rem}
+#design-contents.xd-index #design-contents-heading{margin:0;padding:0;letter-spacing:.05em;font-size:1.375rem;font-weight:600;line-height:1.4;color:var(--ink)}
+#design-contents.xd-index .xd-heading>span,#design-contents.xd-index .xd-count{font-size:.875rem;line-height:1.6;color:var(--soft);font-variant-numeric:tabular-nums}
+#design-contents.xd-index .xd-groups{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;border-top:1px solid #222}
+#design-contents.xd-index .xd-group{margin:0;min-width:0;border:0;border-bottom:1px solid var(--rule);padding:0}
+#design-contents.xd-index .xd-group:last-child{border-bottom:1px solid #222}
+#design-contents.xd-index summary,#design-contents.xd-index .xd-work{
+ display:grid;grid-template-columns:var(--thumb) minmax(0,1fr) auto;align-items:center;
+ gap:clamp(.75rem,3.4vw,1.375rem);list-style:none;cursor:pointer;position:relative;
+ margin:0;border:0;text-align:left;white-space:normal;letter-spacing:normal;
+ --thumb:clamp(68px,20vw,100px);padding:1.25rem 0;
+ color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:rgba(0,0,0,.06);
+}
+#design-contents.xd-index summary::-webkit-details-marker{display:none}
+#design-contents.xd-index summary::marker{content:''}
+#design-contents.xd-index img{display:block;width:var(--thumb);height:var(--thumb);max-width:100%;pointer-events:none;object-fit:cover;object-position:center;border-radius:0;background:#f7f7f7;outline:1px solid #0000000b;outline-offset:-1px}
+#design-contents.xd-index .xd-group:nth-child(2) img{object-fit:contain;background:#fff}
+#design-contents.xd-index summary.xd-no-image,#design-contents.xd-index .xd-work.xd-no-image{grid-template-columns:minmax(0,1fr) auto}
+#design-contents.xd-index .xd-copy{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;min-width:0;line-height:1.55;overflow-wrap:anywhere;word-break:normal;line-break:strict}
+#design-contents.xd-index .xd-kicker{font-size:.75rem;color:var(--soft);letter-spacing:.145em;line-height:1.3}
+#design-contents.xd-index .xd-title{font-size:1.125rem;font-weight:600;letter-spacing:.015em;line-height:1.5}
+#design-contents.xd-index .xd-examples{color:var(--soft);font-size:.875rem;line-height:1.55}
+#design-contents.xd-index .xd-part{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+#design-contents.xd-index .xd-state{display:flex;align-items:center;gap:1.25rem}
+#design-contents.xd-index .xd-count{color:#444;white-space:nowrap}
+#design-contents.xd-index .xd-mark{position:relative;display:block;width:18px;height:18px;flex:none}
+#design-contents.xd-index .xd-mark::before,#design-contents.xd-index .xd-mark::after{position:absolute;content:"";top:calc(50% - 1px);left:0;width:100%;height:1.5px;background:currentColor}
+#design-contents.xd-index .xd-mark::after{transform:rotate(90deg)}
+#design-contents.xd-index details[open] .xd-mark::after{display:none}
+#design-contents.xd-index .xd-works{display:block;margin:0;padding:0 0 .5rem;list-style:none}
+#design-contents.xd-index .xd-works li{list-style:none;margin:0;padding:0;border-top:1px solid #e9e9e9}
+#design-contents.xd-index .xd-work{--thumb:clamp(52px,15vw,68px);padding:.875rem 0;gap:1rem}
+#design-contents.xd-index .xd-label{font-size:1rem;font-weight:500;letter-spacing:.012em;line-height:1.5;text-wrap:pretty}
+#design-contents.xd-index .xd-sub{color:#626262;font-size:.75rem;line-height:1.45;letter-spacing:.055em}
+#design-contents.xd-index .xd-extra{color:#555;font-size:.875rem}
+#design-contents.xd-index .xd-view{font-size:.875rem;line-height:1.4;white-space:nowrap;border-bottom:1px solid currentColor}
+#design-contents.xd-index :is(summary,a):focus-visible{outline:2px solid #111;outline-offset:3px}
+@media(hover:hover){#design-contents.xd-index :is(summary,a):hover{background:#f8f8f8}}
+@media(max-width:580px),(min-width:900px) and (max-width:1060px){
+ #design-contents.xd-index .xd-state{flex-direction:column-reverse;gap:.5rem;justify-content:center;min-width:2.5rem}
+ #design-contents.xd-index .xd-count{font-size:.8125rem}
+ #design-contents.xd-index .xd-title{font-size:1.0625rem}
+}
+@media(max-width:374px){
+ #design-contents.xd-index summary,#design-contents.xd-index .xd-work{--thumb:52px;gap:.6rem}
+ #design-contents.xd-index .xd-title{font-size:1rem}
+ #design-contents.xd-index .xd-state{min-width:2.15rem}
+ #design-contents.xd-index .xd-count{font-size:.75rem}
+}
+@media(min-width:900px){
+ #design-contents.xd-index .xd-groups{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.75rem;border:0}
+ #design-contents.xd-index .xd-group{border-top:1px solid #222;border-bottom:0}
+ #design-contents.xd-index .xd-group:nth-last-child(-n+2){border-bottom:1px solid #222}
+ #design-contents.xd-index summary{--thumb:clamp(80px,8vw,106px);gap:1.125rem}
+}
+@media(max-width:420px){
+ #design-contents.xd-index .xd-work{gap:.75rem}
+ #design-contents.xd-index .xd-works li:first-child{border-top-color:#bdbdbd}
+}
+@media(prefers-contrast:more){
+ #design-contents.xd-index .xd-sub,#design-contents.xd-index .xd-kicker,#design-contents.xd-index .xd-examples{color:#171717}
+}
 </style>
 <link rel="stylesheet" href="./xen-ui.css?v=20261104-detail-focus1">
 <link rel="stylesheet" href="./xen-header.css?v=20261025-cart1">
@@ -229,12 +274,45 @@ body#top.design-page .design-ring-gallery .lapis-ring-image { width:65%;margin-i
 <section class="xen-menu-category"><h2 class="xen-menu-heading"><a class="xen-menu-link xen-menu-category-link" href="./price-list.html"><span class="xen-menu-en" lang="en">PRICING</span><span class="xen-menu-ja" lang="ja">料金案内</span></a></h2></section>
 <section class="xen-menu-category"><h2 class="xen-menu-heading"><a class="xen-menu-link xen-menu-category-link" href="./studio.html#contact"><span class="xen-menu-en" lang="en">CONTACT</span><span class="xen-menu-ja" lang="ja">制作相談</span></a></h2></section>
 </nav></header><main id="main-content"><section class="hero reveal"><div class="eyebrow">XEN | CREATIVE STUDIO JAPAN</div><h1 class="xen-page-title"><span class="title-en">DESIGN</span><span class="page-title-ja" lang="ja">デザイン</span></h1><p class="lead xen-description">コンセプトを視覚化し、形のないアイデアに輪郭を与える領域。グラフィック、映像、UIなど多層的なデザインを通して“伝える”を“魅せる”へ変換するクリエイティブ制作。</p></section>
-<nav class="xen-contents" id="design-contents" aria-labelledby="design-contents-heading" tabindex="-1"><h2 class="contents-heading" id="design-contents-heading">CONTENTS<small lang="ja">作品一覧</small></h2><ul class="contents-grid design-contents-grid">
-<li class="contents-category"><a class="contents-link" href="#branding"><span class="contents-number" aria-hidden="true">01</span><span><span class="contents-en">BRANDING</span><small class="contents-ja" lang="ja">ブランディング</small></span><span class="contents-arrow" aria-hidden="true">↓</span></a><ul class="contents-projects"><li><a href="#branding"><span class="contents-project-label">WINE LABEL DESIGN<small class="contents-project-description" lang="ja">ワインラベル</small></span><span aria-hidden="true">↘</span></a></li><li><a href="#selene-pet-clinic"><span class="contents-project-label">SELENE PET CLINIC<small class="contents-project-description" lang="ja">ペットクリニックのブランドロゴ</small></span><span aria-hidden="true">↘</span></a></li><li><a href="#each-one"><span class="contents-project-label">EACH ONE<small class="contents-project-description" lang="ja">パティスリーのブランドロゴ</small></span><span aria-hidden="true">↘</span></a></li><li><a href="#bakery"><span class="contents-project-label">BAKERY BRANDING<small class="contents-project-description" lang="ja">ベーカリーのブランドロゴ</small></span><span aria-hidden="true">↘</span></a></li><li><a href="#sake-land"><span class="contents-project-label">SAKE LAND<small class="contents-project-description" lang="ja">日本酒のブランドロゴ</small></span><span aria-hidden="true">↘</span></a></li></ul></li>
-<li class="contents-category"><a class="contents-link" href="#character"><span class="contents-number" aria-hidden="true">02</span><span><span class="contents-en">CHARACTER</span><small class="contents-ja" lang="ja">キャラクターデザイン</small></span><span class="contents-arrow" aria-hidden="true">↓</span></a><ul class="contents-projects"><li><a href="#character"><span class="contents-project-label">SUICA KAMONOHASHI<small class="contents-project-description" lang="ja">Suicaのキャラクター</small></span><span aria-hidden="true">↘</span></a></li><li><a href="#shirowashi"><span class="contents-project-label">SHIROWASHI<small class="contents-project-description" lang="ja">シロワシ</small></span><span aria-hidden="true">↘</span></a></li><li><a href="#kuro-usagi"><span class="contents-project-label">KURO USAGI<small class="contents-project-description" lang="ja">くろうさぎ</small></span><span aria-hidden="true">↘</span></a></li><li><a href="#takoleo"><span class="contents-project-label">TAKOLEO<small class="contents-project-description" lang="ja">たこ焼き × ライオン</small></span><span aria-hidden="true">↘</span></a></li></ul></li>
-<li class="contents-category"><a class="contents-link" href="#apparel-graphics"><span class="contents-number" aria-hidden="true">03</span><span><span class="contents-en">APPAREL</span><small class="contents-ja" lang="ja">アパレルデザイン</small></span><span class="contents-arrow" aria-hidden="true">↓</span></a><ul class="contents-projects"><li><a href="#xen-graphic-collection"><span class="contents-project-label">XEN GRAPHIC COLLECTION<small class="contents-project-description" lang="ja">思想を、身につけるアートへ。</small></span><span aria-hidden="true">↘</span></a></li><li><a href="#apparel-graphics"><span class="contents-project-label">KABUKICHO<small class="contents-project-description" lang="ja">歌舞伎町の店舗Tシャツ</small></span><span aria-hidden="true">↘</span></a></li><li><a href="#uniform"><span class="contents-project-label">UNIFORM DESIGN<small class="contents-project-description" lang="ja">建設現場のユニフォーム</small></span><span aria-hidden="true">↘</span></a></li><li><a href="#t-shirt-graphics"><span class="contents-project-label">T-SHIRT GRAPHICS<small class="contents-project-description" lang="ja">オリジナルTシャツ</small></span><span aria-hidden="true">↘</span></a></li></ul></li>
-<li class="contents-category"><a class="contents-link" href="#product"><span class="contents-number" aria-hidden="true">04</span><span><span class="contents-en">PRODUCT</span><small class="contents-ja" lang="ja">プロダクトデザイン</small></span><span class="contents-arrow" aria-hidden="true">↓</span></a><ul class="contents-projects"><li><a href="#product"><span class="contents-project-label">K18 SCULPTED CHOKER / BANGLE<small class="contents-project-description" lang="ja">K18ジュエリー</small></span><span aria-hidden="true">↘</span></a></li><li><a href="#k18-signet-ring"><span class="contents-project-label">K18 SIGNET RING<small class="contents-project-description" lang="ja">K18 シグネットリング</small></span><span aria-hidden="true">↘</span></a></li><li><a href="#lapis-lazuli-ring"><span class="contents-project-label">K18 LAPIS LAZULI SIGNET RING<small class="contents-project-description" lang="ja">K18 ラピスラズリ シグネットリング</small></span><span aria-hidden="true">↘</span></a></li><li><a href="#phone-cases"><span class="contents-project-label">PHONE CASE GRAPHICS<small class="contents-project-description" lang="ja">スマホケース</small></span><span aria-hidden="true">↘</span></a></li><li><a href="#neon-sign-design"><span class="contents-project-label">NEON SIGN DESIGN<small class="contents-project-description" lang="ja">ネオンサイン・照明デザイン</small></span><span aria-hidden="true">↘</span></a></li></ul></li>
-</ul></nav>
+<nav id="design-contents" class="xen-contents xd-index" aria-labelledby="design-contents-heading" tabindex="-1">
+<div class="xd-heading"><h2 id="design-contents-heading">作品一覧</h2><span>4分野&emsp;全18作品</span></div>
+<div class="xd-groups">
+<details class="xd-group">
+<summary><img alt="" src="./xen-preview-91cbd7e935cb37bd.webp?v=20261029-design-refresh" width="96" height="96" decoding="async" loading="eager" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-kicker" lang="en">BRANDING</span><span class="xd-title">ブランディング</span><span class="xd-examples">ロゴ・ワインラベル</span></span><span class="xd-state"><span class="xd-count">5作品</span><span class="xd-mark" aria-hidden="true"></span></span></summary>
+<ul class="xd-works">
+<li><a class="xd-work" href="#branding"><img alt="" src="./xen-preview-91cbd7e935cb37bd.webp?v=20261029-design-refresh" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">ワインラベル</span><span class="xd-sub" lang="en">WINE LABEL DESIGN</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#selene-pet-clinic"><img alt="" src="./xen-preview-ec00ddaec0397faa.webp" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">ペットクリニック</span><wbr><span class="xd-part">のロゴ</span></span><span class="xd-sub" lang="en">SELENE PET CLINIC</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#each-one"><img alt="" src="./xen-preview-69d0b35ff09d1244.webp?v=20261029-branding-images" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">パティスリーのロゴ</span><span class="xd-sub" lang="en">EACH ONE</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#bakery"><img alt="" src="./xen-preview-77a3b2e483766f25.webp?v=20261029-branding-images" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">ベーカリーのロゴ</span><span class="xd-sub" lang="en">BAKERY BRANDING</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#sake-land"><img alt="" src="./xen-preview-9d37397c54462266.webp?v=20261029-branding-images" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">日本酒の</span><wbr><span class="xd-part">ブランドロゴ</span></span><span class="xd-sub" lang="en">SAKE LAND</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+</ul></details>
+<details class="xd-group">
+<summary><img alt="" src="./xen-design-shirowashi-views.jpeg" width="96" height="96" decoding="async" loading="eager" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-kicker" lang="en">CHARACTER</span><span class="xd-title"><span class="xd-part">キャラクター</span><wbr><span class="xd-part">デザイン</span></span><span class="xd-examples"><span class="xd-part">シロワシ・</span><wbr><span class="xd-part">タコレオ ほか</span></span></span><span class="xd-state"><span class="xd-count">4作品</span><span class="xd-mark" aria-hidden="true"></span></span></summary>
+<ul class="xd-works">
+<li><a class="xd-work" href="#character"><img alt="" src="./xen-preview-e3ee204249c03827.webp" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">スイスイカモノハシ</span><span class="xd-extra">Suicaのキャラクター案</span><span class="xd-sub" lang="en">SUICA KAMONOHASHI</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#shirowashi"><img alt="" src="./xen-design-shirowashi-views.jpeg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">シロワシ</span><span class="xd-sub" lang="en">SHIROWASHI</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#kuro-usagi"><img alt="" src="./xen-design-kuro-usagi-views.jpeg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">くろうさぎ</span><span class="xd-sub" lang="en">KURO USAGI</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#takoleo"><img alt="" src="./xen-design-takoleo-views.jpeg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">タコレオ</span><span class="xd-sub" lang="en">TAKOLEO</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+</ul></details>
+<details class="xd-group">
+<summary><img alt="" src="./xen-preview-830787f26ef4fe7e.webp?v=20261029-design-refresh" width="96" height="96" decoding="async" loading="eager" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-kicker" lang="en">APPAREL</span><span class="xd-title">アパレルデザイン</span><span class="xd-examples"><span class="xd-part">Tシャツ・</span><wbr><span class="xd-part">ユニフォーム</span></span></span><span class="xd-state"><span class="xd-count">4作品</span><span class="xd-mark" aria-hidden="true"></span></span></summary>
+<ul class="xd-works">
+<li><a class="xd-work" href="#xen-graphic-collection"><img alt="" src="./xen-shop-kyakka-shoko-graphic-20261025-1d87e4514f.jpeg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">XEN</span> <wbr><span class="xd-part">グラフィック</span><wbr><span class="xd-part">コレクション</span></span><span class="xd-sub" lang="en">XEN GRAPHIC COLLECTION</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#apparel-graphics"><img alt="" src="./xen-preview-830787f26ef4fe7e.webp?v=20261029-design-refresh" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">歌舞伎町の</span><wbr><span class="xd-part">店舗Tシャツ</span></span><span class="xd-sub" lang="en">KABUKICHO</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#uniform"><img alt="" src="./xen-preview-a72f67e01dba78a8.webp?v=20261029-jproof" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">建設現場の</span><wbr><span class="xd-part">ユニフォーム</span></span><span class="xd-sub" lang="en">UNIFORM DESIGN</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#t-shirt-graphics"><img alt="" src="./xen-preview-0ad8fcef223268cd.webp" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">オリジナルTシャツ</span><span class="xd-sub" lang="en">T-SHIRT GRAPHICS</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+</ul></details>
+<details class="xd-group">
+<summary><img alt="" src="./xen-k18-lapis-lazuli-signet-ring-20261023.jpg" width="96" height="96" decoding="async" loading="eager" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-kicker" lang="en">PRODUCT</span><span class="xd-title">プロダクトデザイン</span><span class="xd-examples"><span class="xd-part">ジュエリー・</span><wbr><span class="xd-part">スマホケース</span></span></span><span class="xd-state"><span class="xd-count">5作品</span><span class="xd-mark" aria-hidden="true"></span></span></summary>
+<ul class="xd-works">
+<li><a class="xd-work" href="#product"><img alt="" src="./xen-preview-0a74a712fa06488f.webp" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">K18 チョーカー・</span><wbr><span class="xd-part">バングル</span></span><span class="xd-sub" lang="en">K18 SCULPTED CHOKER / BANGLE</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#k18-signet-ring"><img alt="" src="./xen-design-k18-signet-ring-front-20261023.jpg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">K18</span> <wbr><span class="xd-part">シグネットリング</span></span><span class="xd-sub" lang="en">K18 SIGNET RING</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#lapis-lazuli-ring"><img alt="" src="./xen-k18-lapis-lazuli-signet-ring-20261023.jpg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">K18 ラピスラズリ</span> <wbr><span class="xd-part">シグネットリング</span></span><span class="xd-sub" lang="en">K18 LAPIS LAZULI SIGNET RING</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#phone-cases"><img alt="" src="./xen-preview-4c717dca619ecdaa.webp" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">スマホケース</span><span class="xd-sub" lang="en">PHONE CASE GRAPHICS</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#neon-sign-design"><img alt="" src="./xen-neon-green-20261029.jpeg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">ネオンサイン・</span><wbr><span class="xd-part">照明</span></span><span class="xd-sub" lang="en">NEON SIGN DESIGN</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+</ul></details>
+</div>
+</nav>
 <p class="design-view-hint">画像をタップして全画面で見る <span aria-hidden="true">↗</span></p>
 <section class="design-project" id="branding" tabindex="-1" aria-labelledby="branding-title">
 <div class="design-project-line" aria-hidden="true"></div>
