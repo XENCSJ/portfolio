@@ -10,12 +10,13 @@
       [items[i], items[j]] = [items[j], items[i]];
     }
 
+    const priorityCount = gallery.classList.contains('artwork-gallery') ? 3 : 1;
     const fragment = document.createDocumentFragment();
     items.forEach((item, index) => {
       const image = item.querySelector('img');
       if (image) {
         image.loading = index < 3 ? 'eager' : 'lazy';
-        image.setAttribute('fetchpriority', index === 0 ? 'high' : 'auto');
+        image.setAttribute('fetchpriority', index < priorityCount ? 'high' : 'auto');
       }
       fragment.append(item);
     });

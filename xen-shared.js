@@ -162,7 +162,14 @@
   document.querySelectorAll('.gallery-item img').forEach((image) => {
     image.addEventListener('error', () => {
       const original = image.closest('a').href;
-      if (image.src !== original) image.src = original;
+      if (image.hasAttribute('srcset')) {
+        // A responsive preview failed. Retry the original src before the full-size file.
+        image.removeAttribute('srcset');
+        image.removeAttribute('sizes');
+        if (image.src !== original) {
+          image.addEventListener('error', () => { image.src = original; }, {once: true});
+        }
+      } else if (image.src !== original) image.src = original;
     }, {once: true});
   });
 
