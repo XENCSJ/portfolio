@@ -223,18 +223,18 @@ body#top.creator-page .cp-career .cp-related-link a{color:#fff;text-decoration-t
 <link rel="stylesheet" href="./xen-cinema.css?v=20261021-premium2">
 <style id="xen-creator-white-play-icon">
 /* CREATOR only: a white triangle, with the existing size and position. */
-body.creator-page #latest-videos .xen-latest-play > .xen-cinema-icon {
+body.creator-page :is(#latest-videos,#cp-pickup) .xen-latest-play > .xen-cinema-icon {
   border:0;
   background:transparent;
   color:#fff;
   transition:opacity 240ms ease;
 }
 @media (prefers-reduced-motion:reduce) {
-  body.creator-page #latest-videos .xen-latest-play > .xen-cinema-icon { transition:none; }
+  body.creator-page :is(#latest-videos,#cp-pickup) .xen-latest-play > .xen-cinema-icon { transition:none; }
 }
 </style>
 <script defer src="./xen-cinema.js?v=20261021-one-tap1"></script>
-<script src="./xen-latest-videos.js?v=20261216-curated1" defer></script>
+<script src="./xen-latest-videos.js?v=20261216-pick4" defer></script>
 <link rel="stylesheet" href="./xen-prose.css?v=20261019-body14">
 
 <!-- XEN official home-screen and browser icons -->
@@ -390,16 +390,86 @@ body#top.creator-page #connect .creator-connect-label {
 }
 body#top.creator-page #connect .creator-connect-links a:is(:hover,:focus-visible),
 body#top.creator-page #connect .creator-connect-links a:is(:hover,:focus-visible) .creator-connect-label {color:var(--cr-icon)}
-body#top.creator-page :is(#connect a,#cp-pickup summary,#cp-pickup a,.xp-fold summary,#xen-qa summary):focus-visible {outline:1px solid var(--cr-icon);outline-offset:2px}
+body#top.creator-page :is(#connect a,#cp-pickup button,#cp-pickup a,.xp-fold summary,#xen-qa summary):focus-visible {outline:1px solid var(--cr-icon);outline-offset:2px}
 
 /* White English titles, gold Japanese captions and the same rule as STUDIO. */
 body#top.creator-page #main-content > section.cp-section {
   display:block;border:0;margin:0;padding:var(--cr-space) 0 0;scroll-margin-top:0;
 }
-#latest-videos[data-fixed-videos] .xen-latest-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(min-width:980px) {
-  #latest-videos[data-fixed-videos] .xen-latest-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+/* Shared thumbnail layout and type for PICK UP and VIDEOS. */
+#cp-pickup .cp-picks,
+#latest-videos[data-fixed-videos] .xen-latest-grid {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;
 }
+@media(max-width:800px) {
+  #cp-pickup .cp-picks,#latest-videos[data-fixed-videos] .xen-latest-grid {gap:24px 16px}
+}
+@media(max-width:600px) {
+  #cp-pickup .cp-picks,#latest-videos[data-fixed-videos] .xen-latest-grid {gap:22px 12px}
+}
+@media(min-width:980px) {
+  #cp-pickup .cp-picks,#latest-videos[data-fixed-videos] .xen-latest-grid {
+    grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;
+  }
+}
+body#top.creator-page #cp-pickup {
+  width:100%;max-width:none;margin:0;padding:calc(var(--cr-space) * .8) 0 0;border:0;
+}
+#cp-pickup .cp-pick {min-width:0;margin:0;padding:0}
+#cp-pickup .xen-latest-play {
+  display:block;position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;
+  background:#000;color:white;margin:0;padding:0;border:0;
+}
+#cp-pickup .xen-latest-play img {display:block;width:100%;height:100%;object-fit:cover}
+#cp-pickup .cp-pick h3,#latest-videos[data-fixed-videos] .xen-latest-title {
+  display:block;overflow:visible;-webkit-line-clamp:unset;line-clamp:none;max-height:none;
+  font:400 12px/1.7 Arial,"Helvetica Neue","Noto Sans JP",sans-serif;
+  color:#f5f5f5;letter-spacing:0;line-break:strict;word-break:normal;text-align:left;white-space:normal;
+}
+@media(max-width:600px) {
+  #cp-pickup .cp-pick h3,#latest-videos[data-fixed-videos] .xen-latest-title {
+    font-size:clamp(10px,calc((100vw - 58px) / 26),11px);
+  }
+}
+/* Keep Japanese phrases together unless a single phrase is wider than the card. */
+#latest-videos[data-fixed-videos] .xen-latest-title a {
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:0;white-space:normal;
+}
+#latest-videos[data-fixed-videos] .xen-latest-title a > span {
+  flex:none;width:max-content;max-width:100%;overflow-wrap:anywhere;letter-spacing:inherit;
+}
+@media(min-width:374px) and (max-width:385px) {
+  #latest-videos[data-fixed-videos] .xen-latest-title a {letter-spacing:-.04em}
+}
+#cp-pickup .cp-pick h3 {margin:0}
+#cp-pickup .cp-pick button {
+  position:relative;width:100%;min-height:44px;display:block;padding:8px 16px 8px 0;margin:0;
+  appearance:none;background:none;border:0;cursor:pointer;text-align:left;color:inherit;
+  font:inherit;letter-spacing:inherit;overflow-wrap:anywhere;text-wrap:balance;
+}
+#cp-pickup .cp-pick button::before,#cp-pickup .cp-pick button::after {
+  content:"";position:absolute;right:1px;top:50%;width:10px;height:1px;background:var(--cr-icon);
+}
+#cp-pickup .cp-pick button::after {transform:rotate(90deg)}
+#cp-pickup .cp-pick button[aria-expanded=true]::after {display:none}
+#cp-pickup .cp-pick button:is(:focus-visible,:hover,[aria-expanded=true]) {color:var(--cr-icon)}
+/* Place each disclosure after its visual row, keeping keyboard order beside the trigger. */
+#cp-pickup .cp-picks {overflow-anchor:none;row-gap:12px}
+#cp-pickup .cp-drawer[hidden] {display:none}
+#cp-pickup .cp-drawer {
+  order:1;grid-column:1/-1;min-width:0;padding:16px 0 4px;margin:0;
+  border-top:var(--cr-rule);scroll-margin:82px 0 16px;
+}
+@media(max-width:979.98px) {
+  #cp-pickup .cp-pick:nth-of-type(n+3) {order:2}
+  #cp-pickup .cp-drawer:nth-of-type(n+3) {order:3}
+}
+#cp-pickup .cp-picks .cp-drawer p {
+  color:#b8b8be;text-align:left;text-wrap:pretty;font-size:13px;line-height:1.9;
+  letter-spacing:.015em;max-width:60em;margin:6px 0 0;
+}
+#cp-pickup .cp-picks .cp-drawer .cp-genre {margin:0;color:var(--cr-icon);font-size:12px}
+#cp-pickup .cp-picks .cp-drawer .cp-credit {font-size:12px;margin-top:2px}
 body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading {
   display:flex;flex-flow:row wrap;align-items:baseline;justify-content:flex-start;
   gap:4px var(--cr-gap);min-width:0;
@@ -417,8 +487,7 @@ body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading
 }
 body#top.creator-page #main-content :is(.xp-fold,.xen-qa-disclosure) {display:block;margin:0;padding:0;border:0}
 body#top.creator-page #main-content #discover-xen > a,
-body#top.creator-page #main-content :is(.xp-fold,.xen-qa-disclosure) > summary,
-#cp-pickup .xp-more > summary {
+body#top.creator-page #main-content :is(.xp-fold,.xen-qa-disclosure) > summary {
   display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;
   margin:0;padding:0;min-height:46px;cursor:pointer;border:0;border-bottom:var(--cr-rule);
 }
@@ -427,10 +496,10 @@ body#top.creator-page #main-content :is(summary,#discover-xen > a) h2.cp-section
 }
 body#top.creator-page #main-content :is(.xp-fold,.xen-qa-disclosure)[open] > summary {margin-bottom:var(--cr-air)}
 body#top.creator-page #main-content summary::-webkit-details-marker {display:none}
-body#top.creator-page #main-content :is(.xp-more,.xp-fold,.xen-qa-disclosure) > summary::after {
+body#top.creator-page #main-content :is(.xp-fold,.xen-qa-disclosure) > summary::after {
   content:'＋';font:400 18px/1 Arial,sans-serif;color:var(--cr-gold);flex:none;
 }
-body#top.creator-page #main-content :is(.xp-more,.xp-fold,.xen-qa-disclosure)[open] > summary::after {content:'−'}
+body#top.creator-page #main-content :is(.xp-fold,.xen-qa-disclosure)[open] > summary::after {content:'−'}
 body#top.creator-page #main-content .xen-qa-mark {display:none}
 body#top.creator-page #main-content > :is(#xen-qa,#background,#youtube-channels) {padding-top:calc(var(--cr-space) * .65)}
 body#top.creator-page #main-content :is(#xen-qa,#background,#youtube-channels) + .cp-section {padding-top:calc(var(--cr-space) * .77)}
@@ -438,35 +507,6 @@ body#top.creator-page .xp-fold [id] {scroll-margin-top:36px}
 #youtube-channels .xc-channel .xc-toggle {cursor:default;grid-template-columns:80px minmax(0,1fr);background:transparent}
 #youtube-channels .xc-panel {display:block}
 
-/* Featured films — one video link per work, with the action on the genre line. */
-body#top.creator-page #cp-pickup {
-  width:100%;max-width:none;margin:0;padding:calc(var(--cr-space) * .8) 0 0;border:0;
-}
-#cp-pickup .cp-picks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px);align-items:start}
-#cp-pickup .cp-picks .cp-feature {display:block;min-width:0}
-#cp-pickup .cp-picks .cp-watch {width:100%;margin:0;position:relative;display:block}
-#cp-pickup .cp-picks .cp-watch img {width:100%;aspect-ratio:16/9;height:auto;object-fit:cover}
-#cp-pickup .cp-picks .cp-watch .cp-action {
-  display:flex;align-items:center;justify-content:flex-end;gap:7px;
-  background:transparent;color:var(--cr-icon);font-size:12px;font-weight:400;
-  line-height:1.6;letter-spacing:.04em;min-height:44px;
-}
-#cp-pickup .cp-picks .cp-watch .cp-action svg {width:8px;height:10px}
-#cp-pickup .cp-picks .cp-watch:is(:hover,:focus-visible) .cp-action {color:#fff;text-decoration:underline;text-underline-offset:5px}
-#cp-pickup .cp-picks .cp-watch .cp-genre {
-  display:block;background:none;min-height:0;color:#b8b8be;margin-right:auto;
-  font-size:12px;letter-spacing:.05em;text-align:left;font-weight:400;
-}
-#cp-pickup .cp-picks .cp-feature-text {padding:0;text-align:left}
-#cp-pickup .cp-picks h3 {font-size:clamp(16px,1.6vw,20px);font-weight:400;line-height:1.6;text-align:left;margin:0 0 7px;letter-spacing:.025em}
-#cp-pickup .cp-picks :is(.xp-credit,.cp-tagline) {margin:0;color:#b8b8be;line-height:1.85;font-size:13px;letter-spacing:.02em;text-align:left;text-wrap:pretty}
-#cp-pickup .cp-picks .xp-more {margin:8px 0 0;padding:0;border:0}
-#cp-pickup .cp-picks .xp-more > summary {
-  color:var(--cr-icon);font-size:12px;letter-spacing:.04em;border:0;justify-content:space-between;
-}
-#cp-pickup .cp-picks .xp-more p {
-  color:#b8b8be;text-align:left;text-wrap:pretty;font-size:13px;line-height:1.9;letter-spacing:.015em;margin:2px 0 0;
-}
 #cp-pickup .cp-picks .cp-more-links {display:flex;align-items:center;flex-wrap:wrap;gap:0 24px;margin:10px 0 0;padding:0;border:0}
 #cp-pickup .cp-picks .cp-more-links a {
   display:inline-flex;align-items:center;justify-content:flex-start;
@@ -480,11 +520,11 @@ body#top.creator-page #cp-pickup {
   #cp-pickup .cp-picks .cp-more-links {column-gap:14px}
   #cp-pickup .cp-picks .cp-more-links a {font-size:11px;letter-spacing:0}
 }
-#cp-pickup .cp-picks .xp-more p a.cp-character {
+#cp-pickup .cp-picks .cp-drawer p a.cp-character {
   display:inline;white-space:nowrap;font:inherit;letter-spacing:inherit;
   color:#e3e3e3;text-decoration:underline;text-decoration-color:var(--cr-icon);text-underline-offset:4px;
 }
-#cp-pickup .cp-picks .xp-more p a.cp-character:is(:focus-visible,:hover) {color:var(--cr-icon)}
+#cp-pickup .cp-picks .cp-drawer p a.cp-character:is(:focus-visible,:hover) {color:var(--cr-icon)}
 
 /* Page index and editorial content. */
 body#top.creator-page #main-content .cp-jump {
@@ -545,8 +585,6 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
   body#top.creator-page #connect .creator-connect-links a {gap:8px;min-height:56px}
   body#top.creator-page #connect a svg {width:20px;height:20px}
   body#top.creator-page #connect .creator-connect-label {font-size:clamp(8.5px,2.5vw,11px);letter-spacing:0}
-  #cp-pickup .cp-picks {grid-template-columns:minmax(0,1fr);gap:28px}
-  #cp-pickup .cp-picks .cp-watch .cp-action,#cp-pickup .cp-picks .cp-watch .cp-genre {font-size:11px}
   body#top.creator-page #main-content .cp-jump {margin-top:24px}
   body#top.creator-page #personal .cp-personal {gap:22px 8px}
   body#top.creator-page #personal .cp-personal li {gap:8px}
@@ -589,34 +627,59 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
  <section id="cp-pickup" aria-labelledby="cp-pickup-heading" data-placement="creator_pickup">
   <h2 class="cp-section-heading" id="cp-pickup-heading"><span lang="en">PICK UP</span><small lang="ja">作品ピックアップ</small></h2>
   <div class="cp-picks">
-   <article class="cp-feature" aria-labelledby="pickup-train-title">
-    <a class="cp-watch" href="https://www.youtube.com/watch?v=BkB7NxpB3jI" target="_blank" rel="noopener noreferrer" data-work-id="BkB7NxpB3jI" data-work-type="animation" aria-label="15秒予告を観る｜世界の果てまで、君と。（YouTube・新しいタブ）">
+   <article class="cp-pick" aria-labelledby="pickup-train-title">
+    <a class="xen-latest-play" href="https://www.youtube.com/watch?v=BkB7NxpB3jI" data-work-id="BkB7NxpB3jI" data-work-type="animation" aria-label="世界の果てまで、君と。｜15秒予告を再生">
      <img src="https://i.ytimg.com/vi/BkB7NxpB3jI/maxresdefault.jpg" alt="短編アニメ『世界の果てまで、君と。』の15秒予告" width="1280" height="720" decoding="async">
-     <span class="cp-action"><span class="cp-genre">短編アニメ</span><svg width="11" height="12" aria-hidden="true" viewBox="0 0 11 12"><path fill="currentColor" d="M1 0l10 6L1 12z"/></svg>15秒予告を観る</span>
     </a>
-    <div class="cp-feature-text">
-     <h3 id="pickup-train-title">世界の果てまで、君と。</h3>
-     <p class="cp-tagline">少年の初めての旅は、列車の最後の旅だった。</p>
-    </div>
+    <h3 id="pickup-train-title"><button type="button" aria-expanded="false" aria-controls="pickup-train-details" aria-label="世界の果てまで、君と。の詳細">世界の果てまで、君と。</button></h3>
    </article>
-   <article class="cp-feature" aria-labelledby="pickup-sento-title">
-   <a class="cp-watch" href="https://youtu.be/SNeJ8CpgBHY" target="_blank" rel="noopener noreferrer" data-work-id="SNeJ8CpgBHY" data-work-type="animation" aria-label="アニメを観る｜銭湯に白米を持ち込むシロワシ【アニメコント】（YouTube・新しいタブ）">
-    <img src="https://i.ytimg.com/vi/SNeJ8CpgBHY/maxresdefault.jpg" alt="シロワシとタコレオのアニメコント「銭湯に白米を持ち込むシロワシ」のサムネイル" width="1280" height="720" decoding="async">
-    <span class="cp-action"><span class="cp-genre">アニメコント</span><svg width="11" height="12" aria-hidden="true" viewBox="0 0 11 12"><path fill="currentColor" d="M1 0l10 6L1 12z"/></svg>アニメを観る</span>
-   </a>
-    <div class="cp-feature-text">
-     <h3 id="pickup-sento-title">銭湯に白米を持ち込むシロワシ</h3>
-     <p class="xp-credit">シロワシの声｜XEN</p>
-    </div>
-  <details class="xp-more">
-    <summary>あらすじと収録の裏側</summary>
+   <div class="cp-drawer" id="pickup-train-details" role="region" aria-labelledby="pickup-train-title" hidden>
+    <p class="cp-genre">短編アニメ｜15秒予告</p>
+    <p>少年の初めての旅は、列車の最後の旅だった。</p>
+   </div>
+   <article class="cp-pick" aria-labelledby="pickup-sento-title">
+    <a class="xen-latest-play" href="https://www.youtube.com/watch?v=SNeJ8CpgBHY" data-work-id="SNeJ8CpgBHY" data-work-type="animation" aria-label="シロワシとタコレオ｜銭湯に白米を持ち込むシロワシを再生">
+     <img src="https://i.ytimg.com/vi/SNeJ8CpgBHY/maxresdefault.jpg" alt="シロワシとタコレオのアニメコント「銭湯に白米を持ち込むシロワシ」のサムネイル" width="1280" height="720" decoding="async">
+    </a>
+    <h3 id="pickup-sento-title"><button type="button" aria-expanded="false" aria-controls="pickup-sento-details" aria-label="シロワシとタコレオの詳細">シロワシとタコレオ</button></h3>
+   </article>
+   <div class="cp-drawer" id="pickup-sento-details" role="region" aria-labelledby="pickup-sento-title" hidden>
+    <p class="cp-genre">アニメコント｜銭湯に白米を持ち込むシロワシ</p>
+    <p class="cp-credit">シロワシの声｜XEN</p>
     <p>銭湯の匂いで白米を食べようと、ご飯を持参した<a class="cp-character" href="./shirowashi.html" aria-label="シロワシを知る">シロワシ</a>。風呂上がり、<a class="cp-character" href="./takoleo.html" aria-label="タコレオを知る">タコレオ</a>に持ちかけたお願いとは……。真顔で独自の理屈を語るシロワシと、関西弁でツッコミを入れるタコレオの、ちょっと不思議なアニメコント。</p>
     <nav class="cp-more-links" aria-label="作品の関連リンク">
       <a class="cp-recording" target="_blank" rel="noopener noreferrer" data-work-id="U9ZUXdH7JLg" data-work-type="recording" href="https://youtu.be/U9ZUXdH7JLg">メンバー限定｜収録の裏側を見る</a>
       <a href="./animation.html">アニメ一覧を見る</a>
     </nav>
-  </details>
+   </div>
+   <article class="cp-pick" aria-labelledby="pickup-tochu-title">
+    <a class="xen-latest-play" href="https://www.youtube.com/watch?v=VkJ_Zfj7FVg" data-work-id="VkJ_Zfj7FVg" data-work-type="music" aria-label="途中のままで｜MVを再生">
+     <img src="https://i.ytimg.com/vi/VkJ_Zfj7FVg/maxresdefault.jpg" alt="「途中のままで」MVのサムネイル。木漏れ日の中に浮かぶロゴ" width="1280" height="720" decoding="async">
+    </a>
+    <h3 id="pickup-tochu-title"><button type="button" aria-expanded="false" aria-controls="pickup-tochu-details" aria-label="途中のままでの詳細">途中のままで</button></h3>
    </article>
+   <div class="cp-drawer" id="pickup-tochu-details" role="region" aria-labelledby="pickup-tochu-title" hidden>
+    <p class="cp-genre">アニメーションMV｜途中のままで</p>
+    <p class="cp-credit">作詞・作曲・編曲・歌唱｜XEN</p>
+    <p>思い通りにいかなかった日々も、立ち止まった時間も、今の自分につながっている。XENが初めて作詞・作曲・歌唱を手がけた一曲に、未完成の自分を受け入れ、自分の歩幅で進んでいく思いを込めたアニメーションMV。</p>
+    <nav class="cp-more-links" aria-label="途中のままでの関連リンク">
+      <a href="./sound.html#tochu-no-mamade">楽曲の詳細を見る</a>
+    </nav>
+   </div>
+   <article class="cp-pick" aria-labelledby="pickup-sora-title">
+    <a class="xen-latest-play" href="https://www.youtube.com/watch?v=MW9e26T_niw" data-work-id="MW9e26T_niw" data-work-type="music" aria-label="空に溶ける｜MVを再生">
+     <img src="https://i.ytimg.com/vi/MW9e26T_niw/maxresdefault.jpg" alt="「空に溶ける」MVのサムネイル。夕焼けを背景にした人物の横顔" width="1280" height="720" decoding="async">
+    </a>
+    <h3 id="pickup-sora-title"><button type="button" aria-expanded="false" aria-controls="pickup-sora-details" aria-label="空に溶けるの詳細">空に溶ける</button></h3>
+   </article>
+   <div class="cp-drawer" id="pickup-sora-details" role="region" aria-labelledby="pickup-sora-title" hidden>
+    <p class="cp-genre">アニメーションMV｜空に溶ける</p>
+    <p class="cp-credit">作詞・作曲・編曲・歌唱｜XEN</p>
+    <p>夕暮れの空とともに移り変わる、ふたりの何気ない時間。隣にいる温もりや交わした言葉が、いつか大切な記憶になる。過ぎていく一瞬の美しさと儚さを、音楽とアニメーションで描いたオリジナルMV。</p>
+    <nav class="cp-more-links" aria-label="空に溶けるの関連リンク">
+      <a href="./sound.html#sora-ni-tokeru">楽曲の詳細を見る</a>
+    </nav>
+   </div>
   </div>
  </section>
  <nav class="cp-jump" aria-label="プロフィール内の目次">
@@ -777,25 +840,25 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
       <a class="xen-latest-play" href="https://www.youtube.com/watch?v=Df4ekWvuGng" aria-label="ちいかわって結局なに？知識0でちいかわパークに行ったら、まんまとハマった を再生">
         <img src="https://i.ytimg.com/vi/Df4ekWvuGng/hqdefault.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
       </a>
-      <h3 class="xen-latest-title"><a href="https://www.youtube.com/watch?v=Df4ekWvuGng" title="ちいかわって結局なに？知識0でちいかわパークに行ったら、まんまとハマった" target="_blank" rel="noopener">ちいかわって結局なに？知識0でちいかわパークに行ったら、まんまとハマった</a></h3>
+      <h3 class="xen-latest-title"><a href="https://www.youtube.com/watch?v=Df4ekWvuGng" title="ちいかわって結局なに？知識0でちいかわパークに行ったら、まんまとハマった" target="_blank" rel="noopener"><span>ちいかわって結局なに？</span><span>知識0でちいかわパークに</span><span>行ったら、まんまとハマった</span></a></h3>
     </li>
     <li class="xen-latest-item">
       <a class="xen-latest-play" href="https://www.youtube.com/watch?v=5AQmdt1HvXI" aria-label="【異物混入】サンリオを知らない男がピューロランドへ！推しはできるのか？初心者目線で完全攻略 を再生">
         <img src="https://i.ytimg.com/vi/5AQmdt1HvXI/hqdefault.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
       </a>
-      <h3 class="xen-latest-title"><a href="https://www.youtube.com/watch?v=5AQmdt1HvXI" title="【異物混入】サンリオを知らない男がピューロランドへ！推しはできるのか？初心者目線で完全攻略" target="_blank" rel="noopener">【異物混入】サンリオを知らない男がピューロランドへ！推しはできるのか？初心者目線で完全攻略</a></h3>
+      <h3 class="xen-latest-title"><a href="https://www.youtube.com/watch?v=5AQmdt1HvXI" title="【異物混入】サンリオを知らない男がピューロランドへ！推しはできるのか？初心者目線で完全攻略" target="_blank" rel="noopener"><span>【異物混入】サンリオを</span><span>知らない男が</span><span>ピューロランドへ！</span><span>推しはできるのか？</span><span>初心者目線で完全攻略</span></a></h3>
     </li>
     <li class="xen-latest-item">
       <a class="xen-latest-play" href="https://www.youtube.com/watch?v=N4sH_S7m2uQ" aria-label="カヤツリタウンを歩いてたら見覚えのないやつがいた【ポケパークカントー前編】 を再生">
         <img src="https://i.ytimg.com/vi/N4sH_S7m2uQ/hqdefault.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
       </a>
-      <h3 class="xen-latest-title"><a href="https://www.youtube.com/watch?v=N4sH_S7m2uQ" title="カヤツリタウンを歩いてたら見覚えのないやつがいた【ポケパークカントー前編】" target="_blank" rel="noopener">カヤツリタウンを歩いてたら見覚えのないやつがいた【ポケパークカントー前編】</a></h3>
+      <h3 class="xen-latest-title"><a href="https://www.youtube.com/watch?v=N4sH_S7m2uQ" title="カヤツリタウンを歩いてたら見覚えのないやつがいた【ポケパークカントー前編】" target="_blank" rel="noopener"><span>カヤツリタウンを歩いてたら</span><span>見覚えのないやつがいた</span><span>【ポケパークカントー前編】</span></a></h3>
     </li>
     <li class="xen-latest-item">
       <a class="xen-latest-play" href="https://www.youtube.com/watch?v=nXEr7iRr-Hw" aria-label="【池袋で話題】謎の「壁占い」の指示に従ったら、まさかのミラクル連発…！？ を再生">
         <img src="https://i.ytimg.com/vi/nXEr7iRr-Hw/hqdefault.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
       </a>
-      <h3 class="xen-latest-title"><a href="https://www.youtube.com/watch?v=nXEr7iRr-Hw" title="【池袋で話題】謎の「壁占い」の指示に従ったら、まさかのミラクル連発…！？" target="_blank" rel="noopener">【池袋で話題】謎の「壁占い」の指示に従ったら、まさかのミラクル連発…！？</a></h3>
+      <h3 class="xen-latest-title"><a href="https://www.youtube.com/watch?v=nXEr7iRr-Hw" title="【池袋で話題】謎の「壁占い」の指示に従ったら、まさかのミラクル連発…！？" target="_blank" rel="noopener"><span>【池袋で話題】</span><span>謎の「壁占い」の</span><span>指示に従ったら、</span><span>まさかの</span><span>ミラクル連発…！？</span></a></h3>
     </li>
   </ul>
   <p class="xen-latest-all"><a href="https://www.youtube.com/@xen_csj/videos" target="_blank" rel="noopener">VIEW ALL VIDEOS ↗</a></p>

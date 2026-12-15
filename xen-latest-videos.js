@@ -1,6 +1,39 @@
 /* Fixed HTML selections or a prevalidated public feed. No API credentials or initial player requests. */
 (() => {
   'use strict';
+  // The selected work's panel spans the row. Its neighbours stay in place.
+  const pickButtons = document.querySelectorAll('#cp-pickup .cp-pick button[aria-controls]');
+  let selected;
+  function setDetails(button, open) {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    panel.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+    selected = open ? button : null;
+  }
+  for (const button of pickButtons) {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    button.addEventListener('click', () => {
+      const opening = selected !== button;
+      const top = button.getBoundingClientRect().top;
+      if (selected) setDetails(selected, false);
+      if (!opening) return;
+      setDetails(button, true);
+      // Closing the preceding row on mobile must not move this button off screen.
+      const shift = button.getBoundingClientRect().top - top;
+      if (shift < 0) window.scrollBy({top:shift, behavior:'instant'});
+      if (panel.getBoundingClientRect().top > window.innerHeight - 72) {
+        panel.scrollIntoView({block:'nearest'});
+      }
+    });
+    function closeOnEscape(event) {
+      if (event.key !== 'Escape' || selected !== button) return;
+      setDetails(button, false);
+      button.focus();
+    }
+    button.addEventListener('keydown', closeOnEscape);
+    panel.addEventListener('keydown', closeOnEscape);
+  }
+
   const section = document.getElementById('latest-videos');
   if (!section) return;
   const grid = section.querySelector('.xen-latest-grid');
@@ -46,9 +79,9 @@
   // Editorial selections live in the HTML and never depend on the latest feed.
   if (section.hasAttribute('data-fixed-videos')) {
     if (!window.XENCinema) return;
-    for (const cover of grid.querySelectorAll('a.xen-latest-play')) {
+    for (const cover of document.querySelectorAll('#cp-pickup a.xen-latest-play, #latest-videos a.xen-latest-play')) {
       const id = new URL(cover.href).searchParams.get('v');
-      const title = cover.closest('li').querySelector('.xen-latest-title').textContent.trim();
+      const title = cover.closest('article, li').querySelector('h3').textContent.trim();
       const video = {id, title, url:cover.href};
       window.XENCinema.decorate(cover);
       window.XENCinema.thumbnail(cover.querySelector('img'), id);
