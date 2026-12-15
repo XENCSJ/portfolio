@@ -160,8 +160,10 @@ body#top.studio-page .studio-fusion .studio-fusion-item:focus-within .studio-fus
 <meta name="twitter:title" content="STUDIO｜XEN CREATIVE INDEX">
 <meta name="twitter:description" content="XEN CSJの制作サービス。デザイン・映像・音楽・物語・空間など10の制作領域と理念をご紹介。料金の確認、制作のご相談はInstagram DMから。">
 <style id="studio-work-details">
-#studio-services .studio-service-grid > li {position:relative;min-width:0}
-#studio-services .studio-service-link {width:calc(100% - 60px);min-height:88px;box-sizing:border-box}
+body#top.studio-page #studio-services .studio-service-grid > li {position:relative;min-width:0;align-self:start;height:auto!important}
+body#top.studio-page #studio-services .studio-service-grid > li > a.studio-service-link {width:calc(100% - 60px)!important;height:auto!important;min-height:88px;box-sizing:border-box}
+@media(max-width:760px){body#top.studio-page #studio-services .studio-service-grid{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:420px){body#top.studio-page #studio-services .studio-service-link .studio-service-text h3{font-size:clamp(13px,4vw,16px)!important;letter-spacing:.04em!important}}
 #studio-services .studio-service-text {min-width:0}
 #studio-services .xs-work {position:static;margin:0;border:0;padding:0}
 #studio-services .xs-work summary,#concept-project summary {list-style:none;cursor:pointer;color:#d4bb8c}
