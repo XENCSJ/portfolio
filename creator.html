@@ -437,15 +437,10 @@ body#top.creator-page #cp-pickup {
     font-size:clamp(10px,calc((100vw - 58px) / 26),11px);
   }
 }
-/* Keep Japanese phrases together unless a single phrase is wider than the card. */
+/* Let each Japanese title flow across the full thumbnail width. */
 #latest-videos[data-fixed-videos] .xen-latest-title a {
-  display:flex;flex-wrap:wrap;align-items:baseline;gap:0;white-space:normal;
-}
-#latest-videos[data-fixed-videos] .xen-latest-title a > span {
-  flex:none;width:max-content;max-width:100%;overflow-wrap:anywhere;letter-spacing:inherit;
-}
-@media(min-width:374px) and (max-width:385px) {
-  #latest-videos[data-fixed-videos] .xen-latest-title a {letter-spacing:-.04em}
+  display:block;width:100%;max-width:none;white-space:normal;text-wrap:wrap;
+  word-break:normal;line-break:strict;overflow-wrap:break-word;
 }
 #cp-pickup .cp-pick h3 {margin:0}
 #cp-pickup .cp-pick button {
@@ -846,25 +841,25 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
       <a class="xen-latest-play" href="https://www.youtube.com/watch?v=Df4ekWvuGng" aria-label="ちいかわって結局なに？知識0でちいかわパークに行ったら、まんまとハマった を再生">
         <img src="https://i.ytimg.com/vi/Df4ekWvuGng/hqdefault.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
       </a>
-      <h3 class="xen-latest-title"><a href="https://www.youtube.com/watch?v=Df4ekWvuGng" title="ちいかわって結局なに？知識0でちいかわパークに行ったら、まんまとハマった" target="_blank" rel="noopener"><span>ちいかわって結局なに？</span><span>知識0でちいかわパークに</span><span>行ったら、まんまとハマった</span></a></h3>
+      <h3 class="xen-latest-title"><a href="https://www.youtube.com/watch?v=Df4ekWvuGng" title="ちいかわって結局なに？知識0でちいかわパークに行ったら、まんまとハマった" target="_blank" rel="noopener">ちいかわって結局なに？知識0でちいかわパークに行ったら、まんまとハマった</a></h3>
     </li>
     <li class="xen-latest-item">
       <a class="xen-latest-play" href="https://www.youtube.com/watch?v=5AQmdt1HvXI" aria-label="【異物混入】サンリオを知らない男がピューロランドへ！推しはできるのか？初心者目線で完全攻略 を再生">
         <img src="https://i.ytimg.com/vi/5AQmdt1HvXI/hqdefault.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
       </a>
-      <h3 class="xen-latest-title"><a href="https://www.youtube.com/watch?v=5AQmdt1HvXI" title="【異物混入】サンリオを知らない男がピューロランドへ！推しはできるのか？初心者目線で完全攻略" target="_blank" rel="noopener"><span>【異物混入】サンリオを</span><span>知らない男が</span><span>ピューロランドへ！</span><span>推しはできるのか？</span><span>初心者目線で完全攻略</span></a></h3>
+      <h3 class="xen-latest-title"><a href="https://www.youtube.com/watch?v=5AQmdt1HvXI" title="【異物混入】サンリオを知らない男がピューロランドへ！推しはできるのか？初心者目線で完全攻略" target="_blank" rel="noopener">【異物混入】サンリオを知らない男がピューロランドへ！推しはできるのか？初心者目線で完全攻略</a></h3>
     </li>
     <li class="xen-latest-item">
       <a class="xen-latest-play" href="https://www.youtube.com/watch?v=N4sH_S7m2uQ" aria-label="カヤツリタウンを歩いてたら見覚えのないやつがいた【ポケパークカントー前編】 を再生">
         <img src="https://i.ytimg.com/vi/N4sH_S7m2uQ/hqdefault.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
       </a>
-      <h3 class="xen-latest-title"><a href="https://www.youtube.com/watch?v=N4sH_S7m2uQ" title="カヤツリタウンを歩いてたら見覚えのないやつがいた【ポケパークカントー前編】" target="_blank" rel="noopener"><span>カヤツリタウンを歩いてたら</span><span>見覚えのないやつがいた</span><span>【ポケパークカントー前編】</span></a></h3>
+      <h3 class="xen-latest-title"><a href="https://www.youtube.com/watch?v=N4sH_S7m2uQ" title="カヤツリタウンを歩いてたら見覚えのないやつがいた【ポケパークカントー前編】" target="_blank" rel="noopener">カヤツリタウンを歩いてたら見覚えのないやつがいた【ポケパークカントー前編】</a></h3>
     </li>
     <li class="xen-latest-item">
       <a class="xen-latest-play" href="https://www.youtube.com/watch?v=nXEr7iRr-Hw" aria-label="【池袋で話題】謎の「壁占い」の指示に従ったら、まさかのミラクル連発…！？ を再生">
         <img src="https://i.ytimg.com/vi/nXEr7iRr-Hw/hqdefault.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
       </a>
-      <h3 class="xen-latest-title"><a href="https://www.youtube.com/watch?v=nXEr7iRr-Hw" title="【池袋で話題】謎の「壁占い」の指示に従ったら、まさかのミラクル連発…！？" target="_blank" rel="noopener"><span>【池袋で話題】</span><span>謎の「壁占い」の</span><span>指示に従ったら、</span><span>まさかの</span><span>ミラクル連発…！？</span></a></h3>
+      <h3 class="xen-latest-title"><a href="https://www.youtube.com/watch?v=nXEr7iRr-Hw" title="【池袋で話題】謎の「壁占い」の指示に従ったら、まさかのミラクル連発…！？" target="_blank" rel="noopener">【池袋で話題】謎の「壁占い」の指示に従ったら、まさかのミラクル連発…！？</a></h3>
     </li>
   </ul>
   <p class="xen-latest-all"><a href="https://www.youtube.com/@xen_csj/videos" target="_blank" rel="noopener">VIEW ALL VIDEOS ↗</a></p>
