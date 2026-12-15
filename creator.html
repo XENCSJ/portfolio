@@ -465,9 +465,12 @@ body#top.creator-page #cp-pickup {
   #cp-pickup .cp-pick:nth-of-type(n+3) {order:2}
   #cp-pickup .cp-drawer:nth-of-type(n+3) {order:3}
 }
+/* Use the entire thumbnail row for every PICK UP description. */
 #cp-pickup .cp-picks .cp-drawer p {
-  color:#b8b8be;text-align:left;text-wrap:pretty;font-size:13px;line-height:1.9;
-  letter-spacing:.015em;max-width:60em;margin:6px 0 0;
+  box-sizing:border-box;width:100%;max-width:none;max-inline-size:none;padding-inline:0;margin:6px 0 0;
+  color:#b8b8be;font-size:13px;line-height:1.9;letter-spacing:normal;word-spacing:normal;
+  text-align:left;white-space:normal;text-wrap:wrap;line-break:strict;word-break:normal;
+  overflow-wrap:break-word;text-autospace:no-autospace;
 }
 #cp-pickup .cp-picks .cp-drawer .cp-genre {margin:0;color:var(--cr-icon);font-size:12px}
 #cp-pickup .cp-picks .cp-drawer .cp-credit {font-size:12px;margin-top:2px}
@@ -522,7 +525,7 @@ body#top.creator-page .xp-fold [id] {scroll-margin-top:36px}
   #cp-pickup .cp-picks .cp-more-links a {font-size:11px;letter-spacing:0}
 }
 #cp-pickup .cp-picks .cp-drawer p a.cp-character {
-  display:inline;white-space:nowrap;font:inherit;letter-spacing:inherit;
+  display:inline;white-space:normal;font:inherit;letter-spacing:inherit;
   color:#e3e3e3;text-decoration:underline;text-decoration-color:var(--cr-icon);text-underline-offset:4px;
 }
 #cp-pickup .cp-picks .cp-drawer p a.cp-character:is(:focus-visible,:hover) {color:var(--cr-icon)}
