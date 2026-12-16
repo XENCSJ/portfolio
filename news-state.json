@@ -273,6 +273,11 @@
       "xen-artwork-20261202-17.png": "316671be19960926e4bb7069c045b37c880b5390",
       "xen-artwork-20261202-18.png": "976dfaa766088c9290fa637b993bcb833c6e87c0",
       "xen-artwork-20261202-19.png": "720ac937f67c09805be8ace22db373e558ec44ff",
+      "xen-artwork-20261216-karappobus-hedgehog.png": "782c264d3a2210cb4cce16bcab757494117e3939",
+      "xen-artwork-20261216-karappobus-koro.png": "2316d4f13b8f343fb036f0a4ac065bed95c1bc3f",
+      "xen-artwork-20261216-karappobus-mame.png": "c46d0b4e14963bea113ae73b160146bcab0be113",
+      "xen-artwork-20261216-karappobus-rabbit.png": "f484370f3ad9c033913ad43dea65d77e65009df2",
+      "xen-artwork-20261216-karappobus-squirrel.png": "eb76a4beb8209cb5ac3c85cccf1009d865338ff3",
       "xen-gallery-square-xen-artwork-20261019-07.png": "e2391fdcc3de95e13cf44e35e1c59a30bacd2c87",
       "xen-gallery-square-xen-artwork-20261023-01.png": "5152713f981816d6c1ce6b975f8f2e880abbc027",
       "xen-gallery-square-xen-artwork-20261023-11.png": "8d3f41b19e5003b72edb1400ea4a3f235ab1cb4b",
@@ -737,6 +742,11 @@
     "xen-artwork-20261202-17.png",
     "xen-artwork-20261202-18.png",
     "xen-artwork-20261202-19.png",
+    "xen-artwork-20261216-karappobus-hedgehog.png",
+    "xen-artwork-20261216-karappobus-koro.png",
+    "xen-artwork-20261216-karappobus-mame.png",
+    "xen-artwork-20261216-karappobus-rabbit.png",
+    "xen-artwork-20261216-karappobus-squirrel.png",
     "xen-gallery-square-xen-artwork-20261019-07.png",
     "xen-gallery-square-xen-artwork-20261023-01.png",
     "xen-gallery-square-xen-artwork-20261023-11.png",
@@ -1003,6 +1013,7 @@
     "221992b686530910639dad072e7a55eec437e828",
     "221fc35a1ab4175c1e8ae507e89d719743c5f5c4",
     "227cd320fe9489eb611eca95c4e6494c170dfc97",
+    "2316d4f13b8f343fb036f0a4ac065bed95c1bc3f",
     "23d9181ad6d7fe5ad8276ba19e278eff4786f458",
     "2420f09b898a2a3c3b99c18e867b375f77b125e4",
     "2431a6e1db0f93c80b1674ad10c5800a7c44c42a",
@@ -1205,6 +1216,7 @@
     "77019ad10357af35893568179610fe8effc3dae7",
     "7796324e7c314657f24d4faef0c1b2280ac364a0",
     "781e6bf0177d723919796ee9db5c3ea4da52456e",
+    "782c264d3a2210cb4cce16bcab757494117e3939",
     "78a94b91792d695d9c9a8899108f0022b50d15af",
     "79f4189c667a2eb30deb4533e6a6f03a54fc3fd6",
     "7a1f62a49826810d9f7487e0402d913e1f79cb09",
@@ -1373,6 +1385,7 @@
     "c314dc422666ee3c3386617cf728576ab4fd03a2",
     "c3b652f611007f7c8f6d34d1eb4e3a080fc88665",
     "c3fd004c7b99ea29aed85fd1630af4ada586194d",
+    "c46d0b4e14963bea113ae73b160146bcab0be113",
     "c5e1e6948a067718aacfcf202cef35d47be781c3",
     "c6456e544743c01233c8a65c2f010343c25b56ba",
     "c6519316095406c35a7740864b48f3f7ba48109c",
@@ -1473,6 +1486,7 @@
     "e9db2c3bb5bf18938f8b28bee60614c5fc036b72",
     "e9f10a90e837a3d09fdcf4941a9a8b2fa25b2601",
     "ea2758f9c3c0b52bb539e93247f6b1938cfb0172",
+    "eb76a4beb8209cb5ac3c85cccf1009d865338ff3",
     "ec3e4ec7ccd2ac00f196453696cf78413f51749e",
     "ec404aae2d5316caa2eb561bcbe61561c1cb8d69",
     "ec741aee4802a52d125f285c221224d07e862886",
@@ -1492,6 +1506,7 @@
     "f3bc9668c183fa7f438737e651781e62a04449bc",
     "f3e3fff6fc0b41adfdf3f415e0ecfb3895509c11",
     "f45ba23d3fdcb4750c80aa0f4a62bf4fa04be910",
+    "f484370f3ad9c033913ad43dea65d77e65009df2",
     "f50bf747625dc0772553b372d00dccdac3ee6ab1",
     "f56b02cf34e4cdeae6cd165c24b1ae9bdaa37cab",
     "f621fe33208ea1833f929db95c623b91b886d108",
@@ -1540,7 +1555,8 @@
     "689d997ffb486bb1307ca60d7a4f5ea4d9ed2b36",
     "8e1f54617c000eb4080c05f42a6c6a87e2637604",
     "1163e937c232ddf7299b47a9b822bb3107907b4a",
-    "b833f9d2f67ae3ad81e5af938c1a023860561c2a"
+    "b833f9d2f67ae3ad81e5af938c1a023860561c2a",
+    "3013fc8688a3ec8f9cb177337e0b5a1710d10862"
   ],
   "pending": [
     {
@@ -1624,8 +1640,8 @@
     }
   ],
   "lastPublication": {
-    "sha": "b833f9d2f67ae3ad81e5af938c1a023860561c2a",
-    "publishedAt": "2026-12-02T03:44:36Z",
-    "evidence": "https://github.com/XENCSJ/portfolio/actions/runs/46804631148/job/143199784560"
+    "sha": "3013fc8688a3ec8f9cb177337e0b5a1710d10862",
+    "publishedAt": "2026-12-16T00:35:18Z",
+    "evidence": "https://github.com/XENCSJ/portfolio/actions/runs/49684523073/job/153042879049"
   }
 }

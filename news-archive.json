@@ -1,5 +1,26 @@
 [
   {
+    "id": "news-2026-12-16-artworks",
+    "date": "2026-12-16",
+    "category": "ARTWORKS",
+    "publishedAt": "2026-12-16T00:35:18Z",
+    "url": "./artworks.html",
+    "contentIds": [
+      "image:xen-artwork-20261216-karappobus-hedgehog.png",
+      "image:xen-artwork-20261216-karappobus-koro.png",
+      "image:xen-artwork-20261216-karappobus-mame.png",
+      "image:xen-artwork-20261216-karappobus-rabbit.png",
+      "image:xen-artwork-20261216-karappobus-squirrel.png"
+    ],
+    "countKnown": true,
+    "count": 5,
+    "title": "新しいアートワークを5作品追加しました。",
+    "body": "",
+    "listed": true,
+    "displayCategory": "NEWS",
+    "thumbnail": "./xen-artwork-20261216-karappobus-hedgehog.png"
+  },
+  {
     "id": "video-BkB7NxpB3jI",
     "date": "2026-12-14",
     "category": "YOUTUBE",

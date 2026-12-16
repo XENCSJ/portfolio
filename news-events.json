@@ -967,5 +967,20 @@
       "youtube:BkB7NxpB3jI"
     ],
     "evidence": "https://www.youtube.com/watch?v=BkB7NxpB3jI"
+  },
+  {
+    "id": "pages-3013fc8688a3ec8f9cb177337e0b5a1710d10862-artworks",
+    "category": "ARTWORKS",
+    "date": "2026-12-16",
+    "publishedAt": "2026-12-16T00:35:18Z",
+    "url": "./artworks.html",
+    "contentIds": [
+      "image:xen-artwork-20261216-karappobus-hedgehog.png",
+      "image:xen-artwork-20261216-karappobus-koro.png",
+      "image:xen-artwork-20261216-karappobus-mame.png",
+      "image:xen-artwork-20261216-karappobus-rabbit.png",
+      "image:xen-artwork-20261216-karappobus-squirrel.png"
+    ],
+    "evidence": "https://github.com/XENCSJ/portfolio/actions/runs/49684523073/job/153042879049"
   }
 ]
