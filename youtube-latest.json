@@ -5,6 +5,14 @@
   "channelUrl": "https://www.youtube.com/@xen_csj",
   "items": [
     {
+      "id": "p2aufX3ViJ8",
+      "title": "「もう寝た？」って聞かなきゃよかった【アニメコント】",
+      "url": "https://www.youtube.com/watch?v=p2aufX3ViJ8",
+      "thumbnail": "https://i.ytimg.com/vi/p2aufX3ViJ8/hqdefault.jpg",
+      "publishedAt": "2026-12-15T09:31:30Z",
+      "membersOnly": false
+    },
+    {
       "id": "x7TjuTEvrRA",
       "title": "かっぱ寿司の食べ放題は絶対に元が取れない！？限界まで徹底検証",
       "url": "https://www.youtube.com/watch?v=x7TjuTEvrRA",
@@ -43,14 +51,6 @@
       "thumbnail": "https://i.ytimg.com/vi/zjyORw8Bz4k/hqdefault.jpg",
       "publishedAt": "2026-12-08T09:25:09Z",
       "membersOnly": true
-    },
-    {
-      "id": "MW9e26T_niw",
-      "title": "XEN / 空に溶ける (Official Music Video)",
-      "url": "https://www.youtube.com/watch?v=MW9e26T_niw",
-      "thumbnail": "https://i.ytimg.com/vi/MW9e26T_niw/hqdefault.jpg",
-      "publishedAt": "2026-12-08T09:23:33Z",
-      "membersOnly": false
     }
   ]
 }
