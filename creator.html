@@ -442,14 +442,20 @@ body#top.creator-page #cp-pickup {
   display:block;width:100%;max-width:none;white-space:normal;text-wrap:wrap;
   word-break:normal;line-break:strict;overflow-wrap:break-word;
 }
+#cp-pickup .cp-pick-genre {
+  display:block;margin:8px 0 0;color:var(--cr-icon);
+  font:400 var(--cr-caption)/1.4 Arial,"Helvetica Neue","Noto Sans JP",sans-serif;
+  text-align:left;letter-spacing:.04em;line-break:strict;overflow-wrap:anywhere;
+}
 #cp-pickup .cp-pick h3 {margin:0}
 #cp-pickup .cp-pick button {
-  position:relative;width:100%;min-height:44px;display:block;padding:8px 16px 8px 0;margin:0;
+  /* Keep the title close to the genre and the entire 44px control tappable. */
+  position:relative;width:100%;min-height:44px;display:block;padding:2px 16px 18px 0;margin:0;
   appearance:none;background:none;border:0;cursor:pointer;text-align:left;color:inherit;
   font:inherit;letter-spacing:inherit;overflow-wrap:anywhere;text-wrap:balance;
 }
 #cp-pickup .cp-pick button::before,#cp-pickup .cp-pick button::after {
-  content:"";position:absolute;right:1px;top:50%;width:10px;height:1px;background:var(--cr-icon);
+  content:"";position:absolute;right:1px;top:calc(50% - 8px);width:10px;height:1px;background:var(--cr-icon);
 }
 #cp-pickup .cp-pick button::after {transform:rotate(90deg)}
 #cp-pickup .cp-pick button[aria-expanded=true]::after {display:none}
@@ -635,7 +641,8 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
     <a class="xen-latest-play" href="https://www.youtube.com/watch?v=BkB7NxpB3jI" data-work-id="BkB7NxpB3jI" data-work-type="animation" aria-label="世界の果てまで、君と。｜15秒予告を再生">
      <img src="https://i.ytimg.com/vi/BkB7NxpB3jI/maxresdefault.jpg" alt="短編アニメ『世界の果てまで、君と。』の15秒予告" width="1280" height="720" decoding="async">
     </a>
-    <h3 id="pickup-train-title"><button type="button" aria-expanded="false" aria-controls="pickup-train-details" aria-label="世界の果てまで、君と。の詳細">世界の果てまで、君と。</button></h3>
+    <span class="cp-pick-genre" id="pickup-train-genre">短編アニメ</span>
+    <h3 id="pickup-train-title"><button type="button" aria-expanded="false" aria-controls="pickup-train-details" aria-describedby="pickup-train-genre" aria-label="世界の果てまで、君と。の詳細">世界の果てまで、君と。</button></h3>
    </article>
    <div class="cp-drawer" id="pickup-train-details" role="region" aria-labelledby="pickup-train-title" hidden>
     <p class="cp-genre">短編アニメ｜15秒予告</p>
@@ -645,10 +652,11 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
     <a class="xen-latest-play" href="https://www.youtube.com/watch?v=SNeJ8CpgBHY" data-work-id="SNeJ8CpgBHY" data-work-type="animation" aria-label="シロワシとタコレオ｜銭湯に白米を持ち込むシロワシを再生">
      <img src="https://i.ytimg.com/vi/SNeJ8CpgBHY/maxresdefault.jpg" alt="シロワシとタコレオのアニメコント「銭湯に白米を持ち込むシロワシ」のサムネイル" width="1280" height="720" decoding="async">
     </a>
-    <h3 id="pickup-sento-title"><button type="button" aria-expanded="false" aria-controls="pickup-sento-details" aria-label="シロワシとタコレオの詳細">シロワシとタコレオ</button></h3>
+    <span class="cp-pick-genre" id="pickup-sento-genre">コントアニメ</span>
+    <h3 id="pickup-sento-title"><button type="button" aria-expanded="false" aria-controls="pickup-sento-details" aria-describedby="pickup-sento-genre" aria-label="シロワシとタコレオの詳細">シロワシとタコレオ</button></h3>
    </article>
    <div class="cp-drawer" id="pickup-sento-details" role="region" aria-labelledby="pickup-sento-title" hidden>
-    <p class="cp-genre">アニメコント｜銭湯に白米を持ち込むシロワシ</p>
+    <p class="cp-genre">コントアニメ｜銭湯に白米を持ち込むシロワシ</p>
     <p class="cp-credit">シロワシの声｜XEN</p>
     <p>銭湯の匂いで白米を食べようと、ご飯を持参した<a class="cp-character" href="./shirowashi.html" aria-label="シロワシを知る">シロワシ</a>。風呂上がり、<a class="cp-character" href="./takoleo.html" aria-label="タコレオを知る">タコレオ</a>に持ちかけたお願いとは……。真顔で独自の理屈を語るシロワシと、関西弁でツッコミを入れるタコレオの、ちょっと不思議なアニメコント。</p>
     <nav class="cp-more-links" aria-label="作品の関連リンク">
@@ -660,10 +668,11 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
     <a class="xen-latest-play" href="https://www.youtube.com/watch?v=VkJ_Zfj7FVg" data-work-id="VkJ_Zfj7FVg" data-work-type="music" aria-label="途中のままで｜MVを再生">
      <img src="https://i.ytimg.com/vi/VkJ_Zfj7FVg/maxresdefault.jpg" alt="「途中のままで」MVのサムネイル。木漏れ日の中に浮かぶロゴ" width="1280" height="720" decoding="async">
     </a>
-    <h3 id="pickup-tochu-title"><button type="button" aria-expanded="false" aria-controls="pickup-tochu-details" aria-label="途中のままでの詳細">途中のままで</button></h3>
+    <span class="cp-pick-genre" id="pickup-tochu-genre">アニメMV</span>
+    <h3 id="pickup-tochu-title"><button type="button" aria-expanded="false" aria-controls="pickup-tochu-details" aria-describedby="pickup-tochu-genre" aria-label="途中のままでの詳細">途中のままで</button></h3>
    </article>
    <div class="cp-drawer" id="pickup-tochu-details" role="region" aria-labelledby="pickup-tochu-title" hidden>
-    <p class="cp-genre">アニメーションMV｜途中のままで</p>
+    <p class="cp-genre">アニメMV｜途中のままで</p>
     <p class="cp-credit">作詞・作曲・編曲・歌唱｜XEN</p>
     <p>思い通りにいかなかった日々も、立ち止まった時間も、今の自分につながっている。XENが初めて作詞・作曲・歌唱を手がけた一曲に、未完成の自分を受け入れ、自分の歩幅で進んでいく思いを込めたアニメーションMV。</p>
     <nav class="cp-more-links" aria-label="途中のままでの関連リンク">
@@ -674,10 +683,11 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
     <a class="xen-latest-play" href="https://www.youtube.com/watch?v=MW9e26T_niw" data-work-id="MW9e26T_niw" data-work-type="music" aria-label="空に溶ける｜MVを再生">
      <img src="https://i.ytimg.com/vi/MW9e26T_niw/maxresdefault.jpg" alt="「空に溶ける」MVのサムネイル。夕焼けを背景にした人物の横顔" width="1280" height="720" decoding="async">
     </a>
-    <h3 id="pickup-sora-title"><button type="button" aria-expanded="false" aria-controls="pickup-sora-details" aria-label="空に溶けるの詳細">空に溶ける</button></h3>
+    <span class="cp-pick-genre" id="pickup-sora-genre">アニメMV</span>
+    <h3 id="pickup-sora-title"><button type="button" aria-expanded="false" aria-controls="pickup-sora-details" aria-describedby="pickup-sora-genre" aria-label="空に溶けるの詳細">空に溶ける</button></h3>
    </article>
    <div class="cp-drawer" id="pickup-sora-details" role="region" aria-labelledby="pickup-sora-title" hidden>
-    <p class="cp-genre">アニメーションMV｜空に溶ける</p>
+    <p class="cp-genre">アニメMV｜空に溶ける</p>
     <p class="cp-credit">作詞・作曲・編曲・歌唱｜XEN</p>
     <p>夕暮れの空とともに移り変わる、ふたりの何気ない時間。隣にいる温もりや交わした言葉が、いつか大切な記憶になる。過ぎていく一瞬の美しさと儚さを、音楽とアニメーションで描いたオリジナルMV。</p>
     <nav class="cp-more-links" aria-label="空に溶けるの関連リンク">
