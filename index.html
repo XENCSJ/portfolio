@@ -554,9 +554,13 @@ body#top.home-page .logo-stage .xen-trace-line {
 
 <link rel="stylesheet" href="./xen-discovery-entry.css?v=20261025-discovery1">
 <style id="xen-index-discovery-style">
-/* INDEX — highlight the profile on the rotating menu. */
-body#top.home-page .orbit > a[href$="/creator.html"] :is(.orbit-en, .orbit-ja) { fill: #C8AB75; }
-body#top.home-page .orbit > a[href$="/creator.html"]:is(:hover, :focus-visible, :active) text { fill: #EAD3AD; }
+/* INDEX — accent only the three featured English labels on the rotating menu. */
+body#top.home-page .orbit > a:is([href$="/creator.html"], [href$="/design.html"], [href$="/artworks.html"]) > .orbit-en {
+  fill: #C8AB75;
+  --orbit-hover: #EAD3AD;
+}
+body#top.home-page .orbit > a:is(:hover, :focus-visible, :active) > .orbit-en { fill: var(--orbit-hover, #fff); }
+body#top.home-page .orbit > a:is(:hover, :focus-visible, :active) > .orbit-ja { fill: #b8b8be; }
 
 /* Keep the Discover link centred below the wheel. */
 body#top.home-page #home > .hero { padding-bottom: 4px; }
