@@ -5,6 +5,14 @@
   "channelUrl": "https://www.youtube.com/@xen_csj",
   "items": [
     {
+      "id": "yyv2a1BefM4",
+      "title": "「おやすみ」のあと、LINEが45通続いた【アニメコント】",
+      "url": "https://www.youtube.com/watch?v=yyv2a1BefM4",
+      "thumbnail": "https://i.ytimg.com/vi/yyv2a1BefM4/hqdefault.jpg",
+      "publishedAt": "2026-12-16T10:00:26Z",
+      "membersOnly": false
+    },
+    {
       "id": "p2aufX3ViJ8",
       "title": "「もう寝た？」って聞かなきゃよかった【アニメコント】",
       "url": "https://www.youtube.com/watch?v=p2aufX3ViJ8",
@@ -42,14 +50,6 @@
       "url": "https://www.youtube.com/watch?v=z8sJBNqMuls",
       "thumbnail": "https://i.ytimg.com/vi/z8sJBNqMuls/hqdefault.jpg",
       "publishedAt": "2026-12-11T02:38:59Z",
-      "membersOnly": true
-    },
-    {
-      "id": "zjyORw8Bz4k",
-      "title": "XEN / 空に溶ける (Recording Session)",
-      "url": "https://www.youtube.com/watch?v=zjyORw8Bz4k",
-      "thumbnail": "https://i.ytimg.com/vi/zjyORw8Bz4k/hqdefault.jpg",
-      "publishedAt": "2026-12-08T09:25:09Z",
       "membersOnly": true
     }
   ]
