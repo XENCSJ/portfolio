@@ -309,7 +309,7 @@ body#top.home-page .orbit .orbit-ja {
   stroke-width: .006em;
   stroke-linejoin: round;
 }
-body#top.home-page #creative-index .studio-heading { color: #eee; }
+body#top.home-page #creative-index .studio-heading .title-en { color: var(--gold); }
 body#top.home-page :is(.home-ja, .index-ja, .xen-back-top, .xen-powered, .xen-copyright) { color: #b8b8be; }
 body#top.home-page .xen-contact { color: #eee; }
 body#top.home-page .xen-contact .xen-contact-note { color: #b8b8be; }
@@ -575,15 +575,11 @@ body#top.home-page .xen-index-discovery {
 }
 body#top.home-page .xen-index-discovery > a {
   position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 3px; min-height: 48px; padding: 6px 32px; color: #eee; font: 400 13px/19px Arial, sans-serif;
+  gap: 3px; min-height: 48px; padding: 6px 32px; color: var(--gold); font: 400 13px/19px Arial, sans-serif;
   letter-spacing: .09em; white-space: nowrap; text-decoration: none; background: transparent;
   border: 0; box-shadow: none; text-shadow: none; touch-action: manipulation; transition: color .2s ease;
 }
 body#top.home-page .xen-index-discovery-en { position: relative; display: inline-flex; align-items: center; justify-content: center; }
-body#top.home-page .xen-index-discovery-en::after {
-  content: ""; position: absolute; left: calc(100% + 11px); width: 19px; height: 7px; background: currentColor;
-  clip-path: polygon(0 86%, 87% 86%, 57% 8%, 65% 8%, 100% 100%, 0 100%);
-}
 body#top.home-page .xen-index-discovery-ja {
   display: block; color: #b8b8be; font: 400 11px/16px Arial, 'Helvetica Neue', 'Noto Sans JP', sans-serif; letter-spacing: .05em;
 }
