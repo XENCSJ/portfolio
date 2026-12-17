@@ -5,6 +5,14 @@
   "channelUrl": "https://www.youtube.com/@xen_csj",
   "items": [
     {
+      "id": "DNIpit38Wno",
+      "title": "寝ようとしたら、勝手にニュース番組を始めた【アニメコント】",
+      "url": "https://www.youtube.com/watch?v=DNIpit38Wno",
+      "thumbnail": "https://i.ytimg.com/vi/DNIpit38Wno/hqdefault.jpg",
+      "publishedAt": "2026-12-17T10:00:01Z",
+      "membersOnly": false
+    },
+    {
       "id": "GPZpoQcmSN4",
       "title": "シロワシとタコレオの制作秘話【オフトーーク！】",
       "url": "https://www.youtube.com/watch?v=GPZpoQcmSN4",
@@ -43,14 +51,6 @@
       "thumbnail": "https://i.ytimg.com/vi/U9ZUXdH7JLg/hqdefault.jpg",
       "publishedAt": "2026-12-12T07:37:14Z",
       "membersOnly": true
-    },
-    {
-      "id": "SNeJ8CpgBHY",
-      "title": "銭湯に白米を持ち込むシロワシ【アニメコント】",
-      "url": "https://www.youtube.com/watch?v=SNeJ8CpgBHY",
-      "thumbnail": "https://i.ytimg.com/vi/SNeJ8CpgBHY/hqdefault.jpg",
-      "publishedAt": "2026-12-12T05:19:35Z",
-      "membersOnly": false
     }
   ]
 }
