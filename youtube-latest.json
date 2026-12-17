@@ -5,6 +5,14 @@
   "channelUrl": "https://www.youtube.com/@xen_csj",
   "items": [
     {
+      "id": "GPZpoQcmSN4",
+      "title": "シロワシとタコレオの制作秘話【オフトーーク！】",
+      "url": "https://www.youtube.com/watch?v=GPZpoQcmSN4",
+      "thumbnail": "https://i.ytimg.com/vi/GPZpoQcmSN4/hqdefault.jpg",
+      "publishedAt": "2026-12-17T01:34:17Z",
+      "membersOnly": true
+    },
+    {
       "id": "yyv2a1BefM4",
       "title": "「おやすみ」のあと、LINEが45通続いた【アニメコント】",
       "url": "https://www.youtube.com/watch?v=yyv2a1BefM4",
@@ -43,14 +51,6 @@
       "thumbnail": "https://i.ytimg.com/vi/SNeJ8CpgBHY/hqdefault.jpg",
       "publishedAt": "2026-12-12T05:19:35Z",
       "membersOnly": false
-    },
-    {
-      "id": "z8sJBNqMuls",
-      "title": "【11月の活動報告】チャンネルの数字を公開！12月の予定も話します",
-      "url": "https://www.youtube.com/watch?v=z8sJBNqMuls",
-      "thumbnail": "https://i.ytimg.com/vi/z8sJBNqMuls/hqdefault.jpg",
-      "publishedAt": "2026-12-11T02:38:59Z",
-      "membersOnly": true
     }
   ]
 }
