@@ -21,6 +21,8 @@
   const placement = (link) => {
     const label = code(link.closest('[data-placement]')?.dataset.placement);
     if (label) return label;
+    if (link.closest('#xen-news, .news-list')) return 'news';
+    if (link.closest('#creation-support')) return 'support';
     if (link.closest('.xen-menu')) return 'menu';
     if (link.closest('.xen-header')) return 'header';
     if (link.closest('.xen-footer, footer')) return 'footer';
@@ -30,7 +32,34 @@
   };
 
   const classify = (link, url) => {
-    // Restrict external destinations to the shop and direct video CTAs.
+    const explicit = link.dataset.xenEvent;
+    if (['xen_discover_click', 'xen_related_click'].includes(explicit)) {
+      const id = code(link.dataset.workId);
+      return [explicit, {destination_type: 'work_detail', ...(id ? {work_id: id} : {})}];
+    }
+    if (url.origin === 'https://doneru.jp' && url.pathname === '/xen_510/login') {
+      return ['xen_support_click', {destination_type: 'doneru'}];
+    }
+    if (url.origin === 'https://www.youtube.com' &&
+        url.pathname === '/channel/UCYuIs5YtItcCox9GrriivLA/join') {
+      return ['xen_membership_click', {destination_type: 'youtube_join'}];
+    }
+    if (url.origin === 'https://www.tiktok.com' && url.pathname === '/@xen_csj') {
+      return ['xen_social_click', {destination_type: 'tiktok_profile'}];
+    }
+    if (link.closest('[data-news-id]') && link.matches('.news-card, .xen-news-link')) {
+      const id = code(link.closest('[data-news-id]').dataset.newsId);
+      return ['xen_news_click', {destination_type: 'news', ...(id ? {news_id: id} : {})}];
+    }
+    if (url.origin === window.location.origin && url.pathname === basePath + 'creator.html' &&
+        url.hash === '#creation-support') {
+      return ['xen_support_view_click', {destination_type: 'support_section'}];
+    }
+    if (link.closest('[data-placement="support_member_video"]') &&
+        (url.origin === 'https://youtu.be' || url.origin === 'https://www.youtube.com')) {
+      return ['xen_member_video_click', {destination_type: 'member_video'}];
+    }
+    // Restrict remaining external destinations to the shop and direct video CTAs.
     if (url.origin === 'https://xen.official.ec') {
       if (url.pathname === '/') return ['shop_click', {destination_type: 'store_top'}];
       const product = url.pathname.match(/^\/items\/(\d+)\/?$/);
@@ -82,10 +111,10 @@
     if (event.type === 'auxclick' && event.button !== 1) return;
     if (event.type === 'click' && event.button !== 0) return;
     const target = event.target;
-    const link = target && target.closest ? target.closest('a[href]') : null;
-    if (!link || link.hasAttribute('download')) return;
+    const link = target && target.closest ? target.closest('a[href], button[data-xen-event]') : null;
+    if (!link || link.hasAttribute('download') || (event.type === 'auxclick' && link.tagName !== 'A')) return;
     let destination;
-    try { destination = new URL(link.getAttribute('href'), window.location.href); }
+    try { destination = new URL(link.getAttribute('href') || window.location.href, window.location.href); }
     catch (_) { return; }
     if (destination.username || destination.password) return;
     const action = classify(link, destination);

@@ -57,3 +57,73 @@
  .creation-support *,.creation-support *::before,.creation-support *::after { animation:none!important;transition:none!important; }
  .creation-support .support-login:hover,.creation-support .support-cta:hover > span:last-child { transform:none; }
 }
+
+/* SUPPORT XEN: two direct ways to support. Scoped to the creator page. */
+#creation-support .support-options {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,5vw,70px);
+ border-bottom:1px solid #303030;padding-bottom:26px;
+}
+#creation-support .support-option {display:flex;flex-direction:column;min-width:0;padding:0;background:#000;text-align:center}
+#creation-support .support-heading {display:flex;align-items:center;justify-content:center;gap:10px;color:var(--cr-icon,#c9aa78);margin:0 0 12px}
+#creation-support .support-heading h3 {margin:0;padding:0;font-size:clamp(17px,2.1vw,25px);letter-spacing:.045em;font-weight:400;line-height:1.35;color:inherit}
+#creation-support .support-glyph {width:28px;height:28px;flex:0 0 28px;fill:none;stroke:currentColor;stroke-width:1.35}
+#creation-support .support-subheading {font-size:13px;color:#eee;margin:0 0 15px;font-weight:400;line-height:1.6}
+#creation-support .support-copy {font-size:13px;color:#bcbcbc;margin:0 0 20px;line-height:1.9;text-align:center}
+#creation-support .support-metrics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 12px;border-block:1px solid #303030;padding:14px 0;color:#eee}
+#creation-support .support-metrics > div + div {border-left:1px solid #303030}
+#creation-support .support-metrics dt {font-size:11px;font-weight:400;color:#aaa;margin:0 0 5px;letter-spacing:.02em}
+#creation-support .support-metrics dd {font:400 clamp(23px,3vw,34px)/1 Arial,sans-serif;letter-spacing:-.045em;margin:0;white-space:nowrap}
+#creation-support .support-metrics dd span {font-size:.58em;letter-spacing:0;margin-left:2px}
+#creation-support .support-metrics .support-return {color:var(--cr-icon,#c9aa78)}
+#creation-support .support-note {font-size:11px;color:#aeaeae;line-height:1.7;margin:0 0 19px}
+#creation-support .support-monthly {margin:auto 0 19px;padding-top:10px}
+#creation-support .support-action {
+ display:flex;position:relative;align-items:center;justify-content:center;min-height:52px;width:100%;box-sizing:border-box;padding:12px 35px;margin:auto 0 0;
+ background:#000;border:1px solid var(--cr-icon,#c9aa78);color:var(--cr-icon,#c9aa78);
+ text-decoration:none;font:400 13px/1.6 Arial,"Helvetica Neue","Noto Sans JP",sans-serif;letter-spacing:.04em;
+ transition:color .2s,background .2s;
+}
+#creation-support .support-action > span {position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:17px}
+#creation-support .support-action:is(:hover,:focus-visible) {color:#000;background:var(--cr-icon,#c9aa78)}
+#creation-support .support-powered {margin:8px 0 0;color:#999;font-size:10px;line-height:1.6;letter-spacing:.05em}
+#creation-support .support-member-videos {margin:24px 0 0}
+#creation-support .support-member-videos h3 {color:#d6d6d6;font-size:12px;font-weight:400;letter-spacing:.06em;margin:0 0 12px}
+/* Fixed four recommendations follow the same responsive tile geometry as VIDEOS. */
+#creation-support .support-video-list {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;list-style:none;margin:0;padding:0;
+}
+#creation-support .support-video-list li {min-width:0;margin:0;padding:0}
+#creation-support .support-video-list a {display:block;color:#f5f5f5;text-decoration:none}
+#creation-support .support-video-cover {
+ display:block;position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;background:#000;color:white;margin:0;padding:0;border:0;
+}
+#creation-support .support-video-list img {display:block;width:100%;height:100%;object-fit:cover;max-width:none}
+#creation-support .support-video-play {
+ position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;
+ width:56px;height:56px;pointer-events:none;opacity:.9;color:#fff;
+}
+#creation-support .support-video-play svg {width:22px;height:22px;fill:currentColor;stroke:none}
+#creation-support .support-video-meta {display:block;margin:8px 0 0;text-align:left}
+#creation-support .support-video-list small {display:block;font:400 var(--cr-caption,11px)/1.4 Arial,"Helvetica Neue","Noto Sans JP",sans-serif;color:var(--cr-icon,#c9aa78);margin:0 0 4px;letter-spacing:.04em}
+#creation-support .support-video-title {
+ display:block;overflow:visible;max-height:none;font:400 12px/1.7 Arial,"Helvetica Neue","Noto Sans JP",sans-serif;
+ color:inherit;letter-spacing:0;line-break:strict;word-break:normal;white-space:normal;overflow-wrap:break-word;text-wrap:wrap;
+}
+#creation-support .support-video-list a:is(:hover,:focus-visible) .support-video-title {color:var(--cr-icon,#c9aa78)}
+#creation-support .support-video-list a:is(:hover,:focus-visible) .support-video-play {opacity:1}
+@media(min-width:980px) {
+ #creation-support .support-video-list {grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+}
+@media(max-width:800px) {
+ #creation-support .support-video-list {gap:24px 16px}
+}
+@media(max-width:700px) {
+ #creation-support .support-options {grid-template-columns:1fr;gap:26px;padding-bottom:20px}
+ #creation-support .support-option + .support-option {border-top:1px solid #303030;padding-top:26px}
+}
+@media(max-width:600px) {
+ #creation-support .support-video-list {gap:22px 12px}
+ #creation-support .support-video-title {font-size:clamp(10px,calc((100vw - 58px) / 26),11px)}
+}
+/* Keep the support section's English heading gold, without altering other creator headings. */
+body#top.creator-page #creation-support h2.cp-section-heading > span[lang=en] {color:var(--cr-icon,#c9aa78)}

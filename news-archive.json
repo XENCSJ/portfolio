@@ -1,5 +1,90 @@
 [
   {
+    "id": "video-czYyh9VmcUA",
+    "date": "2026-12-19",
+    "category": "YOUTUBE",
+    "publishedAt": "2026-12-19T10:00:04Z",
+    "url": "https://www.youtube.com/watch?v=czYyh9VmcUA",
+    "contentIds": [
+      "youtube:czYyh9VmcUA"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/czYyh9VmcUA/hqdefault.jpg",
+    "count": 1,
+    "title": "クリスマスプレゼントって、動くっけ？【アニメコント】",
+    "body": "",
+    "listed": true,
+    "displayCategory": "YouTube"
+  },
+  {
+    "id": "video-hiUfmlXskM8",
+    "date": "2026-12-18",
+    "category": "YOUTUBE",
+    "publishedAt": "2026-12-18T10:00:27Z",
+    "url": "https://www.youtube.com/watch?v=hiUfmlXskM8",
+    "contentIds": [
+      "youtube:hiUfmlXskM8"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/hiUfmlXskM8/hqdefault.jpg",
+    "count": 1,
+    "title": "クリスマスツリーに地球が混ざっていた【アニメコント】",
+    "body": "",
+    "listed": true,
+    "displayCategory": "YouTube"
+  },
+  {
+    "id": "video-DNIpit38Wno",
+    "date": "2026-12-17",
+    "category": "YOUTUBE",
+    "publishedAt": "2026-12-17T10:00:01Z",
+    "url": "https://www.youtube.com/watch?v=DNIpit38Wno",
+    "contentIds": [
+      "youtube:DNIpit38Wno"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/DNIpit38Wno/hqdefault.jpg",
+    "count": 1,
+    "title": "寝ようとしたら、勝手にニュース番組を始めた【アニメコント】",
+    "body": "",
+    "listed": true,
+    "displayCategory": "YouTube"
+  },
+  {
+    "id": "video-GPZpoQcmSN4",
+    "date": "2026-12-17",
+    "category": "YOUTUBE",
+    "publishedAt": "2026-12-17T01:34:17Z",
+    "url": "https://www.youtube.com/watch?v=GPZpoQcmSN4",
+    "contentIds": [
+      "youtube:GPZpoQcmSN4"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/GPZpoQcmSN4/hqdefault.jpg",
+    "count": 1,
+    "title": "メンバー限定｜シロワシとタコレオの制作秘話【オフトーーク！】",
+    "body": "",
+    "listed": true,
+    "displayCategory": "YouTube"
+  },
+  {
+    "id": "video-yyv2a1BefM4",
+    "date": "2026-12-16",
+    "category": "YOUTUBE",
+    "publishedAt": "2026-12-16T10:00:26Z",
+    "url": "https://www.youtube.com/watch?v=yyv2a1BefM4",
+    "contentIds": [
+      "youtube:yyv2a1BefM4"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/yyv2a1BefM4/hqdefault.jpg",
+    "count": 1,
+    "title": "「おやすみ」のあと、LINEが45通続いた【アニメコント】",
+    "body": "",
+    "listed": true,
+    "displayCategory": "YouTube"
+  },
+  {
     "id": "news-2026-12-16-artworks",
     "date": "2026-12-16",
     "category": "ARTWORKS",
@@ -14,11 +99,28 @@
     ],
     "countKnown": true,
     "count": 5,
-    "title": "新しいアートワークを5作品追加しました。",
+    "title": "5作品追加",
     "body": "",
     "listed": true,
-    "displayCategory": "NEWS",
+    "displayCategory": "ART GALLERY",
     "thumbnail": "./xen-artwork-20261216-karappobus-hedgehog.png"
+  },
+  {
+    "id": "video-p2aufX3ViJ8",
+    "date": "2026-12-15",
+    "category": "YOUTUBE",
+    "publishedAt": "2026-12-15T09:31:30Z",
+    "url": "https://www.youtube.com/watch?v=p2aufX3ViJ8",
+    "contentIds": [
+      "youtube:p2aufX3ViJ8"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/p2aufX3ViJ8/hqdefault.jpg",
+    "count": 1,
+    "title": "「もう寝た？」って聞かなきゃよかった【アニメコント】",
+    "body": "",
+    "listed": true,
+    "displayCategory": "YouTube"
   },
   {
     "id": "video-BkB7NxpB3jI",
@@ -47,7 +149,7 @@
       "youtube:x7TjuTEvrRA"
     ],
     "countKnown": true,
-    "thumbnail": "https://i.ytimg.com/vi/x7TjuTEvrRA/maxresdefault.jpg",
+    "thumbnail": "https://i.ytimg.com/vi/x7TjuTEvrRA/hqdefault.jpg",
     "count": 1,
     "title": "かっぱ寿司の食べ放題は絶対に元が取れない！？限界まで徹底検証",
     "body": "",
@@ -64,7 +166,7 @@
       "youtube:U9ZUXdH7JLg"
     ],
     "countKnown": true,
-    "thumbnail": "https://i.ytimg.com/vi/U9ZUXdH7JLg/maxresdefault.jpg",
+    "thumbnail": "https://i.ytimg.com/vi/U9ZUXdH7JLg/hqdefault.jpg",
     "count": 1,
     "title": "メンバー限定｜タコレオとシロワシの声、こうやって録ってます【アニメコント】銭湯に白米を持ち込むシロワシ",
     "body": "",
@@ -81,7 +183,7 @@
       "youtube:SNeJ8CpgBHY"
     ],
     "countKnown": true,
-    "thumbnail": "https://i.ytimg.com/vi/SNeJ8CpgBHY/maxresdefault.jpg",
+    "thumbnail": "https://i.ytimg.com/vi/SNeJ8CpgBHY/hqdefault.jpg",
     "count": 1,
     "title": "銭湯に白米を持ち込むシロワシ【アニメコント】",
     "body": "",
@@ -121,7 +223,7 @@
     "body": "",
     "secondaryCategory": "YOUTUBE",
     "listed": true,
-    "displayCategory": "MUSIC"
+    "displayCategory": "MUSIC / YouTube"
   },
   {
     "id": "video-MW9e26T_niw",
@@ -139,7 +241,7 @@
     "body": "",
     "secondaryCategory": "YOUTUBE",
     "listed": true,
-    "displayCategory": "MUSIC"
+    "displayCategory": "MUSIC / YouTube"
   },
   {
     "id": "video-1TGWb06xeH8",
@@ -222,10 +324,10 @@
     "countKnown": true,
     "thumbnail": "./xen-artwork-20261202-18-thumb.webp",
     "count": 19,
-    "title": "新しいアートワークを19作品追加しました。",
+    "title": "19作品追加",
     "body": "キャラクター、クリスマス、タイポグラフィなどの作品を追加しました。",
     "listed": true,
-    "displayCategory": "NEWS"
+    "displayCategory": "ART GALLERY"
   },
   {
     "id": "news-20261202-apparel",
@@ -245,10 +347,10 @@
     "countKnown": true,
     "thumbnail": "./xen-news-apparel-20261202.webp",
     "count": 7,
-    "title": "アパレル新作7点をオンラインストアに追加",
+    "title": "7商品追加",
     "body": "クリスマスデザインやキャラクター、グラフィックの新作7点をご覧いただけます。",
     "listed": true,
-    "displayCategory": "DESIGN"
+    "displayCategory": "APPAREL"
   },
   {
     "id": "news-2026-11-29-artworks",
@@ -274,10 +376,10 @@
     ],
     "countKnown": true,
     "count": 14,
-    "title": "新しいアートワークを14作品追加しました。",
+    "title": "14作品追加",
     "body": "",
     "listed": true,
-    "displayCategory": "NEWS",
+    "displayCategory": "ART GALLERY",
     "thumbnail": "./xen-artwork-20261129-01.jpeg"
   },
   {
@@ -290,7 +392,7 @@
       "youtube:wnMa_3qzxLM"
     ],
     "countKnown": true,
-    "thumbnail": "https://i.ytimg.com/vi/wnMa_3qzxLM/maxresdefault.jpg?v=20261202",
+    "thumbnail": "https://i.ytimg.com/vi/wnMa_3qzxLM/hqdefault.jpg",
     "count": 1,
     "title": "推しには何万円も使うのにデート代は高い？男の本音【推し活と恋愛】",
     "body": "",
@@ -307,7 +409,7 @@
       "youtube:6lNcVufTY_U"
     ],
     "countKnown": true,
-    "thumbnail": "https://i.ytimg.com/vi/6lNcVufTY_U/maxresdefault.jpg?v=20261202",
+    "thumbnail": "https://i.ytimg.com/vi/6lNcVufTY_U/hqdefault.jpg",
     "count": 1,
     "title": "【ちいかわラーメン豚】可愛いのに二郎系！？池袋でちいかわ巡り",
     "body": "",
@@ -324,7 +426,7 @@
       "youtube:nXEr7iRr-Hw"
     ],
     "countKnown": true,
-    "thumbnail": "https://i.ytimg.com/vi/nXEr7iRr-Hw/maxresdefault.jpg?v=20261202",
+    "thumbnail": "https://i.ytimg.com/vi/nXEr7iRr-Hw/hqdefault.jpg",
     "count": 1,
     "title": "【池袋で話題】謎の「壁占い」の指示に従ったら、まさかのミラクル連発…！？",
     "body": "",
@@ -341,7 +443,7 @@
       "youtube:3560Kj1jJ-U"
     ],
     "countKnown": true,
-    "thumbnail": "https://i.ytimg.com/vi/3560Kj1jJ-U/maxresdefault.jpg?v=20261202",
+    "thumbnail": "https://i.ytimg.com/vi/3560Kj1jJ-U/hqdefault.jpg",
     "count": 1,
     "title": "ガチャ嫌いのミニマリストをガシャポンのデパートに連れて行った結果…【池袋】",
     "body": "",
@@ -352,17 +454,17 @@
     "id": "news-2026-11-02-youtube",
     "date": "2026-11-02",
     "category": "YOUTUBE",
-    "publishedAt": "",
+    "publishedAt": "2026-11-02T12:22:47Z",
     "url": "https://youtu.be/t2yCr8lV_vM",
     "contentIds": [
       "youtube:t2yCr8lV_vM"
     ],
     "countKnown": true,
-    "thumbnail": "https://i.ytimg.com/vi/t2yCr8lV_vM/maxresdefault.jpg?v=20261202",
+    "thumbnail": "https://i.ytimg.com/vi/t2yCr8lV_vM/hqdefault.jpg",
     "count": 1,
-    "title": "【渋ハロ2026】仮装した100人に片っ端から声をかけた結果ｗ",
+    "title": "このコスプレ、いくつわかる？ 片っ端から声かけてみた【渋谷ハロウィン2026】",
     "body": "",
-    "indexTitle": "【渋ハロ2026】仮装した100人に片っ端から声をかけた結果ｗ",
+    "indexTitle": "このコスプレ、いくつわかる？ 片っ端から声かけてみた【渋谷ハロウィン2026】",
     "listed": true,
     "displayCategory": "YouTube"
   },
@@ -383,7 +485,7 @@
     "indexTitle": "『途中のままで』MV公開",
     "secondaryCategory": "ANIMATION",
     "listed": true,
-    "displayCategory": "MUSIC"
+    "displayCategory": "MUSIC / ANIMATION"
   },
   {
     "id": "news-2026-10-26-snap",
@@ -413,10 +515,10 @@
     "countKnown": true,
     "thumbnail": "./news-images/2026-10-26-snap.webp",
     "count": 17,
-    "title": "新しい写真を17枚追加しました。",
+    "title": "17作品追加",
     "body": "",
     "listed": true,
-    "displayCategory": "NEWS"
+    "displayCategory": "PHOTOGRAPHY"
   },
   {
     "id": "news-2026-10-24-design",
@@ -433,7 +535,7 @@
     "countKnown": true,
     "thumbnail": "./news-images/2026-10-24-design.webp",
     "count": 4,
-    "title": "『脚下照顧』『日日是好日』『善因善果』『STATE OF MIND』を掲載しました。",
+    "title": "4作品追加",
     "body": "",
     "listed": true,
     "displayCategory": "DESIGN"
@@ -486,7 +588,7 @@
     "countKnown": true,
     "thumbnail": "./news-images/2026-10-23-design.webp",
     "count": 2,
-    "title": "K18シグネットリング2作品を掲載しました。",
+    "title": "2作品追加",
     "body": "",
     "listed": true,
     "displayCategory": "DESIGN"
@@ -545,10 +647,10 @@
     "countKnown": true,
     "thumbnail": "./news-images/2026-10-23-artworks.webp",
     "count": 43,
-    "title": "新しいアートワークを43作品追加しました。",
+    "title": "43作品追加",
     "body": "",
     "listed": true,
-    "displayCategory": "NEWS"
+    "displayCategory": "ART GALLERY"
   },
   {
     "id": "news-2026-10-22-sound",
@@ -596,10 +698,10 @@
     "countKnown": true,
     "thumbnail": "./news-images/2026-10-19-artworks.webp",
     "count": 7,
-    "title": "新しいアートワークを7作品追加しました。",
+    "title": "7作品追加",
     "body": "",
     "listed": true,
-    "displayCategory": "NEWS"
+    "displayCategory": "ART GALLERY"
   },
   {
     "id": "news-2026-10-16-snap",
@@ -766,10 +868,10 @@
     "countKnown": true,
     "thumbnail": "./news-images/2026-10-16-snap.webp",
     "count": 154,
-    "title": "新しい写真を154枚追加しました。",
+    "title": "154作品追加",
     "body": "",
     "listed": true,
-    "displayCategory": "NEWS"
+    "displayCategory": "PHOTOGRAPHY"
   },
   {
     "id": "news-2026-10-10-youtube",

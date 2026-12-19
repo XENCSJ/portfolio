@@ -13,6 +13,16 @@ def state():
 def publication():
     return {'sha':'published','publishedAt':'2026-10-19T15:01:00Z','evidence':'successful-pages-deployment'}
 
+
+def verified_videos(items):
+    return {'schemaVersion': 1, 'source': 'youtube_playlists',
+            'channelId': news.YOUTUBE_CHANNEL, 'items': items}
+
+def video(id='ABCdef12345', title='作品名', members=True):
+    return {'id': id, 'title': title, 'url': 'https://www.youtube.com/watch?v=' + id,
+            'thumbnail': 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg',
+            'publishedAt': '2026-10-19T18:15:00Z', 'membersOnly': members}
+
 class NewsTests(unittest.TestCase):
     def test_character_pages_have_stable_canonical_sitemap_entries(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(news, 'ROOT', Path(directory)):
@@ -69,10 +79,51 @@ class NewsTests(unittest.TestCase):
         records = [dict(event('design'), title='<script>x</script>'), event('art','ARTWORKS')]
         archive = news.articles(records, news.PIN, NOW)
         for item in archive:
-            self.assertEqual(item['displayCategory'], 'NEWS')
+            self.assertEqual(item['displayCategory'], {'SNAP': 'PHOTOGRAPHY', 'ARTWORKS': 'ART GALLERY', 'WEBSITE': 'NEWS'}[item['category']])
             self.assertTrue(item['thumbnail'])
             self.assertNotIn('<script>', news.card(item))
         self.assertTrue(any('&lt;script&gt;' in news.card(item) for item in archive))
+
+
+    def test_bulk_additions_match_index_and_archive(self):
+        records = [event('art', 'ARTWORKS', ids=['a','b','c','d','e']),
+                   dict(event('shop','APPAREL',ids=['f','g']), article=True,
+                        title='新商品2点をオンラインストアに追加')]
+        archive = news.articles(records,news.PIN,NOW)
+        by_category = {item['category']: item for item in archive}
+        for category, title, label in [('ARTWORKS','5作品追加','ART GALLERY'),('APPAREL','2商品追加','APPAREL')]:
+            item = by_category[category]
+            self.assertEqual(item['title'], title)
+            self.assertEqual(item['displayCategory'],label)
+            for markup in (news.card(item),news.index_news_rows([item])):
+                self.assertIn(title, markup)
+                self.assertIn(label, markup)
+
+    def test_recent_youtube_sync_remains_idempotent(self):
+        v = video()
+        data = verified_videos([v])
+        events = news.sync_youtube_events([],data)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]['date'],NOW)
+        self.assertEqual(events[0]['title'],'メンバー限定｜作品名')
+        self.assertEqual(news.sync_youtube_events(events,data),events)
+        # Membership-to-public transition updates the same record, never changes original release date.
+        public = dict(v,title='新しいタイトル',membersOnly=False,publishedAt='2026-10-20T18:15:00Z')
+        updated = news.sync_youtube_events(events,verified_videos([public]))
+        self.assertEqual(len(updated),1)
+        self.assertEqual(updated[0]['date'],NOW)
+        self.assertEqual(updated[0]['title'],'新しいタイトル')
+        self.assertEqual(updated[0]['id'],events[0]['id'])
+        self.assertEqual(news.sync_youtube_events(updated,verified_videos([])),updated)
+
+    def test_recent_youtube_sync_allows_no_unverified_records(self):
+        with self.assertRaises(ValueError):
+            news.sync_youtube_events([],dict(verified_videos([video()]),channelId='other'))
+        for change in ({'url':'https://example.com/watch?v=ABCdef12345'}, {'membersOnly':'true'}):
+            with self.assertRaises(ValueError):
+                news.sync_youtube_events([],verified_videos([dict(video(),**change)]))
+        with self.assertRaises(ValueError):
+            news.sync_youtube_events([],verified_videos([video(),video()]))
 
     def test_replaced_article_is_only_in_history(self):
         archive = news.articles(news.read('news-events.json'), news.PIN)
@@ -217,7 +268,7 @@ class NewsTests(unittest.TestCase):
         def api(path):
             if '/statuses' in path:return [{'state':'success','environment_url':news.PIN['url'],'created_at':'2026-10-19T15:01:00Z','log_url':'log'}]
             return [d] if path.endswith('&page=1') else []
-        data={'news-state.json':s,'news-events.json':[],'news-pinned.json':news.PIN}
+        data={'news-state.json':s,'news-events.json':[],'news-pinned.json':news.PIN,'youtube-latest.json':verified_videos([])}
         writes={}
         with patch.object(news,'api',side_effect=api),patch.object(news,'read',side_effect=data.__getitem__),patch.object(news,'write',side_effect=lambda k,v:writes.update({k:v})),patch.object(news,'inventory',return_value=s['inventory']),patch.object(news,'git',return_value='[]'),patch.object(news.subprocess,'run') as run,patch.object(news,'generate'):
             run.return_value.returncode=0;news.refresh()
@@ -229,7 +280,7 @@ class NewsTests(unittest.TestCase):
         def api(path):
             if '/statuses' in path:return [{'state':'failure'}]
             return [d] if path.endswith('&page=1') else []
-        data={'news-state.json':s,'news-events.json':[],'news-pinned.json':news.PIN}
+        data={'news-state.json':s,'news-events.json':[],'news-pinned.json':news.PIN,'youtube-latest.json':verified_videos([])}
         with patch.object(news,'api',side_effect=api),patch.object(news,'read',side_effect=data.__getitem__),patch.object(news,'write'),patch.object(news,'inventory') as inv,patch.object(news.subprocess,'run') as run,patch.object(news,'generate'):
             run.return_value.returncode=0;news.refresh();inv.assert_not_called()
 

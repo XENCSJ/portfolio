@@ -21,17 +21,10 @@ body.discovery-page{margin:0;background:#000;color:#f5f4f2;font-family:Arial,"He
  .xd-intro.xd-in-view>:not(.xd-intro-line){animation:xd-enter .5s ease both}
  .xd-intro.xd-in-view .xd-intro-line{animation:xd-line-in .55s .1s ease both}
  .xd-gallery.xd-in-view .xd-gallery-heading,.xd-gallery.xd-in-view .xd-gallery-hint{animation:xd-enter .5s .18s ease both}
- .xd-gallery.xd-in-view .xd-tile{animation:xd-enter .45s cubic-bezier(.22,.68,.2,1) both;animation-delay:calc(.16s + var(--tile-order)*25ms)}
  .xd-words.xd-in-view .xd-theme{animation:xd-enter .5s cubic-bezier(.22,.68,.2,1) both;animation-delay:calc(var(--theme-order)*70ms)}
  .xd-words.xd-in-view .xd-theme>.xd-icon:not(.xd-icon-arrow) path{stroke-dasharray:1;animation:xd-draw .6s ease both;animation-delay:calc(var(--theme-order)*70ms)}
- .xd-tile[data-effect=crossfade]>.xd-incoming{animation:xd-crossfade var(--xd-duration) ease both}
- .xd-tile[data-effect=mask]>.xd-incoming{animation:xd-mask var(--xd-duration) cubic-bezier(.22,.68,.2,1) both}
- .xd-tile[data-effect=zoom]>.xd-incoming{animation:xd-zoom var(--xd-duration) ease both}
- .xd-tile[data-effect=vertical]>.xd-incoming{animation:xd-vertical var(--xd-duration) ease both}
- .xd-tile[data-effect=blur]>.xd-incoming{animation:xd-blur var(--xd-duration) ease both}
 }
 @keyframes xd-title-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@keyframes xd-line-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes xd-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@keyframes xd-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes xd-compass{from{transform:rotate(-22deg)}to{transform:rotate(0)}}
-@keyframes xd-crossfade{from{opacity:0}to{opacity:1}}@keyframes xd-mask{from{clip-path:inset(0 50%)}to{clip-path:inset(0 0)}}@keyframes xd-zoom{from{opacity:0;transform:scale(1.055)}to{opacity:1;transform:scale(1)}}@keyframes xd-vertical{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0 0 0)}}@keyframes xd-blur{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){.discovery-page *,.discovery-page *:before,.discovery-page *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* Time and relationship themes: one layer, four signs, short destinations. */
 .xd-work-origin-link[hidden]{display:none!important}
@@ -59,3 +52,99 @@ body.discovery-page{margin:0;background:#000;color:#f5f4f2;font-family:Arial,"He
  .xd-theme-panel:not([hidden]) .xd-sign-together path{animation:xd-draw 1s .3s ease both}.xd-theme-panel:not([hidden]) .xd-sign-together circle{animation:xd-enter .6s ease both}
 }
 @keyframes xd-gather-a{from{opacity:0;transform:translate(-6px,-4px)}to{opacity:1;transform:none}}@keyframes xd-gather-b{from{opacity:0;transform:translate(6px,-4px)}to{opacity:1;transform:none}}@keyframes xd-gather-c{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* 2026-12-20: DISCOVER uses ART GALLERY's 1px grid and square frames. */
+body.discovery-page .xd-main{max-width:980px;padding-inline:32px}
+body.discovery-page .xd-page-intro{margin-bottom:22px}
+body.discovery-page .xd-page-intro .xd-copy{white-space:nowrap}
+body.discovery-page.xen-gallery-page.detail-page .xd-mosaic.xen-tile-gallery{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;overflow:hidden;
+ align-items:stretch;border:0;border-radius:0;background:transparent;
+}
+body.discovery-page.xen-gallery-page.detail-page .xd-mosaic.xen-tile-gallery>.xd-tile{
+ display:block;aspect-ratio:1 / 1;margin:0;padding:0;border:0;
+ border-radius:0;outline:1px solid #e9e9e9;contain:layout paint;touch-action:pan-y;
+}
+body.discovery-page.xen-gallery-page.detail-page .xd-mosaic>.xd-tile::before{padding-top:100%}
+body.discovery-page.xen-gallery-page.detail-page .xd-mosaic>.xd-tile>img{object-fit:contain;background:#fff}
+body.discovery-page.xen-gallery-page.detail-page .xd-mosaic>.xd-video-tile>img{background:#090909;object-fit:cover}
+body.discovery-page.xen-gallery-page.detail-page .xd-mosaic>.xd-tile:focus-visible{
+ outline:2px solid var(--xd-gold);outline-offset:-3px;z-index:1;
+}
+.xd-view-more{
+ display:block;min-height:44px;margin:22px auto 0;padding:10px 30px;
+ background:transparent;border:1px solid var(--xd-gold);font-size:11px!important;
+ letter-spacing:.14em;color:var(--xd-gold)!important;
+}
+.xd-work-media{position:relative;min-width:0;align-self:start}
+.xd-work-media .xd-work-image{display:block}
+.xd-play-video{
+ display:flex;align-items:center;justify-content:center;min-height:44px;margin:12px auto 0;
+ padding:10px 18px;background:transparent;border:1px solid var(--xd-gold);color:var(--xd-gold)!important;
+ font-size:12px!important;
+}
+.xd-video-player{width:100%;aspect-ratio:16 / 9;background:#090909}
+.xd-video-player iframe{width:100%;height:100%;border:0;display:block}
+.xd-work-external{display:flex}
+.xd-work-related{
+ grid-column:1 / -1;align-self:start;min-width:0;
+ padding-top:24px;border-top:1px solid var(--xd-line);margin-top:0;
+}
+.xd-work-related h3{font-size:12px;font-weight:400;letter-spacing:.14em;color:var(--xd-gold);margin:0 0 15px}
+.xd-related-grid{max-width:660px}
+@media(max-width:767px){
+ body.discovery-page .xd-main{padding-inline:18px}
+ body.discovery-page .xd-page-intro{margin-bottom:18px}
+ .xd-work-related{margin-top:24px}
+ .xd-work-related h3{margin-bottom:12px}
+}
+/* Motion is confined to the images, with a fixed grid and native pause button. */
+.discovery-page .xd-page-intro{position:relative}
+.discovery-page .xd-motion-toggle{
+ position:absolute;right:-10px;bottom:-10px;width:44px;height:44px;display:grid;place-items:center;
+ padding:0;border:0;background:none;color:var(--xd-gold);touch-action:manipulation;
+}
+.xd-motion-toggle[aria-pressed="true"] .xd-pause-mark,
+.xd-motion-toggle[aria-pressed="false"] .xd-play-mark{display:none}
+.xd-motion-toggle circle{opacity:.72}
+.xd-motion-toggle:is(:hover,:focus-visible) circle{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .discovery-page .xd-motion-toggle{animation:xd-enter .46s .25s both}
+ .discovery-page .xd-motion-toggle svg{transition:transform .22s ease}
+ .discovery-page .xd-motion-toggle:active svg{transform:scale(.9)}
+ .xd-page-intro h1 span{animation-duration:.57s;animation-timing-function:cubic-bezier(.18,.76,.19,1)}
+ .xd-page-intro .xd-intro-line{animation-duration:.7s;animation-timing-function:cubic-bezier(.22,.78,.23,1)}
+ body.discovery-page.detail-page .xd-mosaic.xen-tile-gallery>.xd-tile>img:not(.xd-incoming){
+  transition:transform .48s cubic-bezier(.22,.72,.16,1),filter .22s ease;
+ }
+ body.discovery-page.detail-page .xd-mosaic.xen-tile-gallery>.xd-tile:active>img:not(.xd-incoming){
+  transform:scale(1.025);filter:brightness(.9);transition-duration:.12s;
+ }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ body.discovery-page.detail-page .xd-mosaic.xen-tile-gallery>.xd-tile:not([data-effect]):hover>img:not(.xd-incoming){
+  transform:scale(1.045);filter:brightness(1.035);
+ }
+}
+
+/* Start in CSS on the very first paint, including when the catalog is still loading. */
+body.discovery-page.xen-gallery-page.detail-page .xd-mosaic>.xd-cover-tile>img{object-fit:cover}
+@keyframes xd-mosaic-reveal{
+ from{clip-path:inset(0 0 100% 0);opacity:.22}
+ to{clip-path:inset(0 0 0% 0);opacity:1}
+}
+@media(prefers-reduced-motion:no-preference){
+ .xd-gallery>.xd-mosaic>.xd-tile:nth-child(-n+21){
+  --xd-row:0;--xd-col:0;
+  animation:xd-mosaic-reveal .73s cubic-bezier(.2,.7,.17,1) backwards;
+  animation-delay:calc(90ms + var(--xd-row) * 68ms + var(--xd-col) * 45ms);
+ }
+ .xd-gallery>.xd-mosaic>.xd-tile:nth-child(3n+2){--xd-col:1}
+ .xd-gallery>.xd-mosaic>.xd-tile:nth-child(3n){--xd-col:2}
+ .xd-gallery>.xd-mosaic>.xd-tile:nth-child(n+4){--xd-row:1}
+ .xd-gallery>.xd-mosaic>.xd-tile:nth-child(n+7){--xd-row:2}
+ .xd-gallery>.xd-mosaic>.xd-tile:nth-child(n+10){--xd-row:3}
+ .xd-gallery>.xd-mosaic>.xd-tile:nth-child(n+13){--xd-row:4}
+ .xd-gallery>.xd-mosaic>.xd-tile:nth-child(n+16){--xd-row:5}
+ .xd-gallery>.xd-mosaic>.xd-tile:nth-child(n+19){--xd-row:6}
+}

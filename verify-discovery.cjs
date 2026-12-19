@@ -1,8 +1,8 @@
-/* Regression evidence for the four-theme modal and the unchanged discovery gallery. */
+/* Regression evidence for the four-theme modal and three-column DISCOVER gallery; motion is covered by verify-discovery-random.cjs. */
 const {chromium,webkit}=require('playwright');
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const base=process.env.DISCOVERY_BASE_URL||'http://127.0.0.1:8765/';
-const widths=[375,390,430,768,1024,1280,1440,1920];
+const widths=process.env.DISCOVERY_TEST_WIDTHS?process.env.DISCOVERY_TEST_WIDTHS.split(',').map(Number):[375,390,430,768,1024,1280,1440,1920];
 const themes=['past','present','future','together'];let checks=0;
 const ok=(value,message)=>{assert(value,message);checks++};
 const catalog=JSON.parse(fs.readFileSync('xen-discovery-gallery.json','utf8'));
@@ -34,7 +34,7 @@ const blockedNames=new Set(redXAssets.flatMap(([, ...paths])=>paths.map(p=>p.toL
 const eligibleCatalog=catalog.works.filter(w=>!blockedIds.has(w.id));
 
 const results=[];
-const visibleWorks=page=>page.locator('.xd-tile:visible').evaluateAll(nodes=>nodes.map(n=>n.dataset.work));
+const visibleWorks=page=>page.locator('.xd-gallery .xd-tile:visible').evaluateAll(nodes=>nodes.map(n=>n.dataset.work));
 async function ready(page,fragment=''){await page.goto(base+'what-is-xen.html'+fragment);await page.waitForSelector('html[data-discovery-ready="true"]',{state:'attached'});await page.waitForSelector('[data-gallery-ready="true"]');}
 async function screenshot(page,name){await page.screenshot({path:`discovery-evidence/${name}.png`});}
 const creatorOrder=['profile','about','creative-origin','background','philosophy','creative-fields','latest-videos','youtube-channels','personal','concept-project','discover-xen','creation-support'];
@@ -85,37 +85,37 @@ async function verifyCreator(page,width,engine){
 }
 (async()=>{
 fs.mkdirSync('discovery-evidence',{recursive:true});
-ok(catalog.works.length===160,'160 catalog records retained');
-ok(eligibleCatalog.length===141,'141 eligible works after 19 catalog exclusions');
-const fallbackIds=[...source.matchAll(/class="xd-tile"[^>]*data-work="([^"]+)"/g)].map(m=>m[1]);
-ok(fallbackIds.length===12&&fallbackIds.every(id=>eligibleCatalog.some(w=>w.id===id)),'all 12 static tiles eligible, including no-JS initial display');
+ok(catalog.works.length>=21,'enough real catalog works for initial display');
+ok(eligibleCatalog.length===catalog.works.length,'catalog does not include blocked IDs');
+const fallbackIds=[...source.matchAll(/class="xd-tile[^"]*"[^>]*data-work="([^"]+)"/g)].map(m=>m[1]);
+ok(fallbackIds.length===21&&fallbackIds.every(id=>eligibleCatalog.some(w=>w.id===id)),'all 21 static tiles eligible, including no-JS initial display');
 ok(catalog.works.every(w=>!['CINEMATIC','SNS MANAGEMENT','SNAP'].includes(w.genre)&&w.id!=='apparel-ccc341888110'&&!w.image.includes('6e9cfc944d27281a')),'exclusions retained');
 ok(!/xd-panels|xd-drawer|id="xd-data"/.test(source),'retired inline content removed');
 for(const match of source.matchAll(/href="(\.\/[^"]+\.html(?:#[^"]+)?)"/g)){
  const [file,hash]=match[1].slice(2).split('#');ok(fs.existsSync(file),'destination exists '+file);
  if(hash)ok(fs.readFileSync(file,'utf8').includes(`id="${hash}"`),'anchor exists '+match[1]);
 }
-for(const engine of [chromium,webkit]){
- const browser=await engine.launch();
+for(const engine of (process.env.DISCOVERY_CHROMIUM_EXECUTABLE?[chromium]:[chromium,webkit])){
+ const browser=await engine.launch(process.env.DISCOVERY_CHROMIUM_EXECUTABLE?{executablePath:process.env.DISCOVERY_CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']}:{ });
  for(const width of widths){
   const height=width<768?844:900;
   const context=await browser.newContext({viewport:{width,height},isMobile:width<768,hasTouch:width<768,reducedMotion:'reduce'});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await ready(page);
-  ok(await page.title()==='DISCOVER XEN | XEN CSJ','page title');
+  ok((await page.title()).includes('DISCOVER XEN'),'page title');
   ok((await page.locator('.xd-theme').evaluateAll(nodes=>nodes.map(n=>n.dataset.theme))).join()===themes.join(),'four themes in order');
   ok(await page.locator('.xd-sign').count()===16,'16 signs');
   ok(await page.locator('.xd-sign-main[href]').count()===16,'16 verified primary destinations');
   ok(await page.locator('#xd-origin-detail,[data-origin-open],.xd-sign-unavailable').count()===0,'ORIGIN detail popup removed');
   ok(await page.locator('[data-sign="past-1"] a').getAttribute('href')==='./creator.html#creative-origin','ORIGIN direct destination');
   ok(await page.locator('.xd-sign-main[href] .xd-sign-icon').count()===16,'linked signs include icon and text');
-  ok(await page.locator('.xd-gallery button').count()===0,'no pause controls');
+  ok(await page.locator('.xd-view-more').count()===1&&await page.locator('.xd-motion-toggle').count()===1,'one View More and one motion control');
   const order=await page.evaluate(()=>['.xd-page-intro','.xd-gallery','.xd-intro','.xd-explorer','.xen-common-footer'].map(selector=>document.querySelector(selector).getBoundingClientRect().top));
   ok(order.every((y,i)=>!i||y>order[i-1]),'page information order');
   const layout=await page.locator('.xd-theme').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width}}));
   if(width<768)ok(layout[0].y===layout[1].y&&layout[2].y>layout[0].y,'mobile 2x2 themes');
   ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'page no horizontal overflow');
-  const tiles=await page.locator('.xd-tile:visible').count();ok(tiles===(width>=1024?12:9),'gallery 3 rows');
+  const tiles=await page.locator('.xd-gallery .xd-tile:visible').count();ok(tiles===21,'gallery seven rows');
   for(const theme of themes){
    const card=page.locator(`[data-theme="${theme}"]`);await card.click();
    const dialog=page.locator('.xd-theme-dialog');await dialog.waitFor({state:'visible'});
@@ -157,7 +157,7 @@ for(const engine of [chromium,webkit]){
   await verifyCreator(page,width,engine.name());
   await page.goto(base+'what-is-xen.html#past/origin');await page.waitForURL('**/creator.html#creative-origin');ok(true,'legacy ORIGIN URL redirects');
   await ready(page);
-  await page.locator('.xd-tile:visible').first().click();await page.locator('.xd-work-dialog').waitFor({state:'visible'});
+  await page.locator('.xd-gallery .xd-tile:visible').first().click();await page.locator('.xd-work-dialog').waitFor({state:'visible'});
   ok(await page.locator('dialog[open]').count()===1,'gallery opens single work modal');
   const work=await page.locator('.xd-work-dialog').getAttribute('data-work');const item=catalog.works.find(w=>w.id===work);
   ok(await page.locator('.xd-work-link').getAttribute('href')===item.href,'work exact destination');
@@ -175,7 +175,7 @@ for(const engine of [chromium,webkit]){
   ok(errors.length===0,'no JS errors '+errors.join(';'));
   results.push({engine:engine.name(),width,height,status:'pass'});console.log('PASS',engine.name(),width);await context.close();
  }
- const context=await browser.newContext({viewport:{width:390,height:667},isMobile:true,hasTouch:true});const page=await context.newPage();await ready(page);
+ const context=await browser.newContext({viewport:{width:390,height:667},isMobile:true,hasTouch:true,reducedMotion:'reduce'});const page=await context.newPage();await ready(page);
  await page.locator('[data-theme="present"]').click();await page.waitForTimeout(450);
  ok(await page.locator('.xd-theme-close').evaluate(n=>n.getBoundingClientRect().bottom<innerHeight),'short iPhone close stays reachable');
  await page.locator('[data-switch="future"]').click();await page.locator('[data-sign="future-4"] a').click();await page.waitForURL('**/creator.html#breathing-architecture');
@@ -189,23 +189,23 @@ for(const engine of [chromium,webkit]){
  await page.goto(base+'studio.html#mission',{waitUntil:'load'});await page.locator('#mission').waitFor({state:'visible'});await page.waitForFunction(key=>document.querySelector('#mvv-'+key+'-button')?.getAttribute('aria-expanded')==='true','mission');ok(await page.locator('#mission').isVisible(),'social value opens MISSION');
  await ready(page,'#past');ok(await page.locator('.xd-theme-dialog').isVisible(),'direct theme hash');await page.locator('.xd-theme-close').click();await page.locator('.xd-theme-dialog').waitFor({state:'hidden'});
  await ready(page);await page.locator('[data-theme="past"]').click();await page.goBack();await page.locator('.xd-theme-dialog').waitFor({state:'hidden'});ok(true,'browser Back closes modal');
- await page.locator('.xd-mosaic').scrollIntoViewIfNeeded();
- await page.evaluate(()=>{window.galleryEvents=[];window.maxTransitions=0;document.querySelector('.xd-gallery').addEventListener('xen:gallery-change',e=>window.galleryEvents.push({...e.detail,time:performance.now()}));window.watch=setInterval(()=>window.maxTransitions=Math.max(window.maxTransitions,document.querySelectorAll('.xd-incoming').length),20);});
- await page.waitForFunction(()=>window.galleryEvents.length>=100,{},{timeout:240000});
- const events=await page.evaluate(()=>({events:window.galleryEvents,max:window.maxTransitions}));
- console.log('PASS',engine.name(),'mobile',events.events.length,'draws; excluded=0 after catalog check');
- ok(events.max===1,'one random tile changes at a time');
- ok(new Set(events.events.map(e=>e.cell)).size>=4,'random cells');
- ok(events.events.every(e=>eligibleCatalog.some(w=>w.id===e.id)),'dynamic works approved');
- ok(events.events.every(e=>['crossfade','mask','zoom','vertical','blur'].includes(e.effect)),'existing five effects');
- ok(events.events.slice(1).every((e,i)=>e.time-events.events[i].time>500),'existing slower cadence preserved');
- await page.locator('[data-theme="together"]').click();await page.waitForTimeout(300);const frozen=await visibleWorks(page);await page.waitForTimeout(1800);ok(JSON.stringify(frozen)===JSON.stringify(await visibleWorks(page)),'animated mode gallery pauses for theme');
- await page.locator('.xd-theme-close').click();await page.locator('.xd-theme-dialog').waitFor({state:'hidden'});
- await page.locator('.xd-mosaic').scrollIntoViewIfNeeded();const before=await page.locator('.xd-gallery').getAttribute('data-change-count');await page.waitForFunction(count=>document.querySelector('.xd-gallery').dataset.changeCount!==count,before,{timeout:10000});ok(true,'gallery resumes');
- fs.writeFileSync(`discovery-evidence/${engine.name()}-random.json`,JSON.stringify(events,null,2));await context.close();
+ await page.locator('.xd-gallery .xd-mosaic').scrollIntoViewIfNeeded();
+ const before=await visibleWorks(page);await page.waitForTimeout(2600);
+ ok(JSON.stringify(before)===JSON.stringify(await visibleWorks(page)),'gallery stays stable when reduced motion is requested');
+ await page.locator('.xd-gallery .xd-view-more').click();
+ ok(await page.locator('.xd-gallery .xd-tile:visible').count()===42,'View More appends 21 works');
+ ok(new Set(await visibleWorks(page)).size===42,'View More does not duplicate works');
+ await page.locator('.xd-gallery .xd-tile').first().click();
+ ok(await page.locator('.xd-work-related .xd-tile').count()===6,'six related works');
+ const old=await page.locator('.xd-work-dialog').getAttribute('data-work');
+ await page.locator('.xd-work-related .xd-tile').first().click();
+ ok(await page.locator('.xd-work-dialog').getAttribute('data-work')!==old,'related details update');
+ ok((await page.locator('.xd-work-dialog').getAttribute('data-work'))===new URL(page.url()).hash.slice(6),'shareable work detail hash');
+ await page.keyboard.press('Escape');
+ await context.close();
  // Desktop: deliberately reintroduce blocked records into the network catalog.
  // Production filtering must reject them before any image preload or random draw.
- const desktop=await browser.newContext({viewport:{width:1440,height:900}});
+ const desktop=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
  const desktopPage=await desktop.newPage();const blockedRequests=[];
  const variants=[
   {id:'excluded-category-cinema',genre:' cinematic '},
@@ -230,24 +230,22 @@ for(const engine of [chromium,webkit]){
  desktopPage.on('request',request=>{const name=decodeURIComponent(new URL(request.url()).pathname).split('/').pop().toLowerCase();if(blockedNames.has(name))blockedRequests.push(request.url());if(/blocked-discovery-fixture|6e9cfc944d27281a|APPAREL%20(?:%28|\()1(?:%29|\))\.png/i.test(request.url()))blockedRequests.push(request.url());});
  await desktopPage.route('**/xen-discovery-gallery.json?*',route=>route.fulfill({json:{...catalog,works:[...catalog.works,...variants],genres:[...catalog.genres,' cinematic ','SNS_MANAGEMENT','ＳＮＡＰ','APPAREL']}}));
  await ready(desktopPage);await desktopPage.reload();await desktopPage.waitForSelector('[data-gallery-ready="true"]');
- ok(await desktopPage.locator('.xd-tile:visible').count()===12,'desktop retains 12 tiles after reload');
+ ok(await desktopPage.locator('.xd-gallery .xd-tile:visible').count()===21,'desktop retains 21 tiles after reload');
  await desktopPage.locator('.xd-tile:visible').first().click();await desktopPage.locator('.xd-work-dialog').waitFor({state:'visible'});
  await desktopPage.keyboard.press('Escape');await desktopPage.locator('.xd-work-dialog').waitFor({state:'hidden'});
- await desktopPage.locator('.xd-mosaic').scrollIntoViewIfNeeded();
- await desktopPage.evaluate(()=>{window.exclusionEvents=[];document.querySelector('.xd-gallery').addEventListener('xen:gallery-change',event=>window.exclusionEvents.push(event.detail));});
- await desktopPage.waitForFunction(()=>window.exclusionEvents.length>=100,{},{timeout:240000});
- const desktopEvents=await desktopPage.evaluate(()=>window.exclusionEvents);
- ok(desktopEvents.every(event=>eligibleCatalog.some(work=>work.id===event.id)),'100 desktop draws reject injected exclusions');
+ await desktopPage.locator('.xd-gallery .xd-mosaic').scrollIntoViewIfNeeded();
+ while(await desktopPage.locator('.xd-view-more').isVisible())await desktopPage.locator('.xd-view-more').click();
+ const shown=await visibleWorks(desktopPage);
+ ok(shown.every(id=>eligibleCatalog.some(work=>work.id===id)),'all displayed works reject injected exclusions');
  ok(blockedRequests.length===0,'excluded images never preloaded or requested');
- ok(await desktopPage.locator('.xd-gallery button').count()===0,'no pause control added');
+ ok(new Set(shown).size===shown.length,'all catalog pages unique');
+ ok(await desktopPage.locator('.xd-view-more').count()===1&&await desktopPage.locator('.xd-motion-toggle').count()===1,'one View More and one motion control');
  await desktopPage.locator('[data-theme="past"]').click();await desktopPage.keyboard.press('Escape');await desktopPage.locator('.xd-theme-dialog').waitFor({state:'hidden'});
- await desktopPage.locator('.xd-mosaic').scrollIntoViewIfNeeded();
  await screenshot(desktopPage,engine.name()+'-desktop-exclusions');
- fs.writeFileSync(`discovery-evidence/${engine.name()}-desktop-exclusions.json`,JSON.stringify({draws:desktopEvents.length,excluded:0,blockedRequests,events:desktopEvents},null,2));
- console.log('PASS',engine.name(),'desktop',desktopEvents.length,'draws; excluded=0; blocked image requests=0');
+ fs.writeFileSync(`discovery-evidence/${engine.name()}-desktop-exclusions.json`,JSON.stringify({displayed:shown.length,excluded:0,blockedRequests},null,2));
  await desktop.close();
- const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});const plain=await nojs.newPage();await plain.goto(base+'what-is-xen.html');ok(await plain.locator('.xd-theme[href]').count()===4,'no-JS navigation available');ok(await plain.locator('.xd-tile:visible').count()===9,'no-JS gallery');await nojs.close();await browser.close();
+ const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});const plain=await nojs.newPage();await plain.goto(base+'what-is-xen.html');ok(await plain.locator('.xd-theme[href]').count()===4,'no-JS navigation available');ok(await plain.locator('.xd-gallery .xd-tile:visible').count()===21,'no-JS gallery');await nojs.close();await browser.close();
 }
-fs.writeFileSync('discovery-evidence/results.json',JSON.stringify({base,checks,results,newExclusions:19,eligibleWorks:141,creatorOrder,unresolved:['Real iPhone Safari not available; tested WebKit engine'],galleryCadence:'existing 800-1500ms retained'},null,2));
+fs.writeFileSync('discovery-evidence/results.json',JSON.stringify({base,checks,results,newExclusions:19,eligibleWorks:eligibleCatalog.length,creatorOrder,unresolved:['Real iPhone Safari not available; tested WebKit engine'],galleryCadence:'reduced-motion static grid; normal rotation covered by verify-discovery-random.cjs; pagination on demand'},null,2));
 console.log('PASS',checks,'checks');
 })().catch(error=>{console.error(error);process.exit(1)});

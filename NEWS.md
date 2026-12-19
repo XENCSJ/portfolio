@@ -1,8 +1,8 @@
 # NEWS management
 
-The homepage displays the four newest notices and the fixed renewal announcement. The site menu links to the full archive at `news.html`. The archive shows up to 50 articles in descending publication order, with ten per page. The generator produces only the required static pages, so numbered links and previous/next work without JavaScript. The full grouped history is retained in `news-archive.json`, while `news-events.json` remains the editorial source. The verified renewal record continues to come from the protected `news-pinned.json` file and appears in date order.
+The homepage displays the six newest listed notices across all categories, in publication order. The site menu links to the full archive at `news.html`. The archive shows up to 50 articles in descending publication order, with ten per page. The generator produces only the required static pages, so numbered links and previous/next work without JavaScript. The full grouped history is retained in `news-archive.json`, while `news-events.json` remains the editorial source. The verified renewal record continues to come from the protected `news-pinned.json` file and appears in date order.
 
-To add an independent article, append an entry to `news-events.json` with a unique `id`, `article: true`, verified ISO `date`, `category`, short `title`, `thumbnail`, `url`, stable `contentIds` and `evidence`. Use MUSIC, VIDEO, ANIMATION, DESIGN, ARCHITECTURE, EVENT or NEWS. Keep thumbnails in `news-images/` when possible. An empty URL creates a non-interactive card. The generator uses a matching video thumbnail, gallery image or the site wordmark when no thumbnail is provided. Run `python news.py` to preview the change locally. The main workflow also regenerates from registry updates.
+To add an independent article, append an entry to `news-events.json` with a unique `id`, `article: true`, verified ISO `date`, `category`, short `title`, `thumbnail`, `url`, stable `contentIds` and `evidence`. Use stable editorial category IDs such as ARTWORKS, SNAP, APPAREL, SOUND and YOUTUBE. Public labels follow the site's category names (ART GALLERY, PHOTOGRAPHY, APPAREL, MUSIC, YouTube, etc.); bulk additions display their verified count, and general site notices use NEWS. Keep thumbnails in `news-images/` when possible. An empty URL creates a non-interactive card. The generator uses a matching video thumbnail, gallery image or the site wordmark when no thumbnail is provided. Run `python news.py` to preview the change locally. The main workflow also regenerates from registry updates.
 
 ## Publication and automation
 
@@ -34,6 +34,8 @@ DESIGN, APPAREL, ARCHITECTURE, SPACE, SOUND, CINEMATIC, ANIMATION, STORYBOOKS an
 
 Use a permanent work ID, not a timestamp. `marker` must identify that work in the deployed HTML (a unique video ID, image URL or HTML id). Multiple images of one work share one content ID; different works need different IDs. For a new version or replacement of the same work, retain its ID and do not add an announcement. For a photo batch, list the unique photo IDs. Optional `anchor` begins with `#`; optional `title` supplies a concise announcement. Use `countKnown:false` when the work count cannot be confirmed. SNAP/ARTWORKS/DESIGN and other site additions receive the successful deployment date. SOUND/CINEMATIC/ANIMATION/YOUTUBE require an editor-verified `releaseDate` (YYYY-MM-DD, JST) and `releaseEvidence`; the generator refuses to substitute the site-addition date. For any category, a supplied verified original release date takes priority. The work must still exist in a successful deployment before registration. Dates later than site publication are rejected. Never enter guessed dates. Preserve completed registrations to avoid reuse of IDs.
 
+After an official YouTube playlist refresh, the NEWS publication workflow also merges the verified latest videos from `youtube-latest.json` into the durable event registry, using the video ID for deduplication. Both NEWS and INDEX are generated from this same registry, and member-only status is visible without changing access restrictions. Original release dates are retained for existing records.
+
 Independent important announcements require an editor-verified event in `news-events.json`, with a permanent ID, evidence and a verified date. Do not edit the fixed article. Run `python news.py` after intentional event edits.
 
 ## Requested YouTube article replacement (2026-10-20 JST)
@@ -55,7 +57,7 @@ Generated HTML works without JavaScript. The shared motion engine handles the en
 | --- | --- | --- |
 | 2026-10-19 | ARTWORKS | 7 new gallery works |
 | 2026-10-16 | SNAP | 11 + 2 + 141 = 154 photos, grouped into one item |
-| 2025-07-16 / 2025-11-04 / 2025-11-05 | CINEMATIC | 4 videos, original YouTube release dates; outside latest four |
+| 2025-07-16 / 2025-11-04 / 2025-11-05 | CINEMATIC | 4 videos, original YouTube release dates; outside latest six |
 | 2026-10-10 | YOUTUBE | Verified Puroland publication notice |
 | 2026-09-24 | YOUTUBE | Verified Study With Me publication notice |
 | 2026-10-20 | WEBSITE | Fixed renewal notice |
