@@ -130,7 +130,7 @@ SOFTWARE. */
   const animate = (frames) => {
     animation?.cancel();
     if (motion.matches || !drawer.animate) return null;
-    animation = drawer.animate(frames, { duration: 320, easing: 'cubic-bezier(.22,.68,0,1)' });
+    animation = drawer.animate(frames, { duration: 250, easing: 'cubic-bezier(.22,.68,0,1)' });
     return animation;
   };
   const restore = () => {
@@ -218,4 +218,239 @@ SOFTWARE. */
     if (closing) finishClose();
   });
   window.addEventListener('pagehide', () => close(true, false));
+})();
+
+/* Reading progress and restrained, frame-local depth. One paint per scroll;
+   images outside the viewport incur no per-frame layout work. */
+;(() => {
+  'use strict';
+  const header = document.querySelector('#xen-site-header');
+  if (!header || header.querySelector('.xen-reading-line')) return;
+  const bar = document.createElement('span');
+  bar.setAttribute('aria-hidden','true');
+  bar.className = 'xen-reading-line';
+  header.append(bar);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const media = document.querySelectorAll([
+    '.creator-page .profile-portrait .gallery-item > img',
+    '.architecture-page :is(.arch-perspectives,.snap-gallery) .gallery-item > img',
+    '.architecture-page .arch-project-gallery .arch-figure > .gallery-item > img:not([alt*="ボード"]):not([alt*="シート"]):not([alt*="図面"])',
+    '.cinematic-page .cinematic-work .xen-cinema-cover > img',
+    '.sound-page .sound-cover-frame > .sound-song-cover',
+    '.snap-page .xen-tile-gallery > .gallery-item > img'
+  ].join(','));
+  const visible = new Set();
+  let frame = 0;
+  function paint() {
+    frame = 0;
+    if (document.hidden || document.body.style.position === 'fixed' || document.body.classList.contains('xd-modal-open')) return;
+    const root = document.scrollingElement || document.documentElement;
+    const height = document.documentElement.clientHeight;
+    const span = root.scrollHeight - height;
+    const progress = span>0 ? Math.min(1, Math.max(0, root.scrollTop/span)) : 0;
+    const changes = [];
+    for (const img of visible) {
+      if (!img.isConnected) {visible.delete(img);continue}
+      const r=img.parentElement.getBoundingClientRect();
+      if (!r.height || !r.width) continue;
+      const t=Math.max(0,Math.min(1,(height-r.top)/(height+r.height)));
+      const jacket=img.classList.contains('sound-song-cover');
+      const range=Math.min(16,r.height*.045);
+      const offset=jacket?0:(t-.5)*range;
+      const zoom=jacket?1+t*.024:1+range/r.height+.002;
+      changes.push([img,offset.toFixed(2)+'px',zoom.toFixed(4)]);
+    }
+    bar.style.transform='scaleX('+progress.toFixed(5)+')';
+    for (const [img,y,zoom] of changes) {
+      img.style.setProperty('--xen-shift',y);
+      img.style.setProperty('--xen-zoom',zoom);
+    }
+  }
+  function schedule() {if (!frame) frame=requestAnimationFrame(paint)}
+  const io = media.length && 'IntersectionObserver' in window && new IntersectionObserver(entries=>{
+    for(const entry of entries) {
+      if (entry.isIntersecting && !reduced.matches) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    schedule();
+  },{rootMargin:'70px 0px'});
+  function configure() {
+    if(!io)return;
+    io.disconnect();
+    visible.clear();
+    for(const img of media) {
+      if (reduced.matches) {
+        img.removeAttribute('data-xen-depth');
+        img.style.removeProperty('--xen-shift');
+        img.style.removeProperty('--xen-zoom');
+      } else {
+        img.setAttribute('data-xen-depth','');
+        io.observe(img);
+      }
+    }
+    schedule();
+  }
+  configure();
+  reduced.addEventListener('change',configure);
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',schedule,{passive:true});
+  addEventListener('pageshow',schedule);
+  document.addEventListener('visibilitychange',schedule);
+  document.addEventListener('close',schedule,true);
+  document.addEventListener('toggle',schedule,true);
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
+  schedule();
+})();
+
+/* Geometry-only enhancement. The site owns navigation, image loading, focus,
+   gallery rotation, playback, hash updates and native dialog lifetimes. */
+;(() => {
+  'use strict';
+  function setup() {
+    const discover=document.body.matches('.discovery-page');
+    if (!discover && !document.body.matches('.artworks-page,.snap-page')) return;
+    const dlg=document.querySelector(discover?'.xd-work-dialog':'#image-viewer[data-gallery-enhanced]');
+    const preview=dlg?.querySelector(discover?'.xd-work-image':'img');
+    if (!preview || dlg.dataset.xgReady || !preview.animate) return;
+    dlg.dataset.xgReady='1';
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+    const enabled=()=>!reduce.matches && !document.hidden && !navigator.connection?.saveData;
+    const selector=discover?'.xd-gallery>.xd-mosaic>.xd-tile':'.xen-tile-gallery>.gallery-item';
+    const ease='cubic-bezier(.2,.76,.24,1)';
+    const observer='IntersectionObserver' in window && new IntersectionObserver(entries=>{
+      const shown=entries.filter(e=>e.isIntersecting);
+      shown.forEach(e=>observer.unobserve(e.target));
+      if (!shown.length || !enabled()) return;
+      const centers=shown.map(({boundingClientRect:r})=>r.top+r.height/2);
+      const middle=(Math.min(...centers)+Math.max(...centers))/2;
+      for (const {target:tile,boundingClientRect:r} of shown) {
+        const grid=tile.parentElement.getBoundingClientRect();
+        const dx=Math.abs(grid.left+grid.width/2-r.left-r.width/2)/(r.width+1);
+        const dy=Math.abs(middle-r.top-r.height/2)/(r.height+1);
+        tile.style.setProperty('--xg-delay',Math.min(195,Math.round((dx+dy)*65))+'ms');
+        tile.classList.add('xg-enter');
+        setTimeout(()=>{tile.classList.remove('xg-enter');tile.style.removeProperty('--xg-delay')},620);
+      }
+    });
+    if (observer && enabled()) document.querySelectorAll(selector).forEach(tile=>observer.observe(tile));
+
+    // Convert object-fit and object-position into projected image bounds. A
+    // single scale on both axes reveals the original aspect without warping.
+    function bounds(img,ratio) {
+      const r=img.getBoundingClientRect(),style=getComputedStyle(img);
+      const [x,y]=style.objectPosition.split(' ').map(p=>p.endsWith('%')?parseFloat(p)/100:.5);
+      const h=(style.objectFit==='cover'?Math.max:Math.min)(r.width/ratio,r.height);
+      return {x:r.left+(r.width-h*ratio)*x,y:r.top+(r.height-h)*y,w:h*ratio,h};
+    }
+    function snapshot(tile) {
+      const img=tile.querySelector('img'),r=tile.getBoundingClientRect();
+      if (!img?.naturalWidth || !img.naturalHeight || !r.width || r.bottom<=0 || r.top>=innerHeight) return;
+      const ratio=img.naturalWidth/img.naturalHeight;
+      const box=bounds(img,ratio);
+      if (!box.w || !box.h) return;
+      const cut=[(r.top-box.y)/box.h,(box.x+box.w-r.right)/box.w,
+        (box.y+box.h-r.bottom)/box.h,(r.left-box.x)/box.w];
+      return {tile,img,ratio,box,src:img.currentSrc||img.src,work:tile.dataset.work,
+        clipPath:'inset('+cut.map(n=>Math.max(0,n*100)+'%').join(' ')+')'};
+    }
+    let source,active,task;
+    function clear() {
+      if (!active) return;
+      const {layer,veil,thumb,animation}=active;
+      active=null;
+      animation.cancel();
+      layer.remove();veil?.remove();
+      preview.classList.remove('xg-conceal');
+      thumb.classList.remove('xg-conceal');
+    }
+    function destination(ratio) {
+      dlg.classList.add('xg-measure');
+      const b=bounds(preview,ratio);
+      dlg.classList.remove('xg-measure');
+      return b;
+    }
+    const move=(b,s)=>'translate3d('+b.x+'px,'+b.y+'px,0) scale('+s+')';
+    function fly(item,full,out) {
+      const {box,img,clipPath,src}=item;
+      if (!full.h || !box.h || full.y+full.h<0 || full.y>innerHeight) return;
+      const small={transform:move(box,box.h/full.h),clipPath};
+      let large={transform:move(full,1),clipPath:'inset(0% 0% 0% 0%)'};
+      if (out && active && !active.out) {
+        const style=getComputedStyle(active.layer);
+        large={transform:style.transform,clipPath:style.clipPath};
+      }
+      clear();
+      const layer=document.createElement('span');
+      layer.className='xg-copy';layer.setAttribute('aria-hidden','true');layer.inert=true;
+      layer.style.width=full.w+'px';layer.style.height=full.h+'px';
+      layer.style.backgroundImage='url('+JSON.stringify(src)+')';
+      const duration=out?(dlg.open?280:240):340;
+      let veil;
+      if (!dlg.open) {
+        veil=document.createElement('span');veil.className='xg-dim';
+        veil.setAttribute('aria-hidden','true');document.body.append(veil);
+        veil.animate([{opacity:1},{opacity:0}],{duration:220,easing:ease,fill:'forwards'});
+      }
+      // A manual, inert visual layer can cross the edges of a native modal.
+      // It never handles the click or steals focus from the real close button.
+      if (dlg.open && layer.showPopover) {
+        layer.setAttribute('popover','manual');document.body.append(layer);
+        try {layer.showPopover()} catch {layer.remove();return}
+      } else if (dlg.open) {
+        return;
+      } else document.body.append(layer);
+      const animation=layer.animate(out?[large,small]:[small,large],{duration,easing:ease,fill:'both'});
+      active={layer,veil,thumb:img,animation,out};
+      img.classList.add('xg-conceal');preview.classList.add('xg-conceal');
+      animation.onfinish=animation.oncancel=()=>{if(active?.animation===animation)clear()};
+    }
+    function prepare(e) {
+      if (!enabled() || (window.visualViewport?.scale||1)>1) return;
+      if (!dlg.open) {
+        if (e.type==='cancel'||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button) return;
+        const tile=e.target.closest?.(selector);
+        if (!tile) return;
+        clear();source=null;
+        const item=snapshot(tile);
+        if (!item) return;
+        cancelAnimationFrame(task);
+        task=requestAnimationFrame(()=>{
+          if (!dlg.open || !enabled() || preview.hidden || !item.img.isConnected ||
+              (discover?item.work!==dlg.dataset.work:tile.href!==preview.src)) return;
+          source=item;
+          fly(item,destination(item.ratio),false);
+        });
+        return;
+      }
+      if (!source || active?.out || e.type==='keydown') return;
+      const button=e.target.closest?.('.xd-work-close,.viewer-close');
+      if (!button && e.type!=='cancel' && (discover || (e.target!==dlg && e.target!==preview))) return;
+      const item=source;
+      if (preview.hidden || !item.img.isConnected || (discover?item.work!==dlg.dataset.work:item.tile.href!==preview.src)) return;
+      const full=destination(item.ratio);
+      cancelAnimationFrame(task);
+      task=requestAnimationFrame(()=>{
+        if (!enabled() || source!==item || !item.img.isConnected) return;
+        // A tap in the image can also be a swipe. Only animate actual closes.
+        if (dlg.open && !dlg.getAnimations().some(a=>Number(a.effect?.getKeyframes().slice(-1)[0]?.opacity)===0)) return;
+        source=null;
+        const now=snapshot(item.tile);
+        if (!now || now.src!==item.src) {clear();return}
+        fly(now,full,true);
+      });
+    }
+    document.addEventListener('click',prepare,true);
+    document.addEventListener('keydown',e=>{if(e.key===' ')prepare(e)},true);
+    dlg.addEventListener('cancel',prepare,true);
+    new MutationObserver(()=>{
+      if (active && !active.out && (preview.hidden || (discover?source?.work!==dlg.dataset.work:source?.tile.href!==preview.src))) clear();
+    }).observe(preview,{attributes:true,attributeFilter:['src','hidden']});
+    function stop(){cancelAnimationFrame(task);clear()}
+    addEventListener('resize',stop,{passive:true});
+    addEventListener('pagehide',stop);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+    reduce.addEventListener('change',stop);
+  }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',setup,{once:true});
+  else setup();
 })();

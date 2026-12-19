@@ -3,7 +3,7 @@ html[data-xen-index-set]:not([data-xen-index-set="original"]):not([data-xen-inde
   animation: none;
 }
 html[data-xen-index-set]:not([data-xen-index-set="original"]) body#top.home-page .logo-stage {
-  cursor: default;
+  cursor: pointer;
 }
 body#top.home-page .logo-stage .xen-set-trace {
   position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
@@ -56,3 +56,34 @@ body#top.home-page .xen-set-trace .xen-set-fill {opacity:0}
     animation:none!important;opacity:1!important;
   }
 }
+
+/* INDEX. Light all four compass points, then fill the arcs together.
+   The links' geometry, rotation, pointer targets and tab order are unchanged. */
+html[data-xen-index-set] body#top.home-page .wheel .logo-stage { cursor:pointer }
+@media (prefers-reduced-motion:no-preference) {
+  body#top.home-page .wheel .orbit { --xh-step:85ms; --xh-fade:360ms }
+  body#top.home-page .wheel .orbit > a { --xh-wave:2 }
+  body#top.home-page .wheel .orbit > a:nth-of-type(2),
+  body#top.home-page .wheel .orbit > a[data-orbit-anchor] + a + a { --xh-wave:3 }
+  body#top.home-page .wheel .orbit > a:nth-of-type(3),
+  body#top.home-page .wheel .orbit > a[data-orbit-anchor] + a + a + a { --xh-wave:4 }
+  body#top.home-page .wheel .orbit > a[data-orbit-anchor] { --xh-wave:0!important }
+  html[data-xen-return] body#top.home-page .wheel .orbit { --xh-step:28ms; --xh-fade:220ms }
+  /* Keep the orbit's own clock independent of the five logo variations. */
+  html[data-xen-index-set] body#top.home-page .wheel .orbit > a {
+    animation:xen-index-orbit-reveal var(--xh-fade) ease-out calc(var(--xh-step) * var(--xh-wave)) backwards !important;
+  }
+  body#top.home-page .wheel .orbit > a:is(:active,:focus-visible) { opacity:1!important }
+  body#top.home-page .wheel .orbit > a:active text {
+    fill:#f4d9a6; transform-box:fill-box;transform-origin:center;transform:scale(1.055); filter:drop-shadow(0 0 3px #d4ac6ca6);
+    transition:transform 90ms ease-out,fill 70ms ease-out;
+  }
+  body#top.home-page .logo-stage.xh-short-intro .center-logo {
+    animation:xh-logo-in 340ms ease-out backwards!important;
+  }
+  body#top.home-page #xen-site-header #xen-drawer[open] #xen-menu [data-index-menu-reveal] {
+    animation-duration:250ms;
+    animation-delay:calc(var(--xen-index-reveal-order,0) * 15ms);
+  }
+}
+@keyframes xh-logo-in {from {opacity:.35} to {opacity:1}}

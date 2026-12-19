@@ -33,9 +33,9 @@
       node.classList.add('ql-seen');
       if (!canAnimate() || !node.animate || node.contains(document.activeElement)) return;
       const animation = node.animate([
-        {opacity:0, transform:'translateY(16px)'},
+        {opacity:0, transform:'translateY(8px)'},
         {opacity:1, transform:'translateY(0px)'}
-      ], {duration:700, delay:index * 120, easing:'cubic-bezier(0.22, 1, 0.36, 1)', fill:'backwards', iterations:1});
+      ], {duration:420, delay:Math.min(index,5) * 32, easing:'cubic-bezier(0.22, 1, 0.36, 1)', fill:'backwards', iterations:1});
       active.set(animation, node);
       animation.finished.then(() => {active.delete(animation); animation.cancel();}, () => active.delete(animation));
     }
@@ -51,6 +51,8 @@
       const candidates = new Set(document.querySelectorAll(selector));
       for (const node of candidates) {
         // Keep the existing logo and MVV diagrams intact. Their controls have their own state.
+        // The tiled galleries reveal just the image, never the whole link.
+        if (node.matches(':is(.artworks-page,.snap-page) .xen-tile-gallery > .gallery-item')) {candidates.delete(node); continue;}
         if (node.closest('#xen-site-header,.studio-fusion,.mvv-pyramid,[data-shop-catalog] .catalog-product,[hidden],dialog')) {candidates.delete(node); continue;}
         for (let parent=node.parentElement; parent; parent=parent.parentElement) {
           if (candidates.has(parent) || targets.has(parent)) {candidates.delete(node); break;}
@@ -92,4 +94,78 @@
   };
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true});
   else start();
+})();
+
+/* CREATOR keeps its native disclosure, link, gallery and keyboard handlers. */
+;(() => {
+  'use strict';
+  if (!document.body?.classList.contains('creator-page')) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const career = document.querySelector('#background .ce-evolution');
+  if (career && 'IntersectionObserver' in window) {
+    const glyphs = career.querySelectorAll('.career-glyph > *');
+    for (const shape of glyphs) shape.setAttribute('pathLength', '1');
+    // The photo version has its own entrance observer. Leave its wiring and
+    // rotating thumbnails alone and trace just the rim of each photo.
+    if (!glyphs.length) {
+      const ns = 'http://www.w3.org/2000/svg';
+      for (const box of career.querySelectorAll('.ce2-image')) {
+        const ring = document.createElementNS(ns, 'svg');
+        ring.setAttribute('viewBox', '0 0 100 100');
+        ring.setAttribute('aria-hidden', 'true');
+        ring.classList.add('xcm-ring');
+        const circle = document.createElementNS(ns, 'circle');
+        for (const [key, value] of Object.entries({cx:50, cy:50, r:49, pathLength:1})) circle.setAttribute(key, value);
+        ring.append(circle);
+        box.append(ring);
+      }
+    } else {
+      const draw = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting || !entry.boundingClientRect.height) continue;
+          const stage = entry.target;
+          draw.unobserve(stage);
+          if (reduce.matches) continue;
+          stage.classList.add('xcm-draw');
+          // The existing connector layout replaces its SVG paths on resize.
+          setTimeout(() => stage.classList.remove('xcm-draw'), 1150);
+        }
+      }, {threshold: .05});
+      career.querySelectorAll('.ce2-stage,.ce2-finale').forEach(el => draw.observe(el));
+    }
+  }
+
+  // Observe the existing PICK UP state. Never make a closing link focusable.
+  const picks = document.querySelector('#cp-pickup .cp-picks');
+  if (!picks || !picks.animate || !('inert' in picks)) return;
+  let stop = () => {};
+  const sync = new MutationObserver(changes => {
+    stop();
+    if (reduce.matches) return;
+    const open = picks.querySelector('.cp-drawer:not([hidden])');
+    const panel = open || changes[changes.length - 1].target;
+    if (!open) {
+      panel.inert = true;
+      panel.classList.add('xcm-folding');
+    }
+    const size = panel.offsetHeight;
+    const gap = getComputedStyle(picks).rowGap;
+    const folded = {height:'0px', marginBottom:'-' + gap, paddingTop:'0px', paddingBottom:'0px', borderTopWidth:'0px', opacity:0};
+    const full = {height:size + 'px', opacity:1};
+    const effect = panel.animate(open ? [folded, full] : [full, folded], {
+      duration: open ? 260 : 180, easing:'cubic-bezier(.22,.72,.22,1)'
+    });
+    stop = () => {
+      effect.onfinish = null;
+      effect.cancel();
+      if (!open) {
+        panel.classList.remove('xcm-folding');
+        panel.inert = false;
+      }
+      stop = () => {};
+    };
+    effect.onfinish = stop;
+  });
+  for (const panel of picks.querySelectorAll('.cp-drawer')) sync.observe(panel, {attributes:true, attributeFilter:['hidden']});
+  reduce.addEventListener('change', () => stop());
 })();

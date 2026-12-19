@@ -356,3 +356,69 @@ body#top #xen-site-header #xen-drawer .xen-menu .xen-menu-icon-row > .xen-menu-j
   min-width: 0;
   white-space: nowrap;
 }
+
+/* XEN CREATIVE INDEX / continuous reading and page navigation */
+body#top #xen-site-header > .xen-reading-line {
+  position:absolute;top:var(--xen-header-safe-top,0);left:0;right:0;height:1px;
+  pointer-events:none;background:var(--xen-brand-gold,#c9aa78);
+  transform:scaleX(0);transform-origin:left center;z-index:3
+}
+@media print {body#top #xen-site-header > .xen-reading-line{display:none}}
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition {navigation:auto}
+  ::view-transition-old(root) {animation:xen-leave .28s ease-out both}
+  ::view-transition-new(root) {animation:xen-arrive .44s cubic-bezier(.22,.7,.22,1) both}
+  body#top.detail-page main h1.xen-page-title::after,
+  body#top.discovery-page .xd-page-intro .xd-intro-line {
+    transform-origin:center center;
+    animation:xen-rule .42s .09s cubic-bezier(.22,.7,.22,1) backwards
+  }
+  body#top main :is(.video-source,.xd-open-link,.cp-related-link a,.xen-latest-more,.xen-news-more,.mies-person-link,.support-cta,.music-more-link) {
+    background-image:linear-gradient(var(--xen-brand-gold),var(--xen-brand-gold));
+    background-size:0 1px;background-position:left bottom;background-repeat:no-repeat;
+    transition:color .22s,background-size .26s ease-out
+  }
+  body#top main :is(.video-source,.xd-open-link,.cp-related-link a,.xen-latest-more,.xen-news-more,.mies-person-link,.support-cta,.music-more-link):is(:hover,:focus-visible,:active) {background-size:100% 1px}
+  body#top :is(.xen-header-toggle,.xen-header-cart,.xen-footer-action,.support-cta,main button:not(.logo-stage),.xd-theme,.xen-latest-play,.index-link,.studio-service-link,.price-category-nav a,.video-source,.base-product-link,.sound-service):active {
+    scale:.98
+  }
+  body#top.architecture-page .arch-figure .gallery-item:has(>img[data-xen-depth]),
+  body#top.creator-page .profile-portrait .gallery-item:has(>img[data-xen-depth]) {overflow:hidden}
+  body#top main img[data-xen-depth] {
+    translate:0 var(--xen-shift,0px);scale:var(--xen-zoom,1);transform-origin:center;
+  }
+}
+@keyframes xen-leave {to{opacity:0}}
+@keyframes xen-arrive {from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes xen-rule {from{scale:0 1}to{scale:1 1}}
+
+/* The mask stays inside each image. Never animate the 1px grid or its links. */
+@keyframes xg-image-in {
+  from {opacity:.07;scale:calc(var(--xen-zoom,1) * 1.055)}
+  to   {opacity:1;scale:var(--xen-zoom,1)}
+}
+@keyframes xg-backdrop-in {from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference) {
+  body.discovery-page .xd-gallery > .xd-mosaic > .xd-tile:nth-child(-n+21) {
+    animation:none;
+  }
+  :is(body.snap-page,body.artworks-page,body.discovery-page) .xen-tile-gallery > .gallery-item.xg-enter > img:first-child,
+  body.discovery-page .xd-gallery > .xd-mosaic > .xd-tile.xg-enter > img:first-child {
+    animation:xg-image-in 390ms cubic-bezier(.2,.76,.24,1) var(--xg-delay,0ms) backwards;
+  }
+  .xd-work-dialog[open]::backdrop,.image-viewer.is-fullscreen-gallery[open]::backdrop {
+    animation:xg-backdrop-in .26s ease-out;
+  }
+}
+/* Keep the browser's own dialog transition and controls. Only the image travels. */
+dialog.xg-measure {transform:none!important}
+.xg-conceal {opacity:0!important}
+span.xg-copy, span.xg-dim {
+  position:fixed!important;inset:0 auto auto 0!important;z-index:2147483646;
+  display:block;pointer-events:none!important;user-select:none;
+  background:transparent center/100% 100% no-repeat;
+  transform-origin:0 0;margin:0!important;border:0!important;padding:0!important;
+  max-width:none;max-height:none;box-shadow:none;overflow:hidden;
+}
+span.xg-copy::backdrop {background:none;pointer-events:none}
+span.xg-dim {inset:0!important;background:rgba(0,0,0,.8);z-index:2147483645}

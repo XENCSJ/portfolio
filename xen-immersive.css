@@ -1,10 +1,5 @@
 /* Shared Soft Fade Up Reveal. Static content remains the default. */
 :root { --ql-ease:cubic-bezier(.22,.68,0,1); --ql-hover:280ms; --ql-gold:#c6a15b; }
-@view-transition { navigation:auto; }
-::view-transition-old(root) { animation:ql-page-out 300ms ease both; }
-::view-transition-new(root) { animation:ql-page-in 350ms var(--ql-ease) both; }
-@keyframes ql-page-out { to { opacity:0; } }
-@keyframes ql-page-in { from { opacity:0; } }
 /* One entry owner. Never hide content until a JS class is applied. */
 body#top main { animation:none; }
 body#top .reveal, body#top .xen-reveal { opacity:1;transform:none; }
@@ -53,4 +48,70 @@ body#top :is(.work,.sound-release-card,.gallery-description-card,.design-descrip
  .arch-project,.space-feature,.base-product).detail-frame::after { content:none; }
 @media print {
  body#top [data-ql-motion] { opacity:1!important; transform:none!important; animation:none!important; }
+}
+
+/* Keep the existing native controls, their keyboard behavior and hit areas. */
+body#top.creator-page #main-content details:is(.xp-fold,.xen-qa-disclosure) > summary{position:relative}
+body#top.creator-page #main-content details:is(.xp-fold,.xen-qa-disclosure) > summary::before,
+body#top.creator-page #main-content details:is(.xp-fold,.xen-qa-disclosure) > summary::after{
+  position:absolute;content:"";top:50%;right:3px;width:13px;height:1px;background:var(--cr-icon);pointer-events:none
+}
+body#top.creator-page #main-content details:is(.xp-fold,.xen-qa-disclosure):not([open]) > summary::after{transform:rotate(90deg)}
+body#top.creator-page #main-content details:is(.xp-fold,.xen-qa-disclosure)[open] > summary::after,
+body#top.creator-page #cp-pickup .cp-pick button[aria-expanded=true]::after,
+body#top.design-page #design-contents.xd-index details[open] .xd-mark::after{
+  content:"";display:block;transform:rotate(180deg);opacity:0
+}
+#background .xcm-ring{display:none}
+#cp-pickup .cp-picks .cp-drawer.xcm-folding[hidden]{display:block!important;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  /* The MUSIC and DESIGN players, clothing and jewelry already manage height.
+     Apply native row interpolation only to otherwise unmanaged disclosures. */
+  @supports selector(details::details-content) and (transition-behavior:allow-discrete){
+    body#top #main-content details:is(.xp-fold,.xen-qa-disclosure,.xd-group):not(:has(:target)){
+      display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 0fr;
+      transition:grid-template-rows .26s cubic-bezier(.22,.72,.22,1)
+    }
+    body#top #main-content details:is(.xp-fold,.xen-qa-disclosure,.xd-group)[open]:not(:has(:target)){grid-template-rows:auto 1fr}
+    body#top #main-content details:is(.xp-fold,.xen-qa-disclosure,.xd-group):not(:has(:target))::details-content{
+      display:block;min-height:0;overflow:clip;overflow-clip-margin:4px;opacity:0;
+      transition:opacity .18s ease,content-visibility .26s allow-discrete
+    }
+    body#top #main-content details:is(.xp-fold,.xen-qa-disclosure,.xd-group)[open]::details-content{opacity:1}
+    body#top.creator-page #main-content details:is(.xp-fold,.xen-qa-disclosure) > summary{transition:margin-bottom .22s ease}
+  }
+  body#top.sound-page .music-index .music-index-toggle::after,
+  body#top.sound-page .music-player-drawer > summary svg,
+  body#top.sound-page :is(.sound-accordion-icon,.sound-lyrics-icon)::after{
+    transition:transform .24s cubic-bezier(.22,.72,.22,1)
+  }
+  body#top.creator-page #main-content details:is(.xp-fold,.xen-qa-disclosure) > summary::after,
+  body#top.creator-page #cp-pickup .cp-pick button::after,
+  body#top.design-page #design-contents.xd-index .xd-mark::after{
+    transition:transform .24s cubic-bezier(.22,.72,.22,1),opacity .2s
+  }
+  #cp-pickup .cp-picks .cp-drawer{min-height:0;box-sizing:border-box;overflow:clip;overflow-clip-margin:4px}
+  #background .ce2-ready .is-revealed .xcm-ring{
+    display:block;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;
+    transform:rotate(-90deg);stroke:var(--ce2-gold);stroke-width:1;fill:none
+  }
+  #background .xcm-ring circle{stroke-dasharray:1;animation:ce2-draw .55s ease calc(.25s + var(--ce2-order)*55ms) backwards}
+  #background .ce2-ready .is-revealed:is([data-motion=expansion],[data-motion=cut],[data-motion=convergence]) .xcm-ring circle{
+    animation-delay:calc(.52s + var(--ce2-order)*100ms)
+  }
+  #background .xcm-draw :is(.ce2-wires,.ce2-converge) path{
+    stroke-dasharray:1;animation:ce2-draw .13s linear backwards
+  }
+  #background .xcm-draw :is(.ce2-wires,.ce2-converge) .ce2-wire-rail{animation-delay:.13s}
+  #background .xcm-draw :is(.ce2-wires,.ce2-converge) .ce2-wire-drop{animation-delay:.26s}
+  #background .xcm-draw :is(.ce2-wires,.ce2-converge) circle{animation:ce2-heading .13s ease .13s backwards}
+  #background .xcm-draw:nth-child(n+3){--xcm-start:.32s}
+  #background .xcm-draw .career-glyph > *{
+    stroke-dasharray:1;animation:ce2-draw .46s var(--ce2-ease) calc(var(--xcm-start,0s) + var(--ce2-order)*35ms) backwards
+  }
+  #background .xcm-draw .ce2-card:not(:focus-within) .ce2-caption{
+    animation:ce2-heading .25s ease calc(var(--xcm-start,0s) + .12s + var(--ce2-order)*35ms) backwards
+  }
+  #background .xcm-draw .ce2-stem::before{animation:ce2-stem .29s var(--ce2-ease) calc(var(--xcm-start,0s) + .35s) backwards}
+  #background .ce2-finale.xcm-draw > :is(img,p){animation:ce2-heading .3s ease .3s backwards}
 }
