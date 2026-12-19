@@ -11,9 +11,10 @@ ROOT = Path(__file__).resolve().parent
 JST = timezone(timedelta(hours=9))
 # Keep historical category IDs and URLs stable; translate labels only at render time.
 CATEGORY_TITLES = json.loads((ROOT / 'category-titles.json').read_text())
-DISPLAY_CATEGORIES = {'SNAP': 'NEWS', 'ARTWORKS': 'NEWS', 'APPAREL': 'DESIGN', 'SPACE': 'ARCHITECTURE',
-                      'SOUND': 'MUSIC', 'CINEMATIC': 'VIDEO', 'STORYBOOKS': 'NEWS', 'YOUTUBE': 'YouTube',
-                      'WEBSITE': 'NEWS'}
+DISPLAY_CATEGORIES = {category.upper(): titles['en'] for category, titles in CATEGORY_TITLES.items()}
+DISPLAY_CATEGORIES.update({'APPAREL': 'APPAREL', 'YOUTUBE': 'YouTube', 'WEBSITE': 'NEWS'})
+WORK_ADDITIONS = {'SNAP', 'ARTWORKS', 'DESIGN', 'APPAREL', 'ARCHITECTURE',
+                  'SPACE', 'CINEMATIC', 'ANIMATION', 'STORYBOOKS'}
 PAGE_SIZE = 10
 MAX_ARTICLES = 50
 LOGO = './xen-header-logo.png'
@@ -90,6 +91,17 @@ def groups(events, today=None):
         else:
             amount = f"を{g['count']}{unit}" if g['count'] is not None else 'を'
             g['title'] = f'新しい{noun}{amount}追加しました。'; g['body'] = ''
+        # Bulk additions need only the count; their category already identifies the work.
+        # Preserve explicit names for individual announcements and preserve source events.
+        if g['category'] in WORK_ADDITIONS and (
+                not entries[0].get('title') or len(entries) > 1 or
+                (g['count'] is not None and g['count'] > 1 and
+                 (g['url'].startswith('./') or g['category'] == 'APPAREL'))):
+            unit = '商品' if g['category'] == 'APPAREL' else '作品'
+            count = str(g['count']) if g['count'] is not None else ''
+            g['title'] = f'{count}{unit}追加'
+            if g.get('indexTitle'):
+                g['indexTitle'] = g['title']
         result.append(g)
     return sorted(result, key=lambda g: (g['date'], g['publishedAt'], g['id']), reverse=True)
 
@@ -117,7 +129,7 @@ def articles(events, pin, today=None):
         available.append(dict(pin))
     for item in available:
         item['listed'] = item['id'] not in withdrawn
-        item['displayCategory'] = DISPLAY_CATEGORIES.get(item['category'], item['category'])
+        item['displayCategory'] = category_label(item)
         if not item.get('thumbnail'):
             ids = item.get('contentIds', [])
             video = next((c[8:] for c in ids if re.fullmatch(r'youtube:[A-Za-z0-9_-]{11}', c)), None)
@@ -125,6 +137,22 @@ def articles(events, pin, today=None):
             item['thumbnail'] = ('https://i.ytimg.com/vi/' + video + '/hqdefault.jpg' if video else
                                  './' + quote(image) if image else LOGO)
     return sorted(available, key=lambda g: (g['date'], g.get('publishedAt', ''), g['id']), reverse=True)
+
+def category_label(item):
+    categories = [item['category']]
+    if item.get('secondaryCategory'):
+        categories.append(item['secondaryCategory'])
+    labels = [DISPLAY_CATEGORIES.get(category, category) for category in categories]
+    return ' / '.join(dict.fromkeys(labels))
+
+
+def display_title(item):
+    title = item.get('indexTitle', item['title']) if item['category'] != 'YOUTUBE' else item['title']
+    title = title.removesuffix('を公開しました。').removesuffix('を掲載しました。')
+    if item['category'] == 'YOUTUBE':
+        title = re.sub(r'^『(.+)』$', r'\1', title)
+    return title
+
 
 def paginate(archive):
     visible = [item for item in archive if item['listed']][:MAX_ARTICLES]
@@ -200,14 +228,11 @@ def index_news_rows(archive):
     rows = []
     for item in recent:
         date = item['date']
-        categories = [item['category']]
-        if item.get('secondaryCategory'):
-            categories.append(item['secondaryCategory'])
-        label = ' / '.join('YouTube' if c == 'YOUTUBE' else CATEGORY_TITLES.get(c.lower(), {}).get('en', c) for c in categories)
+        label = category_label(item)
         pin = PIN_SVG if item['id'] == PIN_ID else ''
         body = ''.join(f'<span class="xen-news-body">{html.escape(part)}</span>'
                        for part in item.get('body', '').split('\n\n') if part)
-        title = item.get('indexTitle', item['title'])
+        title = display_title(item)
         url = article_url(item)
         tag = 'a' if url else 'div'
         href = f' href="{html.escape(url)}"' if url else ''
@@ -232,10 +257,7 @@ def card(item, eager=False):
     thumb = item['thumbnail']
     logo = ' is-logo' if thumb == LOGO else ''
     url = article_url(item)
-    title = item['title'].removesuffix('を公開しました。').removesuffix('を掲載しました。')
-    if item['category'] == 'YOUTUBE':
-        title = re.sub(r'^『(.+)』$', r'\1', title)
-    title = re.sub(r'^新しい(.+?)を(\d+)(枚|作品|本|点)追加しました。$', r'\1を\2\3追加', title)
+    title = display_title(item)
     tag = 'a' if url else 'div'
     href = f' href="{esc(url)}"' if url else ''
     return (f'<li data-news-id="{esc(item["id"])}"><{tag} class="news-card"{href}>'
@@ -407,6 +429,66 @@ def registered_event(r, publication):
         if field in r: result[field] = r[field]
     return result
 
+YOUTUBE_CHANNEL = 'UCYuIs5YtItcCox9GrriivLA'
+YOUTUBE_FEED = 'https://www.youtube.com/feeds/videos.xml?playlist_id='
+
+
+def sync_youtube_events(events, data, *, add_missing=True):
+    """Merge the site's verified YouTube feed metadata into its durable NEWS registry.
+
+    A video's ID is its identity even when it moves from membership to public
+    release or its title changes. Historical release dates and existing links
+    are preserved. Only the current, validated recent list adds new records.
+    """
+    if (data.get('schemaVersion') != 1 or data.get('source') != 'youtube_playlists' or
+            data.get('channelId') != YOUTUBE_CHANNEL or not isinstance(data.get('items'), list)):
+        raise ValueError('Unverified YouTube feed cache')
+    result = copy.deepcopy(events)
+    withdrawn = {event['replacesEventId'] for event in events if event.get('replacesEventId')}
+    incoming = set()
+    for video in data['items']:
+        video_id = video.get('id', '')
+        title = video.get('title', '').strip()
+        if (not re.fullmatch(r'[A-Za-z0-9_-]{11}', video_id) or video_id in incoming or
+                not title or type(video.get('membersOnly')) is not bool or
+                video.get('url') != 'https://www.youtube.com/watch?v=' + video_id or
+                video.get('thumbnail') != f'https://i.ytimg.com/vi/{video_id}/hqdefault.jpg'):
+            raise ValueError('Invalid recent YouTube record')
+        incoming.add(video_id)
+        published_at = video['publishedAt']
+        date = jst_date(published_at)
+        if datetime.fromisoformat(published_at.replace('Z', '+00:00')) > datetime.now(timezone.utc):
+            continue
+        marker = 'youtube:' + video_id
+        title = re.sub(r'^(?:メンバー限定｜)+', '', title)
+        if video['membersOnly']:
+            title = 'メンバー限定｜' + title
+        playlist = ('UUMF' if video['membersOnly'] else 'UULF') + YOUTUBE_CHANNEL[2:]
+        evidence = {'video': video['url'], 'playlist': YOUTUBE_FEED + playlist}
+        matches = [event for event in result if marker in event.get('contentIds', [])]
+        if matches:
+            # A deliberately withdrawn notice or grouped record should stay editorially intact.
+            for event in matches:
+                if event['id'] in withdrawn or event.get('contentIds') != [marker]:
+                    continue
+                event['title'] = title
+                if 'indexTitle' in event:
+                    event['indexTitle'] = title
+                event['thumbnail'] = video['thumbnail']
+                event['metadataEvidence'] = evidence
+                event['membersOnly'] = video['membersOnly']
+                if event['date'] == date and not event.get('publishedAt'):
+                    event['publishedAt'] = published_at
+            continue
+        if add_missing:
+            result.append({'id': 'video-' + video_id, 'article': True, 'category': 'YOUTUBE',
+                           'date': date, 'publishedAt': published_at, 'title': title,
+                           'url': video['url'], 'thumbnail': video['thumbnail'],
+                           'contentIds': [marker], 'membersOnly': video['membersOnly'],
+                           'evidence': evidence, 'metadataEvidence': evidence})
+    return result
+
+
 def refresh():
     """Read successful deployment statuses, then inspect that exact published Git tree."""
     state = read('news-state.json'); events = read('news-events.json')
@@ -450,6 +532,11 @@ def refresh():
             if not r.get('marker') or r['marker'] not in source: raise ValueError('Registered work marker missing in deployed page')
             events.append(registered_event(r, p))
             known.add(r['id'])
+    # A successful Pages deployment may contain an updated official YouTube feed cache.
+    # Persist recent records before generating NEWS so older videos are not lost
+    # when the six-item creator cache rolls over.
+    if (ROOT / 'youtube-latest.json').is_file():
+        events = sync_youtube_events(events, read('youtube-latest.json'))
     # Validate first; errors must not partially update files.
     articles(events, read('news-pinned.json'))
     write('news-state.json', state); write('news-events.json', events)

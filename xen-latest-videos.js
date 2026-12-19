@@ -80,7 +80,9 @@
   if (section.hasAttribute('data-fixed-videos')) {
     if (!window.XENCinema) return;
     for (const cover of document.querySelectorAll('#cp-pickup a.xen-latest-play, #latest-videos a.xen-latest-play')) {
-      const id = new URL(cover.href).searchParams.get('v');
+      const link = new URL(cover.href);
+      const id = link.hostname === 'youtu.be' ? link.pathname.split('/')[1] : link.searchParams.get('v');
+      if (!/^[A-Za-z0-9_-]{11}$/.test(id || '')) continue;
       const title = cover.closest('article, li').querySelector('h3').textContent.trim();
       const video = {id, title, url:cover.href};
       window.XENCinema.decorate(cover);
