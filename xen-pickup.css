@@ -1,5 +1,5 @@
 /* Profile feature and cast navigation. Keep the global section and gallery rules intact. */
-#cp-pickup, #shirowashi-sento .cp-cast-links {
+#cp-pickup, :is(#shirowashi-sento, #shirowashi-oyasumi-line) .cp-cast-links {
   --pick-gold: #d4bb8c;
   --pick-line: rgba(207, 180, 132, .3);
 }
@@ -66,7 +66,7 @@
 }
 #cp-pickup h3 span { display: inline-block; font-size: 12px; font-weight: 400; color: #c6c3bc; }
 #cp-pickup p { text-wrap: balance; margin: 0; font-size: 14px; line-height: 1.95; color: #c4c4c6; letter-spacing: .015em; }
-#cp-pickup .cp-recording, #cp-pickup .cp-work-links a, #shirowashi-sento .cp-cast-links a {
+#cp-pickup .cp-recording, #cp-pickup .cp-work-links a, :is(#shirowashi-sento, #shirowashi-oyasumi-line) .cp-cast-links a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -87,7 +87,7 @@
   border-top: 1px solid var(--pick-line);
   padding: 6px 0;
 }
-#cp-pickup .cp-work-links a::after, #shirowashi-sento .cp-cast-links a::after {
+#cp-pickup .cp-work-links a::after, :is(#shirowashi-sento, #shirowashi-oyasumi-line) .cp-cast-links a::after {
   content: "";
   width: 5px;
   height: 5px;
@@ -95,14 +95,14 @@
   border-right: 1px solid;
   transform: rotate(45deg);
 }
-#cp-pickup a:not(.cp-watch):is(:hover, :focus-visible), #shirowashi-sento .cp-cast-links a:is(:hover, :focus-visible) {
+#cp-pickup a:not(.cp-watch):is(:hover, :focus-visible), :is(#shirowashi-sento, #shirowashi-oyasumi-line) .cp-cast-links a:is(:hover, :focus-visible) {
   color: #fff;
   text-decoration: underline;
   text-underline-offset: .3em;
 }
-#shirowashi-sento .cp-cast-links a { color: #795823; }
-#shirowashi-sento .cp-cast-links a:is(:hover, :focus-visible) { color: #2b2010; }
-#shirowashi-sento .cp-cast-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 32px; margin-top: 8px; }
+:is(#shirowashi-sento, #shirowashi-oyasumi-line) .cp-cast-links a { color: #795823; }
+:is(#shirowashi-sento, #shirowashi-oyasumi-line) .cp-cast-links a:is(:hover, :focus-visible) { color: #2b2010; }
+:is(#shirowashi-sento, #shirowashi-oyasumi-line) .cp-cast-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 32px; margin-top: 8px; }
 @media (max-width: 700px) {
   #cp-pickup .cp-feature { grid-template-columns: 1fr; gap: 16px; }
   #cp-pickup .cp-work-links { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 8px; padding: 0; }
@@ -110,5 +110,5 @@
   #cp-pickup h2 { margin-bottom: 14px; font-size: 14px; }
   #cp-pickup .cp-watch { width: min(100%, 420px); margin: 0 auto; }
   #cp-pickup p { font-size: 13px; }
-  #shirowashi-sento .cp-cast-links { column-gap: 20px; }
+  :is(#shirowashi-sento, #shirowashi-oyasumi-line) .cp-cast-links { column-gap: 20px; }
 }

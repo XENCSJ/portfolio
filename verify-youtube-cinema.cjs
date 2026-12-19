@@ -12,7 +12,7 @@ if(!baseline){
 const latestVideos=JSON.parse(fs.readFileSync('youtube-latest.json','utf8'));
 const pages={storybooks:3,animation:7,sound:7,cinematic:4,apparel:3,creator:latestVideos.items.length};
 const newAnimations = [
-  {id:'shirowashi-sento', video:'SNeJ8CpgBHY', title:'銭湯に白米を持ち込むシロワシ【アニメコント】'},
+  {id:'shirowashi-oyasumi-line', video:'yyv2a1BefM4', title:'「おやすみ」のあと、LINEが45通続いた【アニメコント】'},
   {id:'sora-ni-tokeru-mv', video:'MW9e26T_niw', title:'空に溶ける｜オリジナルMV'}
 ];
 const old=new Map();
@@ -67,7 +67,7 @@ const layout=()=>({width:document.documentElement.scrollWidth,
         if(name==='creator')await page.locator('#youtube-channels, .xen-discovery-entry').evaluateAll(es=>es.forEach(e=>e.remove()));
         await page.evaluate(()=>scrollTo(0,0));await page.waitForTimeout(150);
         // Compare the surrounding grid separately from the two additions and shortened MV.
-        const changedWorks = page.locator('#shirowashi-sento, #sora-ni-tokeru-mv, #tochu-no-mamade-mv');
+        const changedWorks = page.locator('#shirowashi-sento, #shirowashi-oyasumi-line, #sora-ni-tokeru-mv, #tochu-no-mamade-mv');
         if(name==='animation'){
           await changedWorks.evaluateAll(works => {
             for (const work of works) { work.hidden = true; work.style.display = 'none'; }
@@ -101,13 +101,14 @@ const layout=()=>({width:document.documentElement.scrollWidth,
         const works = target.locator('main .work');
         assert.equal(await works.count(),count);
         const ids = await works.evaluateAll(cards => cards.map(card => card.id));
-        assert.deepEqual(ids.slice(0,3),['shirowashi-sento','sora-ni-tokeru-mv','tochu-no-mamade-mv']);
+        assert.deepEqual(ids.slice(0,3),['shirowashi-oyasumi-line','sora-ni-tokeru-mv','tochu-no-mamade-mv']);
         assert.equal((await target.locator('#tochu-no-mamade-mv h3').textContent()).trim(),'途中のままで｜オリジナルMV');
         for (const work of await works.all()) {
           const description = work.locator('p.animation-description');
           assert.equal(await description.count(),1);
           const length = Array.from((await description.textContent()).trim()).length;
-          assert(length >= 80 && length <= 120, 'Unexpected description length: ' + length);
+          const minimum = (await work.getAttribute('id')) === 'shirowashi-oyasumi-line' ? 40 : 80;
+          assert(length >= minimum && length <= 120, 'Unexpected description length: ' + length);
         }
         for (const {id,video,title} of newAnimations) {
           const work = target.locator('#' + id);

@@ -61,7 +61,19 @@ async function check(browser,profile,label){
     if(!process.env.MOTION_BASE_URL){const before=await context.newPage();await before.goto(base+'_before/apparel.html',{waitUntil:'domcontentloaded'});await before.locator('#base-products-title').scrollIntoViewIfNeeded();await before.waitForTimeout(1800);const previous=await gap(before);assert(Math.abs(after.width-previous.width)<1&&Math.abs(after.height-previous.height)<1,'brand visual dimensions changed');await before.evaluate(()=>scrollTo({top:scrollY+document.querySelector('#base-products-title').getBoundingClientRect().top-250,behavior:'instant'}));await before.waitForTimeout(400);await shot(before,`${label}-apparel-before`);gaps.push({profile:label,before:previous,after});await before.close();}else gaps.push({profile:label,after});
    }
    if(['snap','artworks','architecture','design','space','apparel'].includes(name)){
-    const item=page.locator('main .gallery-item').first();if(await item.count()){await item.click();await page.locator('#image-viewer[open]').waitFor();await page.keyboard.press('Escape');await page.locator('#image-viewer').waitFor({state:'hidden'});}
+    const item=page.locator('main .gallery-item').first();if(await item.count()){
+      await item.click();
+      if(name==='artworks') {
+        const details=page.locator('#artwork-work-dialog[open]');
+        await details.waitFor();
+        await details.locator('.artwork-full-size').click();
+      }
+      await page.locator('#image-viewer[open]').waitFor();await page.keyboard.press('Escape');await page.locator('#image-viewer').waitFor({state:'hidden'});
+      if(name==='artworks') {
+        await page.keyboard.press('Escape');
+        await page.locator('#artwork-work-dialog').waitFor({state:'hidden'});
+      }
+    }
    }
    // Exercise first, middle and last sections; default visibility also protects skipped rows.
    for(const part of [.35,.7,1]){await page.evaluate(p=>scrollTo({top:(document.documentElement.scrollHeight-innerHeight)*p,behavior:'instant'}),part);await page.waitForTimeout(1550);assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2));}

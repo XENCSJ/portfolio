@@ -56,13 +56,23 @@ async function verify(name, engine, width, height, baseURL = base) {
       await genre.click();
       await page.locator('#j-pop-song-links').waitFor({state:'hidden'});
       await page.goto(baseURL + 'artworks.html');
-      await page.locator('.gallery-item').first().click();
+      const artwork = page.locator('.gallery-item').first();
+      const artworkTitle = await artwork.locator('img').getAttribute('alt');
+      await artwork.click();
+      const artworkDetail = page.locator('#artwork-work-dialog[open]');
+      await artworkDetail.waitFor({state:'visible'});
+      assert.equal(await artworkDetail.locator('#artwork-work-title').innerText(), artworkTitle);
+      assert.equal(await artworkDetail.locator('.artwork-related-tile').count(), 6);
+      await fits('ART GALLERY details');
+      await artworkDetail.locator('.artwork-full-size').click();
       const viewer = page.locator('#image-viewer[open]');
       await viewer.waitFor({state:'visible'});
       await page.waitForFunction(() => document.querySelector('#image-viewer img')?.naturalWidth > 0);
       await fits('ART GALLERY zoom');
       await viewer.locator('.viewer-close').click();
       await viewer.waitFor({state:'hidden'});
+      await artworkDetail.locator('.artwork-work-close').click();
+      await artworkDetail.waitFor({state:'hidden'});
       for (const slug of ['design','animation','shirowashi','takoleo','apparel']) {
         await page.goto(baseURL + slug + '.html', {waitUntil:'domcontentloaded'});
         await page.locator('h1').waitFor({state:'visible'});

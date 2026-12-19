@@ -67,7 +67,10 @@ async function imageReady(locator){await locator.evaluate(async image=>{image.lo
    await page.waitForLoadState('load');await page.waitForTimeout(250);
    const artwork=await page.locator('#artwork-20261023-03').evaluate(e=>({top:e.getBoundingClientRect().top,bottom:e.getBoundingClientRect().bottom,viewport:innerHeight,atEnd:scrollY+innerHeight>=document.documentElement.scrollHeight-2,header:document.querySelector('#xen-site-header').getBoundingClientRect().bottom}));
    ok(artwork.top>=artwork.header-1&&(artwork.top<artwork.header+80||(artwork.atEnd&&artwork.bottom<=artwork.viewport+1)),'ARTWORKS exact anchor after shuffle '+JSON.stringify(artwork));
-   await page.locator('#artwork-20261023-03').click();await page.locator('#image-viewer[open]').waitFor();await imageReady(page.locator('#image-viewer img'));ok(await page.locator('#image-viewer img').getAttribute('src').then(s=>s.endsWith('/xen-artwork-20261023-03.jpg')),'gallery original viewer preserved');
+   await page.locator('#artwork-20261023-03').click();await page.locator('#artwork-work-dialog[open]').waitFor();
+   ok(await page.locator('#artwork-work-title').innerText()==='ミース・ファン・デル・ローエの肖像','artwork introduction title');
+   ok(await page.locator('#artwork-work-dialog .artwork-work-description').isVisible(),'existing artwork introduction');
+   await page.locator('#artwork-work-dialog .artwork-full-size').click();await page.locator('#image-viewer[open]').waitFor();await imageReady(page.locator('#image-viewer img'));ok(await page.locator('#image-viewer img').getAttribute('src').then(s=>s.endsWith('/xen-artwork-20261023-03.jpg')),'gallery original viewer preserved');
    ok(errors.length===0,'no JavaScript errors '+errors.join());
    results.push({engine:engine.name(),width,motion,status:'passed'});console.log('PASS',label,checks);
    } catch(error) {

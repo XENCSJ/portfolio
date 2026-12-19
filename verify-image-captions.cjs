@@ -65,6 +65,13 @@ const server = http.createServer((req,res) => {
           assert.ok(['none','normal','""'].includes(await opener.evaluate(element=>getComputedStyle(element,'::after').content)), slug+' hover caption');
         }
         await opener.click();
+        if(slug==='artworks') {
+          const details=page.locator('#artwork-work-dialog[open]');
+          await details.waitFor();
+          assert.equal(await details.locator('#artwork-work-title').innerText(),expectedAlt,'artwork detail title');
+          assert.equal(await details.locator('.artwork-related-tile').count(),6,'artwork related tiles');
+          await details.locator('.artwork-full-size').click();
+        }
         const viewer = page.locator('#image-viewer');
         await page.locator('#image-viewer[open]').waitFor();
         await page.waitForFunction(()=>document.querySelector('#image-viewer img').naturalWidth>0);
@@ -80,6 +87,10 @@ const server = http.createServer((req,res) => {
         if(slug==='design')await page.screenshot({path:path.join(out,profile+'-design-viewer.png')});
         await viewer.locator('.viewer-close').click();
         await page.locator('#image-viewer[open]').waitFor({state:'detached'});
+        if(slug==='artworks') {
+          await page.locator('#artwork-work-dialog .artwork-work-close').click();
+          await page.locator('#artwork-work-dialog[open]').waitFor({state:'detached'});
+        }
         viewerChecked=true;
       }
       if(slug==='design') {
