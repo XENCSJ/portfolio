@@ -274,7 +274,7 @@
       "xen-artwork-20261202-18.png": "976dfaa766088c9290fa637b993bcb833c6e87c0",
       "xen-artwork-20261202-19.png": "720ac937f67c09805be8ace22db373e558ec44ff",
       "xen-artwork-20261216-karappobus-hedgehog.png": "782c264d3a2210cb4cce16bcab757494117e3939",
-      "xen-artwork-20261216-karappobus-koro.png": "2316d4f13b8f343fb036f0a4ac065bed95c1bc3f",
+      "xen-artwork-20261216-karappobus-koro.png": "82c8d3116fa7e09a86f835d08451d603d67835ef",
       "xen-artwork-20261216-karappobus-mame.png": "c46d0b4e14963bea113ae73b160146bcab0be113",
       "xen-artwork-20261216-karappobus-rabbit.png": "f484370f3ad9c033913ad43dea65d77e65009df2",
       "xen-artwork-20261216-karappobus-squirrel.png": "eb76a4beb8209cb5ac3c85cccf1009d865338ff3",
@@ -1237,6 +1237,7 @@
     "81c215eaceefa66f4db52150503b122480f92342",
     "81e89d9f669989bdf911a47910f3fdb3d1b9cd3e",
     "82b09d6d628b2de90f52274012df0ea8cef57645",
+    "82c8d3116fa7e09a86f835d08451d603d67835ef",
     "83a1b29473cfd62d0b4533efa6aab62d3e7612ec",
     "846981f7ba4ac87bf64359a9a5f70e4cf6944d11",
     "8499d9bbb26c1c01e0cb36a343f2de8cb3164529",
@@ -1556,7 +1557,8 @@
     "8e1f54617c000eb4080c05f42a6c6a87e2637604",
     "1163e937c232ddf7299b47a9b822bb3107907b4a",
     "b833f9d2f67ae3ad81e5af938c1a023860561c2a",
-    "3013fc8688a3ec8f9cb177337e0b5a1710d10862"
+    "3013fc8688a3ec8f9cb177337e0b5a1710d10862",
+    "578a4b4d2916badebee58eb636778c152ba8699f"
   ],
   "pending": [
     {
@@ -1640,8 +1642,8 @@
     }
   ],
   "lastPublication": {
-    "sha": "3013fc8688a3ec8f9cb177337e0b5a1710d10862",
-    "publishedAt": "2026-12-16T00:35:18Z",
-    "evidence": "https://github.com/XENCSJ/portfolio/actions/runs/49684523073/job/153042879049"
+    "sha": "578a4b4d2916badebee58eb636778c152ba8699f",
+    "publishedAt": "2026-12-19T23:25:42Z",
+    "evidence": "https://github.com/XENCSJ/portfolio/actions/runs/50553409266/job/155987683591"
   }
 }
