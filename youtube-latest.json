@@ -5,6 +5,14 @@
   "channelUrl": "https://www.youtube.com/@xen_csj",
   "items": [
     {
+      "id": "czYyh9VmcUA",
+      "title": "クリスマスプレゼントって、動くっけ？【アニメコント】",
+      "url": "https://www.youtube.com/watch?v=czYyh9VmcUA",
+      "thumbnail": "https://i.ytimg.com/vi/czYyh9VmcUA/hqdefault.jpg",
+      "publishedAt": "2026-12-19T10:00:04Z",
+      "membersOnly": false
+    },
+    {
       "id": "hiUfmlXskM8",
       "title": "クリスマスツリーに地球が混ざっていた【アニメコント】",
       "url": "https://www.youtube.com/watch?v=hiUfmlXskM8",
@@ -42,14 +50,6 @@
       "url": "https://www.youtube.com/watch?v=p2aufX3ViJ8",
       "thumbnail": "https://i.ytimg.com/vi/p2aufX3ViJ8/hqdefault.jpg",
       "publishedAt": "2026-12-15T09:31:30Z",
-      "membersOnly": false
-    },
-    {
-      "id": "x7TjuTEvrRA",
-      "title": "かっぱ寿司の食べ放題は絶対に元が取れない！？限界まで徹底検証",
-      "url": "https://www.youtube.com/watch?v=x7TjuTEvrRA",
-      "thumbnail": "https://i.ytimg.com/vi/x7TjuTEvrRA/hqdefault.jpg",
-      "publishedAt": "2026-12-12T10:00:18Z",
       "membersOnly": false
     }
   ]
