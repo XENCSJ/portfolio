@@ -4,9 +4,23 @@ const {chromium,webkit}=require('playwright');
 const base=process.env.DISCOVERY_BASE_URL||'http://127.0.0.1:8765/';
 const source=fs.readFileSync('what-is-xen.html','utf8');
 const catalog=JSON.parse(fs.readFileSync('xen-discovery-gallery.json','utf8'));
-const pinned=['video-Df4ekWvuGng','video-5AQmdt1HvXI','video-N4sH_S7m2uQ','video-nXEr7iRr-Hw'];
+const workById=new Map(catalog.works.map(w=>[w.id,w]));
+const genres=[...new Set(catalog.genres)].sort();
+const genreOf=id=>workById.get(id)?.genre;
+function checkOpening(values){
+ assert.equal(values.length,21);assert.equal(new Set(values).size,21);
+ assert.deepEqual(values.slice(0,genres.length).map(genreOf).sort(),genres);
+ const counts=genres.map(g=>values.filter(id=>genreOf(id)===g).length);
+ assert(counts.every(n=>n>=2&&n<=3),'each of the nine genres is represented 2–3 times');
+ assert(values.every(id=>workById.has(id)&&!workById.get(id).membersOnly));
+ const photos=values.map(id=>workById.get(id).tileImage||workById.get(id).image);
+ assert.equal(new Set(photos).size,21);
+ for(const [a,b] of [['shop-156850693','design-2c840022b1da'],['shop-156851036','design-c18d9ecd3029']]){
+  assert(!(values.includes(a)&&values.includes(b)),'same photo must not appear twice under different filenames');
+ }
+}
 const ids=[...source.matchAll(/class="xd-tile[^"]*"[^>]*data-work="([^"]+)"/g)].map(m=>m[1]);
-assert.equal(ids.length,21);assert.deepEqual(ids.slice(0,4),pinned);assert.equal(new Set(ids).size,21);
+assert.equal(ids.length,21);assert.equal(new Set(ids).size,21);
 assert(!source.includes('DISCOVERY GALLERY'));assert(!source.includes('気になる作品をタップ'));
 assert(source.includes('直感で触れる、動きで知る。'));
 assert(ids.every(id=>catalog.works.some(w=>w.id===id)));
@@ -41,7 +55,8 @@ async function verifyMotion(browser,width,engine){
  const settle=()=>page.waitForFunction(()=>document.querySelector('.xd-gallery').dataset.transitioning==='0',null,{timeout:8000});
  const assertUnique=async(expected)=>{
   const values=await read();assert.equal(values.length,expected);
-  assert.deepEqual(values.slice(0,4),pinned);assert.equal(new Set(values).size,expected);
+  assert.deepEqual(values.slice(0,genres.length).map(genreOf).sort(),genres);
+  assert.equal(new Set(values).size,expected);
   return values;
  };
  const visible=()=>tiles.evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0&&r.left<innerWidth&&r.right>0;}));
@@ -50,13 +65,14 @@ async function verifyMotion(browser,width,engine){
   assert.equal(await count(),prior+1,'one settled rotation at a time');
  };
  const before=await assertUnique(21),beforeVisible=await visible(),startCount=await count();
+ checkOpening(before);
  assert.equal(startCount,0);assert.equal(await toggle.getAttribute('aria-pressed'),'false');
  await page.waitForFunction(()=>document.querySelector('.xd-gallery').dataset.transitioning==='1',null,{timeout:10000});
  await waitOne(startCount);
  const first=await assertUnique(21);
  const changes=first.map((id,i)=>id!==before[i]?i:-1).filter(i=>i!==-1);
  assert.equal(changes.length,1,'one tile changes per transition');
- assert(changes[0]>=4&&beforeVisible[changes[0]],'rotation changes a visible unpinned tile');
+ assert(beforeVisible[changes[0]],'rotation changes one visible tile');
  assert(!before.includes(first[changes[0]]),'incoming item was not in initial grid');
  assert.equal(await page.evaluate(()=>window.__galleryCommits.length),1,'one gallery commit event');
  await page.screenshot({path:'discovery-random-evidence/'+engine+'-'+width+'-rotation.png'});
@@ -86,7 +102,7 @@ async function verifyMotion(browser,width,engine){
  const resumed=await assertUnique(42);
  const resumedChanges=resumed.map((id,i)=>id!==expanded[i]?i:-1).filter(i=>i!==-1);
  assert.equal(resumedChanges.length,1);
- assert(resumedChanges[0]>=4&&resumedVisible[resumedChanges[0]],'resumed rotation affects a visible unpinned tile');
+ assert(resumedVisible[resumedChanges[0]],'resumed rotation affects a visible tile');
  assert(!expanded.includes(resumed[resumedChanges[0]]),'incoming tile does not duplicate paginated works');
  assert.equal(await page.evaluate(()=>window.__galleryCommits.length),await count(),'commit events and settled counts correspond');
  assert.deepEqual(errors,[]);await page.close();
@@ -104,7 +120,7 @@ async function test(){
    const tiles=page.locator('.xd-gallery .xd-tile');
    const read=()=>tiles.evaluateAll(es=>es.map(e=>e.dataset.work));
    const first=await read();
-   assert.equal(first.length,21);assert.deepEqual(first.slice(0,4),pinned);
+   checkOpening(first);
    const geometry=await tiles.evaluateAll(es=>es.map(e=>{
     const r=e.getBoundingClientRect(),s=getComputedStyle(e);
     return{left:r.left,top:r.top,width:r.width,height:r.height,outline:s.outlineWidth};
@@ -121,7 +137,10 @@ async function test(){
    await page.keyboard.press('Escape');assert.equal(await page.locator('.xd-work-dialog[open]').count(),0);
    await page.locator('.xd-view-more').click();const expanded=await read();assert.equal(expanded.length,42);assert.equal(new Set(expanded).size,42);
    assert.deepEqual(expanded.slice(0,21),first);
-   await page.reload();await page.waitForSelector('[data-gallery-ready="true"]');assert.deepEqual(await read(),first);
+   await page.reload();await page.waitForSelector('[data-gallery-ready="true"]');
+   const next=await read();checkOpening(next);
+   assert.notDeepEqual(next.slice(0,4),first.slice(0,4),'no pinned video block');
+   assert(next.filter(id=>!first.includes(id)).length>=9,'at least nine new works after reload');
    await page.goto(base+'what-is-xen.html#work/'+first[0]);await page.waitForSelector('.xd-work-dialog[open]');assert.equal(await page.locator('.xd-work-dialog').getAttribute('data-work'),first[0]);
    await page.keyboard.press('Escape');
    await page.locator('[data-theme="past"]').click();assert.equal(await page.locator('.xd-theme-dialog[open]').count(),1);

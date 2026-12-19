@@ -127,24 +127,12 @@ body.discovery-page.xen-gallery-page.detail-page .xd-mosaic>.xd-tile:focus-visib
  }
 }
 
-/* Start in CSS on the very first paint, including when the catalog is still loading. */
+
+/* Reserve the same 3 x 7 grid for the static fallback and live selection.
+   Only the images are masked, never their one-pixel frames or touch targets. */
 body.discovery-page.xen-gallery-page.detail-page .xd-mosaic>.xd-cover-tile>img{object-fit:cover}
-@keyframes xd-mosaic-reveal{
- from{clip-path:inset(0 0 100% 0);opacity:.22}
- to{clip-path:inset(0 0 0% 0);opacity:1}
-}
-@media(prefers-reduced-motion:no-preference){
- .xd-gallery>.xd-mosaic>.xd-tile:nth-child(-n+21){
-  --xd-row:0;--xd-col:0;
-  animation:xd-mosaic-reveal .73s cubic-bezier(.2,.7,.17,1) backwards;
-  animation-delay:calc(90ms + var(--xd-row) * 68ms + var(--xd-col) * 45ms);
- }
- .xd-gallery>.xd-mosaic>.xd-tile:nth-child(3n+2){--xd-col:1}
- .xd-gallery>.xd-mosaic>.xd-tile:nth-child(3n){--xd-col:2}
- .xd-gallery>.xd-mosaic>.xd-tile:nth-child(n+4){--xd-row:1}
- .xd-gallery>.xd-mosaic>.xd-tile:nth-child(n+7){--xd-row:2}
- .xd-gallery>.xd-mosaic>.xd-tile:nth-child(n+10){--xd-row:3}
- .xd-gallery>.xd-mosaic>.xd-tile:nth-child(n+13){--xd-row:4}
- .xd-gallery>.xd-mosaic>.xd-tile:nth-child(n+16){--xd-row:5}
- .xd-gallery>.xd-mosaic>.xd-tile:nth-child(n+19){--xd-row:6}
-}
+html.xd-preparing .xd-gallery:not([data-gallery-ready]) .xd-mosaic>.xd-tile:not([data-slot]){visibility:hidden}
+html.xd-preparing .xd-gallery:not([data-gallery-ready]) .xd-mosaic>.xd-tile:not([data-slot])>img{display:none}
+body.discovery-page.detail-page .xd-gallery>.xd-mosaic>.xd-tile.xg-enter>img:first-child{animation:none}
+body.discovery-page.detail-page .xd-gallery>.xd-mosaic>.xd-tile[data-develop]{background:#11100f}
+body.discovery-page.detail-page .xd-gallery>.xd-mosaic>.xd-tile[data-develop]>img:first-child{opacity:0}

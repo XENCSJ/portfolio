@@ -56,6 +56,12 @@
  const eligibleWork=work=>Boolean(work&&work.id&&work.title&&work.image&&work.href&&!excludedWork(work));
 
  const isEligible=w=>eligibleWork(w)&&!w.membersOnly&&/^[-a-zA-Z0-9_]+$/.test(w.id);
+ // The shop and design pages use different files for the same two photos.
+ // Keep both detail URLs available but use each photo only once in a grid.
+ const photoAliases=new Map([
+  ['shop-156850693','design-2c840022b1da'],['shop-156851036','design-c18d9ecd3029']
+ ]);
+ const photoKey=w=>photoAliases.get(w.id)||w.id;
  function ordered(list){
   const ids=new Set(),images=new Set(),destinations=new Set();
   return list.filter(w=>{
@@ -64,7 +70,7 @@
    if(destinations.has(destination))return false;
    ids.add(w.id);images.add(w.image);destinations.add(destination);
    return true;
-  }).sort((a,b)=>(a.pin??99)-(b.pin??99)||String(b.date||'').localeCompare(String(a.date||'')));
+  }).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
  }
  // Keep the catalog immutable for related links. Rotation changes the presentation order
  // only, by swapping a displayed item with one in the unrendered part of the list.
@@ -76,6 +82,59 @@
  let scrolling=false,restoring=false;
  const canAnimate=typeof grid.animate==='function';
  const easing='cubic-bezier(.22,.72,.16,1)';
+ // The lightest local previews of these three genres cover gaps in the
+ // motion-thumbnail set. They are eligible on entry, never prefetched in a loop.
+ const entryPreviews=new Set([
+  'architecture-413de886d136','architecture-8df6b089748f','architecture-ec10d7d4e5e5','architecture-840410a3a93b',
+  'space-42a5f1d1e066','space-2fb771bb557c','space-b5bdfa57a965','space-1b1ba281a1a9',
+  'sound-c8b65eafb539','sound-02c7d108ff42'
+ ]);
+ function shuffle(items){
+  for(let i=items.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [items[i],items[j]]=[items[j],items[i]];
+  }
+  return items;
+ }
+ const previousKey='xen:discovery:previous';
+ let firstRound=0;
+ function deal(){
+  let previous=slots.slice(0,PAGE_SIZE).map(w=>w.id);
+  if(!previous.length)try{previous=JSON.parse(sessionStorage.getItem(previousKey)||'[]')}catch{}
+  const recent=new Set(Array.isArray(previous)?previous:[]);
+  const byGenre=new Map(),photos=new Set();
+  const unique=works.filter(w=>!photos.has(photoKey(w))&&photos.add(photoKey(w)));
+  for(const w of shuffle([...unique])){
+   if(!smallEnough(w)&&!entryPreviews.has(w.id))continue;
+   if(!byGenre.has(w.genre))byGenre.set(w.genre,[]);
+   byGenre.get(w.genre).push(w);
+  }
+  // Deal one of each genre before adding a second. Draw unseen works first
+  // within each genre without mutating the catalog used by links and details.
+  const groups=[...byGenre.values()],opening=[];
+  firstRound=groups.length;
+  for(const group of groups)group.sort((a,b)=>recent.has(a.id)-recent.has(b.id));
+  while(opening.length<PAGE_SIZE){
+   const available=shuffle(groups.filter(g=>g.length));
+   if(!available.length)break;
+   for(const group of available){
+    if(opening.length===PAGE_SIZE)break;
+    opening.push(group.shift());
+   }
+  }
+  // Even on a short screen, keep a rotating work in the first row.
+  const canCycle=w=>byGenre.get(w.genre).some(smallEnough);
+  if(!opening.slice(0,3).some(canCycle)){
+   const i=opening.slice(0,firstRound).findIndex(canCycle),j=Math.floor(Math.random()*3);
+   if(i>=3)[opening[i],opening[j]]=[opening[j],opening[i]];
+  }
+  const used=new Set(opening);
+  slots.length=0;
+  slots.push(...opening,...unique.filter(w=>!used.has(w)));
+  try{sessionStorage.setItem(previousKey,JSON.stringify(slots.slice(0,PAGE_SIZE).map(w=>w.id)))}catch{}
+  releaseEntries();seen.clear();inView.clear();observation?.disconnect();
+  render();document.documentElement.classList.remove('xd-preparing');measureFallback();
+ }
  function fillsFrame(w){
   return Boolean(w.videoId)||['ARCHITECTURE','SPACE','STORYBOOKS','DESIGN'].includes(w.genre);
  }
@@ -101,14 +160,53 @@
   img.loading=!isRelated&&i<3?'eager':'lazy';img.src=w.tileImage||w.image;
   node.append(img);return node;
  }
- function reveal(node,i){
-  if(paused||!canAnimate||reduced.matches)return;
-  const col=i%3,row=Math.floor(i/3);
-  const delay=Math.min(row,6)*68+col*46;
-  const options={duration:690,delay,easing,fill:'backwards'};
-  node.animate([{clipPath:'inset(0 0 98% 0)',opacity:.12},{clipPath:'inset(0 0 0% 0)',opacity:1}],options);
-  node.firstElementChild.animate([{transform:'translateY(-4%) scale(1.12)'},{transform:'none'}],{...options,duration:890});
+ // Start the reveal when a selected image is both decoded and on screen.
+ // Neighbouring rows open outwards from the centre of the visible group.
+ const entrances=new Map();
+ function finishEntry(node){
+  const a=entrances.get(node);
+  if(a){entrances.delete(node);a.cancel();}
+  delete node.dataset.develop;
  }
+ function releaseEntries(){
+  for(const node of grid.children)finishEntry(node);
+ }
+ function reveal(node){
+  const img=node.firstElementChild;
+  if(!node.hasAttribute('data-develop')||entrances.has(node)||!img.complete)return;
+  if(!img.naturalWidth||paused||reduced.matches||document.hidden||!node.isConnected){
+   finishEntry(node);return;
+  }
+  const r=node.getBoundingClientRect();
+  if(r.bottom<=0||r.top>=innerHeight)return;
+  const box=grid.getBoundingClientRect();
+  const middle=(Math.max(0,box.top)+Math.min(innerHeight,box.bottom))/2;
+  const y=(r.top+r.height/2-middle)/Math.max(1,r.height);
+  const x=Number(node.dataset.slot)%3-1;
+  const delay=Math.min(360,Math.round((Math.abs(x)+Math.abs(y))*86));
+  const crop=x<0?'inset(0% 0% 0% 96%)':x>0?'inset(0% 96% 0% 0%)':'inset(0% 48% 0% 48%)';
+  const a=img.animate([
+   {opacity:.08,clipPath:crop,transform:'scale(1.10)'},
+   {opacity:1,clipPath:'inset(0% 0% 0% 0%)',transform:'scale(1.022)',offset:.68},
+   {opacity:1,clipPath:'inset(0% 0% 0% 0%)',transform:'scale(1)'}
+  ],{duration:795,delay,easing:'cubic-bezier(.26,.68,.24,1)',fill:'both'});
+  entrances.set(node,a);
+  a.onfinish=()=>{if(entrances.get(node)===a)finishEntry(node);};
+ }
+ function queueEntry(node){
+  if(paused||!canAnimate||reduced.matches||navigator.connection?.saveData)return;
+  const img=node.firstElementChild;
+  node.dataset.develop='';
+  if(img.complete)requestAnimationFrame(()=>reveal(node));
+  else{
+   img.addEventListener('load',()=>reveal(node),{once:true});
+   img.addEventListener('error',()=>finishEntry(node),{once:true});
+  }
+ }
+ for(const type of ['pointerdown','focusin'])grid.addEventListener(type,event=>{
+  const tile=event.target.closest('.xd-tile');
+  if(tile)finishEntry(tile);
+ },{capture:true,passive:true});
  function render(append=false){
   const end=Math.min(shown,slots.length),start=append?grid.children.length:0;
   for(let i=start;i<end;i++){
@@ -119,7 +217,7 @@
     if(node)node.replaceWith(tile);else grid.append(tile);
     node=tile;
    }else setIdentity(node,w);
-   seen.add(w.id);node.dataset.slot=i;if(append)reveal(node,i-start);
+   seen.add(w.id);node.dataset.slot=i;queueEntry(node);
    if(observation)observation.observe(node);
   }
   while(grid.children.length>end)grid.lastElementChild.remove();
@@ -135,10 +233,10 @@
  }
  function smallEnough(w){
   // Large source files are only requested by deliberate navigation or VIEW MORE.
-  return !failed.has(w.id)&&!w.pin&&w.motionThumbnail===true;
+  return !failed.has(w.id)&&w.motionThumbnail===true;
  }
- function chooseWork(){
-  const pool=slots.slice(grid.childElementCount).filter(smallEnough);
+ function chooseWork(i){
+  const pool=slots.slice(grid.childElementCount).filter(w=>smallEnough(w)&&(i>=firstRound||w.genre===slots[i].genre));
   if(!pool.length)return null;
   let fresh=pool.filter(w=>!seen.has(w.id));
   if(!fresh.length){seen.clear();slots.slice(0,grid.childElementCount).forEach(w=>seen.add(w.id));fresh=pool;}
@@ -149,9 +247,10 @@
  }
  function chooseSlot(){
   const choices=[];
+  const genres=new Set((prepared?[prepared.w]:slots.slice(grid.childElementCount).filter(smallEnough)).map(w=>w.genre));
   for(const [node,ratio] of inView){
    const i=Number(node.dataset.slot);
-   if(ratio<.15||i<4||slots[i]?.pin||node===document.activeElement||
+   if(node.hasAttribute('data-develop')||ratio<.15||(i<firstRound&&!genres.has(slots[i].genre))||node===document.activeElement||
       node.matches(':hover')||!node.isConnected)continue;
    choices.push({i,ratio});
   }
@@ -175,8 +274,8 @@
   if(gallery.dataset.galleryState!=='running'||rotationTimer||active)return;
   rotationTimer=setTimeout(()=>{rotationTimer=0;next();},delay);
  }
- function prepare(){
-  const w=chooseWork();if(!w){updateControl();return;}
+ function prepare(i){
+  const w=chooseWork(i);if(!w){updateControl();return;}
   const incoming=makeImage(w);
   incoming.fetchPriority='low';
   const item=prepared={w,incoming,ready:false};
@@ -241,8 +340,12 @@
  function next(){
   if(state()!=='running'||active)return;
   const i=chooseSlot();
-  if(i<0){schedule(550);return;}
-  if(!prepared){prepare();return;}
+  if(i<0){
+   // A prepared genre may have scrolled away while its photo decoded.
+   if(prepared){clearTimeout(prepared.timeout);prepared=null;}
+   schedule(550);return;
+  }
+  if(!prepared){prepare(i);return;}
   if(!prepared.ready)return;
   const item=prepared;prepared=null;
   if(slots.indexOf(item.w)<grid.childElementCount){schedule(150);return;}
@@ -255,6 +358,7 @@
  function resume(){if(state()!=='running')stop();else schedule(1250);}
  const observation='IntersectionObserver'in window?new IntersectionObserver(entries=>{
   for(const entry of entries){
+   if(entry.isIntersecting)reveal(entry.target);
    if(entry.isIntersecting&&entry.intersectionRatio>=.15)inView.set(entry.target,entry.intersectionRatio);
    else inView.delete(entry.target);
   }
@@ -265,12 +369,13 @@
   if(observation)return;
   inView.clear();
   for(const node of grid.children){
+   reveal(node);
    const r=node.getBoundingClientRect();
    if(r.height&&r.bottom>0&&r.top<innerHeight)inView.set(node,(Math.min(r.bottom,innerHeight)-Math.max(r.top,0))/r.height);
   }
  }
  control.addEventListener('click',()=>{
-  paused=!paused;updateControl();stop();
+  paused=!paused;if(paused)releaseEntries();updateControl();stop();
   if(!paused)schedule(240);
  });
  more.addEventListener('click',()=>{
@@ -299,10 +404,21 @@
  const dialogs=new MutationObserver(resume);
  document.querySelectorAll('dialog').forEach(d=>dialogs.observe(d,{attributes:true,attributeFilter:['open']}));
  reduced.addEventListener('change',()=>{
-  paused=reduced.matches||Boolean(navigator.connection?.saveData);stop();updateControl();resume();
+  paused=reduced.matches||Boolean(navigator.connection?.saveData);releaseEntries();stop();updateControl();resume();
  });
  addEventListener('pagehide',()=>{restoring=true;holds.clear();stop();});
- addEventListener('pageshow',()=>{restoring=false;resume();});
+ addEventListener('pageshow',event=>{
+  restoring=false;
+  if(event.persisted&&works.length){
+   if(location.hash.startsWith('#work/'))sync();
+   else if(!document.querySelector('dialog[open]')){
+    if(prepared)clearTimeout(prepared.timeout);
+    prepared=null;lastIndex=-1;lastGenre='';
+    deal();
+   }
+  }
+  resume();
+ });
  function stopPlayer(){
   player.replaceChildren();player.hidden=true;image.hidden=false;
  }
@@ -315,7 +431,7 @@
   if(label)link.setAttribute('aria-label',label);
  }
  function relatedWorks(work){
-  const others=works.filter(w=>w.id!==work.id&&w.href!==work.href&&w.image!==work.image);
+  const others=works.filter(w=>photoKey(w)!==photoKey(work)&&w.href!==work.href&&w.image!==work.image);
   const keywords=['シロワシ','タコレオ','アニメコント','ちいかわ','ポケパーク','サンリオ','からっぽバス'];
   function score(w){
    let n=w.genre===work.genre?10:0;
@@ -427,8 +543,8 @@
     v&&!v.membersOnly&&!known.has(v.id)&&/^[-_a-zA-Z0-9]{11}$/.test(v.id)&&v.title&&v.thumbnail&&v.url
   ).map(v=>({id:'video-'+v.id,genre:'YOUTUBE',title:v.title,description:'',image:v.thumbnail,
     href:v.url,videoId:v.id,videoUrl:v.url,date:String(v.publishedAt||'').slice(0,10),source:'creator.html',position:'50% 50%'}));
-  works=ordered([...base,...updates]);slots.push(...works);
+  works=ordered([...base,...updates]);
   gallery.dataset.changeCount='0';gallery.dataset.transitioning='0';
-  render();gallery.dataset.galleryReady='true';sync();measureFallback();schedule(1550);
- }).catch(()=>{status.textContent='画像から掲載ページへ進めます。';});
+  deal();gallery.dataset.galleryReady='true';sync();schedule(1550);
+ }).catch(()=>{document.documentElement.classList.remove('xd-preparing');status.textContent='画像から掲載ページへ進めます。';});
 })();

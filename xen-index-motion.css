@@ -1,89 +1,73 @@
-/* Only derivative entrances. The ORIGINAL styles, artwork and geometry stay intact. */
-html[data-xen-index-set]:not([data-xen-index-set="original"]):not([data-xen-index-state="playing"]) body#top.home-page .orbit > a {
-  animation: none;
-}
-html[data-xen-index-set]:not([data-xen-index-set="original"]) body#top.home-page .logo-stage {
-  cursor: pointer;
-}
+/* INDEX only. Do not change the artwork, orbit centres, hit areas or 65s spin. */
+html[data-xen-index-set] body#top.home-page .wheel .logo-stage { cursor:pointer }
 body#top.home-page .logo-stage .xen-set-trace {
   position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
   overflow:hidden; opacity:0;
 }
-body#top.home-page .xen-set-trace .xen-set-line {stroke-dasharray:1;stroke-dashoffset:1}
-body#top.home-page .xen-set-trace .xen-set-fill {opacity:0}
-@media (prefers-reduced-motion: no-preference) {
-  html[data-xen-index-state="playing"] body#top.home-page .logo-stage .center-logo {
+body#top.home-page .wheel .xh-ink { pointer-events:none }
+body#top.home-page .wheel .xh-arm { transform-box:view-box;transform-origin:300px 300px }
+body#top.home-page .xen-set-line {stroke-dasharray:1;stroke-dashoffset:1}
+body#top.home-page .xen-set-fill {opacity:0}
+body#top.home-page .logo-stage .xen-set-trace .xen-trace-guide { opacity:.14;stroke:#e4cfaa }
+html[data-xen-index-set] body#top.home-page .wheel .orbit > a {animation:none}
+@media (prefers-reduced-motion:no-preference) {
+  /* A finite pre-paint hold also reveals everything if the script fails. */
+  html[data-xen-index-set]:not([data-xen-intro]) body#top.home-page .wheel :is(.orbit > a,.logo-stage .center-logo) {
+    animation:xh-ready .32s .32s backwards!important;
+  }
+  html[data-xen-index-state="playing"] body#top.home-page .wheel .orbit > a {
+    animation:xen-set-text var(--xen-text-duration,.55s) cubic-bezier(.22,.75,.36,1) var(--xen-text-delay,0s) backwards;
+  }
+  html[data-xen-index-set="original"][data-xen-index-state="playing"] body#top.home-page .wheel .orbit > a {
+    animation-name:xen-index-orbit-reveal;
+    animation-timing-function:ease-out;
+  }
+  html[data-xen-index-state="playing"]:not([data-xen-index-set="original"]) body#top.home-page .logo-stage .center-logo {
     animation:xen-set-solid var(--xen-set-duration) linear 1 !important;
   }
   html[data-xen-index-state="playing"] body#top.home-page .xen-set-trace {
     animation:xen-set-envelope var(--xen-set-duration) linear 1;
   }
   html[data-xen-index-state="playing"] body#top.home-page .xen-set-line {
-    animation:xen-set-draw var(--xen-draw-duration) cubic-bezier(.42,0,.58,1) var(--xen-draw-delay) 1 both;
+    stroke-width:20;
+    animation:xen-set-draw var(--xen-draw-duration) cubic-bezier(.36,.05,.35,1) var(--xen-draw-delay) both;
   }
   html[data-xen-index-state="playing"] body#top.home-page .xen-set-fill {
-    animation:xen-set-fill .48s cubic-bezier(.4,0,.2,1) var(--xen-fill-delay) 1 both;
-  }
-  html[data-xen-index-state="playing"] body#top.home-page .orbit > a {
-    animation:xen-set-text var(--xen-text-duration,.55s) cubic-bezier(.22,1,.36,1) var(--xen-text-delay,0s) 1 backwards;
+    animation:xen-set-fill .39s cubic-bezier(.4,0,.2,1) var(--xen-fill-delay) both;
   }
   html[data-xen-index-set="soft-reveal"][data-xen-index-state="playing"] body#top.home-page .logo-stage .center-logo {
     animation-name:xen-set-soft-solid !important;
   }
   html[data-xen-index-set="soft-reveal"][data-xen-index-state="playing"] body#top.home-page .xen-set-line {
-    stroke-dashoffset:0;
-    animation:xen-set-soft-line 1.8s cubic-bezier(.4,0,.2,1) .1s 1 both;
+    animation-name:xen-set-soft-line;
   }
   html[data-xen-index-set="reverse-trace"][data-xen-index-state="playing"] body#top.home-page .xen-set-line {
     animation-name:xen-set-draw-reverse;
   }
-  html[data-xen-index-state="playing"] body#top.home-page .orbit > a:focus-visible {
-    animation:none;
+  html[data-xen-index-set] body#top.home-page .wheel .orbit > a:is(:focus-visible,:active) {
+    opacity:1!important;animation:none!important;
+  }
+  body#top.home-page .wheel .orbit > a:active text {
+    fill:#f4d9a6;transform-box:fill-box;transform-origin:center;transform:scale(1.055);
+    transition:transform 90ms ease-out,fill 70ms ease-out;
+  }
+  body#top.home-page #xen-site-header #xen-drawer[open] #xen-menu [data-index-menu-reveal] {
+    animation-duration:250ms;animation-delay:calc(var(--xen-index-reveal-order,0) * 15ms);
   }
 }
-@keyframes xen-set-draw {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes xen-set-draw-reverse {from{stroke-dashoffset:-1}to{stroke-dashoffset:0}}
-@keyframes xen-set-fill {from{opacity:0}to{opacity:1}}
+@keyframes xh-ready {from{opacity:0}to{opacity:1}}
+@keyframes xen-set-draw {from{stroke-dashoffset:1;stroke:#d6b77f}to{stroke-dashoffset:0;stroke:#ffefd0}}
+@keyframes xen-set-draw-reverse {from{stroke-dashoffset:-1;stroke:#d6b77f}to{stroke-dashoffset:0;stroke:#ffefd0}}
+@keyframes xen-set-fill {from{opacity:0;fill:#e1bf87}to{opacity:1;fill:#fff}}
 @keyframes xen-set-text {from{opacity:0}to{opacity:1}}
-@keyframes xen-set-soft-line {from{opacity:0}to{opacity:1}}
-@keyframes xen-set-solid {0%,78%{opacity:0}92%,100%{opacity:1}}
-@keyframes xen-set-soft-solid {0%,28%{opacity:0}90%,100%{opacity:1}}
-@keyframes xen-set-envelope {0%{opacity:0}9%,92%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion: reduce) {
-  body#top.home-page .logo-stage .xen-set-trace {display:none!important}
+@keyframes xen-set-soft-line {from{opacity:.03;stroke-dashoffset:1;stroke:#d6b77f}to{opacity:1;stroke-dashoffset:0;stroke:#fff}}
+@keyframes xen-set-solid {0%,87%{opacity:0}98%,100%{opacity:1}}
+@keyframes xen-set-soft-solid {0%,74%{opacity:0}98%,100%{opacity:1}}
+@keyframes xen-set-envelope {0%{opacity:0}7%,95%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce) {
+  body#top.home-page .logo-stage .xen-set-trace,body#top.home-page .xh-ink {display:none!important}
   html[data-xen-index-set] body#top.home-page .orbit > a,
   html[data-xen-index-set] body#top.home-page .logo-stage .center-logo {
     animation:none!important;opacity:1!important;
   }
 }
-
-/* INDEX. Light all four compass points, then fill the arcs together.
-   The links' geometry, rotation, pointer targets and tab order are unchanged. */
-html[data-xen-index-set] body#top.home-page .wheel .logo-stage { cursor:pointer }
-@media (prefers-reduced-motion:no-preference) {
-  body#top.home-page .wheel .orbit { --xh-step:85ms; --xh-fade:360ms }
-  body#top.home-page .wheel .orbit > a { --xh-wave:2 }
-  body#top.home-page .wheel .orbit > a:nth-of-type(2),
-  body#top.home-page .wheel .orbit > a[data-orbit-anchor] + a + a { --xh-wave:3 }
-  body#top.home-page .wheel .orbit > a:nth-of-type(3),
-  body#top.home-page .wheel .orbit > a[data-orbit-anchor] + a + a + a { --xh-wave:4 }
-  body#top.home-page .wheel .orbit > a[data-orbit-anchor] { --xh-wave:0!important }
-  html[data-xen-return] body#top.home-page .wheel .orbit { --xh-step:28ms; --xh-fade:220ms }
-  /* Keep the orbit's own clock independent of the five logo variations. */
-  html[data-xen-index-set] body#top.home-page .wheel .orbit > a {
-    animation:xen-index-orbit-reveal var(--xh-fade) ease-out calc(var(--xh-step) * var(--xh-wave)) backwards !important;
-  }
-  body#top.home-page .wheel .orbit > a:is(:active,:focus-visible) { opacity:1!important }
-  body#top.home-page .wheel .orbit > a:active text {
-    fill:#f4d9a6; transform-box:fill-box;transform-origin:center;transform:scale(1.055); filter:drop-shadow(0 0 3px #d4ac6ca6);
-    transition:transform 90ms ease-out,fill 70ms ease-out;
-  }
-  body#top.home-page .logo-stage.xh-short-intro .center-logo {
-    animation:xh-logo-in 340ms ease-out backwards!important;
-  }
-  body#top.home-page #xen-site-header #xen-drawer[open] #xen-menu [data-index-menu-reveal] {
-    animation-duration:250ms;
-    animation-delay:calc(var(--xen-index-reveal-order,0) * 15ms);
-  }
-}
-@keyframes xh-logo-in {from {opacity:.35} to {opacity:1}}
