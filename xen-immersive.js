@@ -120,18 +120,38 @@
         box.append(ring);
       }
     } else {
+      const drawer = career.closest('details');
+      const stages = [...career.querySelectorAll('.ce2-stage,.ce2-finale')];
+      const timers = new Map();
       const draw = new IntersectionObserver(entries => {
         for (const entry of entries) {
           if (!entry.isIntersecting || !entry.boundingClientRect.height) continue;
+          if (reduce.matches || (drawer && !drawer.open)) continue;
           const stage = entry.target;
           draw.unobserve(stage);
-          if (reduce.matches) continue;
           stage.classList.add('xcm-draw');
-          // The existing connector layout replaces its SVG paths on resize.
-          setTimeout(() => stage.classList.remove('xcm-draw'), 1150);
+          // Return each stage to static artwork after its last stroke.
+          timers.set(stage, setTimeout(() => {
+            stage.classList.remove('xcm-draw');
+            timers.delete(stage);
+          }, 1150));
         }
       }, {threshold: .05});
-      career.querySelectorAll('.ce2-stage,.ce2-finale').forEach(el => draw.observe(el));
+      function syncDrawing() {
+        draw.disconnect();
+        draw.takeRecords();
+        for (const [stage, timer] of timers) {
+          clearTimeout(timer);
+          stage.classList.remove('xcm-draw');
+        }
+        timers.clear();
+        if (reduce.matches || (drawer && !drawer.open)) return;
+        stages.forEach(stage => draw.observe(stage));
+      }
+      drawer?.addEventListener('toggle', syncDrawing);
+      if (reduce.addEventListener) reduce.addEventListener('change', syncDrawing);
+      else reduce.addListener(syncDrawing);
+      syncDrawing();
     }
   }
 

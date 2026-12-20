@@ -1,6 +1,6 @@
 #xen-bio{--xb-gold:#d4b87f;--xb-ink:#f2f0ed;--xb-sub:#c7c3bb;--xb-line:rgba(215,202,176,.27);--xb-thin:rgba(215,202,176,.15);--xb-indent:clamp(42px,4.6vw,64px);--xb-font:"Helvetica Neue",Arial,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font:400 1rem/1.8 var(--xb-font);text-align:left;width:100%;min-width:0;max-width:100%;margin:0 auto;padding:0;color:var(--xb-ink);border-top:1px solid var(--xb-line);overflow-anchor:none}
 #xen-bio *,#xen-bio *::after,#xen-bio *::before{box-sizing:border-box}
-#xen-bio :is(h2,h3,p,ol,ul,li,summary,section,details){margin:0;padding:0;text-transform:none;letter-spacing:normal;text-align:left;max-width:none;list-style:none;color:inherit;background:none;border:none;min-width:0}
+#xen-bio :is(h2,h3,p,ol,ul,li,summary,section,details):where([class^="xb-"]){margin:0;padding:0;text-transform:none;letter-spacing:normal;text-align:left;max-width:none;list-style:none;color:inherit;background:none;border:none;min-width:0}
 #xen-bio :is(section,h2,h3,details,summary){scroll-margin-top:90px}
 #xen-bio .xb-section{display:block;width:100%;padding:0!important;margin:0!important;border-bottom:1px solid var(--xb-line)!important;opacity:1;transform:none}
 #xen-bio :is(summary,section,h2,h3)::after,#xen-bio :is(summary,section,h2,h3)::before{display:none!important;content:none}
@@ -27,13 +27,11 @@
 #xen-bio .xb-subtitle{min-height:56px;display:grid;grid-template-columns:minmax(0,1fr) 30px;align-items:center;gap:10px;padding:13px 0}
 #xen-bio .xb-subtitle .xb-sign{width:13px;height:13px}
 #xen-bio .xb-subname{font-size:1rem;letter-spacing:.08em}
-#xen-bio .xb-stages{display:grid;gap:0}
-#xen-bio .xb-stage{border-top:1px solid var(--xb-thin);padding:17px 0}
-#xen-bio .xb-stage-title{color:#c8b184;font:400 .9rem/1.6 var(--xb-font);letter-spacing:.08em;margin-bottom:8px}
-#xen-bio .xb-links{display:flex;flex-wrap:wrap;gap:4px 18px}
-#xen-bio .xb-work{display:flex;gap:10px;padding:6px 0;align-items:center;text-decoration:none;min-height:44px;color:#f1eee8;font:400 .94rem/1.55 var(--xb-font)}
-#xen-bio .xb-work svg{flex:none;width:21px;height:21px;color:#cdaf73}
-#xen-bio .xb-work:hover{color:var(--xb-gold);text-decoration:underline;text-underline-offset:5px}
+/* Leave the original career pictogram grid and its SVG connectors intact. */
+#xen-bio #background .ce-evolution{margin-top:14px}
+@media(min-width:721px){
+ #xen-bio #background .ce-evolution{position:relative;right:calc((var(--xb-indent) - 3px) / 2)}
+}
 #xen-bio .xb-hobbies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px}
 #xen-bio .xb-hobby{display:flex;align-items:center;gap:14px;min-height:88px;padding:16px 0;border-top:1px solid var(--xb-thin)}
 #xen-bio .xb-hobby svg{width:35px;height:35px;flex-shrink:0;fill:none;stroke:var(--xb-gold);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
@@ -61,8 +59,6 @@
  #xen-bio .xb-topic{font-size:.95rem;text-align:center}
  #xen-bio .xb-pair{text-align:center}
  #xen-bio .xb-answer{margin:0 0 20px}
- #xen-bio .xb-links{display:grid;gap:0}
- #xen-bio .xb-stage{padding:12px 0}
 }
 @media(max-width:360px){
  #xen-bio .xb-h{grid-template-columns:36px minmax(0,1fr) auto 29px}
@@ -72,7 +68,7 @@
 }
 @media(prefers-reduced-motion:no-preference){
  #xen-bio .xb-sign:after,#xen-bio .xb-ja{transition:transform .2s ease,color .2s ease}
- #xen-bio details[open]>.xb-body,#xen-bio .xb-q[open]>.xb-answer,#xen-bio .xb-more[open]>.xb-stages{animation:xb-in .2s ease-out}
+ #xen-bio details[open]>.xb-body,#xen-bio .xb-q[open]>.xb-answer{animation:xb-in .2s ease-out}
  @keyframes xb-in{from{opacity:.1;transform:translateY(-3px)}to{opacity:1;transform:none}}
 }
 

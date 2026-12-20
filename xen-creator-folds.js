@@ -8,11 +8,13 @@
    const source=ids.map(find);
    if(source.some(s=>!s)||find('xen-bio'))return;
    const [career,daily,faq]=source;
-   const stages=Array.from(career.querySelectorAll('.ce2-stage'));
+   const evolution=career.querySelector('.ce-evolution');
+   const works=evolution?.closest('details');
+   const stages=Array.from(career.querySelectorAll('.ce2-stage,.ce2-finale'));
    const context=career.querySelector('.ce-context');
    const hobbies=Array.from(daily.querySelectorAll('.cp-personal li'));
    const questions=Array.from(faq.querySelectorAll('.xen-qa-item'));
-   if(!context||!stages.length||!hobbies.length||!questions.length)return;
+   if(!works||!context||!stages.length||!hobbies.length||!questions.length)return;
    if(questions.some(x=>!x.querySelector('.xen-qa-question')||!x.querySelector('.xen-qa-answer')))return;
    const node=(tag,cls,text='')=>{
      const el=document.createElement(tag);el.className=cls;
@@ -55,27 +57,16 @@
      if(a.querySelector('a')){a.classList.add('xb-foot');a.querySelectorAll('[aria-hidden=true]').forEach(span=>span.remove())}
      narrative.append(a)
    }
-   const works=node('details','xb-more');
+   // Preserve the original details node, its toggle / layout listener, the
+   // artwork, and the observers installed by the page and xen-immersive.js.
+   works.className='xb-more';
+   works.open=false;
    const intro=node('summary','xb-subtitle');
    intro.id='creative-evolution-title';
-   intro.append(node('span','xb-subname','活動の広がり'),sign());works.append(intro);
-   const list=node('ol','xb-stages');list.setAttribute('aria-label','活動を開始した順に広がる5つの創作領域');
-   for(const [i,stage] of stages.entries()){
-     const entry=node('li','xb-stage');
-     const label=stage.querySelector('.ce2-heading p')?.textContent||stage.querySelector('.ce2-caption')?.textContent||'';
-     const sub=node('h3','xb-stage-title',label.trim());
-     const all=node('div','xb-links');
-     stage.querySelectorAll('.ce2-card').forEach(a=>{
-       const link=node('a','xb-work');link.href=a.getAttribute('href');link.setAttribute('aria-label',a.getAttribute('aria-label')||a.textContent.trim());
-       const svg=a.querySelector('.ce2-image svg')?.cloneNode(true);
-       if(svg){svg.removeAttribute('class');svg.removeAttribute('style');link.append(svg)}
-       const caption=copy('span','xb-caption',a.querySelector('.ce2-caption')||a);link.append(caption);
-       all.append(link);
-     });
-     if(all.children.length>1){entry.append(sub)}
-     entry.append(all);list.append(entry)
-   }
-   works.append(list);rows[0].content.append(narrative,works);
+   intro.append(node('span','xb-subname','活動の広がり'),sign());
+   evolution.querySelector('.ce2-intro')?.remove();
+   works.replaceChildren(intro,evolution);
+   rows[0].content.append(narrative,works);
    const grid=node('ul','xb-hobbies');
    for(const original of hobbies){
      const tile=node('li','xb-hobby'), drawing=original.querySelector('svg')?.cloneNode(true);

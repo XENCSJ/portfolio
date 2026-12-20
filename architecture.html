@@ -185,27 +185,116 @@ body.architecture-page .image-viewer.is-fullscreen-gallery {
 <link rel="stylesheet" href="./xen-footer-symbol.css?v=20261027-vertical1">
 <script src="./xen-footer-symbol.js?v=20261027-vertical1" defer></script>
 <style id="xen-architecture-toc">
-/* Page-local navigation uses existing anchors and shared smooth scrolling. */
-body.architecture-page .arch-toc { width: 100%; margin: 32px 0 0; text-align: left; }
-body.architecture-page .arch-toc ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 0; padding: 0; list-style: none; }
-body.architecture-page .arch-toc li { min-width: 0; border-top: 1px solid var(--line); }
-body.architecture-page .arch-toc a { display: grid; grid-template-columns: 28px minmax(0, 1fr) 12px; align-items: center; gap: 12px; min-height: 84px; padding: 18px 0; color: var(--ink); }
-body.architecture-page .arch-toc-number { color: var(--gold); font-size: 11px; letter-spacing: .1em; }
-body.architecture-page .arch-toc-label { min-width: 0; }
-body.architecture-page .arch-toc-label span { display: block; }
-body.architecture-page .arch-toc-label [lang="en"] { font-size: 12px; font-weight: 500; line-height: 1.7; letter-spacing: .08em; overflow-wrap: anywhere; }
-body.architecture-page .arch-toc-label [lang="ja"] { margin-top: 4px; color: #737373; font-size: 11px; line-height: 1.8; letter-spacing: .06em; }
-body.architecture-page .arch-toc-arrow { color: var(--gold); font-size: 13px; }
-body.architecture-page .arch-toc a:hover { color: #897348; }
-body.architecture-page .arch-toc a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-body.architecture-page .arch-section > h2 { scroll-margin-top: 16px; }
+/* ARCHITECTURE contents, aligned with DESIGN. */
+body.architecture-page main .xen-contents { position:static;inset:auto;z-index:auto;width:100%;max-height:none;overflow:visible;margin:28px 0 36px;padding:20px 0 0;border:0;border-top:1px solid #dedee2;box-shadow:none;background:transparent;animation:none;scroll-margin-top:16px; }
+.xen-contents a:focus-visible,.contents-return:focus-visible { outline:2px solid #777a83;outline-offset:3px; }
+body.architecture-page .contents-return { display:table;min-height:44px;margin:22px 0 0 auto;padding:12px 0;font-size:12px;line-height:1.7;letter-spacing:.025em;color:#62626a;text-decoration:underline;text-underline-offset:5px;transition:color .25s; }
+body.architecture-page .contents-return:hover { color:#171719; }
+@media(prefers-reduced-motion:reduce) { .xen-contents *,.contents-return { animation:none!important;transition:none!important; } }
+@media(max-width:650px){body.architecture-page main .xen-contents { margin:24px 0 32px;padding-top:18px; }}
+#architecture-contents.xd-index {
+  --ink:#171717;--soft:#575757;--rule:#dedede;
+  color:var(--ink);font-family:inherit;
+  letter-spacing:normal;text-align:left;
+}
+#architecture-contents.xd-index *{box-sizing:border-box}
+#architecture-contents.xd-index .xd-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:1.25rem}
+#architecture-contents.xd-index #architecture-contents-heading{margin:0;padding:0;letter-spacing:.05em;font-size:1.375rem;font-weight:600;line-height:1.4;color:var(--ink)}
+#architecture-contents.xd-index .xd-heading>span,#architecture-contents.xd-index .xd-count{font-size:.875rem;line-height:1.6;color:var(--soft);font-variant-numeric:tabular-nums}
+#architecture-contents.xd-index .xd-groups{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;border-top:1px solid #222}
+#architecture-contents.xd-index .xd-group{margin:0;min-width:0;border:0;border-bottom:1px solid var(--rule);padding:0}
+#architecture-contents.xd-index .xd-group:last-child{border-bottom:1px solid #222}
+#architecture-contents.xd-index summary,#architecture-contents.xd-index .xd-work{
+ display:grid;grid-template-columns:var(--thumb) minmax(0,1fr) auto;align-items:center;
+ gap:clamp(.75rem,3.4vw,1.375rem);list-style:none;cursor:pointer;position:relative;
+ margin:0;border:0;text-align:left;white-space:normal;letter-spacing:normal;
+ --thumb:clamp(68px,20vw,100px);padding:1.25rem 0;
+ color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:rgba(0,0,0,.06);
+}
+#architecture-contents.xd-index summary::-webkit-details-marker{display:none}
+#architecture-contents.xd-index summary::marker{content:''}
+#architecture-contents.xd-index img{display:block;width:var(--thumb);height:var(--thumb);max-width:100%;pointer-events:none;object-fit:cover;object-position:center;border-radius:0;background:#f7f7f7;outline:1px solid #0000000b;outline-offset:-1px}
+#architecture-contents.xd-index .xd-group:nth-child(2) img{object-fit:contain;background:#fff}
+#architecture-contents.xd-index summary>.xd-category-icon{display:block;width:var(--thumb);height:var(--thumb);max-width:100%;pointer-events:none;overflow:visible;color:#171717}
+#architecture-contents.xd-index summary.xd-no-image,#architecture-contents.xd-index .xd-work.xd-no-image{grid-template-columns:minmax(0,1fr) auto}
+#architecture-contents.xd-index .xd-copy{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;min-width:0;line-height:1.55;overflow-wrap:anywhere;word-break:normal;line-break:strict}
+#architecture-contents.xd-index .xd-kicker{font-size:.75rem;color:var(--soft);letter-spacing:.145em;line-height:1.3}
+#architecture-contents.xd-index .xd-title{font-size:1.125rem;font-weight:600;letter-spacing:.015em;line-height:1.5}
+#architecture-contents.xd-index .xd-examples{color:var(--soft);font-size:.875rem;line-height:1.55}
+#architecture-contents.xd-index .xd-part{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+#architecture-contents.xd-index .xd-state{display:flex;align-items:center;gap:1.25rem}
+#architecture-contents.xd-index .xd-count{color:#444;white-space:nowrap}
+#architecture-contents.xd-index .xd-mark{position:relative;display:block;width:18px;height:18px;flex:none}
+#architecture-contents.xd-index .xd-mark::before,#architecture-contents.xd-index .xd-mark::after{position:absolute;content:"";top:calc(50% - 1px);left:0;width:100%;height:1.5px;background:currentColor}
+#architecture-contents.xd-index .xd-mark::after{transform:rotate(90deg)}
+#architecture-contents.xd-index details[open] .xd-mark::after{display:none}
+#architecture-contents.xd-index .xd-works{display:block;margin:0;padding:0 0 .5rem;list-style:none}
+#architecture-contents.xd-index .xd-works li{list-style:none;margin:0;padding:0;border-top:1px solid #e9e9e9}
+#architecture-contents.xd-index .xd-work{--thumb:clamp(52px,15vw,68px);padding:.875rem 0;gap:1rem}
+#architecture-contents.xd-index .xd-label{font-size:1rem;font-weight:500;letter-spacing:.012em;line-height:1.5;text-wrap:pretty}
+#architecture-contents.xd-index .xd-sub{color:#626262;font-size:.75rem;line-height:1.45;letter-spacing:.055em}
+#architecture-contents.xd-index .xd-extra{color:#555;font-size:.875rem}
+#architecture-contents.xd-index .xd-view{font-size:.875rem;line-height:1.4;white-space:nowrap;border-bottom:1px solid currentColor}
+#architecture-contents.xd-index :is(summary,a):focus-visible{outline:2px solid #111;outline-offset:3px}
+@media(hover:hover){#architecture-contents.xd-index :is(summary,a):hover{background:#f8f8f8}}
+@media(max-width:580px),(min-width:900px) and (max-width:1060px){
+ #architecture-contents.xd-index .xd-state{flex-direction:column-reverse;gap:.5rem;justify-content:center;min-width:2.5rem}
+ #architecture-contents.xd-index .xd-count{font-size:.8125rem}
+ #architecture-contents.xd-index .xd-title{font-size:1.0625rem}
+}
+@media(max-width:374px){
+ #architecture-contents.xd-index summary,#architecture-contents.xd-index .xd-work{--thumb:52px;gap:.6rem}
+ #architecture-contents.xd-index .xd-title{font-size:1rem}
+ #architecture-contents.xd-index .xd-state{min-width:2.15rem}
+ #architecture-contents.xd-index .xd-count{font-size:.75rem}
+}
+@media(min-width:900px){
+ #architecture-contents.xd-index .xd-groups{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.75rem;border:0}
+ #architecture-contents.xd-index .xd-group{border-top:1px solid #222;border-bottom:0}
+ #architecture-contents.xd-index .xd-group:nth-last-child(-n+2){border-bottom:1px solid #222}
+ #architecture-contents.xd-index summary{--thumb:clamp(80px,8vw,106px);gap:1.125rem}
+}
+@media(max-width:420px){
+ #architecture-contents.xd-index .xd-work{gap:.75rem}
+ #architecture-contents.xd-index .xd-works li:first-child{border-top-color:#bdbdbd}
+}
+@media(prefers-contrast:more){
+ #architecture-contents.xd-index .xd-sub,#architecture-contents.xd-index .xd-kicker,#architecture-contents.xd-index .xd-examples{color:#171717}
+}
+body.architecture-page .arch-section > h2 {scroll-margin-top:16px}
 @media (max-width: 650px) {
- body.architecture-page .arch-toc ol { grid-template-columns: minmax(0, 1fr); }
- body.architecture-page .arch-toc a { min-height: 80px; gap: 10px; }
+
  body.architecture-page .arch-project { grid-template-columns: minmax(0, 1fr); }
  body.architecture-page .arch-project-body,
  body.architecture-page .arch-project-description { width: 100%; max-width: 100%; min-width: 0; }
  body.architecture-page .arch-project-description p { max-width: 100%; white-space: normal; word-break: normal; overflow-wrap: anywhere; }
+}
+
+#architecture-contents.xd-index .xd-title {text-wrap:balance;line-break:strict}
+#architecture-contents.xd-index .xd-examples {text-wrap:pretty}
+#architecture-contents.xd-index .xd-kicker {white-space:nowrap}
+#architecture-contents.xd-index .xd-work .xd-label {text-wrap:pretty;line-break:strict}
+#architecture-contents.xd-index .xd-work .xd-sub {letter-spacing:.045em}
+#architecture-contents.xd-index .xd-group:first-child li:first-child .xd-label {font-size:clamp(14px,3.7vw,16px)}
+#architecture-contents.xd-index .xd-group[open] .xd-mark::after{display:block;transform:rotate(180deg);opacity:0}
+@media(prefers-reduced-motion:no-preference){#architecture-contents.xd-index .xd-mark::after{transition:transform .24s cubic-bezier(.22,.72,.22,1),opacity .2s}}
+#architecture-contents.xd-index .xd-group:nth-child(3) img {object-fit:contain;background:white}
+#architecture-contents.xd-index .xd-work {scroll-margin-top:8px}
+body.architecture-page .arch-project:target {scroll-margin-top:12px}
+body.architecture-page .arch-portfolio .gallery-item:has(>img:target) {outline:1px solid #9e8961;outline-offset:-1px}
+body#top.architecture-page #main-content .hero .lead {text-wrap:pretty !important}
+@media (min-width:900px) {body#top.architecture-page #main-content .hero .lead {text-wrap:balance !important}}
+body.architecture-page #architecture-contents + .rule {display:none}
+body.architecture-page #architecture-contents + .rule + .arch-portfolio {padding-top:12px}
+@media(max-width:420px){
+ #architecture-contents.xd-index .xd-title {letter-spacing:0;font-size:clamp(15px,4.2vw,17px)}
+ #architecture-contents.xd-index .xd-examples {font-size:13px}
+ #architecture-contents.xd-index .xd-kicker {font-size:11px;letter-spacing:.115em}
+}
+@media(max-width:359px){
+ #architecture-contents.xd-index summary{--thumb:46px;gap:7px}
+ #architecture-contents.xd-index .xd-state{min-width:32px}
+ #architecture-contents.xd-index .xd-examples{font-size:12px;letter-spacing:0}
 }
 </style>
 <link rel="stylesheet" href="./xen-three-image-grid.css?v=20261029-mobile-three-columns2">
@@ -258,15 +347,55 @@ body.architecture-page .arch-section > h2 { scroll-margin-top: 16px; }
 <section class="xen-menu-category"><h2 class="xen-menu-heading"><a class="xen-menu-link xen-menu-category-link" href="./studio.html#contact"><span class="xen-menu-en" lang="en">CONTACT</span><span class="xen-menu-ja" lang="ja">制作相談</span></a></h2></section>
 </nav></header><main id="main-content"><section class="hero reveal"><div class="eyebrow">XEN | CREATIVE STUDIO JAPAN</div><h1 class="xen-page-title"><span class="title-en">ARCHITECTURE</span><span class="page-title-ja" lang="ja">建築設計</span></h1>
 <p class="lead xen-description">構造・光・動線を統合し、空間そのものの呼吸をデザインする領域。美しさと機能性を両立し、ブランドや物語の“軸”を形にする建築的アプローチ。</p>
-<nav class="arch-toc" aria-label="建築作品の目次">
-<ol>
-<li><a href="#arch-design"><span class="arch-toc-number">01</span><span class="arch-toc-label"><span lang="en">ARCHITECTURAL DESIGN</span><span lang="ja">建築設計</span></span><span class="arch-toc-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#arch-drawing"><span class="arch-toc-number">02</span><span class="arch-toc-label"><span lang="en">ARCHITECTURAL DRAWINGS</span><span lang="ja">建築ドローイング</span></span><span class="arch-toc-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#arch-perspectives"><span class="arch-toc-number">03</span><span class="arch-toc-label"><span lang="en">ARCHITECTURAL PERSPECTIVES</span><span lang="ja">建築パース</span></span><span class="arch-toc-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#arch-photography"><span class="arch-toc-number">04</span><span class="arch-toc-label"><span lang="en">ARCHITECTURAL PHOTOGRAPHY</span><span lang="ja">建築写真</span></span><span class="arch-toc-arrow" aria-hidden="true">↓</span></a></li>
-</ol>
+</section>
+<nav id="architecture-contents" class="xen-contents xd-index" aria-labelledby="architecture-contents-heading" tabindex="-1">
+<div class="xd-heading"><h2 id="architecture-contents-heading">作品一覧</h2><span>4分野&emsp;全26件</span></div>
+<div class="xd-groups">
+<details class="xd-group">
+<summary><svg class="xd-category-icon" viewBox="0 0 64 64" width="96" height="96" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 53H56M13 53V25L32 11 51 25V53M25 53V39H39V53M21 29h4m5 0h4m5 0h4"/></svg><span class="xd-copy"><span class="xd-kicker" lang="en">DESIGN</span><span class="xd-title">建築設計</span><span class="xd-examples">住宅・美術館・造作家具</span></span><span class="xd-state"><span class="xd-count">6作品</span><span class="xd-mark" aria-hidden="true"></span></span></summary>
+<ul class="xd-works">
+<li><a class="xd-work" href="#residential-renovation"><img alt="" src="./architecture-renovation-01-entrance-20261029.jpg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">住宅フルリノベーション</span><br><span class="xd-part">造作家具設計</span></span><span class="xd-sub" lang="en">RESIDENTIAL RENOVATION</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#architecture-project-2"><img alt="" src="./xen-preview-47fd91971437be69.webp?v=20261029-sharehouse3" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">屋根が重なるシェアハウス</span><span class="xd-sub" lang="en">SHARE HOUSE</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#architecture-project-3"><img alt="" src="./xen-preview-5245c11466c25fd4.webp?v=20261029-mixed-use1" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">中庭を囲むシェアハウス</span><span class="xd-sub" lang="en">COURTYARD HOUSE</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#architecture-project-4"><img alt="" src="./architecture-shared-housing-exterior-20261029.jpg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">六角形の集合住宅</span><span class="xd-sub" lang="en">COLLECTIVE HOUSING</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#architecture-project-5"><img alt="" src="./architecture-family-house-exterior-20261029.jpg?v=20261029-yakisugi1" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">スキップフロアの戸建住宅</span><span class="xd-sub" lang="en">PRIVATE HOUSE</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#venustas-gallery"><img alt="" src="./architecture-venustas-gallery-exterior.jpg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">美術館設計</span><span class="xd-sub" lang="en">VENUSTAS Gallery</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+</ul></details>
+<details class="xd-group">
+<summary><svg class="xd-category-icon" viewBox="0 0 64 64" width="96" height="96" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 51 44 17V51ZM24 45 37 32V45ZM16 45l3 3m3-9 3 3m3-9 3 3m3-9 3 3"/><path d="m14 30 17-17 5 5-17 17-7 2zM14 30l5 5M27 17l5 5M51 13V51M48 51h6M48 13h6"/></svg><span class="xd-copy"><span class="xd-kicker" lang="en">DRAWINGS</span><span class="xd-title">建築ドローイング</span><span class="xd-examples">建築・街並みのスケッチ</span></span><span class="xd-state"><span class="xd-count">3点</span><span class="xd-mark" aria-hidden="true"></span></span></summary>
+<ul class="xd-works">
+<li><a class="xd-work" href="#discovery-work-9d4659851c16"><img alt="" src="./xen-preview-99b2ffd5fd9341f5.webp?v=20261029-drawing1" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">大聖堂と広場</span><span class="xd-sub" lang="en">DRAWING 01</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#discovery-work-639e72800da4"><img alt="" src="./xen-preview-7b9c541511702cf2.webp?v=20261029-drawing1" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">住宅と街並み</span><span class="xd-sub" lang="en">DRAWING 02</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#discovery-work-70b86bed2ebf"><img alt="" src="./xen-preview-8d235bd5c952128a.webp?v=20261029-drawing2" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">建築と室内空間</span><span class="xd-sub" lang="en">DRAWING 03</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+</ul></details>
+<details class="xd-group">
+<summary><svg class="xd-category-icon" viewBox="0 0 64 64" width="96" height="96" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 21 32 10 55 21V44L32 54 9 44ZM9 21 32 32 55 21M32 32V54M9 32 32 43 55 32M21 27V49M44 27V49M20.5 15.5 43.5 26.5M43.5 15.5 20.5 26.5"/></svg><span class="xd-copy"><span class="xd-kicker" lang="en">PERSPECTIVES</span><span class="xd-title">建築パース</span><span class="xd-examples">外観・内観・昼景・夕景</span></span><span class="xd-state"><span class="xd-count">8点</span><span class="xd-mark" aria-hidden="true"></span></span></summary>
+<ul class="xd-works">
+<li><a class="xd-work" href="#discovery-work-2424aea1ca35"><img alt="" src="./architecture-perspective-01-20261029.jpg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">集合住宅・</span><wbr><span class="xd-part">福祉施設の</span><wbr><span class="xd-part">外観</span><wbr><span class="xd-part">（昼景）</span></span><span class="xd-sub" lang="en">PERSPECTIVE 01</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#arch-perspective-sunset-20261029"><img alt="" src="./architecture-perspective-02-20261029.jpg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">集合住宅・</span><wbr><span class="xd-part">福祉施設の</span><wbr><span class="xd-part">外観</span><wbr><span class="xd-part">（夕景）</span></span><span class="xd-sub" lang="en">PERSPECTIVE 02</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#discovery-work-b2dbd0707f0f"><img alt="" src="./architecture-perspective-03-20261029.jpg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">住宅・</span><wbr><span class="xd-part">ホテル・</span><wbr><span class="xd-part">オフィスの</span><wbr><span class="xd-part">外観と内観</span></span><span class="xd-sub" lang="en">PERSPECTIVE 03</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#discovery-work-cd8cdcdb14d0"><img alt="" src="./architecture-perspective-04-20261029.jpg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">エントランス・</span><wbr><span class="xd-part">ラウンジ・</span><wbr><span class="xd-part">オーナー邸</span></span><span class="xd-sub" lang="en">PERSPECTIVE 04</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#discovery-work-b3a885b4a868"><img alt="" src="./architecture-perspective-05-20261029.jpg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">吹き抜け・</span><wbr><span class="xd-part">ラウンジ・</span><wbr><span class="xd-part">住戸改修</span></span><span class="xd-sub" lang="en">PERSPECTIVE 05</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#discovery-work-ebc64cb39540"><img alt="" src="./architecture-perspective-06-20261029.jpg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">共用廊下・</span><wbr><span class="xd-part">オーナー邸の</span><wbr><span class="xd-part">内観</span></span><span class="xd-sub" lang="en">PERSPECTIVE 06</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#discovery-work-1e49dea01c50"><img alt="" src="./architecture-perspective-07-20261029.jpg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">水まわり・</span><wbr><span class="xd-part">エントランス・</span><wbr><span class="xd-part">住戸内観</span></span><span class="xd-sub" lang="en">PERSPECTIVE 07</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#discovery-work-fb17daedd9df"><img alt="" src="./architecture-perspective-08-20261029.jpg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">住宅・</span><wbr><span class="xd-part">ホテル・</span><wbr><span class="xd-part">商業施設・</span><wbr><span class="xd-part">複合施設</span></span><span class="xd-sub" lang="en">PERSPECTIVE 08</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+</ul></details>
+<details class="xd-group">
+<summary><svg class="xd-category-icon" viewBox="0 0 64 64" width="96" height="96" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19H22L26 13H38L42 19H52Q55 19 55 22V47Q55 50 52 50H12Q9 50 9 47V22Q9 19 12 19Z"/><circle cx="32" cy="34" r="11"/><path d="M46 25h4M27 34a5 5 0 0 1 5-5"/></svg><span class="xd-copy"><span class="xd-kicker" lang="en">PHOTOGRAPHY</span><span class="xd-title">建築写真</span><span class="xd-examples">建物・街角・夜景</span></span><span class="xd-state"><span class="xd-count">9点</span><span class="xd-mark" aria-hidden="true"></span></span></summary>
+<ul class="xd-works">
+<li><a class="xd-work" href="#discovery-work-00139f050e42"><img alt="" src="./xen-preview-ca9fa8cb8c98f3a1.webp" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">交差点に面した建物</span><span class="xd-sub" lang="en">PHOTOGRAPH 01</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#discovery-work-840410a3a93b"><img alt="" src="./xen-preview-ea7bdd48f556546d.webp" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">歌舞伎町一番街</span><span class="xd-sub" lang="en">PHOTOGRAPH 02</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#discovery-work-6939a838f658"><img alt="" src="./xen-preview-3fc1a72ea0975a27.webp" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">ガラスの壁と吹き抜け</span><span class="xd-sub" lang="en">PHOTOGRAPH 03</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#discovery-work-a848ed14d82a"><img alt="" src="./xen-preview-e28b8765221b94ce.webp" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">大型ビジョンと交差点</span><span class="xd-sub" lang="en">PHOTOGRAPH 04</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#discovery-work-413de886d136"><img alt="" src="./xen-preview-f472a80908751de0.webp" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">暖簾と店先の明かり</span><span class="xd-sub" lang="en">PHOTOGRAPH 05</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#discovery-work-40baddbf98d4"><img alt="" src="./xen-preview-e940e7b49125cbe4.webp" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">壁面のグラフィティ</span><span class="xd-sub" lang="en">PHOTOGRAPH 06</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#discovery-work-8df6b089748f"><img alt="" src="./xen-preview-9d0ade50d19de595.webp" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">街角のステッカー</span><span class="xd-sub" lang="en">PHOTOGRAPH 07</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#discovery-work-1b9056b51b67"><img alt="" src="./xen-preview-b2f882a64dbc0d90.webp" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">欄干越しの夜景</span><span class="xd-sub" lang="en">PHOTOGRAPH 08</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#discovery-work-e49d594bd0a5"><img alt="" src="./xen-preview-c232ec5dd6cc2474.webp" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">光を透かすガラスの外壁</span><span class="xd-sub" lang="en">PHOTOGRAPH 09</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+</ul></details>
+</div>
 </nav>
-</section><div class="rule"></div><div class="arch-portfolio">
+<div class="rule"></div><div class="arch-portfolio">
 <section class="project-group arch-section " aria-labelledby="arch-design">
 <h2 id="arch-design" tabindex="-1"><span>建築設計</span><small lang="en">ARCHITECTURAL DESIGN</small></h2>
 <article class="arch-project arch-renovation-project" id="residential-renovation" aria-labelledby="arch-project-renovation">
@@ -284,7 +413,7 @@ body.architecture-page .arch-section > h2 { scroll-margin-top: 16px; }
 </div>
 </div>
 </article>
-<article class="arch-project arch-sharehouse-project" aria-labelledby="arch-project-1">
+<article class="arch-project arch-sharehouse-project" id="architecture-project-2" aria-labelledby="arch-project-1">
 <header class="arch-project-heading"><span class="arch-project-number" aria-hidden="true">02</span><h3 id="arch-project-1">集合住宅設計｜シェアハウス</h3><p lang="en">SHARE HOUSE</p></header>
 <div class="arch-project-body">
 <div class="arch-project-description">
@@ -298,7 +427,7 @@ body.architecture-page .arch-section > h2 { scroll-margin-top: 16px; }
 </div>
 </div>
 </article>
-<article class="arch-project" aria-labelledby="arch-project-2">
+<article class="arch-project" id="architecture-project-3" aria-labelledby="arch-project-2">
 <header class="arch-project-heading"><span class="arch-project-number" aria-hidden="true">03</span><h3 id="arch-project-2">集合住宅設計</h3><p lang="ja">シェアハウス</p></header>
 <div class="arch-project-body">
 <div class="arch-project-description">
@@ -311,7 +440,7 @@ body.architecture-page .arch-section > h2 { scroll-margin-top: 16px; }
 </div>
 </div>
 </article>
-<article class="arch-project arch-residential-project" aria-labelledby="arch-project-3">
+<article class="arch-project arch-residential-project" id="architecture-project-4" aria-labelledby="arch-project-3">
 <header class="arch-project-heading"><span class="arch-project-number" aria-hidden="true">04</span><h3 id="arch-project-3">集合住宅設計</h3><p lang="en">COLLECTIVE HOUSING DESIGN</p></header>
 <div class="arch-project-content">
 <p class="arch-residential-description xen-description">共有スペースを中心に、入居者とオーナー、地域の人々が自然につながる集合住宅の提案。六角形の平面構成に、地域に開かれたピロティ、食卓を囲むダイニングキッチン、上下階をつなぐ吹き抜け、緑に囲まれた屋上テラスを組み合わせました。それぞれの暮らしを大切にしながら、日常の交流が生まれる住まいを計画しています。</p>
@@ -321,7 +450,7 @@ body.architecture-page .arch-section > h2 { scroll-margin-top: 16px; }
 </div>
 </div>
 </article>
-<article class="arch-project arch-residential-project" aria-labelledby="arch-project-4">
+<article class="arch-project arch-residential-project" id="architecture-project-5" aria-labelledby="arch-project-4">
 <header class="arch-project-heading"><span class="arch-project-number" aria-hidden="true">05</span><h3 id="arch-project-4">戸建住宅設計</h3><p lang="en">PRIVATE HOUSE DESIGN</p></header>
 <div class="arch-project-content">
 <p class="arch-residential-description xen-description">家族の距離をつなぐ、立体的な住まいの提案。床の高さを変えたスキップフロアと吹き抜けによって、異なる場所で過ごす家族の気配が緩やかに伝わる空間を計画しました。階段や段差を、読書やくつろぎのための居場所として活用。大きな開口から光と緑を取り込み、一人の時間と家族の交流が共存する暮らしを描いています。</p>
@@ -344,10 +473,12 @@ body.architecture-page .arch-section > h2 { scroll-margin-top: 16px; }
 </div>
 </div>
 </article>
+<a class="contents-return" href="#architecture-contents">↑ 目次へ戻る</a>
 </section>
 <section class="project-group arch-section " aria-labelledby="arch-drawing">
 <h2 id="arch-drawing" tabindex="-1"><span>建築ドローイング</span><small lang="en">ARCHITECTURAL DRAWINGS</small></h2>
 <div class="image-gallery "><a class="gallery-item" href="./ARCHITECTURE-S%20%281%29.jpg?v=20261029-drawing1" aria-label="ARCHITECTURE 作品 5を拡大"><img style="scroll-margin-top:90px;--arch-sheet-trim-top:-3.62173%;--arch-sheet-trim-bottom:-1.60966%" id="discovery-work-9d4659851c16" src="./xen-preview-99b2ffd5fd9341f5.webp?v=20261029-drawing1" alt="ARCHITECTURE 作品 5" loading="lazy" decoding="async" width="1491" height="1055"></a><a class="gallery-item" href="./ARCHITECTURE-S%20%283%29.jpg?v=20261029-drawing1" aria-label="ARCHITECTURE 作品 6を拡大"><img style="scroll-margin-top:90px;--arch-sheet-trim-top:-4.76519%;--arch-sheet-trim-bottom:-4.90331%" id="discovery-work-639e72800da4" src="./xen-preview-7b9c541511702cf2.webp?v=20261029-drawing1" alt="ARCHITECTURE 作品 6" loading="lazy" decoding="async" width="1448" height="1086"></a><a class="gallery-item" href="./ARCHITECTURE-S%20%282%29.jpg?v=20261029-drawing2" aria-label="ARCHITECTURE 作品 7を拡大"><img style="scroll-margin-top:90px;--arch-sheet-trim-top:-3.86740%;--arch-sheet-trim-bottom:-3.45304%" id="discovery-work-70b86bed2ebf" src="./xen-preview-8d235bd5c952128a.webp?v=20261029-drawing2" alt="ARCHITECTURE 作品 7" loading="lazy" decoding="async" width="1448" height="1086"></a></div>
+<a class="contents-return" href="#architecture-contents">↑ 目次へ戻る</a>
 </section>
 <section class="project-group arch-section " aria-labelledby="arch-perspectives">
 <h2 id="arch-perspectives" tabindex="-1"><span>建築パース</span><small lang="en">ARCHITECTURAL PERSPECTIVES</small></h2>
@@ -361,10 +492,12 @@ body.architecture-page .arch-section > h2 { scroll-margin-top: 16px; }
 <a class="gallery-item" href="./architecture-perspective-07-20261029.jpg" aria-label="建築パース 07｜水まわり・エントランス・住戸内観を拡大"><img style="scroll-margin-top:90px;--arch-sheet-trim-top:-2.95104%;--arch-sheet-trim-bottom:-1.34138%" id="discovery-work-1e49dea01c50" src="./architecture-perspective-07-20261029.jpg" alt="建築パース 07｜水まわり・エントランス・住戸内観" loading="lazy" decoding="async" width="1491" height="1055"></a>
 <a class="gallery-item" href="./architecture-perspective-08-20261029.jpg" aria-label="建築パース 08｜住宅・ホテル・商業施設・複合施設を拡大"><img style="scroll-margin-top:90px;--arch-sheet-trim-top:-4.28177%;--arch-sheet-trim-bottom:-4.90331%" id="discovery-work-fb17daedd9df" src="./architecture-perspective-08-20261029.jpg" alt="建築パース 08｜住宅・ホテル・商業施設・複合施設" loading="lazy" decoding="async" width="1448" height="1086"></a>
 </div>
+<a class="contents-return" href="#architecture-contents">↑ 目次へ戻る</a>
 </section>
 <section class="project-group arch-section " aria-labelledby="arch-photography">
 <h2 id="arch-photography" tabindex="-1"><span>建築写真</span><small lang="en">ARCHITECTURAL PHOTOGRAPHY</small></h2>
 <div class="image-gallery snap-gallery xen-tile-gallery" data-gallery-shuffle><a class="gallery-item" href="./ARCHITECTURE-P%20%285%29.jpg" aria-label="ARCHITECTURE 作品 24を拡大"><img style="scroll-margin-top:90px" id="discovery-work-00139f050e42" src="./xen-preview-ca9fa8cb8c98f3a1.webp" alt="ARCHITECTURE 作品 24" loading="lazy" decoding="async" width="1600" height="1067"></a><a class="gallery-item" href="./ARCHITECTURE-P%20%286%29.jpg" aria-label="ARCHITECTURE 作品 23を拡大"><img style="scroll-margin-top:90px" id="discovery-work-840410a3a93b" src="./xen-preview-ea7bdd48f556546d.webp" alt="ARCHITECTURE 作品 23" loading="lazy" decoding="async" width="1600" height="900"></a><a class="gallery-item" href="./ARCHITECTURE-P%20%287%29.jpg" aria-label="ARCHITECTURE 作品 25を拡大"><img style="scroll-margin-top:90px" id="discovery-work-6939a838f658" src="./xen-preview-3fc1a72ea0975a27.webp" alt="ARCHITECTURE 作品 25" loading="lazy" decoding="async" width="1600" height="1067"></a><a class="gallery-item" href="./ARCHITECTURE-P%20%289%29.jpg" aria-label="ARCHITECTURE 作品 26を拡大"><img style="scroll-margin-top:90px" id="discovery-work-a848ed14d82a" src="./xen-preview-e28b8765221b94ce.webp" alt="ARCHITECTURE 作品 26" loading="lazy" decoding="async" width="1600" height="1067"></a><a class="gallery-item" href="./ARCHITECTURE-P%20%282%29.jpg" aria-label="ARCHITECTURE 作品 28を拡大"><img style="scroll-margin-top:90px" id="discovery-work-413de886d136" src="./xen-preview-f472a80908751de0.webp" alt="ARCHITECTURE 作品 28" loading="lazy" decoding="async" width="1600" height="899"></a><a class="gallery-item" href="./ARCHITECTURE-P%20%281%29.jpg" aria-label="ARCHITECTURE 作品 27を拡大"><img style="scroll-margin-top:90px" id="discovery-work-40baddbf98d4" src="./xen-preview-e940e7b49125cbe4.webp" alt="ARCHITECTURE 作品 27" loading="lazy" decoding="async" width="1600" height="1067"></a><a class="gallery-item" href="./ARCHITECTURE-P%20%284%29.jpg" aria-label="ARCHITECTURE 作品 30を拡大"><img style="scroll-margin-top:90px" id="discovery-work-8df6b089748f" src="./xen-preview-9d0ade50d19de595.webp" alt="ARCHITECTURE 作品 30" loading="lazy" decoding="async" width="1600" height="1067"></a><a class="gallery-item" href="./ARCHITECTURE-P%20%288%29.jpg" aria-label="ARCHITECTURE 作品 22を拡大"><img style="scroll-margin-top:90px" id="discovery-work-1b9056b51b67" src="./xen-preview-b2f882a64dbc0d90.webp" alt="ARCHITECTURE 作品 22" loading="lazy" decoding="async" width="1600" height="1067"></a><a class="gallery-item" href="./ARCHITECTURE-P%20%283%29.jpg" aria-label="ARCHITECTURE 作品 29を拡大"><img style="scroll-margin-top:90px" id="discovery-work-e49d594bd0a5" src="./xen-preview-c232ec5dd6cc2474.webp" alt="ARCHITECTURE 作品 29" loading="lazy" decoding="async" width="1600" height="2400"></a></div>
+<a class="contents-return" href="#architecture-contents">↑ 目次へ戻る</a>
 </section>
 </div></main><footer class="xen-unified-footer xen-common-footer" id="contact" data-footer-version="20261027-vertical1">
   <div class="xen-footer-actions">

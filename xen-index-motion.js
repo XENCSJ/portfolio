@@ -1,5 +1,5 @@
 /* INDEX. The two families use the same clipped contours, bilingual text and
-   65-second orbit. The only added element is the original foil tip on the rim. */
+   65-second orbit. The rim carries a single flat-ended, fading gold line. */
 (() => {
   'use strict';
   const root = document.documentElement;
@@ -178,24 +178,33 @@
     });
     return overlay;
   }
-  // Keep the original narrow tip inside the spinning SVG, never over the text.
+  // Use the same 172-unit fade on every route, in local SVG coordinates.
   function drawOrbit({routes,lead,step}){
     if(!orbit.animate)return;
     const layer=svg('g',{'aria-hidden':'true','pointer-events':'none',class:'xh-ink'});
-    const gradient=svg('linearGradient',{id:'xh-foil',x1:'0',y1:'0',x2:'0',y2:'1'});
-    [[0,'#c9aa78',0],[.65,'#d9b478',.6],[1,'#ffeac9',1]].forEach(([offset,color,opacity])=>{
-      gradient.append(svg('stop',{offset,'stop-color':color,'stop-opacity':opacity}));
+    const gradient=svg('linearGradient',{
+      id:'xh-gold-line',gradientUnits:'userSpaceOnUse',
+      x1:590,y1:300,x2:540.471,y2:137.908
     });
-    layer.append(gradient);
+    for(const [offset,opacity] of [[0,1],[.28,.94],[.61,.62],[.89,.16],[1,0]]){
+      gradient.append(svg('stop',{offset,'stop-color':'#E7C78C','stop-opacity':opacity}));
+    }
+    const defs=svg('defs',{});
+    defs.append(gradient);
+    layer.append(defs);
     orbit.append(layer);
     const meet=['ascending-trace','bloom-trace','mirror-trace'].includes(name);
     for(const {points,sign} of routes){
       if(!points.length)continue;
       const arm=svg('g',{class:'xh-arm'});
       const pen=svg('g',sign<0?{transform:'translate(0 600) scale(1 -1)'}:{});
-      pen.append(svg('path',{d:'M 522.16 113.59 A 290 290 0 0 1 591.1 300 L 588.9 300 A 290 290 0 0 0 522.16 113.59 Z',fill:'url(#xh-foil)'}));
-      pen.append(svg('circle',{cx:590,cy:300,r:5.2,fill:'#efc584',opacity:'.16'}));
-      pen.append(svg('circle',{cx:590,cy:300,r:2.35,fill:'#ffedcd'}));
+      const line=svg('path',{
+        d:'M540.471 137.908 A290 290 0 0 1 590 300',
+        fill:'none',stroke:'url(#xh-gold-line)','stroke-width':3,'stroke-linecap':'butt'
+      });
+      // Keep each flat end 0.45 degrees from the meeting point, before mirroring.
+      if(meet)line.setAttribute('transform','rotate(-0.45 300 300)');
+      pen.append(line);
       arm.append(pen);layer.append(arm);
       const start=points[0], last=points[points.length-1];
       const end=Math.min(duration,last.at+lead+(meet?200:step*1.45));
@@ -235,7 +244,7 @@
       else stage.classList.add('is-precision-tracing');
       root.dataset.xenIndexState='playing';
       timer=setTimeout(reset,duration+90);
-      try{drawOrbit(timing)}catch{/* The original drawing works without the foil tip. */}
+      try{drawOrbit(timing)}catch{/* The original drawing works without the rim stroke. */}
     }catch{reset();}
   }
   const again=()=>play(true), ready=()=>{if(pending)play();};
