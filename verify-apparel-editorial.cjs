@@ -1,119 +1,176 @@
-// APPAREL-only visual evidence. BASE API credentials and catalog writes are not used.
-const {chromium} = require('playwright');
-const fs = require('node:fs');
-const path = require('node:path');
-const http = require('node:http');
-const assert = require('node:assert/strict');
-const out = process.env.APPAREL_QA_DIR || 'apparel-editorial-qa';
-const expected = JSON.parse(fs.readFileSync('base-products.json','utf8'));
-const ids = [163232279,162561554,159175661,157787639,157783299,156849283,167270162,167236524,167289456,156850693,156851036,156851056];
-const visibleItems = ids.map(id => expected.items.find(item => item.id === id));
-const displayName = item => item.id === 156851036 ? 'K18 Sculpted Choker' : item.id === 156851056 ? 'K18 Sculpted Bangle' : item.name;
-const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpeg':'image/jpeg','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml'};
-const server = http.createServer((req,res) => {
-  let name = decodeURIComponent(new URL(req.url,'http://localhost').pathname).slice(1);
-  const file = path.resolve(name);
-  if(!file.startsWith(process.cwd()+path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {res.writeHead(404);res.end();return;}
-  res.setHeader('Content-Type',mime[path.extname(name).toLowerCase()] || 'application/octet-stream');
+// SHOP responsive and editorial evidence. No BASE API credentials or catalog writes.
+const {chromium}=require('playwright');
+const fs=require('node:fs');
+const path=require('node:path');
+const http=require('node:http');
+const assert=require('node:assert/strict');
+const out=process.env.APPAREL_QA_DIR||'apparel-editorial-qa';
+const expected=JSON.parse(fs.readFileSync('base-products.json','utf8'));
+const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpeg':'image/jpeg','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml'};
+const server=http.createServer((req,res)=>{
+  const name=decodeURIComponent(new URL(req.url,'http://localhost').pathname).slice(1);
+  const file=path.resolve(name);
+  if(!file.startsWith(process.cwd()+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return}
+  res.setHeader('Content-Type',mime[path.extname(name).toLowerCase()]||'application/octet-stream');
   fs.createReadStream(file).pipe(res);
 });
-(async () => {
+const legacyProducts={'graphic-kyakka-shoko':'159175661','graphic-nichinichi-kore-kojitsu':'160077299','graphic-zenin-zenka':'162561554','graphic-state-of-mind':'163232279'};
+const discoveryAnchors=['466b57eb2367','f475cac02654','e5442beef419','bff9d975c1af','4eea912c464d','9d58b61e88de','fb2ecf6501cf','4ffdb61b71d6','e383897c2978'];
+(async()=>{
   fs.mkdirSync(out,{recursive:true});
-  await new Promise(resolve => server.listen(8766,'127.0.0.1',resolve));
-  const base = process.env.APPAREL_PUBLIC_URL || 'http://127.0.0.1:8766/';
-  const browser = await chromium.launch({...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? {executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE} : {})});
-  const results = [];
-  try {
-    for(const width of [375,390,430,768,1440]) {
-      const context = await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',hasTouch:width<650,isMobile:width<650});
+  await new Promise(resolve=>server.listen(8766,'127.0.0.1',resolve));
+  const base=process.env.APPAREL_PUBLIC_URL||'http://127.0.0.1:8766/';
+  const browser=await chromium.launch({...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{})});
+  const results=[];
+  try{
+    for(const width of [375,390,430,768,1440]){
+      const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',hasTouch:width<650,isMobile:width<650});
       await context.route(/googletagmanager|google-analytics/,r=>r.abort());
-      // Optional unmodified responses fetched from the original CDN URLs for restricted QA environments.
-      if(process.env.SHOP_IMAGE_CACHE)for(const item of expected.items.filter(i=>ids.slice(0,6).includes(i.id)))await context.route(url=>url.href===item.image_url,r=>r.fulfill({path:path.join(process.env.SHOP_IMAGE_CACHE,`${item.id}.jpg`),contentType:'image/jpeg'}));
-      const page = await context.newPage();
+      if(process.env.SHOP_IMAGE_CACHE)for(const item of expected.items)if(fs.existsSync(path.join(process.env.SHOP_IMAGE_CACHE,`${item.id}.jpg`)))await context.route(url=>url.href===item.image_url,r=>r.fulfill({path:path.join(process.env.SHOP_IMAGE_CACHE,`${item.id}.jpg`),contentType:'image/jpeg'}));
+      const page=await context.newPage();
+      const errors=[];
+      page.on('pageerror',error=>errors.push(error.message));
       await page.goto(base+'apparel.html',{waitUntil:'domcontentloaded'});
-      await page.waitForSelector('#base-product-'+ids[0]);
-      const editorial = page.locator('.apparel-editorial');
-      for(const image of await editorial.locator('img').all()) {
+      await page.waitForFunction(()=>/BASE商品データ.*更新/.test(document.querySelector('#feed-notice')?.textContent||''));
+      const cards=page.locator('#cards .card');
+      await cards.nth(15).waitFor();
+      assert.equal(await cards.count(),16);
+      const first=await cards.first().locator('.select').getAttribute('data-open');
+      const normalCols=await page.locator('#cards').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+      const layout=await page.evaluate(()=>{
+        const hero=document.querySelector('#items').getBoundingClientRect();
+        const films=document.querySelector('#films').getBoundingClientRect();
+        const media=document.querySelector('#media').getBoundingClientRect();
+        const foot=document.querySelector('footer').getBoundingClientRect();
+        return {overflow:document.documentElement.scrollWidth>innerWidth+1,sequence:hero.bottom<=films.top&&films.bottom<=media.top&&media.bottom<=foot.top};
+      });
+      assert.ok(!layout.overflow&&layout.sequence);
+      for(const [category,count] of [['graphic',4],['character',6],['jewelry',4],['logo',2],['all',16]]){
+        const filter=page.locator(`[data-category="${category}"]`);
+        await filter.click();
+        assert.equal(await filter.getAttribute('aria-pressed'),'true');
+        assert.equal(await cards.count(),count);
+        if(category!=='all')assert.ok(await cards.evaluateAll((nodes,value)=>nodes.every(node=>node.classList.contains(value)),category));
+      }
+      await page.locator('[data-view="compact"]').click();
+      const compactCols=await page.locator('#cards').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+      assert.ok(compactCols>normalCols);
+      await page.locator('[data-view="normal"]').click();
+      assert.equal(await page.locator('#cards').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),normalCols);
+      for(const value of ['low','high']){
+        await page.locator('#order').selectOption(value);
+        const prices=(await cards.locator('.price').allTextContents()).map(value=>value.startsWith('¥')?Number(value.replace(/[^0-9]/g,'')):null);
+        const numeric=prices.filter(Number.isFinite);
+        assert.deepEqual(numeric,[...numeric].sort((a,b)=>value==='low'?a-b:b-a));
+        assert.deepEqual(prices,[...numeric,...prices.filter(value=>value===null)],'Unknown prices sort after numeric prices');
+      }
+      await page.locator('#order').selectOption('pick');
+      assert.equal(await cards.first().locator('.select').getAttribute('data-open'),first);
+      const saved=page.locator('#saved');
+      const heart=cards.first().locator('.favorite');
+      await heart.click();
+      assert.equal(await heart.getAttribute('aria-pressed'),'true');
+      await saved.click();
+      assert.equal(await cards.count(),1);
+      assert.equal(await cards.first().locator('.select').getAttribute('data-open'),first);
+      await saved.click();
+      assert.equal(await cards.count(),16);
+      await page.reload({waitUntil:'domcontentloaded'});
+      await cards.nth(15).waitFor();
+      assert.equal(await cards.first().locator('.favorite').getAttribute('aria-pressed'),'true','Favorites survive reload');
+      await cards.first().locator('.favorite').click();
+      await saved.click();
+      assert.equal(await page.locator('#empty').isVisible(),true);
+      await page.locator('#empty button').click();
+      assert.equal(await cards.count(),16);
+      for(const image of await cards.locator('img.first').all()){
         await image.scrollIntoViewIfNeeded();
         await image.evaluate(img=>img.decode());
       }
-      assert.equal(await editorial.locator('img').count(),5);
-      assert.equal(await page.locator('.apparel-editorial-trio img').count(),3);
-      assert.equal(await page.locator('.base-product:not([data-catalog-static])').count(),ids.length);
-      assert.deepEqual(await page.locator('[data-base-grid] > .base-product:not([data-catalog-static])').locator(':scope > .base-product-cta').evaluateAll(nodes=>nodes.map(n=>Number(new URL(n.href).pathname.split('/').pop()))),ids);
-      assert.deepEqual(await page.locator('.apparel-editorial-trio [data-apparel-product]').evaluateAll(nodes=>nodes.map(n=>n.dataset.apparelProduct)),['tshirt','hoodie','hat']);
-      // Four purchase locations stay unlinked until the official product match is certain.
-      assert.equal(await page.locator('[data-apparel-product]').count(),4);
-      assert.equal(await page.locator('[data-apparel-product][href]').count(),0);
-      const layout = await page.evaluate(()=>{
-        const rect=s=>document.querySelector(s).getBoundingClientRect();
-        const hero=rect('main>.hero'), concept=rect('main>.lead');
-        const brand=rect('.brand-visual'),back=rect('.apparel-hoodie-back');
-        const grid=rect('#shop-products'),trio=rect('.apparel-editorial-trio');
-        const tabs=rect('.shop-tabs'),films=rect('.apparel-films-heading');
-        const buttons=[...document.querySelectorAll('.shop-tab')].map(e=>e.getBoundingClientRect());
-        const images=[...document.querySelectorAll('.apparel-editorial img')];
-        const width=document.body.getBoundingClientRect().width;
-        return {brandToHoodie:back.top-brand.bottom,sequence:hero.bottom<=concept.top&&concept.bottom<=brand.top&&brand.bottom<=back.top&&back.bottom<=trio.top&&trio.bottom<=tabs.top&&tabs.bottom<=grid.top&&grid.bottom<=films.top,titleCentered:Math.abs(hero.left+hero.width/2-width/2)<1,tabsCentered:Math.abs((buttons[0].left+buttons[2].right)/2-width/2)<1,tabsHorizontal:buttons.every(r=>Math.abs(r.top-buttons[0].top)<1),tabsEqualGap:Math.abs((buttons[1].left-buttons[0].right)-(buttons[2].left-buttons[1].right))<1,columns:getComputedStyle(document.querySelector('#shop-products')).gridTemplateColumns.split(' ').length,overflow:document.documentElement.scrollWidth-innerWidth,uncropped:images.every(img=>Math.abs(img.clientWidth/img.clientHeight-img.naturalWidth/img.naturalHeight)<.005),loaded:images.every(img=>img.naturalWidth>0)};
-      });
-      assert.equal(layout.columns,3);assert(layout.overflow<=1);assert(layout.loaded);assert(layout.uncropped);
-      assert(Math.abs(layout.brandToHoodie)<1);assert(layout.sequence);assert(layout.titleCentered);
-      assert(layout.tabsCentered&&layout.tabsHorizontal&&layout.tabsEqualGap);
-      assert.equal(await page.locator('.shop-tabs').count(),1);
-      assert.equal(await page.locator('.apparel-editorial-trio').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),3);
-      assert.equal(await page.locator('#shop-tab-all').getAttribute('aria-selected'),'true');
-      for(const [category,count] of [['apparel',10],['jewelry',4],['all',14]]) {
-        await page.locator(`[data-shop-filter="${category}"]`).click();
-        assert.equal(await page.locator('.catalog-product:visible').count(),count);
-        assert.equal(await page.locator(`[data-shop-filter="${category}"]`).getAttribute('aria-selected'),'true');
-        if(category!=='all')assert(await page.locator('.catalog-product:visible').evaluateAll((cards,cat)=>cards.every(card=>card.dataset.shopCategory===cat),category));
-      }
-      assert.deepEqual(await page.locator('.base-product:not([data-catalog-static]) .base-product-name').allTextContents(),visibleItems.map(displayName));
-      assert.equal(await page.locator('.base-product:not([data-catalog-static]) .base-product-brand').count(),ids.length);
-      assert.equal(await page.locator('.base-product:not([data-catalog-static]) .base-product-cta').count(),ids.length);
-      const cards = await page.locator('.base-product').evaluateAll(nodes=>nodes.map(node=>{
-        const image=node.querySelector('.base-product-visual, .jewelry-visual').getBoundingClientRect();
-        const name=node.querySelector('.base-product-name').getBoundingClientRect();
-        const cta=node.querySelector('.base-product-cta, .jewelry-action').getBoundingClientRect();
-        return {belowImage:name.top>=image.bottom,buttonHeight:cta.height,buttonWidth:cta.width,overflow:node.scrollWidth>node.clientWidth+1};
+      const geometry=await cards.evaluateAll(nodes=>nodes.map(card=>{
+        const visual=card.querySelector('.frame').getBoundingClientRect();
+        const name=card.querySelector('.name').getBoundingClientRect();
+        const control=card.querySelector('.select').getBoundingClientRect();
+        return {square:Math.abs(visual.width-visual.height)<2,belowImage:name.top>=visual.bottom-1,clickable:control.width>=44&&control.height>=44,overflow:card.scrollWidth>card.clientWidth+1};
       }));
-      assert(cards.every(c=>c.belowImage&&c.buttonHeight>=44&&c.buttonWidth>=44&&!c.overflow));
-      const prices=await page.locator('.catalog-product:not([data-catalog-static]) > .base-product-price').allTextContents();
-      visibleItems.forEach((item,index)=>assert(prices[index].includes(item.price.toLocaleString('ja-JP'))&&prices[index].includes('（税込）')));
-      const captions=await page.locator('.apparel-editorial-trio figure').evaluateAll(nodes=>nodes.map(node=>node.querySelector('figcaption').getBoundingClientRect().top>=node.querySelector('img').getBoundingClientRect().bottom));
-      assert(captions.every(Boolean));
-      await page.locator('.base-products-store').scrollIntoViewIfNeeded();
-      await page.locator('.base-product img').evaluateAll(images=>Promise.all(images.map(image=>image.decode().catch(()=>null))));
-      for(const img of await page.locator('.base-product img,.apparel-editorial-trio img,.apparel-media img').all()) {await img.scrollIntoViewIfNeeded();await img.evaluate(i=>i.decode());}
-      assert.equal(await page.locator('.base-product img').count(),14);
-      await page.locator('[data-base-products]').screenshot({path:`${out}/catalog-${width}.jpg`,type:'jpeg',quality:92});
+      assert.ok(geometry.every(value=>value.square&&value.belowImage&&value.clickable&&!value.overflow));
+      const openCard=cards.first().locator('.select');
+      await openCard.click();
+      await page.locator('#item[open]').waitFor();
+      const gallery=page.locator('#slides .slide');
+      assert.ok(await gallery.count()>1,'The detail view preserves product gallery imagery');
+      await page.locator('#forward').click();
+      assert.match(await page.locator('#fraction').innerText(),/^02\s*\//);
+      await page.locator('#prev').click();
+      assert.match(await page.locator('#fraction').innerText(),/^01\s*\//);
+      await page.screenshot({path:`${out}/detail-${width}.jpg`,type:'jpeg',quality:92});
+      await page.keyboard.press('Escape');
+      await page.locator('#item:not([open])').waitFor({state:'attached'});
+      const mediaAliases={'e5442beef419':'94767782','4eea912c464d':'94767782','9d58b61e88de':'73386875'};
+      for(const anchor of discoveryAnchors.filter(id=>!mediaAliases[id]))assert.equal(await page.locator('#discovery-work-'+anchor).count(),1,'Preserve Discover SHOP media anchor '+anchor);
+      const ids=['OvsxT_ngrWg','PQs_Ii2_hI8','yBNfm0PbP4Y'];
+      const embeds=await page.locator('template[data-xen-youtube]').evaluateAll(nodes=>nodes.map(n=>new URL(n.content.querySelector('iframe').src).pathname.split('/').pop()));
+      const external=await page.locator('#films a[href]').evaluateAll(links=>links.map(a=>{
+        const url=new URL(a.href);return url.hostname==='youtu.be'?url.pathname.slice(1):url.hostname.endsWith('youtube.com')?url.searchParams.get('v'):null;
+      }).filter(Boolean));
+      assert.deepEqual([...new Set([...external,...embeds])].sort(),ids.sort());
+      assert.equal(await page.locator('iframe[src*="youtube"]').count(),0);
+      assert.equal(await page.locator('#media img').count(),2);
+      for(const img of await page.locator('#films img,#media img').all()){
+        await img.scrollIntoViewIfNeeded();
+        await img.evaluate(i=>i.decode());
+      }
+      // Load third-party media only after a gesture, with the iframe removed on close.
+      await context.route('https://www.youtube-nocookie.com/**',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Media fixture</title>'}));
+      assert.equal(await page.locator('[data-film]').count(),3);
+      for(const id of ids){
+        await page.locator('[data-film="'+id+'"]').click();
+        const player=page.locator('#film-player[open]');
+        await player.waitFor();
+        const frame=player.locator('iframe');
+        assert.equal(await frame.count(),1);
+        const url=new URL(await frame.getAttribute('src'));
+        assert.equal(url.hostname,'www.youtube-nocookie.com');
+        assert.equal(url.pathname,'/embed/'+id);
+        assert.equal(url.searchParams.get('autoplay'),'1');
+        await player.locator('.quit').click();
+        await page.waitForFunction(()=>!document.querySelector('#film-player iframe'));
+      }
+      await page.locator('#hamburger').click();
+      assert.equal(await page.locator('#menu[open]').isVisible(),true);
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('#menu[open]').count(),0);
       await page.evaluate(()=>scrollTo(0,0));
       await page.screenshot({path:`${out}/top-${width}.jpg`,type:'jpeg',quality:92});
+      await page.locator('#items').screenshot({path:`${out}/catalog-${width}.jpg`,type:'jpeg',quality:92});
       await page.screenshot({path:`${out}/after-${width}-full.jpg`,fullPage:true,type:'jpeg',quality:85});
-      await page.evaluate(()=>scrollTo(0,document.querySelector('.apparel-editorial-trio').getBoundingClientRect().top+scrollY-510));
-      await page.screenshot({path:`${out}/after-${width}.jpg`,type:'jpeg',quality:90});
-      assert.equal(await page.locator('#base-products-title').evaluate(n=>getComputedStyle(n).textAlign),'center');
-      await page.locator('#shop-tab-all').click();
-      await page.screenshot({path:`${out}/controls-${width}.jpg`,type:'jpeg',quality:92});
-      for(const video of await page.locator('.video-container').all()) {
-        const before=await video.boundingBox();
-        assert(Math.abs(before.width/before.height-16/9)<.01);
-        const src=await video.locator('template').evaluate(t=>t.content.querySelector('iframe').getAttribute('src'));
-        await video.locator('.xen-cinema-cover').click();
-        const frame=video.locator('iframe');
-        assert.equal(await frame.count(),1);
-        const current=new URL(await frame.getAttribute('src'));
-        assert.equal(current.pathname,new URL(src).pathname);
-        assert.equal(current.searchParams.get('autoplay'),'1');
-        const after=await video.boundingBox();
-        assert(Math.abs(after.width/after.height-16/9)<.01);
+      if(width===390){
+        for(const [hash,id] of Object.entries(mediaAliases)){
+          await page.goto(base+'apparel.html#discovery-work-'+hash,{waitUntil:'domcontentloaded'});
+          await page.locator('#item[open]').waitFor();
+          assert.equal(await page.locator('#buy').evaluate(a=>a.href),'https://xen.official.ec/items/'+id);
+          await page.locator('#item .quit').click();
+        }
+        for(const [hash,id] of Object.entries(legacyProducts)){
+          await page.goto(base+'apparel.html#'+hash,{waitUntil:'domcontentloaded'});
+          await page.locator('#item[open]').waitFor();
+          assert.equal(await page.locator('#buy').evaluate(a=>a.href),'https://xen.official.ec/items/'+id);
+          await page.locator('#item .quit').click();
+        }
+        for(const id of ['156849283','157787639','157783299','167270162','167236524','167289456','160077299']){
+          await page.goto(base+'apparel.html#base-product-'+id,{waitUntil:'domcontentloaded'});
+          await page.locator('#base-product-'+id).waitFor();
+          if(await page.locator('#item[open]').count()){
+            assert.equal(await page.locator('#buy').evaluate(a=>a.href),'https://xen.official.ec/items/'+id);
+            await page.locator('#item .quit').click();
+          }
+        }
       }
-      await page.locator('.xen-header-toggle').click();assert(await page.locator('.xen-menu').isVisible());
-      await page.keyboard.press('Escape');assert(!(await page.locator('.xen-menu').isVisible()));
-      results.push({width,filters:[14,10,4],menu:true,videoActivation:true,...layout,catalog:ids.length+2,purchaseLinks:'twelve feed destinations plus verified graphic sweatshirt; editorial visual matches remain pending'});
+      assert.deepEqual(errors,[]);
+      results.push({width,normalColumns:normalCols,compactColumns:compactCols,filters:[16,4,6,4,2],favorites:true,sort:true,details:true,legacyDiscoveryAnchors:true,videoDestinations:true,menu:true,...layout,catalog:16});
       await context.close();
     }
     fs.writeFileSync(`${out}/results.json`,JSON.stringify({base,results},null,2));
     console.log(JSON.stringify(results));
-  } finally {await browser.close();server.close();}
-})().catch(error=>{console.error(error);server.close();process.exitCode=1;});
+  }finally{await browser.close();server.close()}
+})().catch(error=>{console.error(error);server.close();process.exitCode=1});
