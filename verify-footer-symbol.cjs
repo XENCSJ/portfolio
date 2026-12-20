@@ -10,6 +10,10 @@ const sharedPages = htmlFiles.filter(file => fs.readFileSync(file, 'utf8').inclu
 const pages = sharedPages;
 const requiredPages = [
   'animation', 'apparel', 'architecture', 'artworks', 'cinematic', 'creator', 'design',
+  'places', 'places-chiikawa', 'places-gashapon', 'places-ikebukuro-kabeuranai',
+  'places-moominvalley', 'places-pokepark', 'places-puroland', 'places-ramen',
+  'places-shibuya-kabeuranai', 'places-snoopy-museum', 'places-studio-tour-tokyo',
+  'places-tim-burton',
   'index', 'price-list', 'shirowashi', 'snap', 'sns-management', 'sound', 'space',
   'storybooks', 'studio', 'studio-logo-review', 'takoleo', 'what-is-xen'
 ].map(name => name + '.html');
