@@ -121,6 +121,114 @@ body.space-page main .space-feature > .space-feature-description{max-width:760px
 </script>
 <meta name="twitter:title" content="SPACE｜XEN CREATIVE INDEX">
 <meta name="twitter:description" content="XENの空間作品。空間デザイン、インスタレーション、家具、展示、インテリア提案をご紹介します。">
+<style id="xen-space-toc">
+/* SPACE contents, aligned with ARCHITECTURE and DESIGN. */
+body.space-page main .xen-contents { position:static;inset:auto;z-index:auto;width:100%;max-height:none;overflow:visible;margin:28px 0 36px;padding:20px 0 0;border:0;border-top:1px solid #dedee2;box-shadow:none;background:transparent;animation:none;scroll-margin-top:16px; }
+.xen-contents a:focus-visible,.contents-return:focus-visible { outline:2px solid #777a83;outline-offset:3px; }
+body.space-page .contents-return { display:table;min-height:44px;margin:22px 0 0 auto;padding:12px 0;font-size:12px;line-height:1.7;letter-spacing:.025em;color:#62626a;text-decoration:underline;text-underline-offset:5px;transition:color .25s; }
+body.space-page .contents-return:hover { color:#171719; }
+@media(prefers-reduced-motion:reduce) { .xen-contents *,.contents-return { animation:none!important;transition:none!important; } }
+@media(max-width:650px){body.space-page main .xen-contents { margin:24px 0 32px;padding-top:18px; }}
+#space-contents.xd-index {
+  --ink:#171717;--soft:#575757;--rule:#dedede;
+  color:var(--ink);font-family:inherit;
+  letter-spacing:normal;text-align:left;
+}
+#space-contents.xd-index *{box-sizing:border-box}
+#space-contents.xd-index .xd-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:1.25rem}
+#space-contents.xd-index #space-contents-heading{margin:0;padding:0;letter-spacing:.05em;font-size:1.375rem;font-weight:600;line-height:1.4;color:var(--ink)}
+#space-contents.xd-index .xd-heading>span,#space-contents.xd-index .xd-count{font-size:.875rem;line-height:1.6;color:var(--soft);font-variant-numeric:tabular-nums}
+#space-contents.xd-index .xd-groups{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;border-top:1px solid #222}
+#space-contents.xd-index .xd-group{margin:0;min-width:0;border:0;border-bottom:1px solid var(--rule);padding:0}
+#space-contents.xd-index .xd-group:last-child{border-bottom:1px solid #222}
+#space-contents.xd-index summary,#space-contents.xd-index .xd-work{
+ display:grid;grid-template-columns:var(--thumb) minmax(0,1fr) auto;align-items:center;
+ gap:clamp(.75rem,3.4vw,1.375rem);list-style:none;cursor:pointer;position:relative;
+ margin:0;border:0;text-align:left;white-space:normal;letter-spacing:normal;
+ --thumb:clamp(68px,20vw,100px);padding:1.25rem 0;
+ color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:rgba(0,0,0,.06);
+}
+#space-contents.xd-index summary::-webkit-details-marker{display:none}
+#space-contents.xd-index summary::marker{content:''}
+#space-contents.xd-index img{display:block;width:var(--thumb);height:var(--thumb);max-width:100%;pointer-events:none;object-fit:cover;object-position:center;border-radius:0;background:#f7f7f7;outline:1px solid #0000000b;outline-offset:-1px}
+#space-contents.xd-index summary>.xd-category-icon{display:block;width:var(--thumb);height:var(--thumb);max-width:100%;pointer-events:none;overflow:visible;color:#171717}
+#space-contents.xd-index summary.xd-no-image,#space-contents.xd-index .xd-work.xd-no-image{grid-template-columns:minmax(0,1fr) auto}
+#space-contents.xd-index .xd-copy{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;min-width:0;line-height:1.55;overflow-wrap:anywhere;word-break:normal;line-break:strict}
+#space-contents.xd-index .xd-kicker{font-size:.75rem;color:var(--soft);letter-spacing:.145em;line-height:1.3}
+#space-contents.xd-index .xd-title{font-size:1.125rem;font-weight:600;letter-spacing:.015em;line-height:1.5}
+#space-contents.xd-index .xd-examples{color:var(--soft);font-size:.875rem;line-height:1.55}
+#space-contents.xd-index .xd-part{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+#space-contents.xd-index .xd-state{display:flex;align-items:center;gap:1.25rem}
+#space-contents.xd-index .xd-count{color:#444;white-space:nowrap}
+#space-contents.xd-index .xd-mark{position:relative;display:block;width:18px;height:18px;flex:none}
+#space-contents.xd-index .xd-mark::before,#space-contents.xd-index .xd-mark::after{position:absolute;content:"";top:calc(50% - 1px);left:0;width:100%;height:1.5px;background:currentColor}
+#space-contents.xd-index .xd-mark::after{transform:rotate(90deg)}
+#space-contents.xd-index details[open] .xd-mark::after{display:none}
+#space-contents.xd-index .xd-works{display:block;margin:0;padding:0 0 .5rem;list-style:none}
+#space-contents.xd-index .xd-works li{list-style:none;margin:0;padding:0;border-top:1px solid #e9e9e9}
+#space-contents.xd-index .xd-work{--thumb:clamp(52px,15vw,68px);padding:.875rem 0;gap:1rem}
+#space-contents.xd-index .xd-label{font-size:1rem;font-weight:500;letter-spacing:.012em;line-height:1.5;text-wrap:pretty}
+#space-contents.xd-index .xd-sub{color:#626262;font-size:.75rem;line-height:1.45;letter-spacing:.055em}
+#space-contents.xd-index .xd-extra{color:#555;font-size:.875rem}
+#space-contents.xd-index .xd-view{font-size:.875rem;line-height:1.4;white-space:nowrap;border-bottom:1px solid currentColor}
+#space-contents.xd-index :is(summary,a):focus-visible{outline:2px solid #111;outline-offset:3px}
+@media(hover:hover){#space-contents.xd-index :is(summary,a):hover{background:#f8f8f8}}
+@media(max-width:580px),(min-width:900px) and (max-width:1060px){
+ #space-contents.xd-index .xd-state{flex-direction:column-reverse;gap:.5rem;justify-content:center;min-width:2.5rem}
+ #space-contents.xd-index .xd-count{font-size:.8125rem}
+ #space-contents.xd-index .xd-title{font-size:1.0625rem}
+}
+@media(max-width:374px){
+ #space-contents.xd-index summary,#space-contents.xd-index .xd-work{--thumb:52px;gap:.6rem}
+ #space-contents.xd-index .xd-title{font-size:1rem}
+ #space-contents.xd-index .xd-state{min-width:2.15rem}
+ #space-contents.xd-index .xd-count{font-size:.75rem}
+}
+@media(min-width:900px){
+ #space-contents.xd-index .xd-groups{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.75rem;border:0}
+ #space-contents.xd-index .xd-group{border-top:1px solid #222;border-bottom:0}
+ #space-contents.xd-index .xd-group:nth-last-child(-n+2){border-bottom:1px solid #222}
+ #space-contents.xd-index summary{--thumb:clamp(80px,8vw,106px);gap:1.125rem}
+}
+@media(max-width:420px){
+ #space-contents.xd-index .xd-work{gap:.75rem}
+ #space-contents.xd-index .xd-works li:first-child{border-top-color:#bdbdbd}
+}
+@media(prefers-contrast:more){
+ #space-contents.xd-index .xd-sub,#space-contents.xd-index .xd-kicker,#space-contents.xd-index .xd-examples{color:#171717}
+}
+#space-contents.xd-index .xd-title {text-wrap:balance;line-break:strict}
+#space-contents.xd-index .xd-examples {text-wrap:pretty}
+#space-contents.xd-index .xd-kicker {white-space:nowrap}
+#space-contents.xd-index .xd-work .xd-label {text-wrap:pretty;line-break:strict}
+#space-contents.xd-index .xd-work .xd-sub {letter-spacing:.045em}
+#space-contents.xd-index .xd-group[open] .xd-mark::after{display:block;transform:rotate(180deg);opacity:0}
+@media(prefers-reduced-motion:no-preference){#space-contents.xd-index .xd-mark::after{transition:transform .24s cubic-bezier(.22,.72,.22,1),opacity .2s}}
+#space-contents.xd-index .xd-work {scroll-margin-top:8px}
+body#top.space-page #main-content .hero .lead {text-wrap:pretty !important}
+@media (min-width:900px) {body#top.space-page #main-content .hero .lead {text-wrap:balance !important}}
+body.space-page #space-contents + .rule {display:none}
+@media(max-width:420px){
+ #space-contents.xd-index .xd-title {letter-spacing:0;font-size:clamp(15px,4.2vw,17px)}
+ #space-contents.xd-index .xd-examples {font-size:13px}
+ #space-contents.xd-index .xd-kicker {font-size:11px;letter-spacing:.115em}
+}
+@media(max-width:359px){
+ #space-contents.xd-index summary{--thumb:46px;gap:7px}
+ #space-contents.xd-index .xd-state{min-width:32px}
+ #space-contents.xd-index .xd-examples{font-size:12px;letter-spacing:0}
+}
+body.space-page #space-contents + .rule + section {padding-top:12px}
+body.space-page #space-contents .xd-kicker {letter-spacing:.1em}
+body.space-page #space-contents .xd-work .xd-sub {overflow-wrap:normal;line-break:auto}
+body.space-page #space-contents .xd-work img {background:#fff}
+body.space-page #space-contents .xd-group:nth-child(5) .xd-work img {object-fit:contain}
+body.space-page :is(.project-group,.gallery-item)[id^="space-"] {scroll-margin-top:12px}
+body.space-page .gallery-item:target {outline:1px solid #9e8961;outline-offset:-1px}
+@media(max-width:359px) {
+  body.space-page #space-contents .xd-kicker {letter-spacing:.06em;font-size:10px}
+}
+</style>
 </head><body id="top" class="detail-page xen-polished space-page xen-detail-unified"><a class="skip-link" href="#main-content">本文へ移動</a><header class="xen-header" id="xen-site-header"><a class="xen-header-home" href="./" aria-label="XEN CREATIVE INDEXへ"><img class="xen-header-logo" src="./xen-header-logo.png" alt="XEN" width="6731" height="1520" fetchpriority="high" decoding="async"></a><a class="xen-header-cart" href="https://xen.official.ec/" target="_blank" rel="noopener noreferrer" aria-label="XENオンラインストア（新しいタブで開く）"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><use href="./xen-shop-icon.svg#cart"></use></svg></a><button class="xen-header-toggle" type="button" aria-label="メニューを開く" aria-controls="xen-menu" aria-expanded="false"><span></span><span></span><span></span></button><nav class="xen-menu" id="xen-menu" aria-label="サイトメニュー" tabindex="-1" hidden>
 <a class="xen-menu-link xen-menu-home" href="./"><span class="xen-menu-en" lang="en">INDEX</span><span class="xen-menu-ja" lang="ja">トップページ</span></a>
 <section class="xen-menu-category"><h2 class="xen-menu-heading"><a class="xen-menu-link xen-menu-category-link" href="./news.html"><span class="xen-menu-en" lang="en">NEWS</span><span class="xen-menu-ja" lang="ja">お知らせ・最新情報</span></a></h2></section>
@@ -128,20 +236,69 @@ body.space-page main .space-feature > .space-feature-description{max-width:760px
 <section class="xen-menu-category"><h2 class="xen-menu-heading"><span class="xen-menu-en" lang="en">WORKS</span><span class="xen-menu-ja" lang="ja">制作・作品</span></h2><ul class="xen-menu-items"><li><a class="xen-menu-link " href="./design.html"><span class="xen-menu-en" lang="en">DESIGN</span><span class="xen-menu-ja" lang="ja">デザイン</span></a></li><li><a class="xen-menu-link " href="./artworks.html"><span class="xen-menu-en" lang="en">ART GALLERY</span><span class="xen-menu-ja" lang="ja">アート作品</span></a></li><li><a class="xen-menu-link " href="./animation.html"><span class="xen-menu-en" lang="en">ANIMATION</span><span class="xen-menu-ja" lang="ja">アニメーション</span></a></li><li><a class="xen-menu-link " href="./sound.html"><span class="xen-menu-en" lang="en">MUSIC</span><span class="xen-menu-ja" lang="ja">音楽</span></a></li><li><a class="xen-menu-link " href="./storybooks.html"><span class="xen-menu-en" lang="en">STORYBOOKS</span><span class="xen-menu-ja" lang="ja">絵本</span></a></li><li><a class="xen-menu-link " href="./architecture.html"><span class="xen-menu-en" lang="en">ARCHITECTURE</span><span class="xen-menu-ja" lang="ja">建築設計</span></a></li><li><a class="xen-menu-link " href="./space.html" aria-current="page"><span class="xen-menu-en" lang="en">SPACE</span><span class="xen-menu-ja" lang="ja">空間デザイン</span></a></li><li><a class="xen-menu-link " href="./snap.html"><span class="xen-menu-en" lang="en">PHOTOGRAPHY</span><span class="xen-menu-ja" lang="ja">写真</span></a></li><li><a class="xen-menu-link " href="./cinematic.html"><span class="xen-menu-en" lang="en">CINEMATIC</span><span class="xen-menu-ja" lang="ja">映像作品</span></a></li><li><a class="xen-menu-link xen-menu-icon-row" href="./places.html"><svg class="xen-menu-icon" data-icon="map-pin" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span class="xen-menu-en" lang="en">PLACES</span><span class="xen-menu-ja" lang="ja">おでかけガイド</span></a></li><li><a class="xen-menu-link " href="./apparel.html"><span class="xen-menu-en" lang="en">SHOP</span><span class="xen-menu-ja" lang="ja">ショップ</span></a></li><li><a class="xen-menu-link " href="./sns-management.html"><span class="xen-menu-en" lang="en">SNS MANAGEMENT</span><span class="xen-menu-ja" lang="ja">SNS運用</span></a></li></ul></section>
 <section class="xen-menu-category"><h2 class="xen-menu-heading"><a class="xen-menu-link xen-menu-category-link" href="./price-list.html"><span class="xen-menu-en" lang="en">PRICING</span><span class="xen-menu-ja" lang="ja">料金案内</span></a></h2></section>
 <section class="xen-menu-category"><h2 class="xen-menu-heading"><a class="xen-menu-link xen-menu-category-link" href="./studio.html#contact"><span class="xen-menu-en" lang="en">CONTACT</span><span class="xen-menu-ja" lang="ja">制作相談</span></a></h2></section>
-</nav></header><main id="main-content"><section class="hero reveal"><div class="eyebrow">XEN | CREATIVE STUDIO JAPAN</div><h1 class="xen-page-title"><span class="title-en">SPACE</span><span class="page-title-ja" lang="ja">空間</span></h1><p class="lead xen-description">光・音・映像が交差する没入型の空間演出。訪れる人の動きや視点によって体験が変化する、インタラクティブなインスタレーションを創出する領域。</p></section><div class="rule"></div><section class="reveal"><section class="project-group"><div class="image-gallery "><a class="gallery-item" href="./6894EB44-6B54-4849-BBD5-D9D81F313373.jpeg" aria-label="SPACE (5)を拡大"><img style="scroll-margin-top:90px" id="discovery-work-b5bdfa57a965" src="./6894EB44-6B54-4849-BBD5-D9D81F313373.jpeg" alt="SPACE (5)" width="1536" height="864" loading="lazy" decoding="async"></a>
+</nav></header><main id="main-content"><section class="hero reveal"><div class="eyebrow">XEN | CREATIVE STUDIO JAPAN</div><h1 class="xen-page-title"><span class="title-en">SPACE</span><span class="page-title-ja" lang="ja">空間</span></h1><p class="lead xen-description">光・音・映像が交差する没入型の空間演出。訪れる人の動きや視点によって体験が変化する、インタラクティブなインスタレーションを創出する領域。</p></section>
+<nav id="space-contents" class="xen-contents xd-index" aria-labelledby="space-contents-heading" tabindex="-1">
+<div class="xd-heading"><h2 id="space-contents-heading">作品一覧</h2><span>6分野&emsp;全7作品</span></div>
+<div class="xd-groups">
+<details class="xd-group">
+<summary><svg class="xd-category-icon" viewBox="0 0 64 64" width="96" height="96" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 12h27a7 7 0 0 1 7 7v27a7 7 0 0 1-14 0V19a7 7 0 0 1 14 0v1M37 46a7 7 0 1 1 14 0M17 12a5 5 0 0 0-5 5v32h25"/><circle cx="44" cy="46" r="2.5"/><path d="m24 18 7 8-7 8-7-8zM17 40l7-6 7 6M24 34v10"/></svg><span class="xd-copy"><span class="xd-kicker" lang="en">WALLPAPER</span><span class="xd-title">壁紙デザイン</span><span class="xd-examples">天然石・稲妻のテクスチャ</span></span><span class="xd-state"><span class="xd-count">2作品</span><span class="xd-mark" aria-hidden="true"></span></span></summary>
+<ul class="xd-works">
+<li><a class="xd-work" href="#space-lapis"><img alt="" src="./6894EB44-6B54-4849-BBD5-D9D81F313373.jpeg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">ラピスラズリの壁紙</span><span class="xd-sub" lang="en">LAPIS LAZULI</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#space-lightning"><img alt="" src="./6DACA05C-D531-4119-B2F7-B2E4D60712E1.jpeg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">黒と金の稲妻の壁紙</span><span class="xd-sub" lang="en">LIGHTNING</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+</ul></details>
+<details class="xd-group">
+<summary><svg class="xd-category-icon" viewBox="0 0 64 64" width="96" height="96" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M32 34v21M30 28C17 25 19 14 25 8l7 7v10m4 3c3-13 14-11 20-5l-7 7H37m-3 4c13 3 11 14 5 20l-7-7V36m-4-3c-3 13-14 11-20 5l7-7h12"/><circle cx="32" cy="31" r="3.5"/></svg><span class="xd-copy"><span class="xd-kicker" lang="en">INSTALLATION</span><span class="xd-title">インスタレーション</span><span class="xd-examples">光と風による空間演出</span></span><span class="xd-state"><span class="xd-count">1作品</span><span class="xd-mark" aria-hidden="true"></span></span></summary>
+<ul class="xd-works">
+<li><a class="xd-work" href="#space-sakura"><img alt="" src="./CBDC78B5-3D5A-4BD3-B9A4-4BDD1ABB95B9.jpeg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">日本橋室町仲通りの</span><span class="xd-part">桜の風車</span></span><span class="xd-sub" lang="en">SAKURA</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+</ul></details>
+<details class="xd-group">
+<summary><svg class="xd-category-icon" viewBox="0 0 64 64" width="96" height="96" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 28V15a4 4 0 0 1 4-4h23a4 4 0 0 1 4 4v13M16 21h31m-23-10v10m15-10v10M16 28h31l6 11H10zM10 39v4h43v-4m-39 4-3 11m38-11 3 11M21 43l1 8m20-8-1 8"/></svg><span class="xd-copy"><span class="xd-kicker" lang="en">FURNITURE</span><span class="xd-title">家具デザイン</span><span class="xd-examples">フォールディングチェア</span></span><span class="xd-state"><span class="xd-count">1作品</span><span class="xd-mark" aria-hidden="true"></span></span></summary>
+<ul class="xd-works">
+<li><a class="xd-work" href="#space-chair"><img alt="" src="./space-gentle-chair-seated-20261029.jpg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">Gentle chair</span><span class="xd-sub" lang="en">FOLDING CHAIR</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+</ul></details>
+<details class="xd-group">
+<summary><svg class="xd-category-icon" viewBox="0 0 64 64" width="96" height="96" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M32 7v8M22 16h20l9 25-19 9-19-9zm0 0 10 34 10-34M17.5 28.5 32 36l14.5-7.5M32 54v4m-15-9-4 5m34-5 4 5"/></svg><span class="xd-copy"><span class="xd-kicker" lang="en">LIGHTING</span><span class="xd-title">照明デザイン</span><span class="xd-examples">木組みと麻の葉文様</span></span><span class="xd-state"><span class="xd-count">1作品</span><span class="xd-mark" aria-hidden="true"></span></span></summary>
+<ul class="xd-works">
+<li><a class="xd-work" href="#space-asanoha"><img alt="" src="./95C7E982-94BF-4920-B9AD-F4E0AFDFF38A.jpeg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">麻の葉文様の灯り</span><span class="xd-sub" lang="en">ASANOHA</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+</ul></details>
+<details class="xd-group">
+<summary><svg class="xd-category-icon" viewBox="0 0 64 64" width="96" height="96" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 29 32 9l25 20M12 25v27h40V25M20 40v-5a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v5m-12-8v8M18 46v-6a2 2 0 0 1 4 0v2h20v-2a2 2 0 0 1 4 0v6zm3 0v2m22-2v2"/></svg><span class="xd-copy"><span class="xd-kicker" lang="en">INTERIOR</span><span class="xd-title">インテリアデザイン</span><span class="xd-examples">シェアハウスの共有空間と個室</span></span><span class="xd-state"><span class="xd-count">1作品</span><span class="xd-mark" aria-hidden="true"></span></span></summary>
+<ul class="xd-works">
+<li><a class="xd-work" href="#space-sharehouse"><img alt="" src="./space-sharehouse-floorplan.jpg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">シェアハウスの</span><span class="xd-part">インテリア提案</span></span><span class="xd-sub" lang="en">SHARE HOUSE</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+</ul></details>
+<details class="xd-group">
+<summary><svg class="xd-category-icon" viewBox="0 0 64 64" width="96" height="96" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 33V12h44v21M28 18l10 6-10 6zM32 40c-6-5-14-6-22-5v15q12-1 22 4 10-5 22-4V35c-8-1-16 0-22 5v14M16 41q6 0 10 2m12 0q4-2 10-2"/></svg><span class="xd-copy"><span class="xd-kicker" lang="en">BOOKSTORE</span><span class="xd-title">映画館書店</span><span class="xd-examples">映像と読書を楽しむ空間</span></span><span class="xd-state"><span class="xd-count">1作品</span><span class="xd-mark" aria-hidden="true"></span></span></summary>
+<ul class="xd-works">
+<li><a class="xd-work" href="#space-bookstore"><img alt="" src="./space-cinema-bookstore-concept.jpg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">2050年の書店</span><span class="xd-sub" lang="en">CINEMA BOOKSTORE</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+</ul></details>
+</div>
+</nav>
+<div class="rule"></div><section class="reveal"><section class="project-group" id="space-wallpaper"><h2>壁紙デザイン</h2><div class="image-gallery "><a class="gallery-item" id="space-lapis" href="./6894EB44-6B54-4849-BBD5-D9D81F313373.jpeg" aria-label="SPACE (5)を拡大"><img style="scroll-margin-top:90px" id="discovery-work-b5bdfa57a965" src="./6894EB44-6B54-4849-BBD5-D9D81F313373.jpeg" alt="SPACE (5)" width="1536" height="864" loading="lazy" decoding="async"></a>
 <a class="gallery-item" href="./space-lapis-texture-20261029.jpg" aria-label="ラピスラズリの壁紙テクスチャを拡大"><img style="scroll-margin-top:90px" src="./space-lapis-texture-20261029.jpg" alt="ラピスラズリの壁紙テクスチャ" width="1536" height="615" loading="lazy" decoding="async"></a>
 <p class="space-caption xen-description" id="space-caption-lapis">天然石ラピスラズリの深い青と金の輝きを壁紙として再現し、空間に透明感と神秘性を与えるデザインです。細かな粒子感と色の重なりをデジタルテクスチャで表現し、光の角度によって表情が変わるよう設計。ホテルや住宅など多様な空間で、静かな高級感と自然素材の美しさを感じられる壁紙を<span class="xen-tail">目指しました。</span></p>
-<a class="gallery-item" href="./6DACA05C-D531-4119-B2F7-B2E4D60712E1.jpeg" aria-label="SPACE (2)を拡大"><img style="scroll-margin-top:90px" id="discovery-work-0d5a7582dcd6" src="./6DACA05C-D531-4119-B2F7-B2E4D60712E1.jpeg" alt="SPACE (2)" width="1536" height="864" loading="lazy" decoding="async"></a>
+<a class="gallery-item" id="space-lightning" href="./6DACA05C-D531-4119-B2F7-B2E4D60712E1.jpeg" aria-label="SPACE (2)を拡大"><img style="scroll-margin-top:90px" id="discovery-work-0d5a7582dcd6" src="./6DACA05C-D531-4119-B2F7-B2E4D60712E1.jpeg" alt="SPACE (2)" width="1536" height="864" loading="lazy" decoding="async"></a>
 <a class="gallery-item" href="./space-lightning-texture-20261029.jpg" aria-label="黒と金の稲妻の壁紙テクスチャを拡大"><img style="scroll-margin-top:90px" src="./space-lightning-texture-20261029.jpg" alt="黒と金の稲妻の壁紙テクスチャ" width="1536" height="615" loading="lazy" decoding="async"></a>
 <p class="space-caption xen-description" id="space-caption-lightning">稲妻が走る一瞬の光をモチーフに、黒と金のコントラストで空間を引き締める壁紙デザインです。斜めに流れるストロークと細い金のラインで、雷の力強さと緊張感を表現。ホテルや商業空間のアクセントとして、重厚感とドラマ性を与えることを<span class="xen-tail">目指しました。</span></p>
-</div></section><section class="project-group"><h2>インスタレーション作品</h2><div class="image-gallery "><a class="gallery-item" href="./475C561D-7E47-4AC2-9F62-2197A6B35A57.jpeg" aria-label="SPACE (1)を拡大"><img style="scroll-margin-top:90px" id="discovery-work-ee2b661d3cb7" src="./475C561D-7E47-4AC2-9F62-2197A6B35A57.jpeg" alt="SPACE (1)" width="1490" height="1055" loading="lazy" decoding="async"></a><a class="gallery-item" href="./CBDC78B5-3D5A-4BD3-B9A4-4BDD1ABB95B9.jpeg" aria-label="SPACE (2)を拡大"><img style="scroll-margin-top:90px" id="discovery-work-6bfab598b660" src="./CBDC78B5-3D5A-4BD3-B9A4-4BDD1ABB95B9.jpeg" alt="SPACE (2)" width="1536" height="864" loading="lazy" decoding="async"></a>
+</div>
+<a class="contents-return" href="#space-contents">↑ 目次へ戻る</a>
+</section><section id="space-sakura" class="project-group"><h2>インスタレーション作品</h2><div class="image-gallery "><a class="gallery-item" href="./475C561D-7E47-4AC2-9F62-2197A6B35A57.jpeg" aria-label="SPACE (1)を拡大"><img style="scroll-margin-top:90px" id="discovery-work-ee2b661d3cb7" src="./475C561D-7E47-4AC2-9F62-2197A6B35A57.jpeg" alt="SPACE (1)" width="1490" height="1055" loading="lazy" decoding="async"></a><a class="gallery-item" href="./CBDC78B5-3D5A-4BD3-B9A4-4BDD1ABB95B9.jpeg" aria-label="SPACE (2)を拡大"><img style="scroll-margin-top:90px" id="discovery-work-6bfab598b660" src="./CBDC78B5-3D5A-4BD3-B9A4-4BDD1ABB95B9.jpeg" alt="SPACE (2)" width="1536" height="864" loading="lazy" decoding="async"></a>
 <p class="space-caption xen-description" id="space-caption-sakura">桜の光と風をテーマに、日本橋室町仲通りを幻想的に彩る空間演出としてデザインしました。頭上には無数の“さくら型の風車”が連なり、風が吹くたびにゆるやかに回転して、歩く人の頭上で桜が舞うような景色を生み出します。足元には花びらが流れるように広がる光の演出を重ね、上と下の動きが呼応する、立体的な桜の世界を構築しました。日本の伝統文様をモチーフにしつつ、現代的な光・風の演出と組み合わせることで、季節の移ろいと日本らしい情緒を感じられる街路空間を目指しています。</p>
-</div></section><section class="project-group"><h2>家具デザイン</h2><div class="image-gallery "><a class="gallery-item" href="./space-gentle-chair-board-20261029.jpg" aria-label="Gentle chairのデザインボードを拡大"><img style="scroll-margin-top:90px" src="./space-gentle-chair-board-20261029.jpg" alt="Gentle chairのデザインボード" width="1448" height="1086" loading="lazy" decoding="async"></a>
+</div>
+<a class="contents-return" href="#space-contents">↑ 目次へ戻る</a>
+</section><section id="space-chair" class="project-group"><h2>家具デザイン</h2><div class="image-gallery "><a class="gallery-item" href="./space-gentle-chair-board-20261029.jpg" aria-label="Gentle chairのデザインボードを拡大"><img style="scroll-margin-top:90px" src="./space-gentle-chair-board-20261029.jpg" alt="Gentle chairのデザインボード" width="1448" height="1086" loading="lazy" decoding="async"></a>
 <a class="gallery-item" href="./space-gentle-chair-seated-20261029.jpg" aria-label="Gentle chairの白いワンピースの着座イメージを拡大"><img style="scroll-margin-top:90px" id="discovery-work-2fb771bb557c" src="./space-gentle-chair-seated-20261029.jpg" alt="Gentle chairの白いワンピースの着座イメージ" width="1505" height="1045" loading="lazy" decoding="async"></a>
 <p class="space-caption xen-description" id="space-caption-chair">ミース・ファン・デル・ローエのバルセロナチェアを現代的に再解釈した、軽やかでミニマルなフォールディングチェアです。シリコンチューブの柔らかさとステンレスフレームの軽快なラインで、快適な座り心地と透過感のあるデザインを両立。曲線構造が空間に溶け込み、さらに折り畳み可能な構造で、実用性と美しさを兼ね備えた椅子を目指しました。</p>
-</div></section><section class="project-group"><h2>照明デザイン</h2><div class="image-gallery "><a class="gallery-item" href="./95C7E982-94BF-4920-B9AD-F4E0AFDFF38A.jpeg" aria-label="SPACE (3)を拡大"><img style="scroll-margin-top:90px" id="discovery-work-3f620d7be13a" src="./95C7E982-94BF-4920-B9AD-F4E0AFDFF38A.jpeg" alt="SPACE (3)" width="1054" height="1492" loading="lazy" decoding="async"></a><a class="gallery-item" href="./BD895E9F-42C3-4527-BC17-FC8D9E07DECE.jpeg" aria-label="SPACE (1)を拡大"><img style="scroll-margin-top:90px" id="discovery-work-1b1ba281a1a9" src="./BD895E9F-42C3-4527-BC17-FC8D9E07DECE.jpeg" alt="SPACE (1)" width="1536" height="864" loading="lazy" decoding="async"></a>
+</div>
+<a class="contents-return" href="#space-contents">↑ 目次へ戻る</a>
+</section><section id="space-asanoha" class="project-group"><h2>照明デザイン</h2><div class="image-gallery "><a class="gallery-item" href="./95C7E982-94BF-4920-B9AD-F4E0AFDFF38A.jpeg" aria-label="SPACE (3)を拡大"><img style="scroll-margin-top:90px" id="discovery-work-3f620d7be13a" src="./95C7E982-94BF-4920-B9AD-F4E0AFDFF38A.jpeg" alt="SPACE (3)" width="1054" height="1492" loading="lazy" decoding="async"></a><a class="gallery-item" href="./BD895E9F-42C3-4527-BC17-FC8D9E07DECE.jpeg" aria-label="SPACE (1)を拡大"><img style="scroll-margin-top:90px" id="discovery-work-1b1ba281a1a9" src="./BD895E9F-42C3-4527-BC17-FC8D9E07DECE.jpeg" alt="SPACE (1)" width="1536" height="864" loading="lazy" decoding="async"></a>
 <p class="space-caption xen-description" id="space-caption-asanoha">京都・花灯路を着想源に、日本の伝統的な「和の灯り」をテーマとして制作した照明インスタレーション。木組みの構造と麻の葉文様を取り入れた格子から柔らかな光が広がり、周囲に繊細な光と影を映し出します。伝統的な意匠と現代的な造形を融合させ、京都の夜の風景に調和する、温かみのある光の空間を表現しました。</p>
-</div></section><section class="project-group space-feature"><h2>シェアハウス｜インテリア提案</h2><div class="image-gallery "><a class="gallery-item" href="./space-sharehouse-floorplan.jpg" aria-label="シェアハウスのフローリング仕様の図面を拡大"><img style="scroll-margin-top:90px" id="discovery-work-3cdf06737385" src="./space-sharehouse-floorplan.jpg" alt="シェアハウスのフローリング仕様の平面図と個室パース" loading="lazy" decoding="async" width="1492" height="1054"></a></div><p class="space-caption space-feature-description xen-description">木の温もりを基調に、個室ごとに異なる色彩を取り入れたシェアハウスのインテリア提案。共有のリビング・ダイニングと、それぞれの時間を過ごす個室を組み合わせ、多様な暮らしがひとつの住まいに共存する空間を描きました。</p></section><section class="project-group space-feature"><h2>映画館書店｜2050年の書店</h2><div class="image-gallery "><a class="gallery-item" href="./space-cinema-bookstore-concept.jpg" aria-label="映画館書店の建築コンセプトパースを拡大"><img style="scroll-margin-top:90px" src="./space-cinema-bookstore-concept.jpg" alt="映画館書店の白背景の建築パース。段床式シアター席、木製ルーバー、書棚と壁面の書籍紹介ディスプレイ" width="1491" height="1055" loading="lazy" decoding="async"></a><a class="gallery-item" href="./SPACE%20%286%29.jpg" aria-label="SPACE (6)を拡大"><img style="scroll-margin-top:90px" id="discovery-work-42a5f1d1e066" src="./xen-preview-9c0493dc436f7bee.webp" alt="SPACE (6)" width="1600" height="1131" loading="lazy" decoding="async"></a></div><p class="space-caption space-feature-description xen-description">電子書籍が主流となる2050年を想定した、映画館のような書店の提案。大型スクリーンによる本の紹介と、端末での検索・読書、カフェを組み合わせ、本との出会いや読書の時間を、人と同じ空間で楽しむ新しい書店のあり方を<span class="xen-tail">描きました。</span></p></section></section></main><footer class="xen-unified-footer xen-common-footer" id="contact" data-footer-version="20261027-vertical1">
+</div>
+<a class="contents-return" href="#space-contents">↑ 目次へ戻る</a>
+</section><section id="space-sharehouse" class="project-group space-feature"><h2>シェアハウス｜インテリア提案</h2><div class="image-gallery "><a class="gallery-item" href="./space-sharehouse-floorplan.jpg" aria-label="シェアハウスのフローリング仕様の図面を拡大"><img style="scroll-margin-top:90px" id="discovery-work-3cdf06737385" src="./space-sharehouse-floorplan.jpg" alt="シェアハウスのフローリング仕様の平面図と個室パース" loading="lazy" decoding="async" width="1492" height="1054"></a></div><p class="space-caption space-feature-description xen-description">木の温もりを基調に、個室ごとに異なる色彩を取り入れたシェアハウスのインテリア提案。共有のリビング・ダイニングと、それぞれの時間を過ごす個室を組み合わせ、多様な暮らしがひとつの住まいに共存する空間を描きました。</p>
+<a class="contents-return" href="#space-contents">↑ 目次へ戻る</a>
+</section><section id="space-bookstore" class="project-group space-feature"><h2>映画館書店｜2050年の書店</h2><div class="image-gallery "><a class="gallery-item" href="./space-cinema-bookstore-concept.jpg" aria-label="映画館書店の建築コンセプトパースを拡大"><img style="scroll-margin-top:90px" src="./space-cinema-bookstore-concept.jpg" alt="映画館書店の白背景の建築パース。段床式シアター席、木製ルーバー、書棚と壁面の書籍紹介ディスプレイ" width="1491" height="1055" loading="lazy" decoding="async"></a><a class="gallery-item" href="./SPACE%20%286%29.jpg" aria-label="SPACE (6)を拡大"><img style="scroll-margin-top:90px" id="discovery-work-42a5f1d1e066" src="./xen-preview-9c0493dc436f7bee.webp" alt="SPACE (6)" width="1600" height="1131" loading="lazy" decoding="async"></a></div><p class="space-caption space-feature-description xen-description">電子書籍が主流となる2050年を想定した、映画館のような書店の提案。大型スクリーンによる本の紹介と、端末での検索・読書、カフェを組み合わせ、本との出会いや読書の時間を、人と同じ空間で楽しむ新しい書店のあり方を<span class="xen-tail">描きました。</span></p>
+<a class="contents-return" href="#space-contents">↑ 目次へ戻る</a>
+</section></section></main><footer class="xen-unified-footer xen-common-footer" id="contact" data-footer-version="20261027-vertical1">
   <div class="xen-footer-actions">
     <a class="xen-footer-action xen-footer-inquiry" href="./studio.html#contact">制作について相談する <span aria-hidden="true">↗</span></a>
     <a class="xen-footer-action" href="./price-list.html">料金一覧を見る｜PRICE LIST</a>
