@@ -1,33 +1,56 @@
-/* CREATOR YouTube channels. Scoped to this section only. */
-body.creator-page #youtube-channels { --channel-gold:#c5af82; overflow-anchor:none; }
-#youtube-channels .xc-channel { margin:0; border-bottom:1px solid #303030; overflow:hidden; overflow-anchor:none; }
-#youtube-channels .xc-channel:first-child { border-top:1px solid #303030; }
-#youtube-channels .xc-toggle {
-  display:grid; grid-template-columns:80px minmax(0,1fr) 24px;
-  align-items:center; gap:3px 22px; min-height:128px; padding:24px 4px;
-  list-style:none; cursor:pointer; background:#000; color:#fff;
-  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
-  transition:background-color 180ms ease;
+/* CREATOR — four equal logo columns with one full-row panel. */
+body.creator-page #youtube-channels {--channel-gold:var(--cr-icon,#c9aa78);overflow-anchor:none}
+#youtube-channels .xc-channel-list {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:start;
 }
-#youtube-channels .xc-toggle::-webkit-details-marker { display:none; }
-#youtube-channels .xc-toggle::marker { content:''; }
-#youtube-channels .xc-number { color:var(--channel-gold); font-size:10px; letter-spacing:.06em; font-variant-numeric:tabular-nums; }
-#youtube-channels .xc-logo { display:block; width:80px; height:80px; max-width:none; aspect-ratio:1; border-radius:50%; object-fit:contain; }
-#youtube-channels .xc-logo { grid-column:1; grid-row:1 / span 2; }
-#youtube-channels .xc-logo-main { box-sizing:border-box; padding:12px; border-radius:0; filter:brightness(0) invert(1); }
-#youtube-channels .xc-number { grid-column:2; grid-row:1; align-self:end; }
-#youtube-channels .xc-label { min-width:0; grid-column:2; grid-row:2; align-self:start; }
-#youtube-channels .xc-mark { grid-column:3; grid-row:1 / span 2; }
-#youtube-channels .xc-name { display:block; color:#fff; font-size:clamp(15px,2vw,20px); font-weight:400; letter-spacing:.035em; line-height:1.5; }
-#youtube-channels .xc-name > span { white-space:nowrap; }
-#youtube-channels .xc-genre { display:block; margin-top:7px; color:#aaa; font-size:10px; letter-spacing:.1em; line-height:1.7; }
-#youtube-channels .xc-mark { position:relative; width:20px; height:20px; color:var(--channel-gold); }
-#youtube-channels .xc-mark::before,#youtube-channels .xc-mark::after { content:''; position:absolute; left:3px; right:3px; top:9px; height:1px; background:currentColor; }
-#youtube-channels .xc-mark::after { transform:rotate(90deg); transition:transform 350ms ease; }
-#youtube-channels .xc-channel[open] .xc-mark::after { transform:rotate(0); }
-#youtube-channels .xc-channel[data-enhanced] .xc-toggle[aria-expanded=false] .xc-mark::after { transform:rotate(90deg); }
-#youtube-channels .xc-toggle:focus-visible { outline:2px solid var(--channel-gold)!important; outline-offset:-3px; }
-#youtube-channels .xc-panel { padding:0 4px 32px; }
+#youtube-channels .xc-channel {
+  min-width:0;margin:0;padding:0;border:0;overflow:visible;scroll-margin-top:88px;
+}
+#youtube-channels .xc-toggle {
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:9px;width:100%;margin:0;padding:0 0 14px;border:0;box-sizing:border-box;
+  list-style:none;cursor:pointer;color:#f2f2f2;scroll-margin-top:88px;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;
+}
+#youtube-channels .xc-toggle::-webkit-details-marker {display:none}
+#youtube-channels .xc-toggle::marker {content:""}
+#youtube-channels .xc-toggle:focus-visible {outline:1px solid var(--channel-gold);outline-offset:-1px}
+#youtube-channels .xc-logo {
+  display:block;box-sizing:border-box;width:90%;max-width:140px;height:auto;
+  aspect-ratio:1;object-fit:contain;pointer-events:none;
+}
+#youtube-channels .xc-logo-main {padding:min(13.5%,21px);filter:brightness(0) invert(1)}
+#youtube-channels .xc-name {
+  display:flex;align-items:center;justify-content:center;width:100%;max-width:6em;min-height:2.8em;
+  font:400 clamp(10px,2.65vw,13px)/1.4 Arial,"Helvetica Neue",sans-serif;
+  text-align:center;letter-spacing:.055em;text-wrap:balance;
+}
+#youtube-channels .xc-mark {display:block;position:relative;width:12px;height:12px;color:var(--channel-gold)}
+#youtube-channels .xc-mark::before,#youtube-channels .xc-mark::after {
+  content:"";position:absolute;left:0;top:50%;height:1px;width:100%;background:currentColor;
+}
+#youtube-channels .xc-mark::after {transform:rotate(90deg)}
+#youtube-channels .xc-channel[open] .xc-mark::after {transform:rotate(0)}
+#youtube-channels .xc-channel[open] .xc-toggle {color:var(--channel-gold)}
+/* The panel stays in document flow so the support section follows its natural height. */
+#youtube-channels .xc-channel:not([open]) .xc-panel {display:none}
+#youtube-channels .xc-panel {
+  width:400%;max-width:none;box-sizing:border-box;margin:0;padding:20px 0 0;
+  border-top:var(--cr-rule);scroll-margin-top:88px;
+}
+#youtube-channels .xc-channel:nth-child(2) .xc-panel {margin-left:-100%}
+#youtube-channels .xc-channel:nth-child(3) .xc-panel {margin-left:-200%}
+#youtube-channels .xc-channel:nth-child(4) .xc-panel {margin-left:-300%}
+#youtube-channels .xc-genre {display:inline-block;margin-left:1em;color:var(--channel-gold);font-size:10px;letter-spacing:.06em}
+@media (min-width:620px) {
+  #youtube-channels .xc-name {max-width:none;min-height:1.4em}
+}
+
+@media (max-width:360px) {
+  #youtube-channels .xc-copy .xc-link {gap:6px;letter-spacing:.04em}
+  #youtube-channels .xc-link small {letter-spacing:0}
+}
+
 #youtube-channels .xc-banner { display:block; width:100%; height:auto; aspect-ratio:1138/188; object-fit:contain; margin:0 0 28px; background:#000; }
 #youtube-channels .xc-copy { max-width:720px; margin-inline:auto; }
 #youtube-channels .xc-copy h3 { margin:0 0 6px; color:#fff; font-size:18px; line-height:1.6; font-weight:400; letter-spacing:.035em; }
@@ -37,20 +60,18 @@ body.creator-page #youtube-channels { --channel-gold:#c5af82; overflow-anchor:no
 #youtube-channels .xc-link { display:inline-flex; align-items:center; gap:9px 14px; flex-wrap:wrap; min-height:44px; padding-block:8px; color:var(--channel-gold); font-size:10px; letter-spacing:.1em; text-decoration:underline; text-underline-offset:6px; text-decoration-color:#655b48; }
 #youtube-channels .xc-link small { font-size:11px; letter-spacing:.025em; }
 #youtube-channels .xc-link:focus-visible { outline:2px solid var(--channel-gold); outline-offset:4px; }
-@media(hover:hover) { #youtube-channels .xc-toggle:hover { background:#0a0a0a; } #youtube-channels .xc-link:hover { text-decoration-color:currentColor; } }
-@media(max-width:600px) {
-  #youtube-channels .xc-toggle { grid-template-columns:64px minmax(0,1fr) 20px; gap:14px; min-height:112px; padding:20px 0; }
-  #youtube-channels .xc-logo { width:64px; height:64px; grid-column:1; grid-row:1 / span 2; }
-  #youtube-channels .xc-logo-main { padding:9.6px; }
-  #youtube-channels .xc-number { grid-column:2; grid-row:1; align-self:end; font-size:9px; }
-  #youtube-channels .xc-label { grid-column:2; grid-row:2; align-self:start; }
-  #youtube-channels .xc-toggle { row-gap:3px; }
-  #youtube-channels .xc-name { font-size:14px; letter-spacing:.015em; }
-  #youtube-channels .xc-genre { margin-top:5px; font-size:8px; letter-spacing:.04em; }
-  #youtube-channels .xc-mark { grid-column:3; grid-row:1 / span 2; }
-  #youtube-channels .xc-panel { padding:0 0 26px; }
-  #youtube-channels .xc-banner { margin-bottom:22px; }
-  #youtube-channels .xc-copy h3 { font-size:16px; }
-  #youtube-channels .xc-tagline { font-size:14px; }
+
+@media (hover:hover) {
+  #youtube-channels .xc-toggle:hover {color:var(--channel-gold)}
+  #youtube-channels .xc-link:hover {text-decoration-color:currentColor}
 }
-@media(prefers-reduced-motion:reduce) { #youtube-channels *,#youtube-channels *::before,#youtube-channels *::after { transition:none!important; animation:none!important; } }
+@media (max-width:600px) {
+  #youtube-channels .xc-banner {margin-bottom:18px}
+  #youtube-channels .xc-copy h3 {font-size:16px}
+  #youtube-channels .xc-tagline {font-size:14px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #youtube-channels .xc-mark::after {transition:transform .22s ease}
+  #youtube-channels .xc-channel[open] .xc-panel {animation:xc-open .22s ease-out}
+  @keyframes xc-open {from{opacity:.1;transform:translateY(-4px)}to{opacity:1;transform:none}}
+}

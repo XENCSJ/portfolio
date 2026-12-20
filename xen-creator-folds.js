@@ -40,12 +40,12 @@
      const section=node('section','xb-section');
      section.id=ids[i];section.setAttribute('aria-labelledby',heading);
      const details=node('details','xb-row'),summary=node('summary','xb-heading');
-     const h=node('h2','xb-h');h.id=heading;
+     const h=node('h2','xb-h cp-section-heading');h.id=heading;
      const icon=node('span','xb-symbol');icon.setAttribute('aria-hidden','true');
      icon.innerHTML='<svg viewBox="0 0 32 32" width="31" height="31" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+icons[i]+'</svg>';
-     const label=node('span','xb-ja',jp);
+     const label=node('small','xb-ja',jp);label.lang='ja';
      const enLabel=node('span','xb-en',en);enLabel.lang='en';
-     h.append(icon,label,enLabel,sign());summary.append(h);
+     h.append(icon,enLabel,label,sign());summary.append(h);
      const content=node('div','xb-body');
      details.append(summary,content);section.append(details);group.append(section);
      return {section,details,content,summary}
