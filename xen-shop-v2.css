@@ -72,15 +72,17 @@ img.pack{mix-blend-mode:multiply;padding:8%}
 .dark section{padding:clamp(44px,5vw,90px) 0;border-bottom:1px solid #303035}
 .section-title{align-items:flex-end;margin-bottom:clamp(22px,2.8vw,47px)}
 .section-title span{font-size:13px;letter-spacing:.08em}
-.films,.press{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.films{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
 .films a{font-size:clamp(13px,1vw,18px);letter-spacing:.025em;line-height:1.25}
 .films a div{overflow:hidden;margin-bottom:15px}
 .films img{aspect-ratio:16/9;object-fit:cover}
 .films svg{float:right}
 .films img,.press img{transition:transform .8s var(--ease)}
-.press{align-items:center}
-.press button{aspect-ratio:1;max-height:430px}
-.press img{height:100%;object-fit:contain}
+/* Restore the original seamless media pair at the photographs' natural proportions. */
+.press{display:grid;grid-template-columns:minmax(0,630fr) minmax(0,866fr);column-gap:0;row-gap:clamp(8px,1.1vw,22px);align-items:start}
+.press>div{grid-column:1/-1;margin-bottom:17px}
+.press button{display:block;width:100%;min-width:0}
+.press img{width:100%;height:auto;object-fit:contain}
 .press h3{font-size:clamp(15px,1.4vw,25px);font-weight:500}
 .press p{margin-top:12px;font-size:13px;line-height:1.9;color:#cdcbc4}
 .press p span{display:inline-block}
@@ -149,7 +151,7 @@ dialog[open]{animation:enter .4s var(--ease)}
   .favorite:hover::before{transform:scale(1.1)}
   .jump a:hover::after{transform:scaleX(1)}
   .storelink:hover svg,#buy:hover svg,#more a:hover svg,.films a:hover svg,.all-store a:hover svg{transform:translate(2px,-2px)}
-  .films a:hover img,.press button:hover img{transform:scale(1.04)}
+  .films a:hover img{transform:scale(1.04)}
   .outside a:hover,.menu-head+nav a:hover{color:#e2c08a}
   #buy:hover{background:#33332f}
 }
@@ -184,9 +186,8 @@ dialog[open]{animation:enter .4s var(--ease)}
   .all-store a{gap:16px;font-size:12px;letter-spacing:.02em}
   .films{grid-template-columns:1fr;gap:26px}
   .films a div{margin-bottom:10px}
-  .press{grid-template-columns:1fr 1fr}
-  .press div{grid-column:1/-1;margin-bottom:17px}
-  .press button{aspect-ratio:3/4}
+  .press{margin-inline:calc(-1 * var(--pad))}
+  .press>div{padding-inline:var(--pad)}
   .press p{margin-top:7px}
   footer{padding-block:26px calc(26px + env(safe-area-inset-bottom))}
   footer .brand{width:66px}

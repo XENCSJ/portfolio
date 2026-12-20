@@ -100,8 +100,8 @@ const products=[
     "designUrl": "https://xencsj.github.io/portfolio/design.html#product",
     "status": "",
     "photos": [
-      "sculpted-look-1.webp",
       "sculpted-choker.webp",
+      "sculpted-look-1.webp",
       "sculpted-look-2.webp"
     ]
   },
