@@ -13,6 +13,7 @@
     if (!img || !card.href || !img.alt.trim()) return [];
     return [{
       card,
+      key: card.id || img.id || ('file:' + decodeURIComponent(new URL(card.href).pathname.split('/').pop())),
       title: img.alt.trim(),
       description: card.dataset.artworkDescription || '',
       origin: card.dataset.artworkOrigin || '',
@@ -41,6 +42,157 @@
   let current, opener, savedScroll;
   let allowLegacy = false;
   let previewFailed = false;
+  // Independently persist artwork favorites. Never touch the SHOP storage key.
+  const favoriteKey = 'xen.artworks.saved.v1';
+  const headerHeart = document.getElementById('artwork-saved');
+  const detailHeart = dialog.querySelector('.artwork-detail-heart');
+  const toolbar = document.querySelector('.artwork-saved-toolbar');
+  const allButton = toolbar?.querySelector('.artwork-show-all');
+  const countLabel = toolbar?.querySelector('.artwork-saved-count');
+  const emptyMessage = document.querySelector('.artwork-saved-empty');
+  const pill = gallery.parentElement.querySelector('.pill');
+  const heading = document.querySelector('.xen-page-title .title-en');
+  const headingJa = document.querySelector('.xen-page-title .page-title-ja');
+  const byKey = new Map(works.map(work => [work.key, work]));
+  const favoriteButtons = new Map();
+  let favorites = readFavorites();
+  let savedView = false;
+  let orderedWorks = [];
+  let pendingFilter = false;
+  function readFavorites() {
+    try {
+      const list = JSON.parse(localStorage.getItem(favoriteKey));
+      return new Set(Array.isArray(list) ? list.filter(id => typeof id === 'string') : []);
+    } catch { return new Set(); }
+  }
+  function syncFavorite(button, work) {
+    if (!button || !work) return;
+    const saved = favorites.has(work.key);
+    button.setAttribute('aria-pressed', String(saved));
+    button.setAttribute('aria-label', work.title + (saved ? ' をお気に入りから外す' : ' をお気に入りに追加'));
+  }
+  function refreshFavorites() {
+    const count = [...favorites].filter(id => byKey.has(id)).length;
+    if (headerHeart) {
+      const badge = headerHeart.querySelector('span');
+      badge.textContent = String(count);
+      badge.hidden = count === 0;
+      headerHeart.setAttribute('aria-pressed', String(savedView));
+      headerHeart.setAttribute('aria-label', (savedView ? '作品一覧に戻る' : 'お気に入りを見る') + '（' + count + '件）');
+    }
+    if (countLabel) countLabel.textContent = '保存した作品（' + count + '件）';
+    for (const [work, button] of favoriteButtons) syncFavorite(button, work);
+    if (current) syncFavorite(detailHeart, current);
+    return count;
+  }
+  // Keep anchors as direct grid children; absolutely placed sibling buttons
+  // occupy the corresponding cells without changing the three-column layout.
+  function placeButtons(shown) {
+    const columns = getComputedStyle(gallery).gridTemplateColumns.split(' ').length || 3;
+    shown.forEach((work, i) => {
+      const button = favoriteButtons.get(work);
+      if (!button) return;
+      button.style.gridColumn = (i % columns + 1) + ' / span 1';
+      button.style.gridRow = (Math.floor(i / columns) + 1) + ' / span 1';
+    });
+  }
+  function renderSaved(restoreFocus = false, oldIndex = 0) {
+    if (!orderedWorks.length) return;
+    const shown = savedView ? orderedWorks.filter(work => favorites.has(work.key)) : orderedWorks;
+    const nodes = document.createDocumentFragment();
+    const oldNodes = document.createDocumentFragment();
+    // Move DOM nodes rather than clones, retaining stable anchor IDs, exact
+    // images, the original viewer's click bindings and the shuffled order.
+    for (const work of orderedWorks) {
+      const button = favoriteButtons.get(work);
+      if (work.card.parentNode === gallery) oldNodes.append(work.card);
+      if (button?.parentNode === gallery) oldNodes.append(button);
+    }
+    for (const work of shown) nodes.append(work.card, favoriteButtons.get(work));
+    gallery.append(nodes);
+    gallery.hidden = shown.length === 0;
+    gallery.setAttribute('aria-label', savedView ? 'お気に入りのアート作品一覧' : 'XENのアート作品一覧');
+    placeButtons(shown);
+    toolbar.hidden = !savedView;
+    emptyMessage.hidden = !savedView || shown.length !== 0;
+    pill.hidden = savedView;
+    heading.textContent = savedView ? 'SAVED' : 'ART GALLERY';
+    headingJa.textContent = savedView ? 'お気に入り' : 'アートギャラリー';
+    refreshFavorites();
+    if (restoreFocus) {
+      const next = shown[Math.min(Math.max(0, oldIndex), shown.length - 1)];
+      (next ? favoriteButtons.get(next) : allButton)?.focus({preventScroll:true});
+    }
+    // Related tiles may point to any artwork even in the saved-only view;
+    // the original-size action remains available for those works too.
+  }
+  function showSaved(value) {
+    savedView = value;
+    renderSaved();
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+  function toggleFavorite(work, button) {
+    if (!work) return;
+    const before = savedView ? orderedWorks.filter(item => favorites.has(item.key)) : orderedWorks;
+    const index = before.indexOf(work);
+    if (favorites.has(work.key)) favorites.delete(work.key);
+    else favorites.add(work.key);
+    try { localStorage.setItem(favoriteKey, JSON.stringify([...favorites])); } catch {}
+    refreshFavorites();
+    if (!motion.matches && button.firstElementChild?.animate)
+      button.firstElementChild.animate([{transform:'scale(.78)'},{transform:'scale(1.16)',offset:.45},{transform:'scale(1)'}],{duration:340,easing:'cubic-bezier(.19,.87,.24,1)'});
+    if (savedView) {
+      if (dialog.open) pendingFilter = true;
+      else renderSaved(true, index);
+    }
+  }
+  function initFavorites() {
+    if (!headerHeart || !detailHeart || !toolbar || !emptyMessage || !pill || !heading || !headingJa || !allButton) return;
+    // The existing deferred shuffle and legacy viewer have already run.
+    orderedWorks = [...gallery.querySelectorAll('a.gallery-item')].map(card => byCard.get(card)).filter(Boolean);
+    for (const work of orderedWorks) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'artwork-favorite';
+      button.innerHTML = detailHeart.innerHTML;
+      syncFavorite(button, work);
+      button.addEventListener('click', () => toggleFavorite(work, button));
+      favoriteButtons.set(work, button);
+      work.card.after(button);
+    }
+    placeButtons(orderedWorks);
+    headerHeart.hidden = detailHeart.hidden = false;
+    headerHeart.addEventListener('click', () => showSaved(!savedView));
+    allButton.addEventListener('click', () => { showSaved(false); headerHeart.focus({preventScroll:true}); });
+    detailHeart.addEventListener('click', () => toggleFavorite(current, detailHeart));
+    dialog.addEventListener('close', () => {
+      if (savedView && pendingFilter) {
+        pendingFilter = false;
+        requestAnimationFrame(() => renderSaved(true));
+      }
+    });
+    addEventListener('storage', event => {
+      if (event.key !== favoriteKey && event.key !== null) return;
+      favorites = readFavorites();
+      refreshFavorites();
+      if (savedView) {
+        if (dialog.open) pendingFilter = true;
+        else renderSaved(gallery.contains(document.activeElement));
+      }
+    });
+    // Reconcile cached history restores and cross-tab updates.
+    addEventListener('pageshow', event => {
+      if (!event.persisted) return;
+      favorites = readFavorites();
+      refreshFavorites();
+      if (savedView) renderSaved();
+    });
+    addEventListener('resize', () => placeButtons(savedView ? orderedWorks.filter(work => favorites.has(work.key)) : orderedWorks), {passive:true});
+    refreshFavorites();
+  }
+  if (document.readyState === 'complete') initFavorites();
+  else document.addEventListener('DOMContentLoaded', initFavorites, {once:true});
+
   const keywords = [
     'からっぽバス', 'シロワシ', 'タコレオ', 'アカグマ', 'キントラ', 'アオウシ',
     'タイポグラフィ', 'スケッチ', 'ミース', 'モザイク', 'クリスマス',
@@ -108,6 +260,7 @@
 
   function render(work) {
     current = work;
+    syncFavorite(detailHeart, work);
     previewFailed = false;
     status.hidden = true;
     status.textContent = '';

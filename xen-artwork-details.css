@@ -186,3 +186,127 @@ body.artworks-page #artwork-work-dialog[open] { display: flex; flex-direction: c
   #artwork-work-dialog .artwork-work-related { margin-top: 24px; }
   #artwork-work-dialog .artwork-work-related h3 { margin-bottom: 12px; }
 }
+
+/* ART GALLERY favorites — scope everything to this page and leave the
+   common header, three-column tiles and full-size image viewer intact. */
+body.artworks-page :is(#artwork-saved,.artwork-detail-heart,.artwork-saved-empty,.artwork-saved-toolbar,.artwork-gallery,.pill)[hidden],
+body.artworks-page #artwork-saved span[hidden] { display: none !important; }
+body.artworks-page #xen-site-header #artwork-saved {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.artworks-page #artwork-saved svg { display: block; width: 19px; height: 19px; flex-shrink: 0; }
+body.artworks-page #artwork-saved span {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0 3px;
+  min-width: 16px;
+  height: 16px;
+  line-height: 16px;
+  border-radius: 12px;
+  color: #171717;
+  background: #fff;
+  font-size: 10px;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+body.artworks-page .artwork-gallery { position: relative; }
+body.artworks-page .artwork-favorite {
+  position: absolute;
+  z-index: 2;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #171717;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+body.artworks-page .artwork-favorite::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 0 0 1px rgb(23 23 23 / 7%);
+}
+body.artworks-page .artwork-favorite svg { display: block; width: 18px; height: 18px; pointer-events: none; }
+body.artworks-page :is(#artwork-saved,.artwork-favorite,.artwork-detail-heart)[aria-pressed="true"] svg { fill: currentColor; }
+body.artworks-page .artwork-favorite:focus-visible { outline-offset: -3px; }
+#artwork-work-dialog .artwork-detail-heart {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  min-height: 44px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  color: #eee;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#artwork-work-dialog .artwork-detail-heart svg { display: block; width: 21px; height: 21px; pointer-events: none; }
+body.artworks-page .artwork-saved-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0 14px;
+  margin-bottom: 18px;
+  border-top: 1px solid #d5d5d9;
+  border-bottom: 1px solid #d5d5d9;
+  color: #171717;
+  font-size: 12px;
+  line-height: 1.5;
+}
+body.artworks-page .artwork-show-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  text-align: right;
+  cursor: pointer;
+}
+body.artworks-page .artwork-show-all span { color: #897348; }
+body.artworks-page .artwork-saved-empty {
+  padding: 48px 0 60px;
+  color: #666;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.8;
+}
+@media (max-width: 650px) {
+  body.artworks-page .artwork-favorite { top: 0; right: 0; width: 42px; height: 42px; }
+  body.artworks-page .artwork-favorite::before { inset: 7px; }
+  body.artworks-page .artwork-favorite svg { width: 16px; height: 16px; }
+  #artwork-work-dialog .artwork-work-bar { gap: 5px; }
+}
