@@ -112,3 +112,123 @@
   #cp-pickup p { font-size: 13px; }
   :is(#shirowashi-sento, #shirowashi-oyasumi-line) .cp-cast-links { column-gap: 20px; }
 }
+
+/* ANIMATION — popular & COMEDY videos. Native single drawer, scoped to this page. */
+body.animation-page main .animation-comedy-drawer {
+  --comedy-line: #dedee1;
+  --comedy-gold: #795823;
+  min-width: 0;
+  width: 100%;
+  border-block: 1px solid var(--comedy-line);
+  text-align: left;
+}
+body.animation-page main .animation-comedy-drawer > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 16px;
+  padding: 12px 4px;
+  cursor: pointer;
+  list-style: none;
+  color: #171719;
+  touch-action: manipulation;
+}
+.animation-page .animation-comedy-drawer > summary::marker { content: ''; }
+.animation-page .animation-comedy-drawer > summary::-webkit-details-marker { display: none; }
+.animation-page .animation-comedy-drawer > summary:focus-visible { outline: 2px solid var(--comedy-gold); outline-offset: 3px; }
+.animation-page .animation-comedy-label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.animation-page .animation-comedy-label [lang="en"] { font-size: 15px; font-weight: 500; letter-spacing: .11em; }
+.animation-page .animation-comedy-label [lang="ja"] { color: #68686b; font-size: 12px; font-weight: 400; letter-spacing: .05em; }
+.animation-page .animation-comedy-drawer > summary svg { flex: 0 0 auto; color: var(--comedy-gold); transition: transform 260ms ease; }
+.animation-page .animation-comedy-drawer[open] > summary svg { transform: rotate(180deg); }
+body.animation-page main .animation-comedy-panel { padding: 8px 0 16px; min-width: 0; }
+body.animation-page main .animation-comedy-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: clamp(18px,3vw,28px) clamp(12px,3vw,24px);
+}
+body.animation-page main .animation-comedy-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  text-align: left;
+}
+body.animation-page main .animation-comedy-card .video-container {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  margin: 0;
+}
+body.animation-page main .animation-comedy-card .video-container::before { display: none; }
+body.animation-page main .animation-comedy-card .video-container iframe { width: 100%; height: 100%; border: 0; }
+body.animation-page main .animation-comedy-card h3 {
+  margin: 10px 0 4px;
+  padding: 0;
+  font-size: clamp(13px,2.4vw,16px);
+  line-height: 1.65;
+  letter-spacing: .01em;
+  color: #171719;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.animation-page .animation-comedy-genre {
+  position: absolute;
+  width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+body.animation-page main .animation-comedy-card a.video-source {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  align-self: flex-end;
+  min-height: 44px;
+  margin: auto 0 0;
+  padding: 5px 0;
+  color: #68686b;
+  font-size: 11px;
+  letter-spacing: 0;
+  text-align: right;
+  line-height: 1.5;
+}
+body.animation-page main .animation-comedy-drawer .cp-cast-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: clamp(20px,4vw,36px);
+  row-gap: 0;
+  border-top: 1px solid var(--comedy-line);
+  margin-top: 8px;
+  padding-top: 6px;
+}
+body.animation-page main .animation-comedy-drawer .cp-cast-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 8px;
+  color: var(--comedy-gold);
+  font-size: 12px;
+  letter-spacing: .025em;
+  text-decoration: none;
+  line-height: 1.6;
+}
+.animation-page .animation-comedy-drawer .cp-cast-links a::after {
+  content: "";
+  width: 5px; height: 5px;
+  border-top: 1px solid; border-right: 1px solid;
+  transform: rotate(45deg);
+}
+.animation-page .animation-comedy-drawer .cp-cast-links a:is(:hover,:focus-visible),
+.animation-page .animation-comedy-card a.video-source:is(:hover,:focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+@media (max-width: 700px) {
+  .animation-page .animation-comedy-drawer .xen-cinema-icon { width: 42px; height: 42px; }
+  .animation-page .animation-comedy-drawer .xen-cinema-icon > svg { width: 18px; height: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animation-page .animation-comedy-drawer > summary svg { transition: none; }
+}
