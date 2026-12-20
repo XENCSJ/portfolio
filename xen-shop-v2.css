@@ -7,9 +7,9 @@ button,a{cursor:pointer;color:inherit;text-decoration:none;background:none;paddi
 img{display:block;width:100%;object-fit:contain}
 svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 a svg{width:15px;height:15px;stroke-width:1.8;transition:transform .35s var(--ease)}
-.tool,.order,.tools,.storelink,.headline,.bar,.jump,.titlebar,.filterline,.filters,footer,.section-title,.purchase,#buy,.thumbs,.product-meta,.all-store a,#more a,#backall{display:flex;align-items:center}
+.tool,.order,.tools,.storelink,.headline,.bar,.jump,.titlebar,.filterline,.filters,.section-title,.purchase,#buy,.thumbs,.product-meta,.all-store a,#more a,#backall{display:flex;align-items:center}
 .tool{width:44px;height:44px;justify-content:center;flex-shrink:0;position:relative;transition:color .2s,background .25s}
-.bar,footer,.titlebar,.product-meta,.section-title,.thumbs{justify-content:space-between}
+.bar,.titlebar,.product-meta,.section-title,.thumbs{justify-content:space-between}
 .brand{width:clamp(90px,9vw,142px)}
 .tools{margin-right:-10px}
 .storelink,.jump{font-size:12px;font-weight:500;letter-spacing:.045em}
@@ -67,8 +67,8 @@ img.pack{mix-blend-mode:multiply;padding:8%}
 .all-store{display:flex;justify-content:center;padding:clamp(32px,4vw,68px) 0 clamp(40px,5vw,82px)}
 .all-store a{gap:28px;font-size:14px;padding:16px 0;border-bottom:1px solid;max-width:100%;justify-content:space-between}
 .press button{overflow:hidden;cursor:zoom-in}
-.dark,footer{background:#000;color:#fff}
-.dark,footer{padding-inline:var(--pad)}
+.dark{background:#000;color:#fff}
+.dark{padding-inline:var(--pad)}
 .dark section{padding:clamp(44px,5vw,90px) 0;border-bottom:1px solid #303035}
 .section-title{align-items:flex-end;margin-bottom:clamp(22px,2.8vw,47px)}
 .section-title span{font-size:13px;letter-spacing:.08em}
@@ -86,11 +86,6 @@ img.pack{mix-blend-mode:multiply;padding:8%}
 .press h3{font-size:clamp(15px,1.4vw,25px);font-weight:500}
 .press p{margin-top:12px;font-size:13px;line-height:1.9;color:#cdcbc4}
 .press p span{display:inline-block}
-footer{padding-block:40px calc(40px + env(safe-area-inset-bottom))}
-footer img{filter:invert(1)}
-footer small{font-size:10px;letter-spacing:.07em}
-footer a:last-child{padding:10px}
-footer svg{transform:rotate(-45deg);width:22px;height:22px}
 html:has(dialog:not(.xen-drawer)[open]){overflow:hidden;overscroll-behavior:none}
 dialog:not(.xen-drawer){border:0;padding:0;background:var(--paper);color:var(--ink);overscroll-behavior:contain;max-height:94dvh;max-width:95vw}
 dialog:not(.xen-drawer)::backdrop{background:rgba(16,16,14,.58);animation:fade .25s ease-out}
@@ -181,10 +176,6 @@ dialog:not(.xen-drawer)[open]{animation:enter .4s var(--ease)}
   .press{margin-inline:calc(-1 * var(--pad))}
   .press>div{padding-inline:var(--pad)}
   .press p{margin-top:7px}
-  footer{padding-block:26px calc(26px + env(safe-area-inset-bottom))}
-  footer .brand{width:66px}
-  footer small{font-size:9px}
-  footer a:last-child{margin-right:-7px}
   #item{width:100%;max-width:100%;max-height:min(96dvh,100dvh - env(safe-area-inset-top));margin:auto 0 0}
   .detail{display:block;overflow:auto;max-height:min(96dvh,100dvh - env(safe-area-inset-top));overscroll-behavior:contain}
   #item[open]{animation:sheet .48s var(--ease)}
@@ -242,8 +233,6 @@ dialog:not(.xen-drawer)[open]{animation:enter .4s var(--ease)}
 .stock{color:#8b3c2e;font-size:11px;line-height:1.5;display:block;margin-top:4px;letter-spacing:.03em}
 #availability{margin:8px 0 0}
 #shop-products,.card,[id^="discovery-work-"]{scroll-margin-top:90px}
-.footer-copy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;text-align:center;font-size:10px}
-.footer-copy small{flex-basis:100%;font-size:10px}
 .fallback-catalog{display:grid;gap:8px;margin:20px var(--pad);padding-left:20px}
 .film-card{position:relative;min-width:0}
 .film-card>a{display:block}
@@ -286,8 +275,6 @@ body{max-width:100%;overflow-x:clip}
 .films a{font-size:clamp(12px,1vw,14px);line-height:1.7;letter-spacing:.065em}
 .press h3{font-size:clamp(15px,1.25vw,19px);line-height:1.8;letter-spacing:.025em;font-weight:400}
 .press p{color:#c8c8ce;font-size:14px;line-height:2}
-.footer-copy a{font-size:clamp(11px,1vw,13px);letter-spacing:.025em;line-height:1.7}
-.footer-copy small{color:#b8b8be;letter-spacing:.06em;line-height:1.8;margin-top:6px}
 
 @media(max-width:760px){
   .titlebar{min-height:44px;padding-top:3px}

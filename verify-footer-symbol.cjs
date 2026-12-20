@@ -6,14 +6,14 @@ const assert = require('node:assert/strict');
 const htmlFiles = fs.readdirSync('.').filter(file => file.endsWith('.html'));
 const isNewsPage = file => /^news(?:-\d+)?\.html$/.test(file);
 const sharedPages = htmlFiles.filter(file => fs.readFileSync(file, 'utf8').includes('class="xen-footer-symbol"'));
-// SHOP has its approved editorial storefront footer. All other pages keep the shared footer.
-const pages = [...sharedPages.filter(file=>file!=='apparel.html'),'apparel.html'];
+// SHOP uses the same shared footer as the rest of the portfolio.
+const pages = sharedPages;
 const requiredPages = [
   'animation', 'apparel', 'architecture', 'artworks', 'cinematic', 'creator', 'design',
   'index', 'price-list', 'shirowashi', 'snap', 'sns-management', 'sound', 'space',
   'storybooks', 'studio', 'studio-logo-review', 'takoleo', 'what-is-xen'
 ].map(name => name + '.html');
-assert.deepEqual(sharedPages.filter(file => file!=='apparel.html'&&!isNewsPage(file)).sort(), requiredPages.filter(file=>file!=='apparel.html').sort(),
+assert.deepEqual(sharedPages.filter(file => !isNewsPage(file)).sort(), requiredPages.sort(),
   'Every portfolio page, including both character profiles, has the shared footer');
 assert.deepEqual(sharedPages.filter(isNewsPage), htmlFiles.filter(isNewsPage), 'Every generated NEWS page has the shared footer');
 assert(htmlFiles.includes('apparel.html'),'SHOP page must exist');
@@ -58,35 +58,6 @@ async function inspect(page, width) {
   assert(!v.overflow,'horizontal overflow'); assert(!v.creditsOverflow,'credits overflow');
   return v;
 }
-async function inspectShop(page, label) {
-  const footer=page.locator('footer#contact');
-  assert.equal(await footer.count(),1);
-  await footer.scrollIntoViewIfNeeded();
-  await footer.locator('img').evaluate(img=>img.decode());
-  const values=await footer.evaluate(el=>{
-    const logo=el.querySelector('.brand'), image=logo.querySelector('img');
-    const links=[...el.querySelectorAll('a')].map(a=>a.getAttribute('href'));
-    return {
-      logo:logo.getAttribute('href'),src:image.getAttribute('src'),loaded:image.complete&&image.naturalWidth>0,
-      links,credits:el.querySelector('small').textContent,
-      background:getComputedStyle(el).backgroundColor,
-      overflow:el.scrollWidth>el.clientWidth+1||document.documentElement.scrollWidth>innerWidth+1
-    };
-  });
-  assert.equal(values.logo,'./');
-  assert.equal(values.src,'./xen-shop26-wordmark.webp');
-  assert(values.loaded&&!values.overflow,'SHOP brand wordmark loads without horizontal overflow');
-  assert(values.credits.includes('Powered by XEN')&&values.credits.includes('© XEN CREATIVE STUDIO JAPAN'));
-  for(const link of ['./studio.html#contact','./price-list.html','#top'])assert(values.links.includes(link),'SHOP footer action '+link);
-  assert.equal(await footer.locator('a[href="#top"]').getAttribute('aria-label'),'ページの先頭へ');
-  await page.screenshot({path:`${out}/${label.replace('.html','.png')}`});
-  await footer.locator('a[href="#top"]').focus();
-  await page.keyboard.press('Enter');
-  const deadline=Date.now()+12000;
-  while(await page.evaluate(()=>window.scrollY>=2)&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,100));
-  assert(await page.evaluate(()=>window.scrollY<2),'SHOP native keyboard Back to Top');
-  return values;
-}
 async function run(browser,engine,base,width,mode='normal',chosen=pages) {
   const mobile=width<=600;
   const context=await browser.newContext({viewport:{width,height:mobile?844:900},isMobile:mobile,hasTouch:mobile,javaScriptEnabled:mode!=='no-js',reducedMotion:mode==='reduce'?'reduce':'no-preference'});
@@ -105,11 +76,6 @@ async function run(browser,engine,base,width,mode='normal',chosen=pages) {
     const label=`${engine}-${width}-${mode}-${file}`;
     try {
       await page.goto(`${base}${file}?footer-check=20261027-vertical1`,{waitUntil:'domcontentloaded'});
-      if(file==='apparel.html'){
-        const details=await inspectShop(page,label);
-        results.push({label,pass:true,details});console.log('PASS',label);
-        continue;
-      }
       if(mode!=='no-js') await page.waitForFunction(()=>document.querySelector('footer')?.dataset.footerReady==='true');
       await page.locator('.xen-footer-credits').scrollIntoViewIfNeeded();
       await page.waitForTimeout(1000);
