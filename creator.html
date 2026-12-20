@@ -611,7 +611,7 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
 #meet-xen *,#meet-xen *::before,#meet-xen *::after {box-sizing:border-box}
 #meet-xen details {margin:0;padding:0;border:0}
 #meet-xen summary {
-  display:flex;align-items:center;position:relative;min-height:48px;padding:9px 30px 9px 0;
+  display:flex;align-items:center;position:relative;min-height:56px;padding:10px 30px 10px 0;
   list-style:none;cursor:pointer;border-bottom:var(--meet-line);touch-action:manipulation;
 }
 #meet-xen summary::-webkit-details-marker {display:none}
@@ -659,9 +659,24 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
   word-break:normal;line-break:strict;text-wrap:pretty;
 }
 #meet-xen .meet-examples {margin:0;padding:0;list-style:none}
-#meet-xen .meet-examples li {position:relative;padding-left:16px}
-#meet-xen .meet-examples li+li {margin-top:4px}
-#meet-xen .meet-examples li::before {content:"";position:absolute;top:.94em;left:0;width:6px;border-top:1px solid #949494}
+#meet-xen .meet-icon {
+  display:inline-block;flex:none;width:20px;height:20px;margin-right:10px;vertical-align:middle;
+  fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;
+  pointer-events:none;
+}
+#meet-xen h2 .meet-icon {
+  width:22px;height:22px;color:var(--cr-icon,#c9aa78);margin-right:var(--cr-gap,12px);
+}
+#meet-xen :is(h3,caption) .meet-icon {vertical-align:-.34em}
+#meet-xen .meet-examples li {
+  display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:10px;align-items:start;
+}
+#meet-xen .meet-examples li span span {display:inline-block;max-width:100%}
+#meet-xen .meet-examples li+li {margin-top:10px}
+#meet-xen .meet-examples .meet-icon {
+  width:18px;height:18px;margin:calc(.95em - 9px) auto 0;color:#d0cdc6;
+}
+#meet-xen .meet-dm .meet-icon {width:18px;height:18px}
 #meet-xen table {width:100%;border-collapse:collapse;font:inherit;font-variant-numeric:tabular-nums}
 #meet-xen th,#meet-xen td {padding:9px 0;border-bottom:var(--meet-line);font-weight:400;text-align:right}
 #meet-xen th[scope=row] {color:#ddd;text-align:left;padding-right:10px}
@@ -685,6 +700,7 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
   #meet-xen {font-size:13px;--meet-space:20px}
   #meet-xen h2 {font-size:var(--cr-heading,13px)}
   #meet-xen h2 small {font-size:var(--cr-caption,11px)}
+  #meet-xen h2 small::before {margin-inline:10px}
   #meet-xen .meet-content {grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "fees" "rules" "contact";grid-template-rows:auto;gap:24px}
 }
 @media(prefers-reduced-motion:no-preference) {
@@ -1103,19 +1119,19 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
 </section>
 <section id="meet-xen" aria-labelledby="meet-title">
 <details>
-<summary><h2 id="meet-title"><span lang="en">MEET XEN</span><small lang="ja">ゼンに会う</small></h2></summary>
+<summary><h2 id="meet-title"><svg class="meet-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="6" cy="9.5" r="3"/><circle cx="18" cy="9.5" r="3"/><path d="M1.5 20v-1a4.5 4.5 0 0 1 9 0v1m3 0v-1a4.5 4.5 0 0 1 9 0v1M12 2v2.5M8.5 3l1.2 2M15.5 3l-1.2 2"/></svg><span lang="en">MEET XEN</span><small lang="ja">XENに会う</small></h2></summary>
 <div class="meet-content">
 <div class="meet-intro">
-<h3>ご依頼内容<small>18歳以上限定</small></h3>
+<h3><svg class="meet-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M19.5 11V6a3 3 0 0 0-3-3h-11a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3H6v3l4-3h1M7 7.5h8M7 11h3"/><path d="M13 11h7a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 1-1.5 1.5h-1V21l-3.5-2.5H13a1.5 1.5 0 0 1-1.5-1.5v-4.5A1.5 1.5 0 0 1 13 11Z"/></svg>ご依頼内容<small>18歳以上限定</small></h3>
 <ul class="meet-examples">
-<li>カフェでのお話や、仕事・恋愛のご相談</li>
-<li>動画で紹介した場所へのお出かけ</li>
-<li>ちょっとしたお手伝いや友人役</li>
+<li><svg class="meet-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3.5 8.5h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6Zm13 1h2a3 3 0 0 1 0 6h-2.7M2.5 21h16M7.2 5.5c1-1.5-1-2 0-3.5m5.4 3.5c1-1.5-1-2 0-3.5"/></svg><span>カフェでのお話や、<span>仕事・恋愛のご相談</span></span></li>
+<li><svg class="meet-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M19.4 9.4c0 5.1-7.4 12.1-7.4 12.1s-7.4-7-7.4-12.1a7.4 7.4 0 1 1 14.8 0Z"/><circle cx="12" cy="9.4" r="2.65"/></svg><span>動画で紹介した場所へのお出かけ</span></li>
+<li><svg class="meet-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m14 2 1.3 3.4L19 7l-3.7 1.4L14 12l-1.5-3.6L9 7l3.5-1.6ZM2 13h3.5v8H2zm3.5 1 2.3-1.3a3 3 0 0 1 2.7 0l3.9 1.6a1.6 1.6 0 0 1-1 3L10 16.2m5.4-.5 4.3-2.1a1.6 1.6 0 0 1 1.6 2.8l-6.5 4.1a4.8 4.8 0 0 1-3.6.5l-5.7-1.5"/></svg><span>ちょっとしたお手伝いや友人役</span></li>
 </ul>
 </div>
 <div class="meet-fees">
 <table aria-label="MEET XENの対面コース料金">
-<caption>コース料金</caption>
+<caption><svg class="meet-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.3"/><path d="m8.3 7 3.7 5 3.7-5M8.4 12h7.2m-7.2 3h7.2M12 12v5.5"/></svg>コース料金</caption>
 <tbody>
 <tr><th scope="row">60分コース</th><td>10,000円</td></tr>
 <tr><th scope="row">90分コース</th><td>15,000円</td></tr>
@@ -1124,7 +1140,7 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
 </tbody>
 </table>
 <table class="meet-transport">
-<caption>交通費</caption>
+<caption><svg class="meet-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="4.5" y="2.5" width="15" height="15.5" rx="3"/><path d="M4.5 6h15m-15 5h15M12 6v5M8 18l-3 3.5M16 18l3 3.5M7 20h10"/><g fill="currentColor" stroke="none"><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/></g></svg>交通費</caption>
 <tbody>
 <tr><th scope="row">東京23区内</th><td>1,000円</td></tr>
 <tr><th scope="row">23区外<span>（遠方を除く）</span></th><td>2,000円〜3,000円</td></tr>
@@ -1134,7 +1150,7 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
 <p class="meet-foot"><span>飲食代・入場料などは、</span><span>XENの分も含めてご負担ください。</span></p>
 </div>
 <div id="meet-rules">
-<h3>ご利用ルール</h3>
+<h3><svg class="meet-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="8.5" y="2" width="7" height="4" rx="1.4"/><path d="M8 4H6a2 2 0 0 0-2 2v13.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2m-8 9 2.7 2.7L16 10"/></svg>ご利用ルール</h3>
 <ol class="meet-terms">
 <li><span><span>違法行為や危険な行為は</span><span>お断りします。</span></span></li>
 <li><span><span>無断での撮影・録音・録画は</span><span>禁止です。</span></span></li>
@@ -1143,7 +1159,7 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
 <li><span><span>動画出演・商用撮影・企業案件は、</span><span>別途<a href="https://xencsj.github.io/portfolio/studio.html#contact" target="_blank" rel="noopener">制作相談</a>からご依頼ください。</span></span></li>
 </ol>
 </div>
-<a class="meet-dm" href="https://ig.me/m/xen_csj" target="_blank" rel="noopener noreferrer">Instagram DMでお問い合わせ</a>
+<a class="meet-dm" href="https://ig.me/m/xen_csj" target="_blank" rel="noopener noreferrer"><svg class="meet-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m2.5 10 19-7.5-6.4 19-4.2-8.4L2.5 10Zm8.4 3.1L21.5 2.5"/></svg><span>Instagram DMでお問い合わせ</span></a>
 </div>
 </details>
 </section>
