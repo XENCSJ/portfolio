@@ -634,7 +634,7 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
 #meet-xen h2 small::before {content:"";height:1em;width:1px;background:#686868;margin:0 13px}
 #meet-xen .meet-content {
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  grid-template-areas:"intro fees" "rules fees" "contact contact";align-content:start;grid-template-rows:auto 1fr auto;
+  grid-template-areas:"intro intro" "fees rules" "contact contact";align-content:start;grid-template-rows:auto auto auto;
   gap:26px clamp(40px,6vw,72px);padding:var(--meet-space) 0 0;
 }
 #meet-xen .meet-intro {grid-area:intro}
@@ -668,13 +668,36 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
   width:22px;height:22px;color:var(--cr-icon,#c9aa78);margin-right:var(--cr-gap,12px);
 }
 #meet-xen :is(h3,caption) .meet-icon {vertical-align:-.34em}
+#meet-xen .meet-examples {border-block:var(--meet-line)}
 #meet-xen .meet-examples li {
-  display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:10px;align-items:start;
+  display:grid;grid-template-columns:clamp(42px,13vw,54px) minmax(0,1fr);align-items:center;
+  gap:clamp(14px,4vw,22px);padding:17px 0;
 }
-#meet-xen .meet-examples li span span {display:inline-block;max-width:100%}
-#meet-xen .meet-examples li+li {margin-top:10px}
-#meet-xen .meet-examples .meet-icon {
-  width:18px;height:18px;margin:calc(.95em - 9px) auto 0;color:#d0cdc6;
+#meet-xen .meet-examples li+li {border-top:1px solid #242424}
+#meet-xen .meet-scene {display:block;width:100%;height:auto;max-width:56px;color:var(--cr-icon,#c9aa78)}
+#meet-xen .meet-light {color:#f1dfbd}
+#meet-xen .meet-examples h4 {
+  margin:0;padding:0;
+  font-family:inherit;font-weight:500;font-size:15px;line-height:1.55;
+  letter-spacing:.03em;color:#faf9f6;text-align:left;
+}
+#meet-xen .meet-examples p {
+  margin:5px 0 0 -.48em;padding:0;color:#c4c4c8;font-size:13px;line-height:1.8;
+  text-align:left;line-break:strict;overflow-wrap:anywhere;letter-spacing:.01em;text-wrap:balance;
+}
+#meet-xen .meet-examples p span {display:inline-block;max-width:100%;vertical-align:top}
+@media(min-width:1000px) {
+  #meet-xen .meet-examples p > span {display:inline}
+  #meet-xen .meet-examples {
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:25px 0;
+  }
+  #meet-xen .meet-examples li {
+    display:flex;flex-direction:column;justify-content:flex-start;gap:16px;
+    padding:0 clamp(10px,1.1vw,16px);
+  }
+  #meet-xen .meet-examples li+li {border-top:0;border-left:1px solid #2f2c28}
+  #meet-xen .meet-examples h4 {font-size:14px;letter-spacing:.01em;text-align:center}
+  #meet-xen .meet-examples p {margin:8px 0 0;font-size:13px;text-align:center;text-wrap:balance}
 }
 #meet-xen .meet-dm .meet-icon {width:18px;height:18px}
 #meet-xen table {width:100%;border-collapse:collapse;font:inherit;font-variant-numeric:tabular-nums}
@@ -717,18 +740,23 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
 <link rel="stylesheet" href="./xen-creator-folds.css?v=20261220-channels3">
 <script defer src="./xen-creator-folds.js?v=20261220-channels3"></script>
 <style id="creator-section-pictograms">
-#main-content svg.xi-line {
+#main-content svg.xi-line, #creation-support-title svg.xi-line {
   display:inline-block;flex:none;width:21px;height:21px;margin:0 12px 0 0;
   vertical-align:middle;pointer-events:none;fill:none;stroke:currentColor;
   color:var(--cr-icon,#c9aa78);
 }
-#main-content .cp-section-heading svg.xi-line {vertical-align:-.34em}
+#main-content .cp-section-heading svg.xi-line, #creation-support-title svg.xi-line {vertical-align:-.34em}
 @media (min-width:701px){
-  #main-content .cp-section-heading svg.xi-line {margin-right:16px;vertical-align:-.29em}
+  #main-content .cp-section-heading svg.xi-line, #creation-support-title svg.xi-line {margin-right:16px;vertical-align:-.29em}
 }
 
 #main-content .cp-facts dt .xi-line {width:15px;height:15px;margin-right:6px;vertical-align:-.33em}
-body#top.creator-page #main-content h2.cp-section-heading:has(.xi-line) {padding-bottom:6px}
+body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading:has(.xi-line) {padding-bottom:6px}
+@media(max-width:359px) {
+  body#top.creator-page #creation-support #creation-support-title {column-gap:6px;letter-spacing:.055em}
+  body#top.creator-page #creation-support #creation-support-title > small[lang=ja] {letter-spacing:0}
+  #creation-support-title svg.xi-line {width:18px;height:18px;margin-right:7px}
+}
 @media (max-width:700px){
   #main-content .cp-facts dt .xi-line {width:13px;height:13px;margin-right:4px}
 }
@@ -1090,7 +1118,7 @@ body#top.creator-page #main-content h2.cp-section-heading:has(.xi-line) {padding
 </section>
 <!-- /CREATOR YouTube channels -->
 </main><div class="xen-footer-support"><div class="cp-footer-inner"><section class="project-group creation-support" id="creation-support" aria-labelledby="creation-support-title" data-placement="support">
-  <h2 class="cp-section-heading" id="creation-support-title"><span lang="en">SUPPORT XEN</span><small lang="ja">XENの創作活動を応援する</small></h2>
+  <h2 class="cp-section-heading" id="creation-support-title"><span lang="en"><svg class="xi-line" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5C9 18 2.2 13.1 2.2 8.3a5.3 5.3 0 0 1 9.8-2.8 5.3 5.3 0 0 1 9.8 2.8c0 4.8-6.8 9.7-9.8 12.2Z"/></svg>SUPPORT XEN</span><small lang="ja">XENの創作活動を応援する</small></h2>
   <div class="support-shell">
     <div class="support-options">
       <section class="support-option" aria-labelledby="support-donation-title">
@@ -1143,10 +1171,12 @@ body#top.creator-page #main-content h2.cp-section-heading:has(.xi-line) {padding
 <div class="meet-content">
 <div class="meet-intro">
 <h3><svg class="meet-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M19.5 11V6a3 3 0 0 0-3-3h-11a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3H6v3l4-3h1M7 7.5h8M7 11h3"/><path d="M13 11h7a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 1-1.5 1.5h-1V21l-3.5-2.5H13a1.5 1.5 0 0 1-1.5-1.5v-4.5A1.5 1.5 0 0 1 13 11Z"/></svg>ご依頼内容<small>18歳以上限定</small></h3>
-<ul class="meet-examples">
-<li><svg class="meet-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3.5 8.5h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6Zm13 1h2a3 3 0 0 1 0 6h-2.7M2.5 21h16M7.2 5.5c1-1.5-1-2 0-3.5m5.4 3.5c1-1.5-1-2 0-3.5"/></svg><span>カフェでのお話や、<span>仕事・恋愛のご相談</span></span></li>
-<li><svg class="meet-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M19.4 9.4c0 5.1-7.4 12.1-7.4 12.1s-7.4-7-7.4-12.1a7.4 7.4 0 1 1 14.8 0Z"/><circle cx="12" cy="9.4" r="2.65"/></svg><span>動画で紹介した場所へのお出かけ</span></li>
-<li><svg class="meet-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m14 2 1.3 3.4L19 7l-3.7 1.4L14 12l-1.5-3.6L9 7l3.5-1.6ZM2 13h3.5v8H2zm3.5 1 2.3-1.3a3 3 0 0 1 2.7 0l3.9 1.6a1.6 1.6 0 0 1-1 3L10 16.2m5.4-.5 4.3-2.1a1.6 1.6 0 0 1 1.6 2.8l-6.5 4.1a4.8 4.8 0 0 1-3.6.5l-5.7-1.5"/></svg><span>ちょっとしたお手伝いや友人役</span></li>
+<ul class="meet-examples" role="list">
+<li><svg class="meet-scene" viewBox="0 0 56 56" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M8 24h35v4c0 11-6 17-14 17h-7C14 45 8 39 8 28zm35 3h3c8 0 8 11-1 11h-4M5 49h44M17 49l2 3h13l2-3"/><path class="meet-light" d="M17 17c4-5-4-6 0-11m9 11c4-5-4-7 0-13m9 13c4-5-4-6 0-11"/></svg><div><h4>カフェでおしゃべり</h4><p><span><span>「お茶をしながら、</span><span>XENに</span></span><span><span>動画の裏話を</span><span>聞いてみたい」</span></span></p></div></li>
+<li><svg class="meet-scene" viewBox="0 0 56 56" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M26 35h-7L9 43l2-11a14 14 0 0 1-6-11C5 12 13 6 24 6s19 6 19 15v2"/><path d="M32 45c-3-2-5-5-5-9 0-6 6-11 13-11s13 5 13 11c0 4-2 7-5 9l2 7-8-5h-2a16 16 0 0 1-8-2Z"/><path class="meet-light" d="M24 27s-8-4.8-8-9a4.3 4.3 0 0 1 8-2 4.3 4.3 0 0 1 8 2c0 4.2-8 9-8 9Z"/><path class="meet-light" d="M34.5 36h.2m5.2 0h.2m5.2 0h.2" stroke-width="3.2"/></svg><div><h4>仕事・恋愛の相談</h4><p><span><span>「気になる人を</span><span>食事に誘う</span></span><span><span>メッセージを</span><span>一緒に考えてほしい」</span></span></p></div></li>
+<li><svg class="meet-scene" viewBox="0 0 56 56" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m16 22-11 4v25l15-6 16 6 15-6V20l-11 4M20 33v12m16-12v18"/><path class="meet-light" d="M40 16c0 9-12 20-12 20S16 25 16 16a12 12 0 1 1 24 0Z"/><path class="meet-light" d="m25 11 8 5-8 5Z"/></svg><div><h4>動画のロケ地巡り</h4><p><span><span>「動画に出てきた</span><span>お店で、</span></span><span><span>XENと同じものを</span><span>頼みたい」</span></span></p></div></li>
+<li><svg class="meet-scene" viewBox="0 0 56 56" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 34h8v17H4zm8 2 5-3c2-1 5-1 7 0l10 4a3.3 3.3 0 0 1-2 6l-8-2.5m13-1.5 10-5a3.4 3.4 0 0 1 3.2 6l-15 9c-2 1-5 1.8-9 1L12 47"/><g class="meet-light"><path d="M20 19h24v10H20zm-2-6h28v6H18zm14 0v16M32 13c-12 0-13-8-8-8 4 0 7 4 8 8Zm0 0c12 0 13-8 8-8-4 0-7 4-8 8Z"/></g></svg><div><h4>ちょっとしたお手伝い</h4><p><span><span>「友達の誕生日</span><span>プレゼントを</span></span><span><span>一緒に選んでほしい」</span></span></p></div></li>
+<li><svg class="meet-scene" viewBox="0 0 56 56" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="15.5" cy="21" r="7.2"/><circle cx="40.5" cy="21" r="7.2"/><path d="M4 48v-4a11.5 11.5 0 0 1 23 0v4H4Zm25 0v-4a11.5 11.5 0 0 1 23 0v4H29Z"/><path class="meet-light" d="M28 4v6m-8-4 3.2 5.5M36 6l-3.2 5.5"/></svg><div><h4>友人役・付き添い</h4><p><span><span>「一人で行きづらい</span><span>イベントに、</span></span><span><span>友達として</span><span>一緒に来てほしい」</span></span></p></div></li>
 </ul>
 </div>
 <div class="meet-fees">

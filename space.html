@@ -187,7 +187,10 @@ body.space-page .contents-return:hover { color:#171719; }
 @media(min-width:900px){
  #space-contents.xd-index .xd-groups{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.75rem;border:0}
  #space-contents.xd-index .xd-group{border-top:1px solid #222;border-bottom:0}
- #space-contents.xd-index .xd-group:nth-last-child(-n+2){border-bottom:1px solid #222}
+ #space-contents.xd-index .xd-group:last-child {grid-column:1 / -1;border-bottom:1px solid #222}
+ #space-contents.xd-index .xd-group:last-child .xd-works {
+   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.75rem;
+ }
  #space-contents.xd-index summary{--thumb:clamp(80px,8vw,106px);gap:1.125rem}
 }
 @media(max-width:420px){
@@ -222,7 +225,7 @@ body.space-page #space-contents + .rule + section {padding-top:12px}
 body.space-page #space-contents .xd-kicker {letter-spacing:.1em}
 body.space-page #space-contents .xd-work .xd-sub {overflow-wrap:normal;line-break:auto}
 body.space-page #space-contents .xd-work img {background:#fff}
-body.space-page #space-contents .xd-group:nth-child(5) .xd-work img {object-fit:contain}
+body.space-page #space-contents .xd-group:last-child .xd-work img {object-fit:contain}
 body.space-page :is(.project-group,.gallery-item)[id^="space-"] {scroll-margin-top:12px}
 body.space-page .gallery-item:target {outline:1px solid #9e8961;outline-offset:-1px}
 @media(max-width:359px) {
@@ -238,7 +241,7 @@ body.space-page .gallery-item:target {outline:1px solid #9e8961;outline-offset:-
 <section class="xen-menu-category"><h2 class="xen-menu-heading"><a class="xen-menu-link xen-menu-category-link" href="./studio.html#contact"><span class="xen-menu-en" lang="en">CONTACT</span><span class="xen-menu-ja" lang="ja">制作相談</span></a></h2></section>
 </nav></header><main id="main-content"><section class="hero reveal"><div class="eyebrow">XEN | CREATIVE STUDIO JAPAN</div><h1 class="xen-page-title"><span class="title-en">SPACE</span><span class="page-title-ja" lang="ja">空間</span></h1><p class="lead xen-description">光・音・映像が交差する没入型の空間演出。訪れる人の動きや視点によって体験が変化する、インタラクティブなインスタレーションを創出する領域。</p></section>
 <nav id="space-contents" class="xen-contents xd-index" aria-labelledby="space-contents-heading" tabindex="-1">
-<div class="xd-heading"><h2 id="space-contents-heading">作品一覧</h2><span>6分野&emsp;全7作品</span></div>
+<div class="xd-heading"><h2 id="space-contents-heading">作品一覧</h2><span>5分野&emsp;全7作品</span></div>
 <div class="xd-groups">
 <details class="xd-group">
 <summary><svg class="xd-category-icon" viewBox="0 0 64 64" width="96" height="96" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 12h27a7 7 0 0 1 7 7v27a7 7 0 0 1-14 0V19a7 7 0 0 1 14 0v1M37 46a7 7 0 1 1 14 0M17 12a5 5 0 0 0-5 5v32h25"/><circle cx="44" cy="46" r="2.5"/><path d="m24 18 7 8-7 8-7-8zM17 40l7-6 7 6M24 34v10"/></svg><span class="xd-copy"><span class="xd-kicker" lang="en">WALLPAPER</span><span class="xd-title">壁紙デザイン</span><span class="xd-examples">天然石・稲妻のテクスチャ</span></span><span class="xd-state"><span class="xd-count">2作品</span><span class="xd-mark" aria-hidden="true"></span></span></summary>
@@ -262,14 +265,10 @@ body.space-page .gallery-item:target {outline:1px solid #9e8961;outline-offset:-
 <li><a class="xd-work" href="#space-asanoha"><img alt="" src="./95C7E982-94BF-4920-B9AD-F4E0AFDFF38A.jpeg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">麻の葉文様の灯り</span><span class="xd-sub" lang="en">ASANOHA</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
 </ul></details>
 <details class="xd-group">
-<summary><svg class="xd-category-icon" viewBox="0 0 64 64" width="96" height="96" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 29 32 9l25 20M12 25v27h40V25M20 40v-5a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v5m-12-8v8M18 46v-6a2 2 0 0 1 4 0v2h20v-2a2 2 0 0 1 4 0v6zm3 0v2m22-2v2"/></svg><span class="xd-copy"><span class="xd-kicker" lang="en">INTERIOR</span><span class="xd-title">インテリアデザイン</span><span class="xd-examples">シェアハウスの共有空間と個室</span></span><span class="xd-state"><span class="xd-count">1作品</span><span class="xd-mark" aria-hidden="true"></span></span></summary>
+<summary><svg class="xd-category-icon" viewBox="0 0 64 64" width="96" height="96" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 29 32 9l25 20M12 25v27h40V25M20 40v-5a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v5m-12-8v8M18 46v-6a2 2 0 0 1 4 0v2h20v-2a2 2 0 0 1 4 0v6zm3 0v2m22-2v2"/></svg><span class="xd-copy"><span class="xd-kicker" lang="en">INTERIOR</span><span class="xd-title">インテリアデザイン</span><span class="xd-examples">シェアハウス・映画館書店</span></span><span class="xd-state"><span class="xd-count">2作品</span><span class="xd-mark" aria-hidden="true"></span></span></summary>
 <ul class="xd-works">
 <li><a class="xd-work" href="#space-sharehouse"><img alt="" src="./space-sharehouse-floorplan.jpg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">シェアハウスの</span><span class="xd-part">インテリア提案</span></span><span class="xd-sub" lang="en">SHARE HOUSE</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
-</ul></details>
-<details class="xd-group">
-<summary><svg class="xd-category-icon" viewBox="0 0 64 64" width="96" height="96" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 33V12h44v21M28 18l10 6-10 6zM32 40c-6-5-14-6-22-5v15q12-1 22 4 10-5 22-4V35c-8-1-16 0-22 5v14M16 41q6 0 10 2m12 0q4-2 10-2"/></svg><span class="xd-copy"><span class="xd-kicker" lang="en">BOOKSTORE</span><span class="xd-title">映画館書店</span><span class="xd-examples">映像と読書を楽しむ空間</span></span><span class="xd-state"><span class="xd-count">1作品</span><span class="xd-mark" aria-hidden="true"></span></span></summary>
-<ul class="xd-works">
-<li><a class="xd-work" href="#space-bookstore"><img alt="" src="./space-cinema-bookstore-concept.jpg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label">2050年の書店</span><span class="xd-sub" lang="en">CINEMA BOOKSTORE</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
+<li><a class="xd-work" href="#space-bookstore"><img alt="" src="./space-cinema-bookstore-concept.jpg" width="96" height="96" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('xd-no-image');this.remove()"><span class="xd-copy"><span class="xd-label"><span class="xd-part">映画館書店</span> <span class="xd-part">2050年の書店</span></span><span class="xd-sub" lang="en">CINEMA BOOKSTORE</span></span><span class="xd-view" aria-hidden="true">見る</span></a></li>
 </ul></details>
 </div>
 </nav>
