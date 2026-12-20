@@ -632,6 +632,7 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
 #meet-xen .meet-title{font-size:clamp(20px,2.15vw,25px);font-weight:400;letter-spacing:.045em;color:var(--gold);line-height:1.55;margin:0 0 13px}
 #meet-xen p{margin:0;font-size:14px;line-height:1.95;color:#d3d3d3;line-break:strict;word-break:normal;text-wrap:pretty}
 #meet-xen .meet-info p+p{margin-top:9px}
+#meet-xen .meet-info p span,#meet-xen .meet-foot span,#meet-xen .meet-terms li span span{display:inline-block;max-width:100%;vertical-align:top}
 #meet-xen .meet-price{border-left:1px solid var(--line);text-align:center;padding-left:clamp(24px,4vw,58px)}
 #meet-xen .meet-area{font-size:12px;color:#ccc;letter-spacing:.07em}
 #meet-xen .meet-total{display:flex;align-items:baseline;justify-content:center;gap:15px;margin:5px 0;font-size:16px;line-height:1.35;color:white;white-space:nowrap}
@@ -650,7 +651,8 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
 #meet-xen th:first-child{text-align:left}
 #meet-xen thead th{font-size:12px;color:#ccc;padding-top:0}
 #meet-xen td:last-child{color:var(--gold);font-size:1.18em;letter-spacing:.025em}
-#meet-xen .meet-note span{display:inline-block}
+#meet-xen .meet-transport th{white-space:normal;padding-right:8px}
+#meet-xen .meet-transport th span{display:inline-block}
 #meet-xen .meet-transport caption{text-align:left;color:#ccc;font-size:12px;padding-top:22px}
 #meet-xen .meet-transport td:last-child{font-size:1em;letter-spacing:normal}
 #meet-xen .meet-terms{max-width:680px;margin:21px auto 0;padding:0;list-style:none;counter-reset:meet-term}
@@ -1094,13 +1096,13 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
 <path d="M12.8 18h.3m6.8 0h.3m6.8 0h.3" stroke-width="3"/>
 </svg>
 <h3 class="meet-title">XENと過ごす時間</h3>
-<p>「一度、ゼンに会ってみたい」だけで大丈夫です。カフェで話したり、動画で紹介した場所を一緒に巡ったり。</p>
-<p>仕事や恋愛の相談、ちょっとしたお手伝い、友人役のご依頼も受け付けます。</p>
+<p><span>「一度、ゼンに会ってみたい」</span><span>だけで大丈夫です。</span><br><span>カフェで話したり、</span><span>動画で紹介した場所を一緒に巡ったり。</span></p>
+<p><span>仕事や恋愛の相談、</span><span>ちょっとしたお手伝い、</span><span>友人役のご依頼も受け付けます。</span></p>
 </div>
 <div class="meet-price">
 <p class="meet-area">対面コース　／　18歳以上限定</p>
-<p class="meet-total"><span>60分</span><strong>11,000<small>円</small></strong></p>
-<p class="meet-note"><span>交通費は東京23区内なら料金に含まれ、</span><span>23区外は別途実費です。</span><br>飲食代・入場料などは別途</p>
+<p class="meet-total"><span>60分</span><strong>10,000<small>円</small></strong></p>
+<p class="meet-note">交通費・飲食代・入場料などは別途</p>
 </div>
 </div>
 <details open>
@@ -1109,31 +1111,32 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
 <table aria-label="MEET XENの対面コース料金">
 <thead><tr><th scope="col">コース</th><th scope="col">料金</th></tr></thead>
 <tbody>
-<tr><th scope="row">60分コース</th><td>11,000円</td></tr>
-<tr><th scope="row">90分コース</th><td>16,500円</td></tr>
-<tr><th scope="row">120分コース</th><td>22,000円</td></tr>
-<tr><th scope="row">150分コース</th><td>27,500円</td></tr>
+<tr><th scope="row">60分コース</th><td>10,000円</td></tr>
+<tr><th scope="row">90分コース</th><td>15,000円</td></tr>
+<tr><th scope="row">120分コース</th><td>20,000円</td></tr>
+<tr><th scope="row">150分コース</th><td>25,000円</td></tr>
 </tbody>
 </table>
 <table class="meet-transport">
 <caption>交通費</caption>
 <tbody>
-<tr><th scope="row">東京23区内</th><td>コース料金に含む</td></tr>
-<tr><th scope="row">23区外</th><td>別途実費</td></tr>
+<tr><th scope="row">東京23区内</th><td>1,000円</td></tr>
+<tr><th scope="row">23区外<span>（遠方を除く）</span></th><td>2,000円〜3,000円</td></tr>
+<tr><th scope="row">上記以外の遠方</th><td>実費</td></tr>
 </tbody>
 </table>
-<p class="meet-foot">飲食代・入場料などは、XENの分も含めてご負担ください。</p>
+<p class="meet-foot"><span>飲食代・入場料などは、</span><span>XENの分も含めてご負担ください。</span></p>
 </div>
 </details>
 <details open id="meet-rules">
 <summary>ご利用ルール</summary>
 <ol class="meet-terms">
-<li><span>違法行為や危険な行為はお断りします。</span></li>
-<li><span>無断での撮影・録音・録画は禁止です。</span></li>
-<li><span>SNSへの掲載には、事前にXENによる投稿内容の確認が必要です。</span></li>
-<li><span>個人情報の公開・拡散は禁止です。</span></li>
-<li><span>医療行為や専門的な心理カウンセリングは行いません。</span></li>
-<li><span>動画出演・商用撮影・企業案件は、別途<a href="https://xencsj.github.io/portfolio/studio.html#contact" target="_blank" rel="noopener">制作相談</a>からご依頼ください。</span></li>
+<li><span><span>違法行為や危険な行為は</span><span>お断りします。</span></span></li>
+<li><span><span>無断での撮影・録音・録画は</span><span>禁止です。</span></span></li>
+<li><span><span>SNSへの掲載には、</span><span>事前にXENによる</span><span>投稿内容の確認が必要です。</span></span></li>
+<li><span><span>個人情報の公開・拡散は</span><span>禁止です。</span></span></li>
+<li><span><span>医療行為や</span><span>専門的な心理カウンセリングは</span><span>行いません。</span></span></li>
+<li><span><span>動画出演・商用撮影・企業案件は、</span><span>別途<a href="https://xencsj.github.io/portfolio/studio.html#contact" target="_blank" rel="noopener">制作相談</a>からご依頼ください。</span></span></li>
 </ol>
 </details>
 </div>
