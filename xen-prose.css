@@ -35,3 +35,49 @@ body#top :is(main, #creation-support) .xen-description :is(.xen-phrase, .xen-tai
   word-break: normal !important;
   overflow-wrap: inherit !important;
 }
+
+/* Natural Japanese prose: use ORIGIN as the common reference. */
+body#top :is(main, #creation-support) :is(.xb-copy, .xb-answer, .xen-qa-answer) {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  margin-inline: 0 !important;
+  text-align: left;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  line-break: strict !important;
+  text-wrap: wrap !important;
+}
+
+body#top main #xen-bio :is(.xb-query, .xb-answer .xb-anchor, .xb-copy .xb-anchor) {
+  min-width: 0;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  line-break: strict;
+  text-wrap: wrap;
+}
+body#top main #xen-bio .xb-query .xb-phrase {
+  display: inline;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: inherit;
+}
+body#top main #xen-bio .xb-q:not([open]) > .xb-answer {
+  display: none !important;
+}
+
+/* Allow old phrase wrappers to flow in prose, without changing headings or lyrics. */
+body#top :is(main, #creation-support) :is(p, blockquote, dd):not(:where(.sound-song-lyrics *, .sound-lyric-section *)) :is(.xen-phrase, .xen-tail) {
+  display: inline !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: inherit !important;
+}
+@media (max-width: 768px) {
+  body#top main :is(p, blockquote, dd):not(:where(.sound-song-lyrics *, .sound-lyric-section *)) {
+    text-wrap: wrap;
+  }
+}
