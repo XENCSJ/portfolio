@@ -303,3 +303,29 @@ body#top.places-page main :is(.pl-body p,.pl-story .xen-description,.pl-body dd,
   .places-page .pl-fees :is(td,th){padding-inline:7px}
 }
 @media print{.places-page .pl-fees,.places-page .pl-fee-row{break-inside:avoid}}
+
+/* Match the ORIGIN prose wrapping used across the portfolio. Keep card headings,
+   prices, metadata, tables and intentional paragraph breaks unchanged. */
+body#top.places-page main :is(.pl-body p, .pl-story .xen-description, .pl-body dd, .pl-ref, .guidelist .xen-description) {
+  min-width: 0;
+  max-width: none;
+  white-space: normal;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+  text-wrap: wrap;
+}
+body#top.places-page main :is(.pl-body p, .pl-story .xen-description, .pl-body dd) {
+  text-align: start;
+  text-justify: auto;
+}
+body#top.places-page main :is(.pl-body p, .pl-story .xen-description, .pl-body dd, .pl-ref, .guidelist .xen-description) :is(.jp, .pl-unit, .pl-guideintro) {
+  display: inline;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: inherit;
+}
+body#top.places-page main :is(.pl-body p, .pl-story .xen-description) .jp::after,
+body#top.places-page main :is(.pl-body p, .pl-story .xen-description) .jp > span:empty::after {
+  content: none;
+}
