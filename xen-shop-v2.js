@@ -109,8 +109,10 @@
     $('.indicator').style.width=current.offsetWidth+'px';
     $('.indicator').style.transform='translateX('+current.offsetLeft+'px)';
   }
+  // Keep these approved product photographs as the cover, including on hover.
+  const coverOnly=new Set(['94767782','73386875','156851036']);
   function card(item,index) {
-    const second=item.photos[1], cover=item.photos[0], name=escape(item.name);
+    const second=coverOnly.has(String(item.id))?null:item.photos[1], cover=item.photos[0], name=escape(item.name);
     return '<article class="card '+item.category+'" id="base-product-'+item.id+'" data-product-id="'+item.id+'">' +
       '<button class="select" data-open="'+item.id+'" aria-label="'+name+'、'+item.kind+'、'+amount(item)+' の詳細を表示" aria-haspopup="dialog">' +
       '<span class="frame">'+image(cover,altFor(item,cover),'first',index>3)+(second?image(second,'','second'):'')+'</span>'+
@@ -274,20 +276,13 @@
       if(prev===document.body)($('#cards .select')||$('#empty button')).focus({preventScroll:true});
     }
   });
-  all('dialog').forEach(dialog=>{
+  all('dialog:not(.xen-drawer)').forEach(dialog=>{
     dialog.querySelector('.quit').onclick=()=>dialog.close();
     dialog.addEventListener('click',e=>{
       const bounds=dialog.getBoundingClientRect();
       if(e.target===dialog && (e.clientX<bounds.left||e.clientX>bounds.right||e.clientY<bounds.top||e.clientY>bounds.bottom))dialog.close();
     });
   });
-  $('#hamburger').onclick=()=>{
-    $('#menu').showModal();
-    $('#menu').scrollTop=0;
-    $('#hamburger').setAttribute('aria-expanded','true');
-  };
-  $('#menu').addEventListener('close',()=>$('#hamburger').setAttribute('aria-expanded','false'));
-  all('#menu a').forEach(link=>link.onclick=()=>$('#menu').close());
   all('[data-viewer]').forEach(el=>el.onclick=()=>{
     $('#lightbox img').src=photos[el.dataset.viewer];
     $('#lightbox img').alt=el.querySelector('img').alt;
@@ -310,9 +305,9 @@
     'character-takoleo':['157783299'],
     'character-kuro-usagi':['156849283'],
     'lapis-lazuli-ring':['lapis-lazuli-ring'],
-    'discovery-work-e5442beef419':['94767782',1],
-    'discovery-work-4eea912c464d':['94767782',0],
-    'discovery-work-9d58b61e88de':['73386875',0]
+    'discovery-work-e5442beef419':['94767782','back-hoodie'],
+    'discovery-work-4eea912c464d':['94767782','logo-hoodie'],
+    'discovery-work-9d58b61e88de':['73386875','logo-hat']
   };
   function followHash(){
     let hash;try{hash=decodeURIComponent(location.hash.slice(1));}catch(_){return}
@@ -339,7 +334,11 @@
       const card=document.getElementById('base-product-'+entry[0]);
       card?.scrollIntoView({block:'center',behavior:'instant'});
       card?.querySelector('.select')?.focus({preventScroll:true});
-      if(!hash.startsWith('base-product-'))openItem(ids.get(entry[0]),entry[1]||0);
+      if(!hash.startsWith('base-product-')){
+        const item=ids.get(entry[0]);
+        const photo=typeof entry[1]==='string'?Math.max(0,item.photos.indexOf(entry[1])):0;
+        openItem(item,photo);
+      }
       return;
     }
     const target=document.getElementById(hash==='base-products-title'?'heading':hash);

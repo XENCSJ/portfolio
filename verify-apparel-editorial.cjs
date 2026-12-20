@@ -144,9 +144,10 @@ const discoveryAnchors=['466b57eb2367','f475cac02654','e5442beef419','bff9d975c1
         await page.waitForFunction(()=>!document.querySelector('#film-player iframe'));
       }
       await page.locator('#hamburger').click();
-      assert.equal(await page.locator('#menu[open]').isVisible(),true);
+      await page.locator('#xen-drawer[open]').waitFor({state:'visible'});
+      assert.equal(await page.locator('#xen-menu a[aria-current="page"]').getAttribute('href'),'./apparel.html');
       await page.keyboard.press('Escape');
-      assert.equal(await page.locator('#menu[open]').count(),0);
+      await page.locator('#xen-drawer[open]').waitFor({state:'hidden'});
       await page.evaluate(()=>scrollTo(0,0));
       await page.screenshot({path:`${out}/top-${width}.jpg`,type:'jpeg',quality:92});
       await page.locator('#items').screenshot({path:`${out}/catalog-${width}.jpg`,type:'jpeg',quality:92});

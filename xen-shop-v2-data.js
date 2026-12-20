@@ -64,6 +64,7 @@ const products=[
     "alt": "左胸と右袖に白いロゴを配した黒いパーカー",
     "description": "左胸と袖に白いロゴを配し、背中に大きくXENのシンボルをプリントしたプルオーバーパーカー。",
     "photos": [
+      "hoodie-product.jpg",
       "logo-hoodie",
       "back-hoodie"
     ]
@@ -151,6 +152,7 @@ const products=[
     "alt": "黒いバケットハットの正面に白いシンボル",
     "description": "黒地に白いシンボルがひとつ。綿100％のバケットハット。",
     "photos": [
+      "bucket-hat-product.jpg",
       "logo-hat"
     ]
   },
@@ -278,6 +280,8 @@ const products=[
 ];
 const photos={
   "wordmark": "./xen-shop26-wordmark.webp",
+  "hoodie-product.jpg": "./xen-shop26-hoodie-product.jpg",
+  "bucket-hat-product.jpg": "./xen-shop26-bucket-hat-product.jpg",
   "logo-hoodie": "./xen-shop26-logo-hoodie.webp",
   "back-hoodie": "./xen-shop26-back-hoodie.webp",
   "logo-hat": "./xen-shop26-logo-hat.webp",
