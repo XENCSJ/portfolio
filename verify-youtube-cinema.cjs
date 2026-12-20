@@ -10,14 +10,15 @@ if(!baseline){
   baseline='FETCH_HEAD';
 }
 const latestVideos=JSON.parse(fs.readFileSync('youtube-latest.json','utf8'));
-const pages={storybooks:3,animation:10,sound:7,cinematic:4,apparel:3,creator:latestVideos.items.length};
+const pages={storybooks:3,animation:11,sound:7,cinematic:4,apparel:3,creator:latestVideos.items.length};
+const featuredComedy = {id:'shirowashi-oyasumi-line', video:'yyv2a1BefM4', title:'「おやすみ」のあと、LINEが45通続いた【アニメコント】'};
 const comedyVideos = [
   {id:'shirowashi-mou-neta', video:'p2aufX3ViJ8', title:'「もう寝た？」って聞かなきゃよかった【アニメコント】'},
-  {id:'shirowashi-oyasumi-line', video:'yyv2a1BefM4', title:'「おやすみ」のあと、LINEが45通続いた【アニメコント】'},
   {id:'shirowashi-sento', video:'SNeJ8CpgBHY', title:'銭湯に白米を持ち込むシロワシ【アニメコント】'},
-  {id:'shirowashi-news', video:'DNIpit38Wno', title:'寝ようとしたら、勝手にニュース番組を始めた【アニメコント】'}
+  {id:'shirowashi-news', video:'DNIpit38Wno', title:'寝ようとしたら、勝手にニュース番組を始めた【アニメコント】'},
+  {id:'shirowashi-christmas-present', video:'czYyh9VmcUA', title:'クリスマスプレゼントって、動くっけ？【アニメコント】'}
 ];
-const newAnimations = [...comedyVideos, {id:'sora-ni-tokeru-mv', video:'MW9e26T_niw', title:'空に溶ける｜オリジナルMV'}];
+const newAnimations = [featuredComedy, ...comedyVideos, {id:'sora-ni-tokeru-mv', video:'MW9e26T_niw', title:'空に溶ける｜オリジナルMV'}];
 const old=new Map();
 for(const file of [...Object.keys(pages).map(n=>n+'.html'),'xen-latest-videos.js','youtube-latest.json'])
   old.set(file,execFileSync('git',['show',baseline+':'+file]));
@@ -34,7 +35,7 @@ const server=http.createServer((req,res)=>{
 // Footer dimensions are intentionally verified by verify-footer-symbol.cjs.
 // Keep this comparison focused on unchanged header/main content and media.
 const layout=()=>({width:document.documentElement.scrollWidth,
-  nodes:[...document.querySelectorAll('header,main,main section,main .grid,main .work,main h1,main h2,main h3,main p,main .animation-subtitle,.video-container,.xen-latest-play,.xen-latest-title')].filter(e=>!e.closest('.animation-page .work[hidden], .animation-comedy-drawer[hidden], #latest-videos[hidden]')).map(e=>{
+  nodes:[...document.querySelectorAll('header,main,main section,main .grid,main .work,main h1,main h2,main h3,main p,main .animation-subtitle,.video-container,.xen-latest-play,.xen-latest-title')].filter(e=>!e.closest('.animation-page .work[hidden], #animation-comedy[hidden], #latest-videos[hidden]')).map(e=>{
     const r=e.getBoundingClientRect(),viewportCoordinates=getComputedStyle(e).position==='fixed'||!e.getClientRects().length;
     // A navigation-only ID on the existing heading does not change its layout.
     const id=e.matches('h3#breathing-architecture')?'':e.id;
@@ -66,10 +67,10 @@ const layout=()=>({width:document.documentElement.scrollWidth,
         // The requested specialist-channel section adds height below LATEST VIDEOS.
         // The requested discovery entrance also adds height at the end of main.
         // These additions are covered by verify-creator-channels.cjs / verify-discovery.cjs.
-        // Remove only that addition here to keep the original-page comparison strict.
-        if(name==='creator')await page.locator('#youtube-channels, .xen-discovery-entry').evaluateAll(es=>es.forEach(e=>e.remove()));
+        // Exclude independent channels/discovery additions and the moved lifestyle section.
+        if(name==='creator')await page.locator('#youtube-channels, .xen-discovery-entry, #personal').evaluateAll(es=>es.forEach(e=>e.remove()));
         await page.evaluate(()=>scrollTo(0,0));await page.waitForTimeout(150);
-        // Compare all six unchanged surrounding works independently of the new comedy drawer.
+        // Compare all six unchanged surrounding works independently of the revised comedy section.
         const changedWorks = page.locator('#animation-comedy, main .work#shirowashi-sento, main .work#shirowashi-oyasumi-line');
         if(name==='animation'){
           await changedWorks.evaluateAll(works => {
@@ -112,15 +113,16 @@ const layout=()=>({width:document.documentElement.scrollWidth,
           const length = Array.from((await description.textContent()).trim()).length;
           assert(length >= 80 && length <= 120, 'Unexpected description length: ' + length);
         }
-        const drawer = target.locator('#animation-comedy');
-        const cards = drawer.locator('.animation-comedy-card');
-        const summary = drawer.locator('summary');
-        assert.equal(await drawer.count(),1);
-        assert.equal(await drawer.getAttribute('open'),null,'Comedy drawer starts closed');
-        assert.equal(await cards.first().isVisible(),false);
+        const comedy = target.locator('#animation-comedy');
+        const feature = comedy.locator('#'+featuredComedy.id);
+        const cards = comedy.locator('.animation-comedy-card');
+        assert.equal(await comedy.count(),1);
+        assert.equal(await comedy.locator('details,summary').count(),0,'Comedy remains visible');
+        assert(!((await comedy.textContent()).includes('人気動画')));
+        assert(await feature.isVisible());assert(await cards.first().isVisible());
         assert.equal(await cards.count(),4);
         assert.deepEqual(await cards.evaluateAll(es=>es.map(e=>e.id)),comedyVideos.map(v=>v.id));
-        assert.deepEqual(await drawer.locator('.cp-cast-links a').evaluateAll(es=>es.map(e=>e.getAttribute('href'))),['./shirowashi.html','./takoleo.html']);
+        assert.deepEqual(await comedy.locator('.cp-cast-links a').evaluateAll(es=>es.map(e=>e.getAttribute('href'))),['./shirowashi.html','./takoleo.html']);
         for (const {id,video,title} of newAnimations) {
           const work = target.locator('#' + id);
           assert.equal((await work.locator('h3').textContent()).trim(),title);
@@ -130,24 +132,23 @@ const layout=()=>({width:document.documentElement.scrollWidth,
         }
         const metadata=JSON.parse(await target.locator('script[type="application/ld+json"]').first().textContent());
         const list=metadata['@graph'].find(n=>n['@type']==='ItemList'&&n['@id'].endsWith('#animation-comedy'));
-        assert.deepEqual(list.itemListElement.map(x=>x.item['@id'].split('#').pop()),comedyVideos.map(v=>v.id));
-        // Both current and legacy deep links must reveal the right card.
-        for(const id of ['shirowashi-oyasumi-line','shirowashi-sento']){
+        assert.equal(list.numberOfItems,5);
+        assert.deepEqual(list.itemListElement.map(x=>x.item['@id'].split('#').pop()),[featuredComedy,...comedyVideos].map(v=>v.id));
+        // Current and legacy anchors still reach visible featured/related work without opening a drawer.
+        for(const id of ['animation-comedy','shirowashi-oyasumi-line','shirowashi-sento']){
           await target.evaluate(id=>{location.hash=id;},id);
-          await target.waitForFunction(()=>document.querySelector('#animation-comedy').open);
           assert(await target.locator('#'+id).isVisible());
-          assert.equal(await drawer.locator('iframe').count(),0);
-          await summary.click();
-          assert.equal(await drawer.getAttribute('open'),null);
         }
         await target.evaluate(()=>history.replaceState(null,'',location.pathname+location.search));
-        await summary.press('Enter');
-        assert.equal(await drawer.getAttribute('open'),'');
         const boxes=await cards.evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width}}));
         assert(Math.abs(boxes[0].y-boxes[1].y)<1 && Math.abs(boxes[2].y-boxes[3].y)<1);
         assert(boxes[1].x>boxes[0].x && boxes[2].y>boxes[0].y);
         assert(boxes.every(b=>Math.abs(b.w-boxes[0].w)<1));
-        assert.equal(await drawer.locator('iframe').count(),0);
+        const big=await feature.locator('.video-container').boundingBox();
+        const mvBox=await target.locator('#sora-ni-tokeru-mv .video-container').boundingBox();
+        assert(Math.abs(big.width-mvBox.width)<1,'Feature equals existing full-width work');
+        assert(big.width>boxes[0].w*1.9,'Feature substantially larger than related card');
+        assert.equal(await comedy.locator('iframe').count(),0);
         shots.after=await target.evaluate(layout);
         assert(shots.after.width <= width, 'Animation cards overflow');
       }
@@ -176,15 +177,13 @@ const layout=()=>({width:document.documentElement.scrollWidth,
         await target.evaluate(()=>scrollTo(0,0));
         assert.deepEqual(await target.evaluate(layout),shots.after,'playback preserves outside layout');
         if(name==='animation'){
-          const drawer=target.locator('#animation-comedy');
-          await drawer.locator('summary').click();
-          await target.waitForFunction(()=>document.querySelector('#animation-comedy').querySelectorAll('.xen-cinema-cover').length===4);
-          assert.equal(await drawer.locator('iframe').count(),0,'Closing stops comedy playback');
-          assert.equal(await target.locator('#sora-ni-tokeru-mv iframe').count(),1,'Closing leaves other works untouched');
-          await drawer.locator('summary').press('Space');
-          await drawer.locator('.xen-cinema-cover').nth(2).press('Enter');
-          const reopened=new URL(await drawer.locator('iframe').getAttribute('src'));
-          assert.equal(reopened.pathname,'/embed/SNeJ8CpgBHY');
+          const related=target.locator('#shirowashi-sento');
+          await related.locator('.xen-cinema-cover').press('Enter');
+          const relatedURL=new URL(await related.locator('iframe').getAttribute('src'));
+          assert.equal(relatedURL.pathname,'/embed/SNeJ8CpgBHY');
+          assert.equal(relatedURL.searchParams.get('autoplay'),'1');
+          assert.equal(await target.locator('#shirowashi-oyasumi-line iframe').count(),1);
+          assert.equal(await target.locator('#sora-ni-tokeru-mv iframe').count(),1);
         }
       }else{
         await target.getByRole('button',{name:'閉じる ×'}).click();await frame.waitFor({state:'detached'});

@@ -224,38 +224,7 @@ body.artworks-page #artwork-saved span {
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
-body.artworks-page .artwork-gallery { position: relative; }
-body.artworks-page .artwork-favorite {
-  position: absolute;
-  z-index: 2;
-  top: 2px;
-  right: 2px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: #171717;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-body.artworks-page .artwork-favorite::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 5px;
-  border-radius: 50%;
-  background: rgba(255,255,255,.9);
-  box-shadow: 0 0 0 1px rgb(23 23 23 / 7%);
-}
-body.artworks-page .artwork-favorite svg { display: block; width: 18px; height: 18px; pointer-events: none; }
-body.artworks-page :is(#artwork-saved,.artwork-favorite,.artwork-detail-heart)[aria-pressed="true"] svg { fill: currentColor; }
-body.artworks-page .artwork-favorite:focus-visible { outline-offset: -3px; }
+body.artworks-page :is(#artwork-saved,.artwork-detail-heart)[aria-pressed="true"] svg { fill: currentColor; }
 #artwork-work-dialog .artwork-detail-heart {
   display: grid;
   place-items: center;
@@ -305,8 +274,5 @@ body.artworks-page .artwork-saved-empty {
   line-height: 1.8;
 }
 @media (max-width: 650px) {
-  body.artworks-page .artwork-favorite { top: 0; right: 0; width: 42px; height: 42px; }
-  body.artworks-page .artwork-favorite::before { inset: 7px; }
-  body.artworks-page .artwork-favorite svg { width: 16px; height: 16px; }
   #artwork-work-dialog .artwork-work-bar { gap: 5px; }
 }

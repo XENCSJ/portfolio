@@ -54,7 +54,6 @@
   const heading = document.querySelector('.xen-page-title .title-en');
   const headingJa = document.querySelector('.xen-page-title .page-title-ja');
   const byKey = new Map(works.map(work => [work.key, work]));
-  const favoriteButtons = new Map();
   let favorites = readFavorites();
   let savedView = false;
   let orderedWorks = [];
@@ -81,38 +80,24 @@
       headerHeart.setAttribute('aria-label', (savedView ? '作品一覧に戻る' : 'お気に入りを見る') + '（' + count + '件）');
     }
     if (countLabel) countLabel.textContent = '保存した作品（' + count + '件）';
-    for (const [work, button] of favoriteButtons) syncFavorite(button, work);
     if (current) syncFavorite(detailHeart, current);
     return count;
   }
-  // Keep anchors as direct grid children; absolutely placed sibling buttons
-  // occupy the corresponding cells without changing the three-column layout.
-  function placeButtons(shown) {
-    const columns = getComputedStyle(gallery).gridTemplateColumns.split(' ').length || 3;
-    shown.forEach((work, i) => {
-      const button = favoriteButtons.get(work);
-      if (!button) return;
-      button.style.gridColumn = (i % columns + 1) + ' / span 1';
-      button.style.gridRow = (Math.floor(i / columns) + 1) + ' / span 1';
-    });
-  }
-  function renderSaved(restoreFocus = false, oldIndex = 0) {
+  function renderSaved(restoreFocus = false, oldIndex, preferredCard = document.activeElement) {
     if (!orderedWorks.length) return;
     const shown = savedView ? orderedWorks.filter(work => favorites.has(work.key)) : orderedWorks;
+    if (oldIndex === undefined) oldIndex = [...gallery.querySelectorAll('a.gallery-item')].indexOf(preferredCard);
     const nodes = document.createDocumentFragment();
     const oldNodes = document.createDocumentFragment();
     // Move DOM nodes rather than clones, retaining stable anchor IDs, exact
     // images, the original viewer's click bindings and the shuffled order.
     for (const work of orderedWorks) {
-      const button = favoriteButtons.get(work);
       if (work.card.parentNode === gallery) oldNodes.append(work.card);
-      if (button?.parentNode === gallery) oldNodes.append(button);
     }
-    for (const work of shown) nodes.append(work.card, favoriteButtons.get(work));
+    for (const work of shown) nodes.append(work.card);
     gallery.append(nodes);
     gallery.hidden = shown.length === 0;
     gallery.setAttribute('aria-label', savedView ? 'お気に入りのアート作品一覧' : 'XENのアート作品一覧');
-    placeButtons(shown);
     toolbar.hidden = !savedView;
     emptyMessage.hidden = !savedView || shown.length !== 0;
     pill.hidden = savedView;
@@ -121,7 +106,8 @@
     refreshFavorites();
     if (restoreFocus) {
       const next = shown[Math.min(Math.max(0, oldIndex), shown.length - 1)];
-      (next ? favoriteButtons.get(next) : allButton)?.focus({preventScroll:true});
+      const focus = gallery.contains(preferredCard) ? preferredCard : (next?.card || allButton);
+      focus?.focus({preventScroll:true});
     }
     // Related tiles may point to any artwork even in the saved-only view;
     // the original-size action remains available for those works too.
@@ -150,27 +136,10 @@
     if (!headerHeart || !detailHeart || !toolbar || !emptyMessage || !pill || !heading || !headingJa || !allButton) return;
     // The existing deferred shuffle and legacy viewer have already run.
     orderedWorks = [...gallery.querySelectorAll('a.gallery-item')].map(card => byCard.get(card)).filter(Boolean);
-    for (const work of orderedWorks) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'artwork-favorite';
-      button.innerHTML = detailHeart.innerHTML;
-      syncFavorite(button, work);
-      button.addEventListener('click', () => toggleFavorite(work, button));
-      favoriteButtons.set(work, button);
-      work.card.after(button);
-    }
-    placeButtons(orderedWorks);
     headerHeart.hidden = detailHeart.hidden = false;
     headerHeart.addEventListener('click', () => showSaved(!savedView));
     allButton.addEventListener('click', () => { showSaved(false); headerHeart.focus({preventScroll:true}); });
     detailHeart.addEventListener('click', () => toggleFavorite(current, detailHeart));
-    dialog.addEventListener('close', () => {
-      if (savedView && pendingFilter) {
-        pendingFilter = false;
-        requestAnimationFrame(() => renderSaved(true));
-      }
-    });
     addEventListener('storage', event => {
       if (event.key !== favoriteKey && event.key !== null) return;
       favorites = readFavorites();
@@ -187,7 +156,6 @@
       refreshFavorites();
       if (savedView) renderSaved();
     });
-    addEventListener('resize', () => placeButtons(savedView ? orderedWorks.filter(work => favorites.has(work.key)) : orderedWorks), {passive:true});
     refreshFavorites();
   }
   if (document.readyState === 'complete') initFavorites();
@@ -295,9 +263,17 @@
     root.classList.remove('artwork-work-open');
     root.style.removeProperty('--artwork-lock-top');
     scrollTo({top:y, behavior:'instant'});
+    const formerOpener = opener;
+    const formerIndex = [...gallery.querySelectorAll('a.gallery-item')].indexOf(formerOpener);
     opener?.focus({preventScroll:true});
     opener = null;
     current = null;
+    if (savedView && pendingFilter) {
+      pendingFilter = false;
+      // If the opened work was unsaved, return focus to its nearest remaining
+      // tile, or to "all works" when none remain.
+      requestAnimationFrame(() => renderSaved(true, formerIndex, formerOpener));
+    }
   }
 
   function show(work) {

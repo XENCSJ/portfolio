@@ -511,8 +511,8 @@ body#top.creator-page #main-content :is(.xp-fold,.xen-qa-disclosure) > summary::
 }
 body#top.creator-page #main-content :is(.xp-fold,.xen-qa-disclosure)[open] > summary::after {content:'−'}
 body#top.creator-page #main-content .xen-qa-mark {display:none}
-body#top.creator-page #main-content > :is(#xen-qa,#background,#youtube-channels) {padding-top:calc(var(--cr-space) * .65)}
-body#top.creator-page #main-content :is(#xen-qa,#background,#youtube-channels) + .cp-section {padding-top:calc(var(--cr-space) * .77)}
+body#top.creator-page #main-content > :is(#xen-qa,#background,#personal,#youtube-channels) {padding-top:calc(var(--cr-space) * .65)}
+body#top.creator-page #main-content :is(#xen-qa,#background,#personal,#youtube-channels) + .cp-section {padding-top:calc(var(--cr-space) * .77)}
 body#top.creator-page .xp-fold [id] {scroll-margin-top:36px}
 #youtube-channels .xc-channel .xc-toggle {cursor:default;grid-template-columns:80px minmax(0,1fr);background:transparent}
 #youtube-channels .xc-panel {display:block}
@@ -714,9 +714,9 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
  </section>
  <nav class="cp-jump" aria-label="プロフィール内の目次">
   <a href="#about">XENについて</a>
-  <a href="#personal">趣味と日常</a>
   <a href="#creative-origin">創作の原点</a>
   <a href="#background">経歴</a>
+  <a href="#personal">趣味と日常</a>
   <a href="#philosophy">創作への想い</a>
   <a href="#xen-qa">よくある質問</a>
   <a href="#latest-videos">おすすめ動画</a>
@@ -730,7 +730,6 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
  <div class="cp-about-layout xen-prose-container"><div class="cp-copy xen-prose-container" data-cp-reveal><p class="xen-description">建築の構成力とエンターテインメントの演出力を融合し、映像・PV・写真・音楽・絵本・空間など、多層的なクリエイティブを展開。XEN | CREATIVE STUDIO JAPAN として、世界観設計から作品制作までを手がけている。</p></div>
 </div>
 </section>
-<section class="cp-section" id="personal" aria-labelledby="personal-title"><h2 class="cp-section-heading" id="personal-title"><span lang="en">LIFESTYLE</span><small lang="ja">趣味と日常</small></h2><ul class="cp-personal"><li data-cp-reveal style="--cp-delay:0ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9v6m12-6v6M3 10v4m18-4v4M6 12h12M3 12h3m12 0h3"/></svg><div><h3>Fitness</h3><p>筋トレ</p></div></li><li data-cp-reveal style="--cp-delay:70ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l2-3h4l2 3h4v14H4V6Z"/><circle cx="12" cy="13" r="4"/></svg><div><h3>Photography</h3><p>カメラ・写真</p></div></li><li data-cp-reveal style="--cp-delay:140ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-6 9 6ZM5 11v8m5-8v8m4-8v8m5-8v8M3 21h18"/></svg><div><h3>Art & Culture</h3><p>美術館・映画</p></div></li><li data-cp-reveal style="--cp-delay:210ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l7-12 4 6 3-4 4 10ZM7 5c-2-2 2-2 0-4m6 4c-2-2 2-2 0-4"/></svg><div><h3>Lifestyle</h3><p>サウナ・アウトドア</p></div></li></ul></section>
 <section class="cp-section cp-origin" id="creative-origin" aria-labelledby="creative-origin-title">
   <h2 class="cp-section-heading" id="creative-origin-title"><span lang="en">ORIGIN</span><small lang="ja">創作の原点</small></h2>
   <div class="cp-origin-layout">
@@ -818,6 +817,11 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
   <p>それぞれの経験を重ね、XEN CSJとして、世界観設計から作品制作までを手がけている。</p>
   <p class="cp-related-link"><a href="./architecture.html">建築設計を見る <span aria-hidden="true">↗</span></a></p>
  </div>
+ </details>
+</section>
+<section class="cp-section" id="personal" aria-labelledby="personal-title">
+ <details class="xp-fold"><summary><h2 class="cp-section-heading" id="personal-title"><span lang="en">LIFESTYLE</span><small lang="ja">趣味と日常</small></h2></summary>
+ <ul class="cp-personal"><li data-cp-reveal style="--cp-delay:0ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9v6m12-6v6M3 10v4m18-4v4M6 12h12M3 12h3m12 0h3"/></svg><div><h3>Fitness</h3><p>筋トレ</p></div></li><li data-cp-reveal style="--cp-delay:70ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l2-3h4l2 3h4v14H4V6Z"/><circle cx="12" cy="13" r="4"/></svg><div><h3>Photography</h3><p>カメラ・写真</p></div></li><li data-cp-reveal style="--cp-delay:140ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-6 9 6ZM5 11v8m5-8v8m4-8v8m5-8v8M3 21h18"/></svg><div><h3>Art & Culture</h3><p>美術館・映画</p></div></li><li data-cp-reveal style="--cp-delay:210ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l7-12 4 6 3-4 4 10ZM7 5c-2-2 2-2 0-4m6 4c-2-2 2-2 0-4"/></svg><div><h3>Lifestyle</h3><p>サウナ・アウトドア</p></div></li></ul>
  </details>
 </section>
 <section class="cp-section cp-philosophy" id="philosophy" aria-labelledby="philosophy-title"><h2 class="cp-section-heading" id="philosophy-title"><span lang="en">PHILOSOPHY</span><small lang="ja">創作への想い</small></h2>
