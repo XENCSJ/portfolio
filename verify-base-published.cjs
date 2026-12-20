@@ -6,6 +6,9 @@ const expected = JSON.parse(fs.readFileSync('base-products.json','utf8'));
 const feedIds = [163232279,162561554,159175661,157787639,157783299,156849283,167270162,167236524,167289456,156850693,156851036,156851056];
 const staticIds = [94767782,73386875,160077299,'lapis-lazuli-ring'];
 const expectedIds=[...feedIds,...staticIds].map(String).sort();
+const catalog=Array.isArray(expected.catalog)?expected.catalog:[];
+const currentPrices=new Map([...expected.items,...catalog].map(item=>[String(item.id),item]));
+const expandedIds=[...new Set([...expectedIds,...catalog.map(row=>String(row.id))])].sort();
 const names={
   159175661:'脚下照顧',167270162:'DONUT PARTY',156850693:'XEN K18 SIGNET RING',94767782:'XEN LOGO HOODIE',
   157783299:'たこれお',156851036:'K18 Sculpted Choker',160077299:'日日是好日',157787639:'しろわし',
@@ -29,9 +32,9 @@ const card=(page,id)=>page.locator(`#cards [id="base-product-${id}"]`);
       const errors=[];
       page.on('pageerror',error=>errors.push(error.message));
       await page.goto(origin+'apparel.html?verify='+Date.now(),{waitUntil:'domcontentloaded'});
-      await page.waitForFunction(()=>/BASE商品データ.*更新/.test(document.querySelector('#feed-notice')?.textContent||''));
-      const expectedDate=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'numeric',day:'numeric',timeZone:'Asia/Tokyo'}).format(new Date(expected.updated_at));
-      assert.ok((await page.locator('#feed-notice').innerText()).includes(expectedDate),'Published catalog reflects the current feed');
+      await page.waitForFunction(()=>document.body.dataset.feed==='ready');
+      assert.equal(await page.locator('body').getAttribute('data-feed-updated-at'),expected.updated_at,'Use the exact published BASE timestamp');
+      assert.equal(await page.locator('#feed-notice:visible').count(),0,'No BASE update banner in the storefront');
       await page.locator('#cards .card').nth(15).waitFor();
       const actualIds=await page.locator('#cards .card .select').evaluateAll(els=>els.map(e=>e.dataset.open).sort());
       assert.deepEqual(actualIds,expectedIds);
@@ -44,7 +47,7 @@ const card=(page,id)=>page.locator(`#cards [id="base-product-${id}"]`);
       assert.equal(images.length,expectedIds.length);
       assert.ok(images.every(img=>img.loaded&&img.meaningful&&img.square),'All curated product cover images load and remain square');
       for(const id of expectedIds){
-        const item=expected.items.find(row=>String(row.id)===id);
+        const item=currentPrices.get(id);
         const product=card(page,id);
         assert.equal(await product.locator('.name').textContent(),names[id]);
         if(item)assert.equal(await product.locator('.price').textContent(),priceText(item),`Published price for ${id}`);
@@ -103,7 +106,24 @@ const card=(page,id)=>page.locator(`#cards [id="base-product-${id}"]`);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
       assert.deepEqual(errors,[]);
       await page.locator('#items').screenshot({path:`base-products-qa/published-${width}.png`});
-      results.push({width,cards:expectedIds.length,columns,imagesLoaded:images.length,namesAndPricesMatch:true,linksMatch:true,designDetails:4,films:3,horizontalOverflow:false,pageErrors:errors});
+      if(expandedIds.length>expectedIds.length){
+        const before=await page.locator('#cards .card [data-open]').evaluateAll(nodes=>nodes.map(n=>n.dataset.open));
+        await page.locator('#load-more').click();
+        await page.locator('#cards .card').nth(expandedIds.length-1).waitFor();
+        const expanded=await page.locator('#cards .card [data-open]').evaluateAll(nodes=>nodes.map(n=>n.dataset.open));
+        assert.deepEqual(expanded.slice(0,before.length),before,'Featured products stay in position after expansion');
+        assert.deepEqual([...expanded].sort(),expandedIds,'Public catalog ID union is exact with no duplicate items');
+        const extras=catalog.filter(row=>!expectedIds.includes(String(row.id)));
+        const sample=extras.find(row=>row.id===160058456)||extras[0];
+        await card(page,sample.id).locator('.select').click();
+        await page.locator('#item[open]').waitFor();
+        assert.equal(await page.locator('#buy').evaluate(el=>el.href),sample.url);
+        assert.ok((await page.locator('#cost').innerText()).includes(priceText(sample)));
+        await page.locator('#item .quit').click();
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+        assert.deepEqual(errors,[]);
+      }
+      results.push({width,cards:expectedIds.length,expandedCards:expandedIds.length,columns,imagesLoaded:images.length,namesAndPricesMatch:true,linksMatch:true,designDetails:4,films:3,horizontalOverflow:false,pageErrors:errors});
       await context.close();
     }
     // Confirm every destination and the official shop link respond successfully.

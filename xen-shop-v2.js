@@ -5,6 +5,39 @@
   const grid = $('#cards'), detail = $('#item'), slides = $('#slides'), prefs = matchMedia('(prefers-reduced-motion: reduce)');
   const ids = new Map(products.map(item=>[item.id,item]));
   const storageKey = 'xen.shop.saved.v1';
+  const featuredCount=products.length;
+  const types={"Tシャツ":[163232279,162561554,160058456,159175661,72518730,72373034,74215320,74215327,73386660,73206216,73206188,75809158,76469196,74572813,72518715,72436735,72436710,72372613,72372641,72374183,72374071,72372826,72374147,72372803],"パーカー":[167507109,167470220,156945692,156849283,94767782,72373812,72373837,73048575,72542037,72473298,72538855,72617328,72617322,72382610,72374251,72381817,72381851,157787639,157783299,167444111],"スウェット":[167438420,167289456,167236524,167334581,160077299,72404942,72374432,72374440,167270162],"ハット":[73386879,73386875],"ジュエリー":[156850693,156851036,156851056]};
+  const kindById=new Map(Object.entries(types).flatMap(([kind,items])=>items.map(id=>[String(id),kind])));
+  let expanded=false;
+  const requestedSaved=new Set();
+  function registerCatalog(rows){
+    // Keep the curated order, pictures and text for the featured 16.
+    for(const row of rows){
+      const id=String(row.id);
+      if(ids.has(id))continue;
+      const name=row.name.trim();
+      const kind=kindById.get(id)||'';
+      const key='store-'+id;
+      let src='';
+      try{
+        const url=new URL(row.image_url);
+        if(url.protocol==='https:' && !url.username && !url.password &&
+           (url.hostname==='baseec-img-mng.akamaized.net' || url.hostname.endsWith('.thebase.in') ||
+            url.hostname.endsWith('.thebase.com') || url.hostname==='xen.official.ec'))src=url.href;
+      }catch(_){}
+      photos[key]=src;
+      const category=kind==='ジュエリー'?'jewelry':
+        /^(?:しろわし|たこれお|くろうさぎ|シロワシ|タコレオ|クロウサギ|CHRISTMAS IN SUGAR TOWN)/i.test(name)?'character':
+        /^(?:XEN|◽︎×-|monogram)$/i.test(name)?'logo':
+        id==='160058456'?'graphic':'collection';
+      const item={id,name,category,kind,photos:[key],alt:name+(kind?' の'+kind:''),url:row.url,
+        price:row.price,available:row.available,sales_status:row.sales_status,description:'',fromStore:true};
+      products.push(item);
+      ids.set(id,item);
+      if(requestedSaved.has(id))saved.add(id);
+    }
+    requestedSaved.clear();
+  }
   let saved = new Set(), favorites = false, category = 'all', view = 'normal', active = null, photoIndex = 0;
   const icon = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
   const feed = window.XENShopFeed;
@@ -13,7 +46,17 @@
   let pendingRedraw=false;
   const photoClass = name => name.includes('-look-') || name.startsWith('logo-') || name === 'back-hoodie' ? 'fill' : name.includes('-motif') ? 'art' : 'pack';
   const escape = txt => txt.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-  const image = (name,alt,cl='',lazy=true) => '<img class="'+cl+' '+photoClass(name)+'" src="'+photos[name]+'" alt="'+escape(alt)+'" draggable="false" decoding="async"'+(lazy?' loading="lazy"':'')+'>';
+  const image = (name,alt,cl='',lazy=true) => !photos[name]?
+    '<span class="photo-label" role="img" aria-label="'+escape(alt)+'">'+escape(alt)+'</span>':'<img class="'+cl+' '+photoClass(name)+'" src="'+escape(photos[name])+'" alt="'+escape(alt)+'" draggable="false" decoding="async"'+(lazy?' loading="lazy"':'')+'>';
+  // If a supplier image is unavailable the product and its verified link remain usable.
+  document.addEventListener('error',e=>{
+    const img=e.target;
+    if(!(img instanceof HTMLImageElement)||!img.closest('.frame,.slide,.thumb'))return;
+    const label=document.createElement('span');
+    label.className='photo-label';
+    label.textContent=img.alt;
+    img.replaceWith(label);
+  },true);
   const motion = () => prefs.matches ? 'instant' : 'smooth';
   function altFor(item,name) {
     if(name.includes('-motif'))return item.name+' のグラフィック';
@@ -28,7 +71,10 @@
   all('[data-img]').forEach(el=>{ el.src=photos[el.dataset.img] });
   try {
     const list=JSON.parse(localStorage.getItem(storageKey));
-    if(Array.isArray(list))saved = new Set(list.filter(id=>ids.has(id)));
+    if(Array.isArray(list))for(const id of list){
+      if(ids.has(id))saved.add(id);
+      else if(typeof id==='string' && /^\d+$/.test(id))requestedSaved.add(id);
+    }
   } catch(e) {}
   function animate(node,keys,duration,delay=0) {
     if(!prefs.matches && node?.animate) node.animate(keys,{duration,delay,fill:'backwards',easing:'cubic-bezier(.19,.87,.24,1)'});
@@ -48,7 +94,7 @@
   }
   function toggleHeart(btn,id) {
     saved.has(id) ? saved.delete(id) : saved.add(id);
-    try{localStorage.setItem(storageKey,JSON.stringify([...saved]))}catch(e){}
+    try{localStorage.setItem(storageKey,JSON.stringify([...saved,...requestedSaved]))}catch(e){}
     refresh();
     animate(btn.firstElementChild,[{transform:'scale(.67)'},{transform:'scale(1.23)',offset:.45},{transform:'scale(1)'}],400);
     if (favorites && !detail.open) {
@@ -72,12 +118,16 @@
       '<button class="favorite tool" data-id="'+item.id+'">'+icon('heart')+'</button></article>';
   }
   function draw(toStart=true) {
-    const shown = products.filter(item=>favorites?saved.has(item.id):category==='all'||item.category===category);
+    const source=expanded||favorites?products:products.slice(0,featuredCount);
+    const shown = source.filter(item=>favorites?saved.has(item.id):category==='all'||item.category===category);
+    $('#expand-catalog').hidden=favorites || expanded || category!=='all' || products.length===featuredCount;
     let ord=$('#order').value;
     if(ord!=='pick')shown.sort((a,b)=>priceOrder(a,b,ord==='low'?1:-1));
-    const pastTabs=$('.filterline').getBoundingClientRect().top<=0;
+    const headerBottom=$('#xen-site-header').getBoundingClientRect().bottom;
+    const pastTabs=$('.filterline').getBoundingClientRect().top<=headerBottom+1;
     $('#heading').textContent = favorites ? 'SAVED' : 'SHOP';
-    $('.titlebar').classList.toggle('saved',favorites);
+    $('.page-title-ja').textContent = favorites ? 'お気に入り' : 'ショップ';
+    $('#list-label').textContent = favorites ? '保存した商品' : '商品一覧';
     $('.filters').hidden=favorites;
     $('#backall').hidden=!favorites;
     $('#number').textContent = '('+shown.length+')';
@@ -92,12 +142,25 @@
     if(focusKey&&focusKey[1])grid.querySelector('['+focusKey[0]+'="'+focusKey[1]+'"]')?.focus({preventScroll:true});
     setIndicator();
     refresh();
-    if(toStart && pastTabs) window.scrollTo({top:Math.max(0,grid.offsetTop-$('.filterline').offsetHeight),behavior:'instant'});
+    if(toStart && pastTabs) window.scrollTo({top:Math.max(0,grid.getBoundingClientRect().top+window.scrollY-$('.filterline').offsetHeight-headerBottom),behavior:'instant'});
     if(toStart) all('.card').forEach((node,i)=>{
       animate(node,[{opacity:0,transform:'translateY(15px)'},{opacity:1,transform:'none'}],510,Math.min(i,10)*45);
       animate(node.querySelector('.first'),[{transform:'scale(1.065)'},{transform:'scale(1)'}],820,Math.min(i,10)*45);
     });
   }
+  $('#load-more').onclick=()=>{
+    const firstExtra=products[featuredCount];
+    if(!firstExtra)return;
+    expanded=true;
+    draw(false);
+    const first=grid.querySelector('[data-open="'+firstExtra.id+'"]');
+    const sorted=$('#order').value!=='pick';
+    const next=sorted?grid.querySelector('.select'):first;
+    next?.focus({preventScroll:true});
+    next?.scrollIntoView({block:'start',behavior:motion()});
+    all('.card').slice(featuredCount,featuredCount+8).forEach((node,i)=>
+      animate(node,[{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}],390,i*30));
+  };
   function showSaved(value){
     favorites=value;
     if(!value)category='all';
@@ -181,9 +244,10 @@
     const only=item.photos.length===1;
     $('.thumbs').hidden=$('.pagination').hidden=only;
     $('#thumbs').innerHTML=only?'':item.photos.map((name,i)=>'<button class="thumb" aria-label="写真 '+(i+1)+' を表示" data-index="'+i+'">'+image(name,'')+'</button>').join('');
-    $('#type').textContent=item.category.toUpperCase()+'　/　'+item.kind;
+    $('#type').textContent=[item.category==='collection'?'XEN':item.category.toUpperCase(),item.kind].filter(Boolean).join('　/　');
     $('#productTitle').textContent=item.name;
     updatePurchase(item);
+    $('#description').hidden=!item.description;
     $('#description').textContent=item.description;
     $('#more').replaceChildren();
     if(item.designUrl && item.url)addLink(item.designUrl,'デザインを見る');
@@ -217,7 +281,12 @@
       if(e.target===dialog && (e.clientX<bounds.left||e.clientX>bounds.right||e.clientY<bounds.top||e.clientY>bounds.bottom))dialog.close();
     });
   });
-  $('#hamburger').onclick=()=>{$('#menu').showModal();$('#menu').scrollTop=0};
+  $('#hamburger').onclick=()=>{
+    $('#menu').showModal();
+    $('#menu').scrollTop=0;
+    $('#hamburger').setAttribute('aria-expanded','true');
+  };
+  $('#menu').addEventListener('close',()=>$('#hamburger').setAttribute('aria-expanded','false'));
   all('#menu a').forEach(link=>link.onclick=()=>$('#menu').close());
   all('[data-viewer]').forEach(el=>el.onclick=()=>{
     $('#lightbox img').src=photos[el.dataset.viewer];
@@ -247,10 +316,25 @@
   };
   function followHash(){
     let hash;try{hash=decodeURIComponent(location.hash.slice(1));}catch(_){return}
+    // Old DISCOVER links keep opening their original image without a separate SHOP section.
+    if($('#lightbox').open)$('#lightbox').close();
     if(!hash)return;
+    const archive = {
+      'discovery-work-f475cac02654':['brand','壁面にあしらったXENの立体ロゴ'],
+      'discovery-work-bff9d975c1af':['logo-t','XEN LOGO T-SHIRT']
+    };
+    if(Object.hasOwn(archive,hash)){
+      if(detail.open)detail.close();
+      const [key,alt] = archive[hash];
+      $('#lightbox img').src=photos[key];
+      $('#lightbox img').alt=alt;
+      $('#lightbox').showModal();
+      return;
+    }
     const entry=legacy[hash] || (hash.startsWith('base-product-')?[hash.slice(13)]:ids.has(hash)?[hash]:null);
     if(entry&&ids.has(entry[0])){
       if(detail.open)detail.close();
+      if(ids.get(entry[0]).fromStore)expanded=true;
       category='all';favorites=false;draw(false);
       const card=document.getElementById('base-product-'+entry[0]);
       card?.scrollIntoView({block:'center',behavior:'instant'});
@@ -276,10 +360,13 @@
   });
   player.addEventListener('close',()=>player.querySelector('.film-player-frame').replaceChildren());
   feed.refresh(products).then(result=>{
-    $('#feed-notice').textContent=feed.notice(result);
+    if(result.ok && result.catalog?.length)registerCatalog(result.catalog);
+    document.body.dataset.feedUpdatedAt=result.updatedAt||'';
     document.body.dataset.feed=result.ok?'ready':'fallback';
-    if(!result.changed)return;
+    if(!result.changed && products.length===featuredCount)return;
     if(detail.open&&active){updatePurchase(active);pendingRedraw=true;}
     else draw(false);
+    const target=location.hash.slice(1).replace(/^base-product-/,'');
+    if(ids.get(target)?.fromStore)followHash();
   });
 })();

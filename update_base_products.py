@@ -1,4 +1,4 @@
-"""Refresh the explicitly selected BASE products without changing their order."""
+"""Refresh the fixed BASE selection and the separate complete public catalog."""
 from __future__ import annotations
 
 import argparse
@@ -160,16 +160,25 @@ def select_products(items):
 
 def save_products(items, path=OUTPUT, public_count=None):
     public_count = len(items) if public_count is None else public_count
-    items = select_products(items)
+    # The original 'items' array is the pinned selection used by DESIGN. The
+    # new 'catalog' contains all normalized, visible records in creation order.
+    # Never serialize the raw API response or expose stock quantities.
+    if (type(public_count) is not int or public_count != len(items)
+            or len({item["id"] for item in items}) != len(items)):
+        raise SyncError("Incomplete BASE catalog; previous data preserved.")
+    catalog = list(items)
+    items = select_products(catalog)
     previous = json.loads(path.read_text()) if path.exists() else {}
-    if (previous.get("items") == items and previous.get("updated_at")
+    if (previous.get("items") == items and previous.get("catalog") == catalog
+            and previous.get("updated_at") and previous.get("schema_version") == 1
+            and previous.get("shop_url") == SHOP_URL
             and previous.get("public_count") == public_count
             and previous.get("source") == "BASE API v2"
             and previous.get("selection") == "fixed"):
         return False
     data = {"schema_version": 1, "selection": "fixed", "source": "BASE API v2", "shop_url": SHOP_URL,
             "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
-            "public_count": public_count, "items": items}
+            "public_count": public_count, "items": items, "catalog": catalog}
     temp_path = None
     try:
         with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as out:
@@ -210,7 +219,7 @@ def main():
         items = normalize(fetch_products(os.environ.get("BASE_API_TOKEN", "")))
         changed = save_products(items, public_count=len(items))
         message = (f"BASE v2 HTTP 200: verified {len(items)} unique public products across all pages; "
-                   f"displaying the {len(PINNED_IDS)} selected products in fixed order; data {'updated' if changed else 'unchanged'}.")
+                   f"retaining {len(PINNED_IDS)} fixed items and the complete public catalog; data {'updated' if changed else 'unchanged'}.")
         print(message)
         if os.environ.get("GITHUB_STEP_SUMMARY"):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:

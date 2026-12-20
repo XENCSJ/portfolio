@@ -11,7 +11,7 @@
 <script defer src="./xen-analytics.js?v=20261214-cta1"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<meta content="#fcfbf9" name="theme-color"/>
+<meta content="#ffffff" name="theme-color"/>
 <meta name="description" content="シロワシやタコレオをあしらったパーカーやスウェット、XENのグラフィックTシャツ、K18ジュエリーを紹介。着用写真や映像を見ながら、公式オンラインストアの商品詳細へ進めます。">
 <title>XENのアパレル・ジュエリー｜XEN CREATIVE INDEX</title>
 <link rel="canonical" href="https://xencsj.github.io/portfolio/apparel.html">
@@ -71,12 +71,14 @@
 </script>
 <meta name="twitter:title" content="XENのアパレル・ジュエリー｜XEN CREATIVE INDEX">
 <meta name="twitter:description" content="シロワシやタコレオをあしらったパーカーやスウェット、XENのグラフィックTシャツ、K18ジュエリーを紹介。着用写真や映像を見ながら、公式オンラインストアの商品詳細へ進めます。">
-<link rel="stylesheet" href="./xen-shop-v2.css?v=20261220">
-<script defer src="./xen-shop-v2-data.js?v=20261220"></script>
-<script defer src="./xen-shop-v2-feed.js?v=20261220"></script>
-<script defer src="./xen-shop-v2.js?v=20261220"></script>
+<link rel="stylesheet" href="./xen-header.css?v=20261025-cart1">
+<link rel="stylesheet" href="./xen-page-titles.css?v=20261020-title-layout">
+<link rel="stylesheet" href="./xen-shop-v2.css?v=20261220-type3">
+<script defer src="./xen-shop-v2-data.js?v=20261220-type3"></script>
+<script defer src="./xen-shop-v2-feed.js?v=20261220-type3"></script>
+<script defer src="./xen-shop-v2.js?v=20261220-type3"></script>
 </head>
-<body id="top">
+<body id="top" class="detail-page xen-polished shop-page">
 <svg height="0" width="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.8 4 13c-7.6-7.3 2.8-15 8-7.6 5.2-7.4 15.6.3 8 7.6Z"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></symbol>
@@ -88,18 +90,22 @@
   <symbol id="grid3" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 1h5v5H1zm8.5 0h5v5h-5zM18 1h5v5h-5zM1 9.5h5v5H1zm8.5 0h5v5h-5zM18 9.5h5v5h-5zM1 18h5v5H1zm8.5 0h5v5h-5zM18 18h5v5h-5z"/></symbol>
 </svg>
 <header id="xen-site-header" class="bar">
-  <a class="brand" href="./" aria-label="XEN トップページ"><img data-img="wordmark" src="./xen-shop26-wordmark.webp" decoding="async" alt="XEN"></a>
+  <a class="brand xen-header-home" href="./" aria-label="XEN トップページ"><img class="xen-header-logo" data-img="wordmark" src="./xen-shop26-wordmark.webp" decoding="async" alt="XEN"></a>
   <nav class="jump" aria-label="ページ内メニュー"><a href="#top">SHOP</a><a href="#films">FILMS</a><a href="#media">MEDIA</a></nav>
   <div class="tools">
     <a href="https://xen.official.ec/" class="storelink" data-placement="header" target="_blank" rel="noopener noreferrer">ONLINE STORE<svg aria-hidden="true"><use href="#arrow"/></svg></a>
     <button id="saved" class="tool" aria-label="お気に入りを見る" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg><span hidden>0</span></button>
-    <button id="hamburger" class="tool" aria-label="メニューを開く" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#lines"/></svg></button>
+    <button id="hamburger" class="tool xen-header-toggle" aria-label="メニューを開く" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 <main id="main-content">
   <section id="items" aria-labelledby="heading" data-placement="shop_products">
+    <div class="hero">
+      <div class="eyebrow">XEN | CREATIVE STUDIO JAPAN</div>
+      <h1 class="xen-page-title"><span class="title-en" id="heading">SHOP</span><span class="page-title-ja" lang="ja">ショップ</span></h1>
+    </div>
     <div class="titlebar">
-      <div class="headline"><h1 id="heading">SHOP</h1><span id="number" aria-live="polite" aria-atomic="true">(16)</span></div>
+      <div class="headline"><span id="list-label">商品一覧</span><span id="number" aria-live="polite" aria-atomic="true">(16)</span></div>
       <div class="tools listing-tools">
         <label class="order"><svg aria-hidden="true"><use href="#sort"/></svg><span>並び替え</span>
           <select id="order" aria-label="商品を並び替え"><option value="pick">おすすめ順</option><option value="low">価格が安い順</option><option value="high">価格が高い順</option></select>
@@ -123,12 +129,10 @@
     <div id="shop-products"><div id="cards" class="grid"></div></div>
     <div id="empty" hidden><svg aria-hidden="true"><use href="#heart"/></svg><p>お気に入りに登録した商品がここに並びます。</p><button>商品一覧へ戻る</button></div>
     <noscript><ul class="fallback-catalog"><li><a href="https://xen.official.ec/items/159175661">脚下照顧 — ¥9,000</a></li><li><a href="https://xen.official.ec/items/167270162">DONUT PARTY — ¥12,000</a></li><li><a href="https://xen.official.ec/items/156850693">XEN K18 SIGNET RING — ¥380,000</a></li><li><a href="https://xen.official.ec/items/94767782">XEN LOGO HOODIE — ¥13,000</a></li><li><a href="https://xen.official.ec/items/157783299">たこれお — ¥19,000</a></li><li><a href="https://xen.official.ec/items/156851036">K18 Sculpted Choker — ¥2,200,000</a></li><li><a href="https://xen.official.ec/items/160077299">日日是好日 — ¥11,000</a></li><li><a href="https://xen.official.ec/items/157787639">しろわし — ¥19,000</a></li><li><a href="https://xen.official.ec/items/73386875">XEN BUCKET HAT — ¥7,000</a></li><li><a href="https://xen.official.ec/items/167236524">LUNCH BOX — ¥12,000</a></li><li><a href="https://xen.official.ec/items/156851056">K18 Sculpted Bangle — ¥750,000</a></li><li><a href="https://xen.official.ec/items/163232279">STATE OF MIND — ¥9,000</a></li><li><a href="https://xen.official.ec/items/156849283">くろうさぎ — ¥13,000</a></li><li><a href="https://xen.official.ec/items/162561554">善因善果 — ¥9,000</a></li><li><a href="https://xen.official.ec/items/167289456">CHRISTMAS TREATS — ¥13,000</a></li><li><a href="https://xencsj.github.io/portfolio/design.html#lapis-lazuli-ring">XEN K18 LAPIS LAZULI SIGNET RING — 販売準備中</a></li></ul></noscript>
-    <p id="feed-notice" class="feed-notice">表示価格・販売状況はオンラインストアでご確認ください。</p><div class="all-store"><a href="https://xen.official.ec/" rel="noopener noreferrer" target="_blank">オンラインストアですべての商品を見る<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-  </section>
-  <section class="statement" data-placement="shop_editorial" aria-labelledby="tag">
-    <button data-viewer="brand" aria-label="XENのシンボルを拡大"><img data-img="brand" src="./xen-shop26-brand.webp" decoding="async" loading="lazy" id="discovery-work-f475cac02654" alt="光と影が差す壁に立体的なロゴを配したモノクロのデザイン"></button>
-    <div><p> XEN &nbsp; / &nbsp; APPAREL</p><h2 id="tag">余白をまとう。</h2><p>禅の思想をベースに、不要を削ぎ落とし、<br>静寂と洗練をまとうミニマルデザイン。</p></div>
-    <button data-viewer="logo-t" aria-label="XEN LOGO T-SHIRTを拡大"><img data-img="logo-t" src="./xen-shop26-logo-t.webp" decoding="async" loading="lazy" id="discovery-work-bff9d975c1af" alt="XEN LOGO T-SHIRT"></button>
+    <div id="expand-catalog" hidden>
+      <button type="button" id="load-more" aria-controls="cards">もっと見る<svg aria-hidden="true"><use href="#next"/></svg></button>
+    </div>
+    <div class="all-store"><a href="https://xen.official.ec/" rel="noopener noreferrer" target="_blank">オンラインストアですべての商品を見る<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
   </section>
   <div class="dark">
     <section id="films" data-placement="shop_films">

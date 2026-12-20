@@ -10,8 +10,11 @@ const pinnedIds = [163232279,162561554,160058456,159175661,157787639,157783299,1
 const feedIds = pinnedIds.filter(id => id !== 160058456);
 const localIds = [94767782,73386875,160077299,'lapis-lazuli-ring'];
 const allIds = [...feedIds,...localIds].map(String);
+// Fixed-list tests intentionally omit the optional full catalog. A refreshed
+// checked-in catalog must not leak into synthetic fixtures for the old shape.
+const {catalog:unusedCatalog,...fixedFeed} = expected;
 const fixture = {
-  ...expected, schema_version:1, source:'BASE API v2', selection:'fixed', shop_url:shop,
+  ...fixedFeed, schema_version:1, source:'BASE API v2', selection:'fixed', shop_url:shop,
   updated_at:'2026-10-20T10:00:00Z', public_count:pinnedIds.length,
   items:pinnedIds.map((id,i)=>({
     ...expected.items.find(row=>row.id===id),
@@ -21,6 +24,19 @@ const fixture = {
     available:i!==5, sales_status:'item_now_on_sale'
   }))
 };
+// The complete feed includes the fixed selection plus the three sale products
+// previously maintained locally and two independent, additional item IDs.
+const complete = structuredClone(fixture);
+complete.items=expected.items.map((item,i)=>({...item,price:16000+i*100}));
+const addition = (id,price,available=true) => ({
+  ...complete.items[0], id, name:'追加商品 '+id, price, url:shop+'items/'+id,
+  available, sales_status:'item_now_on_sale'
+});
+complete.catalog=[
+  addition(94767782,13100),addition(73386875,7200,false),addition(160077299,11300),
+  ...complete.items,addition(72372613,5100),addition(72372641,6200)
+].reverse();
+complete.public_count=complete.catalog.length;
 const priceText = item => item.price === null ? '価格はストアで確認' : '¥'+item.price.toLocaleString('ja-JP');
 const card = (page,id) => page.locator(`#cards [id="base-product-${id}"]`);
 const readCards = page => page.locator('#cards .card').evaluateAll(nodes=>nodes.map(n=>({
@@ -38,9 +54,11 @@ const close = async page => {
   await page.locator('#item:not([open])').waitFor({state:'attached'});
 };
 const waitFeed = async (page,valid) => {
-  const message = valid ? /BASE商品データ.*更新/ : /表示価格は参考情報です/;
-  await page.locator('#feed-notice').waitFor({state:'visible'});
-  await page.waitForFunction(source=>new RegExp(source).test(document.querySelector('#feed-notice')?.textContent||''),message.source);
+  await page.waitForFunction(status=>document.body.dataset.feed===status,valid?'ready':'fallback');
+  const updatedAt=await page.locator('body').getAttribute('data-feed-updated-at');
+  if(valid)assert.equal(updatedAt,fixture.updated_at,'Use exact feed timestamp even without the update banner');
+  else assert.ok(!updatedAt,'An unavailable feed has no update timestamp');
+  assert.equal(await page.locator('#feed-notice:visible').count(),0,'Keep update metadata out of the product list');
   await page.locator('#cards .card').nth(15).waitFor();
 };
 (async()=>{
@@ -147,6 +165,42 @@ const waitFeed = async (page,valid) => {
       assert.match(await page.locator('#buy').innerText(),/オンラインストアで確認/);
       await close(page);
       assert.equal(await page.locator('.all-store a').evaluate(a=>a.href),shop);
+      // Verify the full response independently from short-list behavior.
+      await page.unroute('**/base-products.json');
+      await page.route('**/base-products.json',route=>route.fulfill({json:complete}));
+      await page.reload();
+      await waitFeed(page,true);
+      await expectIdentity(page);
+      const before=await readCards(page);
+      assert.deepEqual(before.map(r=>r.id),fallback.map(r=>r.id),'No full-catalog items before expansion');
+      assert.equal(await card(page,160058456).count(),0,'The related T-shirt is not the featured sweatshirt');
+      for(const id of localIds.filter(Number.isInteger)){
+        const item=complete.catalog.find(r=>r.id===id);
+        assert.equal(await card(page,id).locator('.price').textContent(),priceText(item),'Full catalog price for '+id);
+        await open(page,id);
+        assert.equal(await page.locator('#buy').evaluate(a=>a.href),item.url);
+        assert.match(await page.locator('#buy').innerText(),item.available?/オンラインストアで購入/:/オンラインストアで確認/);
+        if(!item.available)assert.match(await page.locator('#item').innerText(),/SOLD OUT/);
+        await close(page);
+      }
+      const more=page.locator('#load-more');
+      await more.waitFor({state:'visible'});
+      await more.click();
+      const union=[...new Set([...allIds,...complete.catalog.map(r=>String(r.id))])].sort();
+      await page.locator('#cards .card').nth(union.length-1).waitFor();
+      const expanded=await readCards(page);
+      assert.deepEqual(expanded.slice(0,before.length),before,'Expansion preserves the featured sequence and prices');
+      assert.deepEqual(expanded.map(row=>row.id).sort(),union,'Catalog appends each new ID exactly once');
+      for(const id of [160058456,72372613,72372641]){
+        const item=complete.catalog.find(row=>row.id===id);
+        assert.equal(await card(page,id).locator('.price').textContent(),priceText(item));
+        await open(page,id);
+        assert.equal(await page.locator('#buy').evaluate(a=>a.href),item.url,'Exact expanded purchase target for '+id);
+        assert.ok((await page.locator('#cost').innerText()).includes(priceText(item)));
+        await close(page);
+      }
+      assert.equal(await card(page,160077299).locator('.price').textContent(),priceText(complete.catalog.find(r=>r.id===160077299)));
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
       // Preserve the original DESIGN disclosure and its legacy SHOP deep link.
       await page.unroute('**/base-products.json');
       await page.route('**/base-products.json',route=>route.fulfill({json:fixture}));
@@ -165,7 +219,7 @@ const waitFeed = async (page,valid) => {
       assert.equal(await toggle.getAttribute('aria-expanded'),'false');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
       assert.deepEqual(errors,[]);
-      results.push({width,cards:allIds.length,columns,exactIdMerge:true,reorderedFeed:true,invalidFeedRejected:true,storeFallback:true,designDisclosure:true,horizontalOverflow:false,pageErrors:errors});
+      results.push({width,cards:allIds.length,columns,exactIdMerge:true,reorderedFeed:true,invalidFeedRejected:true,storeFallback:true,expandedCatalog:expanded.length,designDisclosure:true,horizontalOverflow:false,pageErrors:errors});
       await context.close();
     }
     fs.writeFileSync('base-products-qa/results.json',JSON.stringify(results,null,2));

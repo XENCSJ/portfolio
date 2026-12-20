@@ -30,7 +30,17 @@
         throw new Error('Invalid BASE product');
       rows.set(String(item.id),item);
     });
-    return rows;
+    if (data.catalog === undefined) return rows;
+    // Verify the entire optional catalog before display, including its pinned subset.
+    if (!Array.isArray(data.catalog) || data.catalog.length!==data.public_count || data.catalog.length>1000)
+      throw new Error('Incomplete public product list');
+    const catalog = validate({...data,items:data.catalog,catalog:undefined});
+    for(const [id,row] of rows){
+      const full=catalog.get(id);
+      if(!full || full.price!==row.price || full.available!==row.available || full.name!==row.name ||
+         full.sales_status!==row.sales_status) throw new Error('Mismatched public product');
+    }
+    return catalog;
   }
 
   function merge(products,data){
@@ -68,6 +78,7 @@
       changed,
       matched,
       unmatched,
+      catalog: data.catalog ? [...rows.values()] : [],
       updatedAt: data.updated_at
     };
   }
@@ -118,12 +129,6 @@
       : 'オンラインストアで確認';
   }
 
-  function notice(result){
-    if (!result?.ok)
-      return '表示価格は参考情報です。最新の価格・在庫・販売状況はオンラインストアでご確認ください。';
-    const date = new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'numeric',day:'numeric',timeZone:'Asia/Tokyo'}).format(new Date(result.updatedAt));
-    return 'BASE商品データ '+date+' 更新。最新の価格・在庫・販売状況はオンラインストアでご確認ください。';
-  }
 
-  root.XENShopFeed = Object.freeze({merge,refresh,amount,statusLabel,actionLabel,notice});
+  root.XENShopFeed = Object.freeze({merge,refresh,amount,statusLabel,actionLabel});
 })(window);

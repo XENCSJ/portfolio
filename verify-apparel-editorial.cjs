@@ -15,6 +15,8 @@ const server=http.createServer((req,res)=>{
   fs.createReadStream(file).pipe(res);
 });
 const legacyProducts={'graphic-kyakka-shoko':'159175661','graphic-nichinichi-kore-kojitsu':'160077299','graphic-zenin-zenka':'162561554','graphic-state-of-mind':'163232279'};
+const originalOrder=['159175661','167270162','156850693','94767782','157783299','156851036','160077299','157787639','73386875','167236524','156851056','163232279','156849283','162561554','167289456','lapis-lazuli-ring'];
+const archivedImages={f475cac02654:'brand',bff9d975c1af:'logo-t'};
 const discoveryAnchors=['466b57eb2367','f475cac02654','e5442beef419','bff9d975c1af','4eea912c464d','9d58b61e88de','fb2ecf6501cf','4ffdb61b71d6','e383897c2978'];
 (async()=>{
   fs.mkdirSync(out,{recursive:true});
@@ -31,10 +33,15 @@ const discoveryAnchors=['466b57eb2367','f475cac02654','e5442beef419','bff9d975c1
       const errors=[];
       page.on('pageerror',error=>errors.push(error.message));
       await page.goto(base+'apparel.html',{waitUntil:'domcontentloaded'});
-      await page.waitForFunction(()=>/BASE商品データ.*更新/.test(document.querySelector('#feed-notice')?.textContent||''));
+      await page.waitForFunction(()=>document.body.dataset.feed==='ready');
+      assert.equal(await page.locator('body').getAttribute('data-feed-updated-at'),expected.updated_at,'Use the exact published BASE timestamp');
+      assert.equal(await page.locator('#feed-notice:visible').count(),0,'No BASE update banner in the storefront');
       const cards=page.locator('#cards .card');
       await cards.nth(15).waitFor();
       assert.equal(await cards.count(),16);
+      assert.deepEqual(await cards.locator('.select').evaluateAll(nodes=>nodes.map(n=>n.dataset.open)),originalOrder,'Keep the published SHOP order');
+      assert.equal(await page.locator('.statement:visible').count(),0,'No separate brand section between catalog and films');
+      assert.equal(await page.locator('#cards img[src*="-look-back."],#cards img[src*="-look-front."]').count(),0,'Remove the eight outdoor shots from covers and hover previews');
       const first=await cards.first().locator('.select').getAttribute('data-open');
       const normalCols=await page.locator('#cards').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
       const layout=await page.evaluate(()=>{
@@ -107,7 +114,7 @@ const discoveryAnchors=['466b57eb2367','f475cac02654','e5442beef419','bff9d975c1
       await page.keyboard.press('Escape');
       await page.locator('#item:not([open])').waitFor({state:'attached'});
       const mediaAliases={'e5442beef419':'94767782','4eea912c464d':'94767782','9d58b61e88de':'73386875'};
-      for(const anchor of discoveryAnchors.filter(id=>!mediaAliases[id]))assert.equal(await page.locator('#discovery-work-'+anchor).count(),1,'Preserve Discover SHOP media anchor '+anchor);
+      for(const anchor of discoveryAnchors.filter(id=>!mediaAliases[id]&&!archivedImages[id]))assert.equal(await page.locator('#discovery-work-'+anchor).count(),1,'Preserve Discover SHOP media anchor '+anchor);
       const ids=['OvsxT_ngrWg','PQs_Ii2_hI8','yBNfm0PbP4Y'];
       const embeds=await page.locator('template[data-xen-youtube]').evaluateAll(nodes=>nodes.map(n=>new URL(n.content.querySelector('iframe').src).pathname.split('/').pop()));
       const external=await page.locator('#films a[href]').evaluateAll(links=>links.map(a=>{
@@ -144,7 +151,29 @@ const discoveryAnchors=['466b57eb2367','f475cac02654','e5442beef419','bff9d975c1
       await page.screenshot({path:`${out}/top-${width}.jpg`,type:'jpeg',quality:92});
       await page.locator('#items').screenshot({path:`${out}/catalog-${width}.jpg`,type:'jpeg',quality:92});
       await page.screenshot({path:`${out}/after-${width}-full.jpg`,fullPage:true,type:'jpeg',quality:85});
+      if(Array.isArray(expected.catalog)){
+        const union=[...new Set([...originalOrder,...expected.catalog.map(row=>String(row.id))])];
+        if(union.length>originalOrder.length){
+          await page.locator('#load-more').click();
+          await cards.nth(union.length-1).waitFor();
+          const idsAfter=await cards.locator('[data-open]').evaluateAll(nodes=>nodes.map(n=>n.dataset.open));
+          assert.deepEqual(idsAfter.slice(0,originalOrder.length),originalOrder,'Featured order after expansion');
+          assert.deepEqual([...idsAfter].sort(),union.sort(),'All distinct product IDs appear after loading more');
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+          await page.reload({waitUntil:'domcontentloaded'});
+          await page.waitForFunction(()=>document.body.dataset.feed==='ready');
+        }
+      }
       if(width===390){
+        // Old DISCOVER links should still open their own photograph directly.
+        for(const [hash,key] of Object.entries(archivedImages)){
+          await page.goto(base+'apparel.html#discovery-work-'+hash,{waitUntil:'domcontentloaded'});
+          const photo=page.locator('#lightbox[open] img');
+          await photo.waitFor();
+          await photo.evaluate(img=>img.decode());
+          assert.equal(await photo.evaluate(img=>new URL(img.src).pathname.split('/').pop()),'xen-shop26-'+key+'.webp');
+          await page.locator('#lightbox .quit').click();
+        }
         for(const [hash,id] of Object.entries(mediaAliases)){
           await page.goto(base+'apparel.html#discovery-work-'+hash,{waitUntil:'domcontentloaded'});
           await page.locator('#item[open]').waitFor();
@@ -155,6 +184,11 @@ const discoveryAnchors=['466b57eb2367','f475cac02654','e5442beef419','bff9d975c1
           await page.goto(base+'apparel.html#'+hash,{waitUntil:'domcontentloaded'});
           await page.locator('#item[open]').waitFor();
           assert.equal(await page.locator('#buy').evaluate(a=>a.href),'https://xen.official.ec/items/'+id);
+          const prefix='xen-shop26-'+hash.slice('graphic-'.length)+'-';
+          const paths=await page.locator('#slides img').evaluateAll(images=>images.map(img=>new URL(img.src).pathname.split('/').pop()));
+          const retained=['back','front','motif',...(id==='159175661'?['detail','look-detail']:[])];
+          assert.deepEqual(paths,retained.map(part=>prefix+part+'.webp'),'Keep original product views and detail images only for '+hash);
+          assert.equal(await page.locator('#thumbs .thumb').count(),paths.length,'Thumbnail count follows the filtered gallery');
           await page.locator('#item .quit').click();
         }
         for(const id of ['156849283','157787639','157783299','167270162','167236524','167289456','160077299']){

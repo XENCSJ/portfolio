@@ -53,6 +53,54 @@ class ProductsTest(unittest.TestCase):
             data = json.loads(path.read_text())
             self.assertEqual(data["public_count"], 101 + len(sync.PINNED_IDS))
             self.assertEqual([item["id"] for item in data["items"]], list(sync.PINNED_IDS))
+            self.assertEqual(data["catalog"], items)
+            self.assertEqual(len(data["catalog"]), data["public_count"])
+            self.assertNotIn(102, {item["id"] for item in data["catalog"]})
+
+    def test_public_catalog_uses_only_normalized_fields_and_tracks_nonpinned_changes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/"base-products.json"
+            raw = [product(n) for n in sync.PINNED_IDS] + [
+                product(451, stock=0), product(452, visible=False),
+                product(453, price=None, images=[], sales_status="item_waiting_for_sale")]
+            self.assertTrue(sync.save_products(sync.normalize(raw), path))
+            data = json.loads(path.read_text())
+            by_id = {row["id"]: row for row in data["catalog"]}
+            self.assertEqual(len(by_id), len(sync.PINNED_IDS) + 2)
+            self.assertNotIn(452, by_id)
+            self.assertEqual(set(by_id[451]), {"id", "name", "price", "url", "image_url",
+                                               "created_at", "available", "sales_status"})
+            self.assertFalse(by_id[451]["available"])
+            self.assertFalse(by_id[453]["available"])
+            self.assertIsNone(by_id[453]["image_url"])
+            self.assertIsNone(by_id[453]["price"])
+            self.assertNotIn("PRIVATE", path.read_text())
+            self.assertNotIn("DO-NOT-PUBLISH", path.read_text())
+            self.assertFalse(sync.save_products(sync.normalize(raw[::-1]), path))
+            raw[-3]["price"] += 100
+            self.assertTrue(sync.save_products(sync.normalize(raw), path))
+            changed = json.loads(path.read_text())
+            self.assertEqual(changed["items"], data["items"])
+            self.assertNotEqual(changed["catalog"], data["catalog"])
+            # Rates for newly published items never displace the fixed selection.
+            raw[-3]["visible"] = False
+            self.assertTrue(sync.save_products(sync.normalize(raw), path))
+            self.assertNotIn(451, {x["id"] for x in json.loads(path.read_text())["catalog"]})
+
+    def test_incomplete_public_catalog_fails_atomically(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/"base-products.json"
+            rows = selected_products() + sync.normalize([product(451)])
+            sync.save_products(rows, path)
+            previous = path.read_bytes()
+            with self.assertRaises(sync.SyncError):
+                sync.save_products(rows, path, public_count=len(rows) + 1)
+            with self.assertRaises(sync.SyncError):
+                sync.save_products(rows + [rows[-1]], path)
+            with self.assertRaises(sync.SyncError):
+                sync.save_products(sync.normalize([product(n) for n in sync.PINNED_IDS] +
+                                                  [product(452, price=-1)]), path)
+            self.assertEqual(path.read_bytes(), previous)
 
     def test_exact_page_requires_empty_final_page(self):
         opener = Mock()
