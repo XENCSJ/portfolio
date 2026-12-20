@@ -655,12 +655,21 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
 #meet-xen h2 small::before {content:"";height:1em;width:1px;background:#686868;margin:0 13px}
 #meet-xen .meet-content {
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  grid-template-areas:"intro fees" "rules fees";align-content:start;grid-template-rows:auto 1fr;
+  grid-template-areas:"intro fees" "rules fees" "contact contact";align-content:start;grid-template-rows:auto 1fr auto;
   gap:26px clamp(40px,6vw,72px);padding:var(--meet-space) 0 0;
 }
 #meet-xen .meet-intro {grid-area:intro}
 #meet-xen .meet-fees {grid-area:fees}
 #meet-xen #meet-rules {grid-area:rules;scroll-margin-top:90px}
+#meet-xen .meet-dm {
+  grid-area:contact;display:flex;align-items:center;justify-content:center;
+  width:100%;min-height:48px;padding:12px 14px;border-radius:2px;
+  background:#c6a15b;color:#000;text-decoration:none;text-align:center;
+  font:400 clamp(13px,3.6vw,16px)/1.5 Arial,"Helvetica Neue","Noto Sans JP",sans-serif;
+  letter-spacing:0;overflow-wrap:anywhere;touch-action:manipulation;
+}
+#meet-xen .meet-dm:hover {background:#d4b478;color:#000;text-decoration:none}
+#meet-xen .meet-dm:focus-visible {outline:2px solid #fff;outline-offset:3px}
 #meet-xen h3,#meet-xen caption {
   font:inherit;font-size:14px;letter-spacing:.04em;color:var(--cr-icon,#c9aa78);text-align:left;
   margin:0;padding:0 0 9px;
@@ -697,7 +706,7 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
   #meet-xen {font-size:13px;--meet-space:20px}
   #meet-xen h2 {font-size:var(--cr-heading,13px)}
   #meet-xen h2 small {font-size:var(--cr-caption,11px)}
-  #meet-xen .meet-content {grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "fees" "rules";grid-template-rows:auto;gap:24px}
+  #meet-xen .meet-content {grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "fees" "rules" "contact";grid-template-rows:auto;gap:24px}
 }
 @media(prefers-reduced-motion:no-preference) {
   #meet-xen summary::after {transition:transform .24s cubic-bezier(.22,.72,.22,1),opacity .2s}
@@ -1161,6 +1170,7 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
 <li><span><span>動画出演・商用撮影・企業案件は、</span><span>別途<a href="https://xencsj.github.io/portfolio/studio.html#contact" target="_blank" rel="noopener">制作相談</a>からご依頼ください。</span></span></li>
 </ol>
 </div>
+<a class="meet-dm" href="https://ig.me/m/xen_csj" target="_blank" rel="noopener noreferrer">Instagram DMでお問い合わせ</a>
 </div>
 </details>
 </section>
