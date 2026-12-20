@@ -346,6 +346,23 @@ def sitemap(page_count, generated=None):
                   if name in generated or (ROOT / name).is_file()]
     paths = ['', 'what-is-xen.html', *characters, *(slug + '.html' for slug in CATEGORY_TITLES),
              *(page_name(n) for n in range(1, page_count + 1))]
+    # PLACES: sitemap pages
+    for filename in (
+        'places.html',
+        'places-pokepark.html',
+        'places-ramen.html',
+        'places-ikebukuro-kabeuranai.html',
+        'places-gashapon.html',
+        'places-puroland.html',
+        'places-chiikawa.html',
+        'places-tim-burton.html',
+        'places-moominvalley.html',
+        'places-snoopy-museum.html',
+        'places-shibuya-kabeuranai.html',
+        'places-studio-tour-tokyo.html',
+    ):
+        if filename not in paths and (ROOT / filename).is_file():
+            paths.append(filename)
     urls = []
     for path in paths:
         url = SITE_URL + path
