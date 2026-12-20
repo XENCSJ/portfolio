@@ -621,60 +621,94 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
 }
 </style>
 <style id="meet-xen-style">
-#meet-xen{--gold:#c9aa78;--line:#383838;padding:0;margin:clamp(36px,5vw,60px) auto 0;max-width:1024px;color:#fff;background:black;font:400 14px/1.8 Arial,"Helvetica Neue","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif}
-#meet-xen *{box-sizing:border-box}
-#meet-xen h2{font-size:15px;font-weight:400;letter-spacing:.10em;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;line-height:1.55;margin:0 0 22px}
-#meet-xen h2 small{font-size:12px;letter-spacing:.025em;color:#bbb}
-#meet-xen .meet-panel{border:1px solid var(--line);padding:clamp(20px,3.8vw,42px)}
-#meet-xen .meet-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center}
-#meet-xen .meet-info{padding-right:clamp(24px,4vw,58px)}
-#meet-xen .meet-icon{color:var(--gold);display:block;margin-bottom:16px}
-#meet-xen .meet-title{font-size:clamp(20px,2.15vw,25px);font-weight:400;letter-spacing:.045em;color:var(--gold);line-height:1.55;margin:0 0 13px}
-#meet-xen p{margin:0;font-size:14px;line-height:1.95;color:#d3d3d3;line-break:strict;word-break:normal;text-wrap:pretty}
-#meet-xen .meet-info p+p{margin-top:9px}
-#meet-xen .meet-info p span,#meet-xen .meet-foot span,#meet-xen .meet-terms li span span{display:inline-block;max-width:100%;vertical-align:top}
-#meet-xen .meet-price{border-left:1px solid var(--line);text-align:center;padding-left:clamp(24px,4vw,58px)}
-#meet-xen .meet-area{font-size:12px;color:#ccc;letter-spacing:.07em}
-#meet-xen .meet-total{display:flex;align-items:baseline;justify-content:center;gap:15px;margin:5px 0;font-size:16px;line-height:1.35;color:white;white-space:nowrap}
-#meet-xen .meet-total strong{font:400 clamp(32px,4vw,44px)/1.4 Arial,sans-serif;color:var(--gold);letter-spacing:.01em}
-#meet-xen .meet-total small{font-size:16px;margin-left:4px}
-#meet-xen .meet-note{font-size:12px;color:#bebebe}
-#meet-xen summary{display:flex;align-items:center;justify-content:center;gap:18px;cursor:pointer;list-style:none;font-size:13px;letter-spacing:.04em;color:var(--gold);border:1px solid var(--gold);padding:12px 18px;margin:24px auto 0;max-width:430px;line-height:1.7}
-#meet-xen summary::-webkit-details-marker{display:none}
-#meet-xen summary::after{content:"＋";font-size:16px;line-height:1}
-#meet-xen details[open] summary::after{content:"−"}
-#meet-xen summary:hover{background:#19140d}
-#meet-xen summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-#meet-xen .meet-breakdown{margin:26px auto 0;max-width:680px}
-#meet-xen table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
-#meet-xen th,#meet-xen td{font-weight:400;text-align:right;border-bottom:1px solid var(--line);padding:10px 0}
-#meet-xen th:first-child{text-align:left}
-#meet-xen thead th{font-size:12px;color:#ccc;padding-top:0}
-#meet-xen td:last-child{color:var(--gold);font-size:1.18em;letter-spacing:.025em}
-#meet-xen .meet-transport th{white-space:normal;padding-right:8px}
-#meet-xen .meet-transport th span{display:inline-block}
-#meet-xen .meet-transport caption{text-align:left;color:#ccc;font-size:12px;padding-top:22px}
-#meet-xen .meet-transport td:last-child{font-size:1em;letter-spacing:normal}
-#meet-xen .meet-terms{max-width:680px;margin:21px auto 0;padding:0;list-style:none;counter-reset:meet-term}
-#meet-xen .meet-terms li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:7px;counter-increment:meet-term;padding:12px 0;color:#d3d3d3;font-size:13px;line-height:1.85;line-break:strict;text-wrap:pretty}
-#meet-xen .meet-terms li+li{border-top:1px solid #292929}
-#meet-xen .meet-terms li::before{content:counter(meet-term,decimal-leading-zero);color:var(--gold);font-size:12px;line-height:2;font-variant-numeric:tabular-nums}
-#meet-xen .meet-terms a{color:var(--gold);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
-#meet-xen .meet-foot{font-size:13px;margin-top:16px;color:#bebebe}
-@media(max-width:700px){
-#meet-xen .meet-grid{grid-template-columns:1fr}
-#meet-xen .meet-info{padding:0}
-#meet-xen .meet-icon{margin:1px auto 10px;width:39px;height:39px}
-#meet-xen .meet-title{text-align:center;margin-bottom:12px}
-#meet-xen .meet-price{border-left:0;border-top:1px solid var(--line);padding:17px 0 0;margin-top:18px}
-#meet-xen summary{margin-top:19px}
-#meet-xen .meet-note{font-size:12px}
-#meet-xen .meet-info p{font-size:13px}
-#meet-xen table{font-size:13px}
+#meet-xen {
+  --meet-gold:var(--cr-gold,#c6a15b);
+  --meet-line:var(--cr-rule,1px solid #303030);
+  --meet-space:var(--cr-air,24px);
+  max-width:1024px;margin:clamp(32px,4vw,48px) auto 0;padding:0;
+  color:#fff;text-align:left;scroll-margin-top:96px;
+  font:400 14px/1.9 Arial,"Helvetica Neue","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif;
 }
-@media(max-width:365px){#meet-xen .meet-panel{padding:16px 13px}#meet-xen .meet-note{font-size:11px}#meet-xen table{font-size:12px}#meet-xen thead th{font-size:11px}}
-#meet-xen{scroll-margin-top:96px}
-#meet-xen summary{list-style:none}
+#meet-xen *,#meet-xen *::before,#meet-xen *::after {box-sizing:border-box}
+#meet-xen details {margin:0;padding:0;border:0}
+#meet-xen summary {
+  display:flex;align-items:center;position:relative;min-height:48px;padding:9px 30px 9px 0;
+  list-style:none;cursor:pointer;border-bottom:var(--meet-line);touch-action:manipulation;
+}
+#meet-xen summary::-webkit-details-marker {display:none}
+#meet-xen summary::marker {content:""}
+#meet-xen summary:focus-visible {outline:2px solid var(--meet-gold);outline-offset:3px}
+#meet-xen summary::before,#meet-xen summary::after {
+  content:"";position:absolute;top:50%;right:3px;width:13px;height:1px;
+  background:var(--cr-icon,#c9aa78);pointer-events:none;
+}
+#meet-xen summary::after {transform:rotate(90deg)}
+#meet-xen details[open] > summary::after {transform:rotate(180deg);opacity:0}
+#meet-xen h2 {
+  display:flex;align-items:center;padding:0;border:0;margin:0;white-space:nowrap;
+  font:400 var(--cr-heading,15px)/1.6 Arial,"Helvetica Neue",sans-serif;letter-spacing:.10em;color:#fff;
+}
+#meet-xen h2 small {
+  display:inline-flex;align-items:center;color:var(--meet-gold);
+  font:400 var(--cr-caption,12px)/1.6 "Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;letter-spacing:.04em;
+}
+#meet-xen h2 small::before {content:"";height:1em;width:1px;background:#686868;margin:0 13px}
+#meet-xen .meet-content {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"intro fees" "rules fees";align-content:start;grid-template-rows:auto 1fr;
+  gap:26px clamp(40px,6vw,72px);padding:var(--meet-space) 0 0;
+}
+#meet-xen .meet-intro {grid-area:intro}
+#meet-xen .meet-fees {grid-area:fees}
+#meet-xen #meet-rules {grid-area:rules;scroll-margin-top:90px}
+#meet-xen h3,#meet-xen caption {
+  font:inherit;font-size:14px;letter-spacing:.04em;color:var(--cr-icon,#c9aa78);text-align:left;
+  margin:0;padding:0 0 9px;
+}
+#meet-xen h3 small {margin-left:14px;font-size:12px;color:#c0c0c5;white-space:nowrap;letter-spacing:.02em}
+#meet-xen p,#meet-xen li {
+  margin:0;color:#d3d3d6;font:inherit;letter-spacing:.01em;text-align:left;
+  word-break:normal;line-break:strict;text-wrap:pretty;
+}
+#meet-xen .meet-examples {margin:0;padding:0;list-style:none}
+#meet-xen .meet-examples li {position:relative;padding-left:16px}
+#meet-xen .meet-examples li+li {margin-top:4px}
+#meet-xen .meet-examples li::before {content:"";position:absolute;top:.94em;left:0;width:6px;border-top:1px solid #949494}
+#meet-xen table {width:100%;border-collapse:collapse;font:inherit;font-variant-numeric:tabular-nums}
+#meet-xen th,#meet-xen td {padding:9px 0;border-bottom:var(--meet-line);font-weight:400;text-align:right}
+#meet-xen th[scope=row] {color:#ddd;text-align:left;padding-right:10px}
+#meet-xen td {white-space:nowrap;color:#fff;letter-spacing:.025em}
+#meet-xen .meet-transport {margin-top:23px}
+#meet-xen .meet-transport th span {display:inline-block}
+#meet-xen .meet-foot {font-size:13px;color:#b8b8be;margin-top:14px}
+#meet-xen .meet-terms {margin:0;padding:0;list-style:none;counter-reset:meet-term}
+#meet-xen .meet-terms li {
+  display:grid;grid-template-columns:1.6em minmax(0,1fr);column-gap:8px;
+  padding:9px 0;font-size:13px;counter-increment:meet-term;
+}
+#meet-xen .meet-terms li+li {border-top:var(--meet-line)}
+#meet-xen .meet-terms li::before {
+  content:counter(meet-term,decimal-leading-zero);color:var(--cr-icon,#c9aa78);
+  font-size:12px;line-height:2;font-variant-numeric:tabular-nums;
+}
+#meet-xen .meet-terms a {color:var(--cr-icon,#c9aa78);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+#meet-xen .meet-terms li span span,#meet-xen .meet-foot span {display:inline-block;max-width:100%;vertical-align:top}
+@media(max-width:760px) {
+  #meet-xen {font-size:13px;--meet-space:20px}
+  #meet-xen h2 {font-size:var(--cr-heading,13px)}
+  #meet-xen h2 small {font-size:var(--cr-caption,11px)}
+  #meet-xen .meet-content {grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "fees" "rules";grid-template-rows:auto;gap:24px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #meet-xen summary::after {transition:transform .24s cubic-bezier(.22,.72,.22,1),opacity .2s}
+  @supports selector(details::details-content) and (interpolate-size:allow-keywords) {
+    #meet-xen details::details-content {
+      interpolate-size:allow-keywords;block-size:0;opacity:0;overflow:clip;
+      transition:block-size .26s cubic-bezier(.22,.72,.22,1),opacity .18s ease,content-visibility .26s allow-discrete;
+    }
+    #meet-xen details[open]::details-content {block-size:auto;opacity:1}
+  }
+}
 </style>
 </head><body id="top" class="xen-noir detail-page creator-page xen-polished"><a class="skip-link" href="#main-content">本文へ移動</a><header class="xen-header" id="xen-site-header"><a class="xen-header-home" href="./" aria-label="XEN CREATIVE INDEXへ"><img class="xen-header-logo" src="./xen-header-logo.png" alt="XEN" width="6731" height="1520" fetchpriority="high" decoding="async"></a><a class="xen-header-cart" href="https://xen.official.ec/" target="_blank" rel="noopener noreferrer" aria-label="XENオンラインストア（新しいタブで開く）"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><use href="./xen-shop-icon.svg#cart"></use></svg></a><button class="xen-header-toggle" type="button" aria-label="メニューを開く" aria-controls="xen-menu" aria-expanded="false"><span></span><span></span><span></span></button><nav class="xen-menu" id="xen-menu" aria-label="サイトメニュー" tabindex="-1" hidden>
 <a class="xen-menu-link xen-menu-home" href="./"><span class="xen-menu-en" lang="en">INDEX</span><span class="xen-menu-ja" lang="ja">トップページ</span></a>
@@ -1086,30 +1120,20 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
   </div>
 </section>
 <section id="meet-xen" aria-labelledby="meet-title">
-<h2 id="meet-title">MEET XEN <small>XENに会う</small></h2>
-<div class="meet-panel">
-<div class="meet-grid">
-<div class="meet-info">
-<svg aria-hidden="true" class="meet-icon" width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-<path d="M20 5C10 5 3 10.8 3 18c0 4.1 2.2 7.6 6 10l-1.5 7 8-4.5c1.4.3 3 .5 4.5.5 9.7 0 17-5.8 17-13S29.7 5 20 5Z"/>
-<path d="M39.5 20.5c3.5 2.1 5.5 5.2 5.5 8.7 0 3.3-1.8 6.3-5 8.2l1.2 6.1-7.1-3.9a19 19 0 0 1-4.6.5c-6.2 0-11.5-2.7-13.7-6.6"/>
-<path d="M12.8 18h.3m6.8 0h.3m6.8 0h.3" stroke-width="3"/>
-</svg>
-<h3 class="meet-title">XENと過ごす時間</h3>
-<p><span>「一度、ゼンに会ってみたい」</span><span>だけで大丈夫です。</span><br><span>カフェで話したり、</span><span>動画で紹介した場所を一緒に巡ったり。</span></p>
-<p><span>仕事や恋愛の相談、</span><span>ちょっとしたお手伝い、</span><span>友人役のご依頼も受け付けます。</span></p>
+<details>
+<summary><h2 id="meet-title"><span lang="en">MEET XEN</span><small lang="ja">ゼンに会う</small></h2></summary>
+<div class="meet-content">
+<div class="meet-intro">
+<h3>ご依頼内容<small>18歳以上限定</small></h3>
+<ul class="meet-examples">
+<li>カフェでのお話や、仕事・恋愛のご相談</li>
+<li>動画で紹介した場所へのお出かけ</li>
+<li>ちょっとしたお手伝いや友人役</li>
+</ul>
 </div>
-<div class="meet-price">
-<p class="meet-area">対面コース　／　18歳以上限定</p>
-<p class="meet-total"><span>60分</span><strong>10,000<small>円</small></strong></p>
-<p class="meet-note">交通費・飲食代・入場料などは別途</p>
-</div>
-</div>
-<details open>
-<summary>コース料金表</summary>
-<div class="meet-breakdown">
+<div class="meet-fees">
 <table aria-label="MEET XENの対面コース料金">
-<thead><tr><th scope="col">コース</th><th scope="col">料金</th></tr></thead>
+<caption>コース料金</caption>
 <tbody>
 <tr><th scope="row">60分コース</th><td>10,000円</td></tr>
 <tr><th scope="row">90分コース</th><td>15,000円</td></tr>
@@ -1127,19 +1151,18 @@ body#top.creator-page #creation-support .support-destination {margin:0 0 20px}
 </table>
 <p class="meet-foot"><span>飲食代・入場料などは、</span><span>XENの分も含めてご負担ください。</span></p>
 </div>
-</details>
-<details open id="meet-rules">
-<summary>ご利用ルール</summary>
+<div id="meet-rules">
+<h3>ご利用ルール</h3>
 <ol class="meet-terms">
 <li><span><span>違法行為や危険な行為は</span><span>お断りします。</span></span></li>
 <li><span><span>無断での撮影・録音・録画は</span><span>禁止です。</span></span></li>
 <li><span><span>SNSへの掲載には、</span><span>事前にXENによる</span><span>投稿内容の確認が必要です。</span></span></li>
 <li><span><span>個人情報の公開・拡散は</span><span>禁止です。</span></span></li>
-<li><span><span>医療行為や</span><span>専門的な心理カウンセリングは</span><span>行いません。</span></span></li>
 <li><span><span>動画出演・商用撮影・企業案件は、</span><span>別途<a href="https://xencsj.github.io/portfolio/studio.html#contact" target="_blank" rel="noopener">制作相談</a>からご依頼ください。</span></span></li>
 </ol>
-</details>
 </div>
+</div>
+</details>
 </section>
 </div></div>
 <footer class="xen-unified-footer xen-common-footer" id="contact" data-footer-version="20261027-vertical1">

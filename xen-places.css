@@ -245,3 +245,61 @@ body#top.places-page main :is(.pl-body p,.pl-story .xen-description,.pl-body dd,
   content:" ";white-space:nowrap;line-height:0;font-size:0;letter-spacing:0
  }
 }
+
+/* PLACES | Prices and the link beside each street address. */
+.places-page main .pl-info .pl-address{
+  display:inline-flex;flex-direction:column;align-items:flex-start;
+  color:var(--pl-copy);max-width:100%;gap:5px;line-height:1.85;
+  text-align:start;text-align-last:auto;min-height:44px
+}
+.places-page .pl-address .pl-map-link{
+  color:#d6be92;display:inline-flex;gap:6px;align-items:center;
+  line-height:1.7;font-size:13px;letter-spacing:.015em
+}
+.places-page .pl-map-link svg{width:11px;height:11px;flex:none}
+.places-page .pl-address:hover .pl-map-link,
+.places-page .pl-address:focus-visible .pl-map-link{
+  text-decoration:underline;text-underline-offset:.28em;color:#f0d7ab
+}
+.places-page .pl-address:focus-visible{outline:1px solid var(--pl-accent);outline-offset:4px}
+.places-page .pl-info .pl-fees{
+  width:100%;border-spacing:0;border-collapse:collapse;
+  color:var(--pl-copy);font:inherit;letter-spacing:0;line-height:1.6;
+  text-align:start;text-align-last:auto;word-break:normal;
+  line-break:strict;overflow-wrap:normal;font-variant-numeric:tabular-nums
+}
+.places-page .pl-fees :is(th,td){
+  vertical-align:middle;padding:12px 14px;
+  border-bottom:1px solid var(--pl-line);font-weight:400
+}
+.places-page .pl-fees thead th{
+  background:#1b1813;color:#dfc89f;font-size:13px;font-weight:500;
+  border-bottom-color:#655338;padding-block:10px
+}
+.places-page .pl-fees th:first-child{text-align:left}
+.places-page .pl-fees :is(td,th:not(:first-child)){
+  text-align:right;white-space:nowrap
+}
+.places-page .pl-fees td{font-weight:600;color:#faf8f4}
+.places-page .pl-fees tbody th{color:#e3e1dd;text-wrap:balance}
+.places-page .pl-fees tbody tr:last-child>*{border-bottom:none}
+.places-page .pl-fees tbody tr:nth-child(odd){background:#0d0d0c}
+.places-page .pl-fees tbody tr:nth-child(even){background:#121211}
+.places-page .pl-fees small,.places-page .pl-fee-note{
+  display:block;color:#bab7b0;font-size:12px;line-height:1.75;
+  font-weight:400;letter-spacing:.01em;text-align:left;text-align-last:auto
+}
+.places-page .pl-fees small{margin-top:2px;text-wrap:pretty}
+.places-page .pl-fee-note{margin:10px 0 0}
+.places-page .pl-fee-note+.pl-fee-note{margin-top:4px}
+.places-page .pl-body .pl-info .pl-fee-row dt{padding-top:6px}
+@media(max-width:600px){
+  .places-page .pl-fees :is(td,th){padding:11px 10px}
+  .places-page .pl-body .pl-info .pl-fee-row dt{padding-top:0;margin-bottom:10px}
+}
+@media(max-width:380px){
+  .places-page .pl-info .pl-fees{font-size:13px}
+  .places-page .pl-fees thead th{font-size:12px}
+  .places-page .pl-fees :is(td,th){padding-inline:7px}
+}
+@media print{.places-page .pl-fees,.places-page .pl-fee-row{break-inside:avoid}}

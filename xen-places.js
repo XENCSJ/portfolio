@@ -707,6 +707,37 @@ SOFTWARE. */
       });
     });
   }
+  // Use the first YouTube release for the article, including two-part visits.
+  // Each playback link keeps its own publication date and duration.
+  const firstRelease = values => values.flatMap(value =>
+    (value.match(/\d{4}[.-]\d{2}[.-]\d{2}/g) || []).map(date => date.replaceAll(".", "-"))
+  ).sort()[0];
+  const datesByArticle = new Map();
+  const showRelease = (node, day, prefix = "") => {
+    if (!node || !day) return;
+    const time = document.createElement("time");
+    time.dateTime = day;
+    time.textContent = day.replaceAll("-", ".");
+    node.replaceChildren(prefix, time);
+  };
+  document.querySelectorAll(".page.article").forEach(page => {
+    const day = firstRelease(Array.from(page.querySelectorAll(".pl-watch .pl-runtime"), n => n.textContent));
+    if (!day) return;
+    datesByArticle.set(page.id.replace(/^article-/, ""), day);
+    showRelease(page.querySelector(".pl-story .pl-dates > span"), day, "YouTube　");
+  });
+  document.querySelectorAll(".roster > li").forEach(item => {
+    const link = item.querySelector("a[data-work-id]");
+    const when = item.querySelector(".pl-when");
+    if (!link || !when) return;
+    const day = datesByArticle.get(link.dataset.workId) || firstRelease(
+      Array.from(when.querySelectorAll("time[datetime]"), n => n.dateTime).concat(when.textContent)
+    );
+    if (!day) return;
+    showRelease(when, day);
+    item.dataset.num = day.replaceAll("-", "");
+    item.style.setProperty("--num", item.dataset.num);
+  });
   const choices = document.querySelectorAll('input[name="sort"]');
   function syncSort() {
     const grid = document.querySelector(".roster");
