@@ -1,5 +1,4 @@
-/* Prose wrapping. Short semantic units are atomic; no device-wide forced breaks.
-   Do not make an inline-block wrap internally: that recreates Japanese orphans. */
+/* Keep intentional title units, but let prose flow naturally at every width. */
 body#top main :is(.xen-phrase, .xen-tail) {
   display: inline-block;
   max-width: none;
@@ -8,12 +7,19 @@ body#top main :is(.xen-phrase, .xen-tail) {
   overflow-wrap: normal;
   word-break: normal;
 }
+/* In prose, phrase wrappers must not reserve a whole phrase on the next line. */
+body#top main :is(p, blockquote, dd):not(:where(.sound-song-lyrics *, .sound-lyric-section *)) :is(.xen-phrase, .xen-tail) {
+  display: inline;
+  white-space: normal;
+  overflow-wrap: inherit;
+  word-break: normal;
+}
 @media (max-width: 768px) {
   body#top main :is(p, blockquote, dd) {
     line-break: strict;
     word-break: normal;
     overflow-wrap: break-word;
-    text-wrap: pretty;
+    text-wrap: wrap;
   }
   body#top.creator-page main :is(.cp-about, .cp-philosophy) .cp-copy {
     line-height: 2;
