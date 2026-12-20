@@ -1,8 +1,8 @@
 /* A shuffled deck for this tab. Preview links never change the deck. */
 (() => {
   'use strict';
-  const names=['radiate','converge','meridian','blueprint','constellation','resonance','aperture','enso','clover','prism'];
-  const root=document.documentElement, key='xen-motion-deck-10';
+  const names=['original', 'sequential-trace', 'soft-reveal', 'reverse-trace', 'dual-reveal', 'outline-flow', 'inward-trace', 'bloom-trace', 'ascending-trace', 'mirror-trace'];
+  const root=document.documentElement, key='xen-motion-traces-10';
   const forced=Number(new URLSearchParams(location.search).get('xen-preview-set'));
   const fixed=Number.isInteger(forced) && forced>0 && forced<=names.length;
   let rest=[], previous='';

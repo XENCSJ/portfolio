@@ -74,20 +74,20 @@ label svg{position:absolute;right:0;width:12px;pointer-events:none}
 </div>
 <section class="chooser" aria-label="INDEX アニメーション">
 <div class="toolbar">
-<div id="status" role="status"><b>01</b>Xから広がる</div>
+<div id="status" role="status"><b>01</b>元の筆順</div>
 <button type="button" id="replay"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 3v5h5M3 8a7 7 0 1 1 0 5"/></svg>もう一度</button>
 </div>
 <div class="list" role="group" aria-label="アニメーションを選択">
-<button type="button" class="choice" data-set="1" aria-pressed="true"><span>01</span>Xから広がる</button>
-<button type="button" class="choice" data-set="2" aria-pressed="false"><span>02</span>円から集まる</button>
-<button type="button" class="choice" data-set="3" aria-pressed="false"><span>03</span>羅針盤</button>
-<button type="button" class="choice" data-set="4" aria-pressed="false"><span>04</span>設計図</button>
-<button type="button" class="choice" data-set="5" aria-pressed="false"><span>05</span>星座</button>
-<button type="button" class="choice" data-set="6" aria-pressed="false"><span>06</span>音の波</button>
-<button type="button" class="choice" data-set="7" aria-pressed="false"><span>07</span>レンズの絞り</button>
-<button type="button" class="choice" data-set="8" aria-pressed="false"><span>08</span>円相</button>
-<button type="button" class="choice" data-set="9" aria-pressed="false"><span>09</span>四つ葉</button>
-<button type="button" class="choice" data-set="10" aria-pressed="false"><span>10</span>プリズム</button>
+<button type="button" class="choice" data-set="1" aria-pressed="true"><span>01</span>元の筆順</button>
+<button type="button" class="choice" data-set="6" aria-pressed="false"><span>06</span>輪郭をつなぐ</button>
+<button type="button" class="choice" data-set="2" aria-pressed="false"><span>02</span>順描き</button>
+<button type="button" class="choice" data-set="7" aria-pressed="false"><span>07</span>一周して中央へ</button>
+<button type="button" class="choice" data-set="3" aria-pressed="false"><span>03</span>やわらかな描画</button>
+<button type="button" class="choice" data-set="8" aria-pressed="false"><span>08</span>中央から外へ</button>
+<button type="button" class="choice" data-set="4" aria-pressed="false"><span>04</span>逆描き</button>
+<button type="button" class="choice" data-set="9" aria-pressed="false"><span>09</span>下から上へ</button>
+<button type="button" class="choice" data-set="5" aria-pressed="false"><span>05</span>二方向</button>
+<button type="button" class="choice" data-set="10" aria-pressed="false"><span>10</span>左右対称</button>
 </div>
 <p class="reduce">端末の設定で動きが抑えられているため、完成したロゴを表示しています。</p>
 <footer><span lang="en">10 MOTIONS</span>
@@ -124,6 +124,7 @@ label svg{position:absolute;right:0;width:12px;pointer-events:none}
     requestAnimationFrame(fit);
   }
   function load(button) {
+    observer?.disconnect();
     selected=button;
     for (const item of buttons) item.setAttribute('aria-pressed',String(item===button));
     const index=document.createElement('b');
