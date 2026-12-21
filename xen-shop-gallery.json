@@ -40,30 +40,6 @@
           "height": 1280,
           "sha256": "f46873d0dbbddf91d85a195a2ca3487326f16263b8084f4537c20eb5deb81915",
           "thumbnail": "./xen-shop-kyakka-shoko-4-thumb.webp"
-        },
-        {
-          "src": "./xen-graphic-kyakka-shoko-front-20261024.jpg",
-          "label": "屋外写真・正面",
-          "width": 1254,
-          "height": 1254,
-          "sha256": "9c39f870c9e2dc77d771e5217b451421622e44874133ef1ac9a41955c6092152",
-          "thumbnail": "./xen-shop-kyakka-shoko-5-thumb.webp"
-        },
-        {
-          "src": "./xen-graphic-kyakka-shoko-back-20261024.jpg",
-          "label": "屋外写真・背面",
-          "width": 1254,
-          "height": 1254,
-          "sha256": "d39461edc3c60529382fca32cb4e8db6fb420441f67daeb984281ed1a69fe9f8",
-          "thumbnail": "./xen-shop-kyakka-shoko-6-thumb.webp"
-        },
-        {
-          "src": "./xen-graphic-kyakka-shoko-detail-20261024.jpg",
-          "label": "屋外写真・袖ロゴ",
-          "width": 1254,
-          "height": 1254,
-          "sha256": "c90f30b74b0b0e6f181cd2fc8dba7bffb52b48a0ec7c4d23ef6012682317147f",
-          "thumbnail": "./xen-shop-kyakka-shoko-7-thumb.webp"
         }
       ]
     },
@@ -97,22 +73,6 @@
           "height": 1024,
           "sha256": "9905bcdf9ca4fcf2abdf1c1ce897b53527f2c8a734d68545c179c8af7fdeadcd",
           "thumbnail": "./xen-shop-nichinichi-kore-kojitsu-3-thumb.webp"
-        },
-        {
-          "src": "./xen-graphic-nichinichi-kore-kojitsu-front-20261024.jpg",
-          "label": "屋外写真・正面",
-          "width": 1254,
-          "height": 1254,
-          "sha256": "d46a582a6cb77e10680f49218330baed02873557203aa3f9bcd1e7a16bef3f6a",
-          "thumbnail": "./xen-shop-nichinichi-kore-kojitsu-4-thumb.webp"
-        },
-        {
-          "src": "./xen-graphic-nichinichi-kore-kojitsu-back-20261024.jpg",
-          "label": "屋外写真・背面",
-          "width": 1254,
-          "height": 1254,
-          "sha256": "a25d432db1a4bc2bc80963637e80097d1e82240aeb01acd8716d9993c8c9e915",
-          "thumbnail": "./xen-shop-nichinichi-kore-kojitsu-5-thumb.webp"
         }
       ]
     },
@@ -146,22 +106,6 @@
           "height": 1280,
           "sha256": "217fb9e030e34e53855367ba9270c78fb5ab79939d46e763b2731eb17679e692",
           "thumbnail": "./xen-shop-zenin-zenka-3-thumb.webp"
-        },
-        {
-          "src": "./xen-graphic-zenin-zenka-front-20261024.jpg",
-          "label": "屋外写真・正面",
-          "width": 1254,
-          "height": 1254,
-          "sha256": "2affcb5a35ff40dfde92f0f2dfd712df746f507437654cc5fced4b8a8786dfa1",
-          "thumbnail": "./xen-shop-zenin-zenka-4-thumb.webp"
-        },
-        {
-          "src": "./xen-graphic-zenin-zenka-back-20261024.jpg",
-          "label": "屋外写真・背面",
-          "width": 1254,
-          "height": 1254,
-          "sha256": "ac6cebdd7100cc6bfe7e3664bf95a91c76943783635561d8d83e175ae6c8dff6",
-          "thumbnail": "./xen-shop-zenin-zenka-5-thumb.webp"
         }
       ]
     },
@@ -195,22 +139,6 @@
           "height": 1280,
           "sha256": "faaa05e208e6b5b5896c152581240872fa79c2fae699115cf3d86746365af241",
           "thumbnail": "./xen-shop-state-of-mind-3-thumb.webp"
-        },
-        {
-          "src": "./xen-graphic-state-of-mind-front-20261024.jpg",
-          "label": "屋外写真・正面",
-          "width": 1254,
-          "height": 1254,
-          "sha256": "2f2302dec9ddc91a66a9dad04a136124a6a462cea885a2d40540d616bcc52687",
-          "thumbnail": "./xen-shop-state-of-mind-4-thumb.webp"
-        },
-        {
-          "src": "./xen-graphic-state-of-mind-back-20261024.jpg",
-          "label": "屋外写真・背面",
-          "width": 1254,
-          "height": 1254,
-          "sha256": "085c25e67a9976d9ee7e411c70eedd2f8465a2fd7050ec21061c204edd74adc0",
-          "thumbnail": "./xen-shop-state-of-mind-5-thumb.webp"
         }
       ]
     }
