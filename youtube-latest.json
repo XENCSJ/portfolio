@@ -5,6 +5,14 @@
   "channelUrl": "https://www.youtube.com/@xen_csj",
   "items": [
     {
+      "id": "Jgv3Lb8JrzI",
+      "title": "シナモロールパークへ。最後の感想、正直すぎない？",
+      "url": "https://www.youtube.com/watch?v=Jgv3Lb8JrzI",
+      "thumbnail": "https://i.ytimg.com/vi/Jgv3Lb8JrzI/hqdefault.jpg",
+      "publishedAt": "2026-12-21T18:05:46Z",
+      "membersOnly": false
+    },
+    {
       "id": "p8NfrwE_r4g",
       "title": "【未公開映像】銀座のクリスマス、想像以上にアートだった。",
       "url": "https://www.youtube.com/watch?v=p8NfrwE_r4g",
@@ -43,14 +51,6 @@
       "thumbnail": "https://i.ytimg.com/vi/DNIpit38Wno/hqdefault.jpg",
       "publishedAt": "2026-12-17T10:00:01Z",
       "membersOnly": false
-    },
-    {
-      "id": "GPZpoQcmSN4",
-      "title": "シロワシとタコレオの制作秘話【オフトーーク！】",
-      "url": "https://www.youtube.com/watch?v=GPZpoQcmSN4",
-      "thumbnail": "https://i.ytimg.com/vi/GPZpoQcmSN4/hqdefault.jpg",
-      "publishedAt": "2026-12-17T01:34:17Z",
-      "membersOnly": true
     }
   ]
 }
