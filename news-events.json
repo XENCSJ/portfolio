@@ -1180,5 +1180,23 @@
       "video": "https://www.youtube.com/watch?v=p2aufX3ViJ8",
       "playlist": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYuIs5YtItcCox9GrriivLA"
     }
+  },
+  {
+    "id": "news-20261221-places-winter",
+    "article": true,
+    "date": "2026-12-21",
+    "category": "PLACES",
+    "title": "おでかけガイドに新豊洲のクリスマスマーケットとシナモロールパークを追加",
+    "url": "./places.html#winter",
+    "contentIds": [
+      "place:shintoyosu-christmas-2026",
+      "place:cinnamoroll-park"
+    ],
+    "evidence": {
+      "guides": [
+        "https://xencsj.github.io/portfolio/places-shintoyosu-christmas-2026.html",
+        "https://xencsj.github.io/portfolio/places-cinnamoroll-park.html"
+      ]
+    }
   }
 ]

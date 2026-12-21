@@ -1,5 +1,23 @@
 [
   {
+    "id": "news-20261221-places-winter",
+    "date": "2026-12-21",
+    "category": "PLACES",
+    "publishedAt": "",
+    "url": "./places.html#winter",
+    "contentIds": [
+      "place:cinnamoroll-park",
+      "place:shintoyosu-christmas-2026"
+    ],
+    "countKnown": true,
+    "count": 2,
+    "title": "おでかけガイドに新豊洲のクリスマスマーケットとシナモロールパークを追加",
+    "body": "",
+    "listed": true,
+    "displayCategory": "PLACES",
+    "thumbnail": "./xen-header-logo.png"
+  },
+  {
     "id": "video-czYyh9VmcUA",
     "date": "2026-12-19",
     "category": "YOUTUBE",

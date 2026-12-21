@@ -18,7 +18,7 @@ WORK_ADDITIONS = {'SNAP', 'ARTWORKS', 'DESIGN', 'APPAREL', 'ARCHITECTURE',
 PAGE_SIZE = 10
 MAX_ARTICLES = 50
 LOGO = './xen-header-logo.png'
-CATEGORIES = ('SNAP', 'ARTWORKS', 'DESIGN', 'APPAREL', 'ARCHITECTURE', 'SPACE', 'SOUND', 'CINEMATIC', 'ANIMATION', 'STORYBOOKS', 'YOUTUBE', 'WEBSITE', 'VIDEO', 'MUSIC', 'EVENT', 'NEWS')
+CATEGORIES = ('SNAP', 'ARTWORKS', 'DESIGN', 'APPAREL', 'ARCHITECTURE', 'SPACE', 'SOUND', 'CINEMATIC', 'ANIMATION', 'STORYBOOKS', 'YOUTUBE', 'WEBSITE', 'VIDEO', 'MUSIC', 'EVENT', 'NEWS', 'PLACES')
 RELEASE_CATEGORIES = ('SOUND', 'CINEMATIC', 'ANIMATION', 'YOUTUBE', 'MUSIC', 'VIDEO')
 AUTO = ('SNAP', 'ARTWORKS')
 PIN_ID = 'website-renewal-20261020'
@@ -74,7 +74,7 @@ def groups(events, today=None):
             elif (ROOT / (e['category'].lower() + '.html')).is_file(): g['url'] = './' + e['category'].lower() + '.html'
             elif g['url'] != url: g['url'] = ''
     result = []
-    nouns = {'SNAP': ('写真', '枚'), 'ARTWORKS': ('アートワーク', '作品'), 'CINEMATIC': ('映像作品', '本'), 'SOUND': ('音楽作品', '作品'), 'YOUTUBE': ('動画', '本'), 'DESIGN': ('デザイン作品', '点')}
+    nouns = {'SNAP': ('写真', '枚'), 'ARTWORKS': ('アートワーク', '作品'), 'CINEMATIC': ('映像作品', '本'), 'SOUND': ('音楽作品', '作品'), 'YOUTUBE': ('動画', '本'), 'DESIGN': ('デザイン作品', '点'), 'PLACES': ('おでかけガイド', '件')}
     for g in grouped.values():
         g['count'] = len(g['contentIds']) if g['countKnown'] else None
         g['contentIds'] = sorted(g['contentIds'])
@@ -275,7 +275,7 @@ SITE_URL = 'https://xencsj.github.io/portfolio/'
 
 def news_metadata(number, items):
     title = 'XENの最新情報｜XEN CREATIVE INDEX' if number == 1 else f'NEWS（{number}ページ目）｜XEN CREATIVE INDEX'
-    description = 'XENの新作アニメやミュージックビデオ、YouTubeの動画公開、オンラインストアや作品の更新情報を日付順に紹介。各記事から関連する作品や掲載ページへ進めます。'
+    description = 'XENの新作アニメやミュージックビデオ、YouTubeの動画公開、おでかけガイドやオンラインストアの更新情報を日付順に紹介。各記事から関連する作品や掲載ページへ進めます。'
     if number > 1:
         description = f'XENのお知らせ一覧、{number}ページ目。過去の作品公開や活動の記録を掲載。'
     if items:
@@ -320,6 +320,20 @@ def news_metadata(number, items):
         '<!-- NEWS:META:END -->',
     ])
 
+class PlaceLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.pages = {}
+
+    def handle_starttag(self, tag, attrs):
+        if tag != 'a':
+            return
+        href = dict(attrs).get('href') or ''
+        match = re.fullmatch(r'(?:\./)?(places-[a-z0-9-]+\.html)(?:[?#].*)?', href)
+        if match:
+            self.pages[match.group(1)] = None
+
+
 def sitemap(page_count, generated=None):
     """Keep lastmod stable until page content changes, including generated NEWS.
 
@@ -346,23 +360,17 @@ def sitemap(page_count, generated=None):
                   if name in generated or (ROOT / name).is_file()]
     paths = ['', 'what-is-xen.html', *characters, *(slug + '.html' for slug in CATEGORY_TITLES),
              *(page_name(n) for n in range(1, page_count + 1))]
-    # PLACES: sitemap pages
-    for filename in (
-        'places.html',
-        'places-pokepark.html',
-        'places-ramen.html',
-        'places-ikebukuro-kabeuranai.html',
-        'places-gashapon.html',
-        'places-puroland.html',
-        'places-chiikawa.html',
-        'places-tim-burton.html',
-        'places-moominvalley.html',
-        'places-snoopy-museum.html',
-        'places-shibuya-kabeuranai.html',
-        'places-studio-tour-tokyo.html',
-    ):
-        if filename not in paths and (ROOT / filename).is_file():
-            paths.append(filename)
+    # Only list published guides linked from the PLACES directory, in display order.
+    if 'places.html' in generated or (ROOT / 'places.html').is_file():
+        listing = generated.get('places.html')
+        if listing is None:
+            listing = (ROOT / 'places.html').read_text()
+        guides = PlaceLinks()
+        guides.feed(listing)
+        guides.close()
+        for filename in ['places.html', *guides.pages]:
+            if filename not in paths and (filename in generated or (ROOT / filename).is_file()):
+                paths.append(filename)
     urls = []
     for path in paths:
         url = SITE_URL + path
