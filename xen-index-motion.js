@@ -15,6 +15,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const deck = window.xenIndexMotion;
   const durations = {
+    'xen-join':2500, 'xen-center':2500,
     original:2500, 'sequential-trace':2800, 'soft-reveal':3500, 'reverse-trace':3000, 'dual-reveal':3200,
     'outline-flow':2900, 'inward-trace':3200, 'bloom-trace':3400, 'ascending-trace':3000, 'mirror-trace':3100
   };
@@ -217,6 +218,38 @@
     }
   }
 
+  // A new SVG on each draw restarts the keyframes even after rapid taps.
+  // Use the same seven centre contours and sixteen perimeter paths as INDEX.
+  function buildWordmark(){
+    const template=document.createElement('template');
+    template.innerHTML=name==='xen-join' ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2232 2293" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" fill="#fff" class="xen-letter-mark" aria-hidden="true" focusable="false">
+<defs><clipPath id="xj-crop" clipPathUnits="userSpaceOnUse"><rect width="730" height="730"/></clipPath><clipPath id="xj-n-shape" clipPathUnits="userSpaceOnUse">
+<path d="M0 0H77.08L621 543.92V0H730V730H652.92L109 186.08V730H0Z"/></clipPath></defs>
+<g class="xj-building"><g transform="translate(1115.5 1146.5)"><g class="xj-word"><g transform="translate(-365 -365)"><g class="xj-left"><g clip-path="url(#xj-crop)">
+<path class="xj-xa" d="M0 0L730 730" stroke="#fff" fill="none" stroke-width="109" stroke-dasharray="1032.376 1042.376" stroke-linecap="butt"/>
+<path class="xj-xb" d="M730 0L0 730" stroke="#fff" fill="none" stroke-width="109" stroke-dasharray="1032.376 1042.376" stroke-linecap="butt"/></g></g>
+<g transform="translate(0 365)"><rect class="xj-es" x="0" y="-365" width="109" height="730"/></g><rect class="xj-et" x="0" y="0" width="730" height="109"/><rect class="xj-em" x="0" y="310.5" width="730" height="109"/><rect class="xj-eb" x="0" y="621" width="730" height="109"/><g class="xj-right"><g clip-path="url(#xj-n-shape)"><g class="xj-overlap"><g transform="translate(0 730)"><rect class="xj-nl" x="0" y="-730" width="109" height="730"/></g>
+<path class="xj-nd" d="M0 0L730 730" stroke="#fff" fill="none" stroke-width="109" stroke-dasharray="1032.376 1042.376" stroke-linecap="butt"/></g>
+<g transform="translate(621 730)"><rect class="xj-nr" x="0" y="-730" width="109" height="730"/></g></g></g></g></g></g></g>
+<path class="xj-square" fill-rule="evenodd" data-square=""/>
+<g class="xj-appear"><g transform="translate(1115.5 1146.5)"><g class="xj-zen"><g transform="translate(-1115.5 -1146.5)">
+<path fill-rule="evenodd" data-zen=""/></g></g></g></g>
+</svg>` : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2232 2293" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" fill="#fff" class="xen-letter-mark" aria-hidden="true" focusable="false">
+<g transform="translate(750.5 781.5)">
+<path class="xc-x" d="M0 0H77.08L365 287.92L652.92 0H730V77.08L442.08 365L730 652.92V730H652.92L365 442.08L77.08 730H0V652.92L287.92 365L0 77.08Z"/>
+<path class="xc-e" d="M0 0H730V109H109V310.5H730V419.5H109V621H730V730H0Z"/>
+<path class="xc-n" d="M0 0H77.08L621 543.92V0H730V730H652.92L109 186.08V730H0Z"/></g>
+<path class="xc-square" fill-rule="evenodd" data-square=""/>
+<g class="xc-appear"><g transform="translate(1115.5 1146.5)"><g class="xc-zen"><g transform="translate(-1115.5 -1146.5)">
+<path fill-rule="evenodd" data-zen=""/></g></g></g></g>
+</svg>`;
+    const mark=template.content.firstElementChild;
+    const paths=strokes.map(path=>path.getAttribute('d'));
+    mark.querySelector('[data-square]').setAttribute('d',paths.slice(8,15).join(' '));
+    mark.querySelector('[data-zen]').setAttribute('d',paths.slice(0,8).concat(paths.slice(15)).join(' '));
+    return mark;
+  }
+
   function reset(){
     clearTimeout(timer);
     stage.classList.remove('is-precision-tracing');
@@ -237,7 +270,8 @@
       root.dataset.xenIndexSet=name;
       duration=durations[name];
       const timing=score();
-      if(name!=='original')trace=buildTrace(timing);
+      if(name==='xen-join'||name==='xen-center')trace=buildWordmark();
+      else if(name!=='original')trace=buildTrace(timing);
       void stage.offsetWidth;
       root.style.setProperty('--xen-set-duration',duration+'ms');
       if(trace)stage.append(trace);
