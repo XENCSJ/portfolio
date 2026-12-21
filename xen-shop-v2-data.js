@@ -14,8 +14,7 @@ const products=[
       "kyakka-shoko-back.webp",
       "kyakka-shoko-front.webp",
       "kyakka-shoko-motif.webp",
-      "kyakka-shoko-detail.webp",
-      "kyakka-shoko-look-detail.webp"
+      "kyakka-shoko-detail.webp"
     ]
   },
   {
@@ -311,7 +310,6 @@ const photos={
   "signet-ring.webp": "./xen-shop26-signet-ring.webp",
   "zenin-zenka-front.webp": "./xen-shop26-zenin-zenka-front.webp",
   "takoleo-motif.webp": "./xen-shop26-takoleo-motif.webp",
-  "kyakka-shoko-look-detail.webp": "./xen-shop26-kyakka-shoko-look-detail.webp",
   "state-of-mind-front.webp": "./xen-shop26-state-of-mind-front.webp",
   "sculpted-look-1.webp": "./xen-shop26-sculpted-look-1.webp",
   "nichinichi-kore-kojitsu-front.webp": "./xen-shop26-nichinichi-kore-kojitsu-front.webp",
