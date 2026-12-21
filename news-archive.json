@@ -1,5 +1,39 @@
 [
   {
+    "id": "video-p8NfrwE_r4g",
+    "date": "2026-12-22",
+    "category": "YOUTUBE",
+    "publishedAt": "2026-12-21T16:33:20Z",
+    "url": "https://www.youtube.com/watch?v=p8NfrwE_r4g",
+    "contentIds": [
+      "youtube:p8NfrwE_r4g"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/p8NfrwE_r4g/hqdefault.jpg",
+    "count": 1,
+    "title": "メンバー限定｜【未公開映像】銀座のクリスマス、想像以上にアートだった。",
+    "body": "",
+    "listed": true,
+    "displayCategory": "YouTube"
+  },
+  {
+    "id": "video-oYzvNs70dy4",
+    "date": "2026-12-22",
+    "category": "YOUTUBE",
+    "publishedAt": "2026-12-21T16:33:07Z",
+    "url": "https://www.youtube.com/watch?v=oYzvNs70dy4",
+    "contentIds": [
+      "youtube:oYzvNs70dy4"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/oYzvNs70dy4/hqdefault.jpg",
+    "count": 1,
+    "title": "新豊洲クリスマスマーケット2026｜イルミより、飯。男2人の食べ歩き",
+    "body": "",
+    "listed": true,
+    "displayCategory": "YouTube"
+  },
+  {
     "id": "news-20261221-places-winter",
     "date": "2026-12-21",
     "category": "PLACES",
