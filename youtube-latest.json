@@ -5,6 +5,22 @@
   "channelUrl": "https://www.youtube.com/@xen_csj",
   "items": [
     {
+      "id": "p8NfrwE_r4g",
+      "title": "【未公開映像】銀座のクリスマス、想像以上にアートだった。",
+      "url": "https://www.youtube.com/watch?v=p8NfrwE_r4g",
+      "thumbnail": "https://i.ytimg.com/vi/p8NfrwE_r4g/hqdefault.jpg",
+      "publishedAt": "2026-12-21T16:33:20Z",
+      "membersOnly": true
+    },
+    {
+      "id": "oYzvNs70dy4",
+      "title": "新豊洲クリスマスマーケット2026｜イルミより、飯。男2人の食べ歩き",
+      "url": "https://www.youtube.com/watch?v=oYzvNs70dy4",
+      "thumbnail": "https://i.ytimg.com/vi/oYzvNs70dy4/hqdefault.jpg",
+      "publishedAt": "2026-12-21T16:33:07Z",
+      "membersOnly": false
+    },
+    {
       "id": "czYyh9VmcUA",
       "title": "クリスマスプレゼントって、動くっけ？【アニメコント】",
       "url": "https://www.youtube.com/watch?v=czYyh9VmcUA",
@@ -35,22 +51,6 @@
       "thumbnail": "https://i.ytimg.com/vi/GPZpoQcmSN4/hqdefault.jpg",
       "publishedAt": "2026-12-17T01:34:17Z",
       "membersOnly": true
-    },
-    {
-      "id": "yyv2a1BefM4",
-      "title": "「おやすみ」のあと、LINEが45通続いた【アニメコント】",
-      "url": "https://www.youtube.com/watch?v=yyv2a1BefM4",
-      "thumbnail": "https://i.ytimg.com/vi/yyv2a1BefM4/hqdefault.jpg",
-      "publishedAt": "2026-12-16T10:00:26Z",
-      "membersOnly": false
-    },
-    {
-      "id": "p2aufX3ViJ8",
-      "title": "「もう寝た？」って聞かなきゃよかった【アニメコント】",
-      "url": "https://www.youtube.com/watch?v=p2aufX3ViJ8",
-      "thumbnail": "https://i.ytimg.com/vi/p2aufX3ViJ8/hqdefault.jpg",
-      "publishedAt": "2026-12-15T09:31:30Z",
-      "membersOnly": false
     }
   ]
 }
