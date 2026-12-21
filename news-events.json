@@ -1242,5 +1242,27 @@
       "video": "https://www.youtube.com/watch?v=oYzvNs70dy4",
       "playlist": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYuIs5YtItcCox9GrriivLA"
     }
+  },
+  {
+    "id": "video-Jgv3Lb8JrzI",
+    "article": true,
+    "category": "YOUTUBE",
+    "date": "2026-12-22",
+    "publishedAt": "2026-12-21T18:05:46Z",
+    "title": "シナモロールパークへ。最後の感想、正直すぎない？",
+    "url": "https://www.youtube.com/watch?v=Jgv3Lb8JrzI",
+    "thumbnail": "https://i.ytimg.com/vi/Jgv3Lb8JrzI/hqdefault.jpg",
+    "contentIds": [
+      "youtube:Jgv3Lb8JrzI"
+    ],
+    "membersOnly": false,
+    "evidence": {
+      "video": "https://www.youtube.com/watch?v=Jgv3Lb8JrzI",
+      "playlist": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYuIs5YtItcCox9GrriivLA"
+    },
+    "metadataEvidence": {
+      "video": "https://www.youtube.com/watch?v=Jgv3Lb8JrzI",
+      "playlist": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYuIs5YtItcCox9GrriivLA"
+    }
   }
 ]
