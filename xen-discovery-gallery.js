@@ -74,10 +74,8 @@
  }
  // Keep the catalog immutable for related links. Rotation changes the presentation order
  // only, by swapping a displayed item with one in the unrendered part of the list.
- const control=document.querySelector('.xd-motion-toggle');
- if(!control)return;
  const slots=[],inView=new Map(),seen=new Set(),failed=new Set(),holds=new Set();
- let paused=reduced.matches||Boolean(navigator.connection?.saveData);
+ const motionLimited=()=>reduced.matches||navigator.connection?.saveData;
  let rotationTimer=0,scrollTimer=0,active=null,prepared=null,lastIndex=-1,lastGenre='',serial=0;
  let scrolling=false,restoring=false;
  const canAnimate=typeof grid.animate==='function';
@@ -174,7 +172,7 @@
  function reveal(node){
   const img=node.firstElementChild;
   if(!node.hasAttribute('data-develop')||entrances.has(node)||!img.complete)return;
-  if(!img.naturalWidth||paused||reduced.matches||document.hidden||!node.isConnected){
+  if(!img.naturalWidth||motionLimited()||document.hidden||!node.isConnected){
    finishEntry(node);return;
   }
   const r=node.getBoundingClientRect();
@@ -194,7 +192,7 @@
   a.onfinish=()=>{if(entrances.get(node)===a)finishEntry(node);};
  }
  function queueEntry(node){
-  if(paused||!canAnimate||reduced.matches||navigator.connection?.saveData)return;
+  if(!canAnimate||motionLimited())return;
   const img=node.firstElementChild;
   node.dataset.develop='';
   if(img.complete)requestAnimationFrame(()=>reveal(node));
@@ -223,13 +221,6 @@
   while(grid.children.length>end)grid.lastElementChild.remove();
   more.hidden=end>=slots.length;
   status.textContent=end+'作品を表示しています。';
-  updateControl();
- }
- function updateControl(){
-  const label=paused?'作品の自動切り替えを再生':'作品の自動切り替えを一時停止';
-  control.setAttribute('aria-pressed',String(paused));control.title=label;
-  control.setAttribute('aria-label',label);
-  control.hidden=!canAnimate||!slots.length||more.hidden||!slots.slice(grid.childElementCount).some(smallEnough);
  }
  function smallEnough(w){
   // Large source files are only requested by deliberate navigation or VIEW MORE.
@@ -262,8 +253,8 @@
   return group[Math.floor(Math.random()*group.length)].i;
  }
  function state(){
-  if(!canAnimate||!slots.length||more.hidden||control.hidden)return 'static';
-  if(paused)return reduced.matches?'reduced':'paused';
+  if(!canAnimate||more.hidden||!slots.some((w,i)=>i>=grid.childElementCount&&smallEnough(w)))return 'static';
+  if(motionLimited())return reduced.matches?'reduced':'paused';
   if(document.hidden||restoring)return 'hidden';
   if(document.querySelector('dialog[open]'))return 'details';
   if(holds.size||scrolling)return 'interacting';
@@ -275,7 +266,7 @@
   rotationTimer=setTimeout(()=>{rotationTimer=0;next();},delay);
  }
  function prepare(i){
-  const w=chooseWork(i);if(!w){updateControl();return;}
+  const w=chooseWork(i);if(!w){schedule(550);return;}
   const incoming=makeImage(w);
   incoming.fetchPriority='low';
   const item=prepared={w,incoming,ready:false};
@@ -286,7 +277,7 @@
     item.ready=true;
     if(!rotationTimer&&!active)next();
    }else{
-    failed.add(w.id);prepared=null;updateControl();schedule(400);
+    failed.add(w.id);prepared=null;schedule(400);
    }
   };
   item.timeout=setTimeout(()=>finish(false),8000);
@@ -374,10 +365,6 @@
    if(r.height&&r.bottom>0&&r.top<innerHeight)inView.set(node,(Math.min(r.bottom,innerHeight)-Math.max(r.top,0))/r.height);
   }
  }
- control.addEventListener('click',()=>{
-  paused=!paused;if(paused)releaseEntries();updateControl();stop();
-  if(!paused)schedule(240);
- });
  more.addEventListener('click',()=>{
   stop();if(prepared)clearTimeout(prepared.timeout);prepared=null;
   shown+=PAGE_SIZE;render(true);measureFallback();schedule(1550);
@@ -403,9 +390,11 @@
  document.addEventListener('xen:theme-modal',resume);
  const dialogs=new MutationObserver(resume);
  document.querySelectorAll('dialog').forEach(d=>dialogs.observe(d,{attributes:true,attributeFilter:['open']}));
- reduced.addEventListener('change',()=>{
-  paused=reduced.matches||Boolean(navigator.connection?.saveData);releaseEntries();stop();updateControl();resume();
- });
+ function onMotionPreferenceChange(){
+  releaseEntries();stop();resume();
+ }
+ reduced.addEventListener('change',onMotionPreferenceChange);
+ navigator.connection?.addEventListener?.('change',onMotionPreferenceChange);
  addEventListener('pagehide',()=>{restoring=true;holds.clear();stop();});
  addEventListener('pageshow',event=>{
   restoring=false;
@@ -535,7 +524,7 @@
  function readJSON(path){
   return fetch(path).then(r=>{if(!r.ok)throw new Error('Catalog unavailable');return r.json()});
  }
- Promise.all([readJSON('./xen-discovery-gallery.json?v=20261220-motion2-animation1'),
+ Promise.all([readJSON('./xen-discovery-gallery.json?v=20261223-official9'),
    readJSON('./youtube-latest.json').catch(()=>null)]).then(([data,latest])=>{
   const base=Array.isArray(data.works)?data.works:[];
   const known=new Set(base.map(w=>w.videoId).filter(Boolean));

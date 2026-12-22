@@ -50,9 +50,8 @@
   const allButton = toolbar?.querySelector('.artwork-show-all');
   const countLabel = toolbar?.querySelector('.artwork-saved-count');
   const emptyMessage = document.querySelector('.artwork-saved-empty');
-  const pill = gallery.parentElement.querySelector('.pill');
-  const heading = document.querySelector('.xen-page-title .title-en');
-  const headingJa = document.querySelector('.xen-page-title .page-title-ja');
+  const heading = document.querySelector('.rv-title .rv-en, .xen-page-title .title-en');
+  const headingJa = document.querySelector('.rv-title .page-title-ja, .xen-page-title .page-title-ja');
   const byKey = new Map(works.map(work => [work.key, work]));
   let favorites = readFavorites();
   let savedView = false;
@@ -100,7 +99,6 @@
     gallery.setAttribute('aria-label', savedView ? 'お気に入りのアート作品一覧' : 'XENのアート作品一覧');
     toolbar.hidden = !savedView;
     emptyMessage.hidden = !savedView || shown.length !== 0;
-    pill.hidden = savedView;
     heading.textContent = savedView ? 'SAVED' : 'ART GALLERY';
     headingJa.textContent = savedView ? 'お気に入り' : 'アートギャラリー';
     refreshFavorites();
@@ -133,7 +131,7 @@
     }
   }
   function initFavorites() {
-    if (!headerHeart || !detailHeart || !toolbar || !emptyMessage || !pill || !heading || !headingJa || !allButton) return;
+    if (!headerHeart || !detailHeart || !toolbar || !emptyMessage || !heading || !headingJa || !allButton) return;
     // The existing deferred shuffle and legacy viewer have already run.
     orderedWorks = [...gallery.querySelectorAll('a.gallery-item')].map(card => byCard.get(card)).filter(Boolean);
     headerHeart.hidden = detailHeart.hidden = false;

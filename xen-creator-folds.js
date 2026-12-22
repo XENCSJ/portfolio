@@ -39,7 +39,10 @@
    const rows=titles.map(([jp,en,heading],i)=>{
      const section=node('section','xb-section');
      section.id=ids[i];section.setAttribute('aria-labelledby',heading);
-     const details=node('details','xb-row'),summary=node('summary','xb-heading');
+     // Reuse the original career disclosure so its SVG layout and drawing
+     // observers run on the first click, without a second toggle.
+     const details=i===0?works:node('details','xb-row'),summary=node('summary','xb-heading');
+     details.className='xb-row';
      const h=node('h2','xb-h cp-section-heading');h.id=heading;
      const icon=node('span','xb-symbol');icon.setAttribute('aria-hidden','true');
      icon.innerHTML='<svg viewBox="0 0 32 32" width="31" height="31" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+icons[i]+'</svg>';
@@ -47,7 +50,7 @@
      const enLabel=node('span','xb-en',en);enLabel.lang='en';
      h.append(icon,enLabel,label,sign());summary.append(h);
      const content=node('div','xb-body');
-     details.append(summary,content);section.append(details);group.append(section);
+     details.replaceChildren(summary,content);section.append(details);group.append(section);
      return {section,details,content,summary}
    });
    const narrative=node('div','xb-narrative');
@@ -57,16 +60,7 @@
      if(a.querySelector('a')){a.classList.add('xb-foot');a.querySelectorAll('[aria-hidden=true]').forEach(span=>span.remove())}
      narrative.append(a)
    }
-   // Preserve the original details node, its toggle / layout listener, the
-   // artwork, and the observers installed by the page and xen-immersive.js.
-   works.className='xb-more';
-   works.open=false;
-   const intro=node('summary','xb-subtitle');
-   intro.id='creative-evolution-title';
-   intro.append(node('span','xb-subname','活動の広がり'),sign());
-   evolution.querySelector('.ce2-intro')?.remove();
-   works.replaceChildren(intro,evolution);
-   rows[0].content.append(narrative,works);
+   rows[0].content.append(narrative,evolution);
    const grid=node('ul','xb-hobbies');
    for(const original of hobbies){
      const tile=node('li','xb-hobby'), drawing=original.querySelector('svg')?.cloneNode(true);
@@ -131,7 +125,6 @@
      showPanel(row.details,panels);
      const q=target.closest('details.xb-q');
      if(q)showPanel(q,qrows);
-     if(works.contains(target))works.open=true;
      if(scroll)requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}))
    }
    window.addEventListener('hashchange',()=>reveal(location.hash,true));

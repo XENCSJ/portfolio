@@ -84,8 +84,7 @@
     } catch (_) { first = performance.getEntriesByType('navigation')[0]?.type === 'navigate'; }
     if (first) {
       animate(ambient,[{opacity:0},{opacity:1}],100,1400);
-      const cta = body.querySelector('.xen-index-discovery > a');
-      reveal(cta,1050,18); type(cta?.querySelector('span'),1250);
+      body.querySelectorAll('.xen-index-discovery > a').forEach(cta => reveal(cta,1050,18));
       reveal(body.querySelector('.xen-header-cart'),80,6);
       reveal(body.querySelector('.xen-header-toggle'),140,6);
     }

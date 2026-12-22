@@ -6,7 +6,8 @@ const titles = require('./category-titles.json');
 // The compact INDEX orbit uses shorter Japanese labels than the page headings.
 const orbitJapanese = {
  animation: 'アニメ', sound: '音楽', cinematic: '映像', architecture: '建築',
- artworks: 'アート', 'sns-management': 'SNS', 'price-list': '料金'
+ artworks: 'アート', 'sns-management': 'SNS運用', 'price-list': '料金表',
+ studio: 'スタジオ', creator: 'クリエイター'
 };
 // Page titles and navigation descriptions serve different roles.
 const navigation = key => key === 'price-list'
@@ -28,13 +29,17 @@ module.exports = async function verifyCategoryTitles() {
    assert.equal(response.status(),200,device+' '+slug+' response');
    await page.waitForTimeout(900);
    if(slug!=='index') {
-    const h=page.locator('h1');
-    const spans=await h.locator(':scope > span').allTextContents();
-    assert.deepEqual(spans.map(x=>x.trim()).filter(Boolean),[titles[slug].en,titles[slug].ja],device+' '+slug+' heading');
+    const h=page.locator('.rv-titlebar h1.rv-title');
+    const spans=await h.locator(':scope > .rv-en, :scope > .page-title-ja').allTextContents();
+    const pageJa=({sound:'音楽',space:'空間デザイン'})[slug]||titles[slug].ja;
+    assert.deepEqual(spans.map(x=>x.trim()).filter(Boolean),[titles[slug].en,pageJa],device+' '+slug+' heading');
     const layout=await h.evaluate(el=>{
-     const [en,ja]=['.title-en','.page-title-ja'].map(s=>el.querySelector(s).getBoundingClientRect());
-     const h=el.getBoundingClientRect(),center=h.left+h.width/2;
-     return {fits:en.left>=-1&&ja.right<=innerWidth+1,separate:en.bottom<=ja.top+1,centered:Math.abs(en.left+en.width/2-center)<1&&Math.abs(ja.left+ja.width/2-center)<1,overflow:document.documentElement.scrollWidth>innerWidth+1};
+     const [icon,en,ja]=['.rv-icon','.rv-en','.page-title-ja'].map(s=>el.querySelector(s).getBoundingClientRect());
+     const h=el.getBoundingClientRect(),center=h.top+h.height/2;
+     return {fits:icon.left>=-1&&ja.right<=innerWidth+1&&Math.abs(ja.right-h.right)<1,
+       separate:icon.right<=en.left+1&&en.right<=ja.left+1,
+       centered:[icon,en,ja].every(box=>Math.abs(box.top+box.height/2-center)<=1),
+       overflow:document.documentElement.scrollWidth>innerWidth+1};
     });
     assert.ok(layout.fits&&layout.separate&&layout.centered,device+' '+slug+' heading bounds '+JSON.stringify(layout));
     assert.ok(!layout.overflow,device+' '+slug+' horizontal overflow');
@@ -48,9 +53,14 @@ module.exports = async function verifyCategoryTitles() {
      assert.equal(await ring.getAttribute('aria-label'),label.en+'｜'+ringJa);
      assert.deepEqual((await ring.locator('textPath').allTextContents()).map(x=>x.trim()),[label.en,ringJa]);
      const directory=page.locator('.index-directory a[href="./'+key+'.html"]');
+     if(key==='price-list'){assert.equal(await directory.count(),0);continue;}
      assert.equal((await directory.locator('.index-en').textContent()).trim(),navigation(key).en);
      assert.equal((await directory.locator('.index-ja').textContent()).trim(),navigation(key).ja);
     }
+    const works=page.locator('.index-directory .index-category[aria-labelledby="index-works-heading"] a');
+    assert.equal(await works.count(),12);
+    assert.equal(await works.first().getAttribute('href'),'./what-is-xen.html');
+    assert.equal(await page.locator('.index-directory .index-category[aria-labelledby="index-about-heading"] a').count(),2);
     const ring=await page.locator('.orbit').evaluate(el=>{
      const outer=el.querySelector('#circle').getTotalLength(),inner=el.querySelector('#circle-ja').getTotalLength();
      const widths=[...el.querySelectorAll(':scope > a')].map(a=>Math.max(a.querySelector('.orbit-en').getComputedTextLength()/outer,a.querySelector('.orbit-ja').getComputedTextLength()/inner));
@@ -149,12 +159,16 @@ module.exports = async function verifyCategoryTitles() {
    if(slug==='creator') {
     assert.equal(await page.getByText('CONNECT WITH XEN',{exact:true}).count(),0);
     const links=page.locator('.creator-connect-links > a');
-    assert.deepEqual(await links.evaluateAll(es=>es.map(e=>e.getAttribute('aria-label'))),['Instagram','X','YouTube','TikTok','Spotify','Apple Music','Shop','Support']);
+    assert.deepEqual(await links.evaluateAll(es=>es.map(e=>e.getAttribute('aria-label'))),['YouTube','Instagram','TikTok','X','Spotify','Support｜創作活動の支援について']);
     const grid=await page.locator('.creator-connect-links').evaluate(e=>({columns:getComputedStyle(e).gridTemplateColumns.split(' ').length,rows:getComputedStyle(e).gridTemplateRows.split(' ').length}));
-    assert.deepEqual(grid,{columns:4,rows:2});
+    assert.deepEqual(grid,{columns:6,rows:1});
+    assert.equal(await links.locator('svg').count(),6);
+    assert.equal(await links.last().getAttribute('href'),'#creation-support');
+    assert.equal(await page.locator('#creation-support').count(),1);
    }
    if(slug==='studio') {
-    assert.equal(await page.locator('.studio-fusion a').count(),10);
+    assert.equal(await page.locator('.studio-fusion-logo img').count(),1);
+    assert.equal(await page.locator('.studio-service-grid a.studio-service-link').count(),10);
     const ring=await page.locator('.studio-fusion').evaluate(e=>getComputedStyle(e,'::before').content);
     assert.ok(ring==='none'||ring==='normal','Decorative ring removed');
    }

@@ -32,26 +32,18 @@
     }
     return pages.get(key);
   };
-  const imagePath = (value, base) => decodeURIComponent(new URL(value, base).pathname);
   const candidatesFor = async item => {
+    if (item.slides?.length) {
+      return item.slides.map(src => ({ src, portrait: item.category==='SNAP' }));
+    }
     const ids = item.contentIds || [];
-    if (!ids.some(id => /^(image|design|sound):/.test(id))) return [];
+    if (!ids.some(id => /^(design|sound):/.test(id))) return [];
     const url = new URL(item.url, document.baseURI);
     if (url.origin !== location.origin || !url.pathname.endsWith('.html')) return [];
     const source = await getPage(url);
-    const gallery = new Map();
-    source.querySelectorAll('a.gallery-item[href]').forEach(link => {
-      gallery.set(imagePath(link.getAttribute('href'), url), link.querySelector('img'));
-    });
     const images = [];
-    const originals = [];
     ids.forEach(id => {
-      if (id.startsWith('image:')) {
-        const path = imagePath('./' + id.slice(6).split('/').map(encodeURIComponent).join('/'), url);
-        const image = gallery.get(path);
-        if (image) images.push(image);
-        else originals.push({ src: new URL('./' + id.slice(6).split('/').map(encodeURIComponent).join('/'), url).href, position: '', portrait: item.category === 'SNAP' });
-      } else if (/^(design|sound):/.test(id)) {
+      if (/^(design|sound):/.test(id)) {
         const work = source.getElementById(id.slice(id.indexOf(':') + 1));
         if (!work) return;
         const selector = id.startsWith('sound:') ? '.sound-song-cover' : '.gallery-item img, .xg-stage img';
@@ -68,7 +60,6 @@
       const position = image.style.objectPosition || (frame && frame.style.getPropertyValue('--gallery-position')) || '';
       unique.set(src.href, { src: src.href, position, portrait: item.category === 'SNAP' });
     });
-    originals.forEach(candidate => { if (!unique.has(candidate.src)) unique.set(candidate.src, candidate); });
     return [...unique.values()];
   };
   const INTERVAL = 4000;
@@ -204,12 +195,20 @@
     entries.forEach(entry => controllers.get(entry.target)?.setVisible(entry.isIntersecting));
   }, { threshold: 0 }) : null;
 
-  const selection = fetch('./news-archive.json', { cache: 'no-cache' }).then(response => {
-    if (!response.ok) throw new Error('NEWS archive unavailable');
-    return response.json();
-  }).then(async archive => {
-    const byId = new Map(archive.map(item => [item.id, item]));
-    return Promise.all([...list.querySelectorAll('[data-news-id]')].map(async row => {
+  const results = list.querySelector('#news-results');
+  const picker = list.querySelector('.news-picker');
+  const pager = list.querySelector('.news-pages');
+  const initialRows = Array.from(results.children);
+  const rows = new Map(initialRows.map(li => [li.dataset.newsId, li]));
+  const archive = fetch('./news-archive.json?v=20261223-official9', { cache: 'no-cache' })
+    .then(response => {
+      if (!response.ok) throw new Error('NEWS archive unavailable');
+      return response.json();
+    }).then(items => items.filter(item => item.listed && item.topics?.length))
+    .catch(() => []);
+  const selection = async () => {
+    const byId = new Map((await archive).map(item => [item.id, item]));
+    return Promise.all([...results.children].map(async row => {
       const frame = row.querySelector('.news-thumb');
       const item = byId.get(row.dataset.newsId);
       if (!frame || !item) return null;
@@ -220,14 +219,14 @@
         return null;
       }
     }));
-  }).catch(() => []);
+  };
   let visit = 0;
   const start = async () => {
     const currentVisit = ++visit;
     observer?.disconnect();
     controllers.forEach(controller => controller.destroy());
     controllers.clear();
-    const entries = await selection;
+    const entries = await selection();
     if (currentVisit !== visit) return;
     entries.forEach(entry => {
       if (!entry) return;
@@ -251,5 +250,131 @@
   window.addEventListener('pageshow', event => {
     if (event.persisted) start();
   });
-  start();
+  // The paginated HTML is always usable. A selection searches the entire listed archive.
+  const groups = [
+    ['all','すべて','すべてのニュース'],
+    ['go','＆GO','おでかけ・ロケ動画'],
+    ['comedy','＆COMEDY','アニメコント'],
+    ['talk','＆TALK','トーク動画'],
+    ['music','＆MUSIC','楽曲・ミュージックビデオ'],
+    ['clover','＆CLOVER','メンバー限定'],
+    ['works','作品','作品'],
+    ['places','おでかけ','おでかけガイド'],
+    ['updates','お知らせ','お知らせ']
+  ];
+  const subsets = {
+    works: [['art','アート'],['design','デザイン'],['photo','写真'],['animation','アニメ']],
+    updates: [['shop','ショップ'],['website','サイト更新']]
+  };
+  function build(tag, css, text = '') {
+    const el = document.createElement(tag);
+    el.className = css;
+    el.textContent = text;
+    return el;
+  }
+  function article(item) {
+    if (rows.has(item.id)) return rows.get(item.id);
+    const li = document.createElement('li');
+    li.dataset.newsId = item.id;
+    const link = build('a','news-card');
+    link.href = item.url;
+    if (item.contentIds?.some(id => id.startsWith('youtube:'))) link.dataset.video = 'true';
+    const frame = build('span','news-thumb');
+    if (item.topics.includes('website')) frame.classList.add('is-logo');
+    const image = new Image(480,270);
+    image.alt = '';
+    image.decoding = 'async';
+    image.loading = 'lazy';
+    image.src = item.preview;
+    frame.append(image);
+    if (item.topics.includes('clover')) {
+      frame.classList.add('news-member');
+      frame.append(build('span','news-exclusive','メンバー限定'));
+    }
+    const copy = build('span','news-copy');
+    const meta = build('span','news-meta');
+    const time = build('time','',item.date.replaceAll('-','.'));
+    time.dateTime = item.date;
+    const label = build('span','news-tag',item.label);
+    label.lang = item.label.startsWith('＆') ? 'en' : 'ja';
+    meta.append(time,label);
+    copy.append(meta,build('span','news-title',item.title.replace(/^メンバー限定｜/,'')));
+    link.append(frame,copy);
+    li.append(link);
+    rows.set(item.id,li);
+    return li;
+  }
+  function choice([key,label]) {
+    const button = build('button','news-choice');
+    button.type = 'button';
+    button.dataset.topic = key;
+    button.setAttribute('aria-controls','news-results');
+    button.append(build('span','',label));
+    return button;
+  }
+  archive.then(items => {
+    if (!items.length) { start(); return; }
+    const tabs = build('div','news-categories');
+    tabs.setAttribute('role','group');
+    tabs.setAttribute('aria-label','カテゴリー');
+    for (const batch of [groups.slice(0,5), groups.slice(5)]) {
+      const row = build('div','news-options');
+      row.append(...batch.map(choice));
+      tabs.append(row);
+    }
+    const bar = build('div','news-selection');
+    const title = build('span','news-selection-label');
+    const sub = build('div','news-narrow');
+    sub.setAttribute('role','group');
+    sub.setAttribute('aria-label','詳しいカテゴリー');
+    const total = build('span','news-total');
+    const report = build('span','xen-news-sr');
+    report.setAttribute('role','status');
+    bar.append(title,sub,total,report);
+    picker.append(tabs,bar);
+    picker.hidden = false;
+    let current, parent;
+    const select = (value, save = false) => {
+      const group = groups.find(([id]) => id===value || subsets[id]?.some(([key]) => key===value)) || groups[0];
+      const [id,,heading] = group;
+      const topic = group===groups[0] ? 'all' : value;
+      if (current===topic) return;
+      const children = subsets[id] || [];
+      const all = topic==='all';
+      const keys = children.length && topic===id ? children.map(entry=>entry[0]) : [topic];
+      const matches = all ? items : items.filter(item=>item.topics.some(tag=>keys.includes(tag)));
+      const focused = children.find(([key])=>key===topic);
+      if (save) {
+        const url = new URL(location.href);
+        if (all) url.searchParams.delete('category');
+        else url.searchParams.set('category',topic);
+        history.pushState(null,'',url);
+      }
+      if (parent!==id) {
+        title.textContent = heading;
+        title.hidden = !!children.length;
+        sub.hidden = !children.length;
+        sub.replaceChildren(...(children.length ? [[id,'すべて'],...children].map(choice) : []));
+        for (const button of tabs.querySelectorAll('button')) button.setAttribute('aria-pressed',String(button.dataset.topic===id));
+      }
+      for (const button of sub.children) button.setAttribute('aria-pressed',String(button.dataset.topic===topic));
+      total.textContent = '全'+matches.length+'件';
+      report.textContent = (focused?.[1] || heading)+'、'+matches.length+'件';
+      if (current || !all) {
+        results.replaceChildren(...(all ? initialRows : matches.map(article)));
+        pager.hidden = !all;
+        window.XENMotion?.refresh();
+      }
+      parent = id;
+      current = topic;
+      start();
+    };
+    const restore = () => select(new URL(location.href).searchParams.get('category') || 'all');
+    picker.addEventListener('click',event=>{
+      const button = event.target.closest('[data-topic]');
+      if (button) select(button.dataset.topic,true);
+    });
+    window.addEventListener('popstate',restore);
+    restore();
+  });
 })();

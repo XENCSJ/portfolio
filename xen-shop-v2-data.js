@@ -8,14 +8,15 @@ const products=[
     "url": "https://xen.official.ec/items/159175661",
     "alt": "脚下照顧のTシャツの背面",
     "description": "幸運は、遠くにあるとは限らない。足元を見つめ直し、今ある豊かさや小さな幸せに気づく。",
-    "designUrl": "https://xencsj.github.io/portfolio/design.html#graphic-kyakka-shoko",
+    "designUrl": "./design.html#graphic-kyakka-shoko",
     "status": "",
     "photos": [
       "kyakka-shoko-back.webp",
       "kyakka-shoko-front.webp",
       "kyakka-shoko-motif.webp",
       "kyakka-shoko-detail.webp"
-    ]
+    ],
+    "created_at": "2026-09-24T00:13:34Z"
   },
   {
     "id": "167270162",
@@ -29,13 +30,14 @@ const products=[
     "designUrl": null,
     "status": "",
     "characterUrls": [
-      "https://xencsj.github.io/portfolio/shirowashi.html",
-      "https://xencsj.github.io/portfolio/takoleo.html"
+      "./shirowashi.html",
+      "./takoleo.html"
     ],
     "photos": [
       "donut-party-product.webp",
       "donut-party-motif.webp"
-    ]
+    ],
+    "created_at": "2026-11-28T05:54:11Z"
   },
   {
     "id": "156850693",
@@ -46,12 +48,13 @@ const products=[
     "url": "https://xen.official.ec/items/156850693",
     "alt": "K18イエローゴールドのシグネットリング",
     "description": "XENを象徴する幾何学的なシンボルを正面に刻んだ、K18イエローゴールドのシグネットリング。",
-    "designUrl": "https://xencsj.github.io/portfolio/design.html#k18-signet-ring",
+    "designUrl": "./design.html#k18-signet-ring",
     "status": "",
     "photos": [
       "signet-ring.webp",
       "signet-ring-back.webp"
-    ]
+    ],
+    "created_at": "2026-09-09T18:51:07Z"
   },
   {
     "id": "94767782",
@@ -66,7 +69,8 @@ const products=[
       "hoodie-product.jpg",
       "logo-hoodie",
       "back-hoodie"
-    ]
+    ],
+    "created_at": "2024-11-18T16:01:33Z"
   },
   {
     "id": "157783299",
@@ -77,16 +81,17 @@ const products=[
     "url": "https://xen.official.ec/items/157783299",
     "alt": "胸元にタコレオを配し、背中には「ENJOY IT WHILE IT’S HOT.」のメッセージ",
     "description": "胸元にタコレオを配し、背中には「ENJOY IT WHILE IT’S HOT.」のメッセージ。",
-    "designUrl": "https://xencsj.github.io/portfolio/design.html#takoleo",
+    "designUrl": "./design.html#takoleo",
     "status": "",
     "characterUrls": [
-      "https://xencsj.github.io/portfolio/takoleo.html"
+      "./takoleo.html"
     ],
     "photos": [
       "takoleo-back.webp",
       "takoleo-product.webp",
       "takoleo-motif.webp"
-    ]
+    ],
+    "created_at": "2026-09-16T11:39:59Z"
   },
   {
     "id": "156851036",
@@ -97,13 +102,14 @@ const products=[
     "url": "https://xen.official.ec/items/156851036",
     "alt": "K18のチョーカー",
     "description": "K18イエローゴールドをゆるやかな曲線に仕上げたチョーカー。ひねりを加えた面が、動くたびに光を受け止めます。",
-    "designUrl": "https://xencsj.github.io/portfolio/design.html#product",
+    "designUrl": "./design.html#product",
     "status": "",
     "photos": [
       "sculpted-choker.webp",
       "sculpted-look-1.webp",
       "sculpted-look-2.webp"
-    ]
+    ],
+    "created_at": "2026-09-09T19:07:45Z"
   },
   {
     "id": "160077299",
@@ -114,13 +120,14 @@ const products=[
     "url": "https://xen.official.ec/items/160077299",
     "alt": "日日是好日のスウェットの背面",
     "description": "何気ない今日が、かけがえのない一日になる。特別な日を待つより、何気ない今日の喜びや美しさを見つめる。",
-    "designUrl": "https://xencsj.github.io/portfolio/design.html#graphic-nichinichi-kore-kojitsu",
+    "designUrl": "./design.html#graphic-nichinichi-kore-kojitsu",
     "status": "",
     "photos": [
       "nichinichi-kore-kojitsu-back.webp",
       "nichinichi-kore-kojitsu-front.webp",
       "nichinichi-kore-kojitsu-motif.webp"
-    ]
+    ],
+    "created_at": "2026-09-29T09:32:52Z"
   },
   {
     "id": "157787639",
@@ -131,15 +138,16 @@ const products=[
     "url": "https://xen.official.ec/items/157787639",
     "alt": "胸元にシロワシをあしらった白いフルジップパーカー",
     "description": "胸元にシロワシをあしらった白いフルジップパーカー。",
-    "designUrl": "https://xencsj.github.io/portfolio/design.html#shirowashi",
+    "designUrl": "./design.html#shirowashi",
     "status": "",
     "characterUrls": [
-      "https://xencsj.github.io/portfolio/shirowashi.html"
+      "./shirowashi.html"
     ],
     "photos": [
       "shirowashi-product.webp",
       "shirowashi-motif.webp"
-    ]
+    ],
+    "created_at": "2026-09-16T12:23:24Z"
   },
   {
     "id": "73386875",
@@ -153,7 +161,8 @@ const products=[
     "photos": [
       "bucket-hat-product.jpg",
       "logo-hat"
-    ]
+    ],
+    "created_at": "2023-04-05T16:28:16Z"
   },
   {
     "id": "167236524",
@@ -167,12 +176,13 @@ const products=[
     "designUrl": null,
     "status": "",
     "characterUrls": [
-      "https://xencsj.github.io/portfolio/shirowashi.html",
-      "https://xencsj.github.io/portfolio/takoleo.html"
+      "./shirowashi.html",
+      "./takoleo.html"
     ],
     "photos": [
       "lunch-box-product.webp"
-    ]
+    ],
+    "created_at": "2026-11-27T20:39:23Z"
   },
   {
     "id": "156851056",
@@ -183,13 +193,14 @@ const products=[
     "url": "https://xen.official.ec/items/156851056",
     "alt": "K18のバングル",
     "description": "手首の輪郭に沿うK18イエローゴールドのバングル。角度によって鏡面の輝きと陰影が移ろいます。",
-    "designUrl": "https://xencsj.github.io/portfolio/design.html#product",
+    "designUrl": "./design.html#product",
     "status": "",
     "photos": [
       "sculpted-bangle.webp",
       "sculpted-look-1.webp",
       "sculpted-look-2.webp"
-    ]
+    ],
+    "created_at": "2026-09-09T19:09:05Z"
   },
   {
     "id": "163232279",
@@ -200,13 +211,14 @@ const products=[
     "url": "https://xen.official.ec/items/163232279",
     "alt": "STATE OF MINDのTシャツの背面",
     "description": "心のあり方が変われば、世界の見え方も変わる。自分の心と向き合い、日常に新しい美しさや価値を見いだす。",
-    "designUrl": "https://xencsj.github.io/portfolio/design.html#graphic-state-of-mind",
+    "designUrl": "./design.html#graphic-state-of-mind",
     "status": "",
     "photos": [
       "state-of-mind-back.webp",
       "state-of-mind-front.webp",
       "state-of-mind-motif.webp"
-    ]
+    ],
+    "created_at": "2026-10-17T19:24:05Z"
   },
   {
     "id": "156849283",
@@ -217,12 +229,13 @@ const products=[
     "url": "https://xen.official.ec/items/156849283",
     "alt": "くろうさぎとバナナを背中に描いた黒いパーカー",
     "description": "くろうさぎとバナナを背中に描いた黒いパーカー。",
-    "designUrl": "https://xencsj.github.io/portfolio/design.html#kuro-usagi",
+    "designUrl": "./design.html#kuro-usagi",
     "status": "",
     "photos": [
       "kuro-usagi-product.webp",
       "kuro-usagi-motif.webp"
-    ]
+    ],
+    "created_at": "2026-09-09T18:00:38Z"
   },
   {
     "id": "162561554",
@@ -233,13 +246,14 @@ const products=[
     "url": "https://xen.official.ec/items/162561554",
     "alt": "善因善果のTシャツの背面",
     "description": "今日の行動が、明日の未来をつくる。一つひとつの選択と小さな思いやりが、より良い未来につながる。",
-    "designUrl": "https://xencsj.github.io/portfolio/design.html#graphic-zenin-zenka",
+    "designUrl": "./design.html#graphic-zenin-zenka",
     "status": "",
     "photos": [
       "zenin-zenka-back.webp",
       "zenin-zenka-front.webp",
       "zenin-zenka-motif.webp"
-    ]
+    ],
+    "created_at": "2026-10-13T10:02:24Z"
   },
   {
     "id": "167289456",
@@ -253,13 +267,14 @@ const products=[
     "designUrl": null,
     "status": "",
     "characterUrls": [
-      "https://xencsj.github.io/portfolio/shirowashi.html",
-      "https://xencsj.github.io/portfolio/takoleo.html"
+      "./shirowashi.html",
+      "./takoleo.html"
     ],
     "photos": [
       "christmas-treats-product.webp",
       "christmas-treats-motif.webp"
-    ]
+    ],
+    "created_at": "2026-11-28T11:07:36Z"
   },
   {
     "id": "lapis-lazuli-ring",
@@ -270,10 +285,112 @@ const products=[
     "url": null,
     "alt": "ラピスラズリとK18イエローゴールドのシグネットリング",
     "description": "深い青のラピスラズリに、XENの幾何学的なシンボルを重ねたK18イエローゴールドのシグネットリング。",
-    "designUrl": "https://xencsj.github.io/portfolio/design.html#lapis-lazuli-ring",
+    "designUrl": "./design.html#lapis-lazuli-ring",
     "status": "販売準備中",
     "photos": [
       "lapis-ring.webp"
+    ]
+  },
+  {
+    "id": "167507109",
+    "name": "AXIS",
+    "kind": "パーカー",
+    "category": "graphic",
+    "price": 15000,
+    "url": "https://xen.official.ec/items/167507109",
+    "alt": "AXIS 白のパーカーの背面",
+    "description": "",
+    "photos": [
+      "store-167507109"
+    ],
+    "created_at": "2026-11-30T21:51:10Z"
+  },
+  {
+    "id": "167470220",
+    "name": "AXIS",
+    "kind": "パーカー",
+    "category": "graphic",
+    "price": 14000,
+    "url": "https://xen.official.ec/items/167470220",
+    "alt": "AXIS 黒のパーカーの背面",
+    "description": "",
+    "photos": [
+      "store-167470220"
+    ],
+    "created_at": "2026-11-30T11:46:09Z"
+  },
+  {
+    "id": "167444111",
+    "name": "ENSŌ - FLOW -",
+    "kind": "パーカー",
+    "category": "graphic",
+    "price": 14000,
+    "url": "https://xen.official.ec/items/167444111",
+    "alt": "ENSŌ - FLOW - 黒のパーカー",
+    "description": "",
+    "photos": [
+      "store-167444111"
+    ],
+    "created_at": "2026-11-30T05:47:57Z"
+  },
+  {
+    "id": "167438420",
+    "name": "CHRISTMAS IN SUGAR TOWN",
+    "kind": "スウェット",
+    "category": "character",
+    "price": 13000,
+    "url": "https://xen.official.ec/items/167438420",
+    "alt": "CHRISTMAS IN SUGAR TOWN のスウェット",
+    "description": "",
+    "photos": [
+      "store-167438420"
+    ],
+    "created_at": "2026-11-30T04:48:22Z"
+  },
+  {
+    "id": "167334581",
+    "name": "MY OWN SIGNAL",
+    "kind": "スウェット",
+    "category": "character",
+    "price": 13000,
+    "url": "https://xen.official.ec/items/167334581",
+    "alt": "MY OWN SIGNAL のスウェットの背面",
+    "description": "",
+    "photos": [
+      "store-167334581"
+    ],
+    "created_at": "2026-11-29T01:06:05Z"
+  },
+  {
+    "id": "160058456",
+    "name": "日日是好日(にちにちこれこうじつ)",
+    "kind": "Tシャツ",
+    "category": "graphic",
+    "price": 9000,
+    "url": "https://xen.official.ec/items/160058456",
+    "alt": "日日是好日のTシャツ",
+    "description": "",
+    "photos": [
+      "store-160058456"
+    ],
+    "created_at": "2026-09-29T05:45:14Z",
+    "designUrl": "./design.html#graphic-nichinichi-kore-kojitsu"
+  },
+  {
+    "id": "156945692",
+    "name": "しろわし",
+    "kind": "パーカー",
+    "category": "character",
+    "price": 13000,
+    "url": "https://xen.official.ec/items/156945692",
+    "alt": "しろわしのパーカー",
+    "description": "",
+    "photos": [
+      "store-156945692"
+    ],
+    "created_at": "2026-09-10T13:25:51Z",
+    "characterUrls": [
+      "./shirowashi.html"
     ]
   }
 ];
@@ -322,5 +439,12 @@ const photos={
   "donut-party-motif.webp": "./xen-shop26-donut-party-motif.webp",
   "zenin-zenka-back.webp": "./xen-shop26-zenin-zenka-back.webp",
   "kyakka-shoko-back.webp": "./xen-shop26-kyakka-shoko-back.webp",
-  "nichinichi-kore-kojitsu-back.webp": "./xen-shop26-nichinichi-kore-kojitsu-back.webp"
+  "nichinichi-kore-kojitsu-back.webp": "./xen-shop26-nichinichi-kore-kojitsu-back.webp",
+  "store-167507109": "./xen-shop-catalog-167507109.jpg",
+  "store-167470220": "./xen-shop-catalog-167470220.jpg",
+  "store-167444111": "./xen-shop-catalog-167444111.jpg",
+  "store-167438420": "./xen-shop-catalog-167438420.jpg",
+  "store-167334581": "./xen-shop-catalog-167334581.jpg",
+  "store-160058456": "./xen-shop-catalog-160058456.jpg",
+  "store-156945692": "./xen-shop-catalog-156945692.jpg"
 };

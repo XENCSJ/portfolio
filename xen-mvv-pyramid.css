@@ -52,22 +52,40 @@ body#top.studio-page #studio-mvv .studio-mvv-statement { color:#f2e7d1; font-siz
 #studio-mvv .studio-mvv-number { color:#a88a50; font-size:11px; }
 #studio-mvv .studio-mvv-value-label h4 { display:flex; flex-wrap:wrap; gap:6px 12px; margin:0; color:#dfc38e; font-size:13px; font-weight:500; letter-spacing:.06em; }
 #studio-mvv .studio-mvv-value-label h4 span { font-size:12px; color:#b8b8be; }
-/* Final state is the baseline. Only an initialized observer can arm entry motion. */
-@media(prefers-reduced-motion:no-preference) {
-  #studio-mvv[data-mvv-state="waiting"] .mvv-layer { opacity:0; }
-  #studio-mvv[data-mvv-state="waiting"] .mvv-outline { opacity:0; }
-  #studio-mvv[data-mvv-state="assembling"] .mvv-layer { will-change:transform,opacity; }
-  #studio-mvv[data-mvv-state="assembling"] .mvv-layer--values { animation:mvv-rise .6s cubic-bezier(.22,.75,.22,1) both; }
-  #studio-mvv[data-mvv-state="assembling"] .mvv-layer--vision { animation:mvv-rise .6s .6s cubic-bezier(.22,.75,.22,1) both; }
-  #studio-mvv[data-mvv-state="assembling"] .mvv-layer--mission { animation:mvv-descend .6s 1.2s cubic-bezier(.22,.75,.22,1) both; }
-  #studio-mvv[data-mvv-state="assembling"] .mvv-outline-base { animation:mvv-outline-appear .15s 1.65s both; }
-  #studio-mvv[data-mvv-visible="false"] .mvv-outline-base { animation-play-state:paused; }
+
+body#top.studio-page #studio-mvv{margin:44px auto 0;max-width:750px}
+#studio-mvv .mvv-pyramid{width:min(93%,400px);margin-inline:auto;container-type:inline-size}
+#studio-mvv .mvv-pyramid:before{display:none}
+#studio-mvv .mvv-pyramid .mvv-layer{font-size:clamp(11px,3.95cqw,15px);font-weight:500;letter-spacing:.105em;color:#f6e8d0;transition:color .35s ease}
+#studio-mvv .mvv-layer--mission{top:-2.6%;padding-top:10%}
+#studio-mvv .mvv-layer--values{top:69.2667%}
+#studio-mvv .mvv-layer-label{display:flex;align-items:center;flex-direction:column;gap:1.35cqw;line-height:1.2}
+#studio-mvv .mvv-layer-label small{font:400 clamp(10px,3.58cqw,13px)/1.32 "Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.07em;color:#c8b79b}
+#studio-mvv .mvv-layer--mission .mvv-layer-label{font-size:clamp(9px,3.51cqw,13px);letter-spacing:.06em;gap:1cqw}
+#studio-mvv .mvv-layer--mission .mvv-layer-label small{font-size:clamp(9px,3.31cqw,12.5px)}
+#studio-mvv .mvv-face{opacity:.62;stroke:none;transition:opacity .28s,fill .28s}
+#studio-mvv .mvv-layer stop:first-child{stop-color:#49391f}
+#studio-mvv .mvv-layer stop:nth-child(2){stop-color:#17140e}
+#studio-mvv .mvv-layer stop:last-child{stop-color:#372a16}
+#studio-mvv .mvv-gold-ink{stroke:#cea96d;stroke-width:1.25;stroke-dasharray:1;stroke-dashoffset:0}
+#studio-mvv .mvv-layer[aria-expanded=true]{color:#17130d}
+#studio-mvv .mvv-layer[aria-expanded=true] .mvv-face{fill:#d6b888;filter:none;opacity:1;stroke:none}
+#studio-mvv .mvv-layer[aria-expanded=true] .mvv-layer-label small{color:inherit}
+#studio-mvv .mvv-layer:focus-visible .mvv-layer-label{outline-color:currentColor}
+#studio-mvv .mvv-layer:not([aria-expanded=true]):hover .mvv-face{opacity:1;filter:brightness(1.23);stroke:none}
+#studio-mvv .mvv-hint{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;font-size:12px;color:#bcb8b4;letter-spacing:.03em;margin-top:26px}
+#studio-mvv .rv-replay{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:0;background:none;padding:0;color:#d6b888;font:inherit;cursor:pointer}
+#studio-mvv .mvv-detail{background:#080705;text-align:left;margin-top:12px}
+@media(prefers-reduced-motion:no-preference){
+ #studio-mvv[data-mvv-state="waiting"] :is(.mvv-layer,.mvv-outline){opacity:0}
+ #studio-mvv[data-mvv-state="assembling"] .mvv-outline{animation:rvReveal .52s both}
+ #studio-mvv[data-mvv-state="assembling"] .mvv-gold-ink{animation:rvTrace .84s cubic-bezier(.4,.02,.2,1) calc(var(--order)*.25s) both}
+ #studio-mvv[data-mvv-state="assembling"] .mvv-face{animation:rvReveal .56s ease-out calc(.21s + var(--order)*.25s) backwards}
+ #studio-mvv[data-mvv-state="assembling"] .mvv-layer-label{animation:rvType .55s cubic-bezier(.2,.77,.16,1) calc(.38s + var(--order)*.25s) backwards}
+ #studio-mvv .mvv-layer[aria-expanded="true"] .mvv-gold-ink{animation:rvTrace .55s ease both}
+ #studio-mvv .mvv-detail-panel:not([hidden]) .studio-mvv-statement{animation:rvType .48s ease-out .08s backwards}
 }
-@keyframes mvv-rise { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
-@keyframes mvv-descend { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:none} }
-
-@keyframes mvv-outline-appear { from{opacity:0} to{opacity:.75} }
-
-@media(max-width:374px) { #studio-mvv .mvv-layer { font-size:11px; letter-spacing:.04em; } }
-@media(prefers-reduced-motion:reduce) { #studio-mvv *,#studio-mvv *::before,#studio-mvv *::after { animation:none!important; transition:none!important; } }
-@media print { #studio-mvv .mvv-layer,#studio-mvv .mvv-outline { opacity:1!important; animation:none!important; } #studio-mvv .mvv-detail[hidden],#studio-mvv .mvv-detail-panel[hidden] { display:block; } }
+@media(prefers-reduced-motion:reduce){#studio-mvv .rv-replay{display:none}#studio-mvv *{transition:none!important;animation:none!important}}
+@keyframes rvReveal{from{opacity:0}}
+@keyframes rvType{from{opacity:0;transform:translateY(6px)}}
+@keyframes rvTrace{from{stroke-dashoffset:1;stroke:#fff4c8}to{stroke-dashoffset:0;stroke:#d6b888}}

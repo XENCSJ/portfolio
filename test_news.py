@@ -91,13 +91,49 @@ class NewsTests(unittest.TestCase):
                         title='新商品2点をオンラインストアに追加')]
         archive = news.articles(records,news.PIN,NOW)
         by_category = {item['category']: item for item in archive}
-        for category, title, label in [('ARTWORKS','5作品追加','ART GALLERY'),('APPAREL','2商品追加','APPAREL')]:
+        for category, title, label, tag in [('ARTWORKS','5作品追加','ART GALLERY','アート'),
+                                            ('APPAREL','2商品追加','APPAREL','ショップ')]:
             item = by_category[category]
             self.assertEqual(item['title'], title)
             self.assertEqual(item['displayCategory'],label)
             for markup in (news.card(item),news.index_news_rows([item])):
                 self.assertIn(title, markup)
-                self.assertIn(label, markup)
+                self.assertIn(tag, markup)
+                self.assertIn('<img src=', markup)
+                self.assertNotIn('xen-news-arrow', markup)
+
+    def test_series_and_new_posts_survive_rebuild(self):
+        videos = [video(), video('ABCdef12346', '新作【アニメコント】', False),
+                  video('ABCdef12347','新作', False), video('ABCdef12348','新作', False)]
+        events = news.sync_youtube_events([], verified_videos(videos))
+        old = [{'id': 'video-ABCdef12347', 'topics': ['go'], 'preview': './custom.webp',
+                'contentIds': ['youtube:ABCdef12347']}]
+        first = news.articles(events, news.PIN, NOW, previous=old)
+        self.assertEqual(news.articles(events, news.PIN, NOW, previous=first), first)
+        items = {row['id']: row for row in first}
+        self.assertEqual(items['video-ABCdef12347']['preview'], './custom.webp')
+        self.assertEqual(items['video-ABCdef12347']['label'], '＆GO')
+        self.assertEqual(items['video-ABCdef12346']['topics'], ['comedy', 'animation'])
+        self.assertEqual(items['video-ABCdef12348']['label'], 'YouTube')
+        self.assertIn('news-exclusive', news.card(items['video-ABCdef12345']))
+        public = news.sync_youtube_events(events, verified_videos([video(members=False)]))
+        changed = news.articles(public, news.PIN, NOW, previous=first)
+        new = next(row for row in changed if row['id'] == 'video-ABCdef12345')
+        self.assertNotIn('clover', new['topics'])
+        self.assertNotIn('news-exclusive', news.card(new))
+
+    def test_multiple_places_use_one_newest_video(self):
+        videos = [video('ABCdef12345','一つ目',False),
+                  dict(video('ABCdef12346','二つ目',False),publishedAt='2026-10-20T00:00:00Z')]
+        events = news.sync_youtube_events([], verified_videos(videos))
+        events.append(event('places', 'PLACES', ids=['place:a','place:b']))
+        with tempfile.TemporaryDirectory() as directory, patch.object(news, 'ROOT', Path(directory)):
+            for name, row in zip(('a', 'b'), videos):
+                (news.ROOT / f'places-{name}.html').write_text(
+                    f'<a class="xen-cinema-cover" href="{row["url"]}"></a>')
+            guide = next(row for row in news.articles(events, news.PIN, NOW) if row['category'] == 'PLACES')
+            self.assertEqual(guide['preview'], videos[1]['thumbnail'])
+            self.assertEqual(news.card(guide).count('<img '), 1)
 
     def test_recent_youtube_sync_remains_idempotent(self):
         v = video()
@@ -141,7 +177,7 @@ class NewsTests(unittest.TestCase):
                          [a['id'] for a in news.paginate(archive)[0][:6]])
         self.assertEqual(news.index_news_rows([hidden]), '')
 
-    def test_generated_files_at_limit_and_after_removal(self):
+    def test_generated_files_at_five_pages_and_after_removal(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'index.html').write_text((news.ROOT / 'index.html').read_text())
@@ -150,13 +186,13 @@ class NewsTests(unittest.TestCase):
             events = []
             with patch.object(news, 'ROOT', root):
                 # The protected renewal is also a dated article and consumes one slot.
-                for i in range(50):
+                for i in range(51):
                     day = (date(2025, 1, 1) + timedelta(days=i)).isoformat()
                     events.append(dict(event(f'post-{i:02}', 'EVENT', day), article=True, url=''))
-                    if i not in (48, 49): continue
+                    if i not in (48, 49, 50): continue
                     (root / 'news-events.json').write_text(json.dumps(events))
                     pages = news.generate()
-                    self.assertEqual([len(page) for page in pages], [10]*5)
+                    self.assertEqual([len(page) for page in pages], [10]*4 + [i - 38])
                     self.assertEqual(len(news.read('news-archive.json')), len(events)+1)
                     index = (root / 'index.html').read_text().split('<!-- NEWS:GENERATED:START -->')[1].split('<!-- NEWS:GENERATED:END -->')[0]
                     self.assertEqual(index.count('data-news-id='), 6)
@@ -164,9 +200,11 @@ class NewsTests(unittest.TestCase):
                                      [item['id'] for item in pages[0][:6]])
                     self.assertNotIn('href=""', index)
                     html = (root / 'news-5.html').read_text()
-                    self.assertEqual(html.count('data-news-id='), 10)
+                    self.assertEqual(html.count('data-news-id='), i - 38)
+                    self.assertEqual(html.count('id="news-results"'), 1)
+                    self.assertEqual(html.count('class="news-picker"'), 1)
                     self.assertNotIn('rel="next"', html)
-                    self.assertEqual('data-news-id="post-00"' in html, i == 48)
+                    self.assertIn('data-news-id="post-00"', html)
                     self.assertEqual(news.read('news-events.json'), events)
                     # Each generated page must describe itself, not inherit page one's URL.
                     for number in range(1, 6):
@@ -189,7 +227,8 @@ class NewsTests(unittest.TestCase):
         for url in ['javascript:alert(1)', 'https://youtu.be.evil.test/Df4ekWvuGng', 'https://youtu.be/Df4ekWvuGng?redirect=evil']:
             self.assertFalse(news.safe_url(url))
     def test_page_boundaries_and_archive_retention(self):
-        for count, sizes in [(0, [0]), (1,[1]), (10,[10]), (11,[10,1]), (50,[10]*5), (51,[10]*5)]:
+        for count, sizes in [(0, [0]), (1,[1]), (10,[10]), (11,[10,1]), (50,[10]*5),
+                             (51,[10]*4+[11]), (52,[10]*4+[12])]:
             # Many independent announcements may share the same date and category.
             events = [dict(event(f'item-{i:03}', 'EVENT', '2026-10-01'), article=True,
                            title=f'Event {i}', url='') for i in range(count)]
@@ -200,9 +239,9 @@ class NewsTests(unittest.TestCase):
             self.assertEqual(len(archive), count)
             self.assertEqual(events, before)
             flat = [item['id'] for page in pages for item in page]
-            self.assertEqual(flat, [item['id'] for item in archive[:50]])
+            self.assertEqual(flat, [item['id'] for item in archive])
             if count == 51:
-                self.assertNotIn(archive[-1]['id'], flat)
+                self.assertIn(archive[-1]['id'], flat)
                 self.assertNotIn('href=', news.card(archive[0]))
             for n in range(1, len(pages)+1):
                 markup = news.pager(n, len(pages))

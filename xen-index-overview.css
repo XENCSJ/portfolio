@@ -1,0 +1,186 @@
+/* A shared baseline for the dates, titles and directory. The previous
+   arrangement is available for comparison using ?layout=original. */
+html:not(.original-index) #top #home {
+  --directory-key: #d6b888;
+  --directory-edge: #403a31;
+  --directory-line: #292929;
+  --directory-width: min(900px, calc(100% - 2 * var(--rv-pad)));
+  --directory-label: clamp(12px, 3.08vw, 13.5px);
+  --directory-title: clamp(14px, 3.62vw, 16px);
+}
+html:not(.original-index) #top #home #xen-news {
+  width:var(--directory-width);
+  margin:clamp(22px,6vw,42px) auto 0;
+  background:transparent;
+  scroll-margin-top:12px;
+}
+html:not(.original-index) #top #xen-news .xen-news-label {
+  display:flex;flex-direction:row;justify-content:flex-start;
+  gap:14px;align-items:center;min-height:52px;
+  box-shadow:none;border-bottom:1px solid var(--directory-edge);
+}
+html:not(.original-index) #top #xen-news .xen-news-heading {
+  gap:9px;font-size:clamp(13.5px,3.45vw,15px);font-weight:400;letter-spacing:.08em;
+  color:var(--directory-key);
+}
+html:not(.original-index) #top #xen-news .xen-news-heading svg {width:18px;height:18px}
+html:not(.original-index) #top.home-page #xen-news .xen-news-subtitle {
+  margin:0;font-size:var(--directory-label);letter-spacing:.035em;color:#eee;
+}
+html:not(.original-index) #top #xen-news .news-all {
+  margin-left:auto;font-size:var(--directory-label);color:#d9d6d0;
+}
+html:not(.original-index) #top #xen-news .xen-news-list {border-color:var(--directory-edge)}
+html:not(.original-index) #top #xen-news .xen-news-item::before,
+html:not(.original-index) #top #xen-news .xen-news-item::after {content:none}
+html:not(.original-index) #top #home #xen-news .xen-news-item + .xen-news-item {
+  border-top:1px solid var(--directory-line)!important;
+}
+html:not(.original-index) #top #xen-news .xen-news-link {
+  display:grid;grid-template-columns:min(31%,148px) minmax(0,1fr);
+  grid-template-rows:auto auto;padding:12px 0;gap:3px clamp(10px,3vw,19px);align-items:center;
+}
+html:not(.original-index) #top #xen-news .xen-news-thumb {
+  grid-area:1/1/3/2;align-self:center;
+}
+html:not(.original-index) #top #xen-news .xen-news-meta {
+  grid-area:1/2;display:flex;flex-wrap:wrap;align-items:center;align-self:end;gap:2px 10px;
+  font-size:clamp(11px,2.96vw,13px);line-height:1.45;
+}
+html:not(.original-index) #top #xen-news .xen-news-date {
+  color:#bdbdbe;letter-spacing:.035em;font-size:inherit;line-height:inherit;
+}
+html:not(.original-index) #top #xen-news .xen-news-category {
+  color:var(--directory-key);letter-spacing:.04em;
+  margin:0;font-size:inherit;line-height:inherit;gap:8px;
+}
+html:not(.original-index) #top #xen-news .news-kind {padding-left:8px;letter-spacing:.02em}
+html:not(.original-index) #top #xen-news .xen-news-copy {grid-area:2/2;margin:0;align-self:start}
+html:not(.original-index) #top #xen-news .xen-news-title {
+  line-break:strict;text-wrap:wrap;word-break:normal;overflow-wrap:break-word;
+  color:#f3f2f0;letter-spacing:.01em;line-height:1.58;font-size:clamp(12.5px,3.22vw,13.5px);
+}
+html:not(.original-index) #top #xen-news .news-phrase {display:inline}
+html:not(.original-index) #top #xen-news .xen-news-link .xen-news-arrow {
+  display:none;
+}
+html:not(.original-index) #top #home #creative-index {
+  width:var(--directory-width);max-width:none;
+  margin:clamp(32px,8vw,54px) auto 0;
+  padding:0 0 8px!important;
+  display:grid;grid-template-columns:1fr auto;
+  align-items:center;text-align:left;
+  scroll-margin-top:12px;
+}
+html:not(.original-index) #top #home #creative-index .studio-heading,
+html:not(.original-index) #top #home #creative-index .home-ja {
+  display:flex;align-items:center;min-height:52px;padding:0;
+  margin:0!important;line-height:1.4!important;text-align:left;
+}
+html:not(.original-index) #top #home #creative-index .studio-heading {
+  font-size:var(--directory-title)!important;letter-spacing:.07em!important;
+  font-weight:400;gap:9px;
+}
+html:not(.original-index) #top #home #creative-index .studio-heading .title-en {
+  font:inherit;letter-spacing:inherit;color:var(--directory-key);
+}
+html:not(.original-index) #top #home #creative-index .home-ja {
+  color:#eee;letter-spacing:.035em;font-size:var(--directory-label);
+}
+html:not(.original-index) #top #home #creative-index .index-directory {
+  grid-column:1/-1;margin:0;max-width:none;
+}
+html:not(.original-index) #top #home #creative-index .index-category {
+  display:block;padding:0;margin:0;border:0;
+}
+html:not(.original-index) #top #home #creative-index .index-category + .index-category {
+  margin-top:22px;
+}
+html:not(.original-index) #top #home #creative-index .xim-rule {display:none}
+html:not(.original-index) #top #home #creative-index .index-heading {
+  display:flex;align-items:center;gap:12px;padding:0;
+  min-height:47px;margin:0;box-shadow:inset 0 1px var(--directory-edge);
+}
+html:not(.original-index) #top #home #creative-index .index-heading .index-en,
+html:not(.original-index) #top #home #creative-index .index-heading .index-ja {
+  width:auto;margin:0;padding:0;flex-direction:row;align-items:center;
+  font-size:var(--directory-label);font-weight:400;line-height:1.5;gap:9px;
+}
+html:not(.original-index) #top #home #creative-index .index-heading .index-en {
+  color:var(--directory-key);letter-spacing:.08em;
+}
+html:not(.original-index) #top #home #creative-index .index-heading .index-ja {
+  color:#c6c4c0!important;letter-spacing:.035em;
+}
+html:not(.original-index) #top #home #creative-index .index-items {
+  border:0;border-block:1px solid var(--directory-line);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;
+  padding:0;background:var(--directory-line);
+}
+html:not(.original-index) #top #home #creative-index .index-items li {background:#030303}
+html:not(.original-index) #top #home #creative-index .index-items .index-link {
+  position:relative;align-items:stretch;padding:12px 8px 12px clamp(10px,3.1vw,24px)!important;
+  gap:3px!important;min-height:67px!important;height:100%;text-align:left;
+  --index-icon-size:clamp(18px,4.8vw,22px);
+}
+html:not(.original-index) #top #home #creative-index .index-link .index-en,
+html:not(.original-index) #top #home #creative-index .index-link .index-ja {
+  font-size:clamp(11.2px,3.01vw,14px);font-weight:400;letter-spacing:.04em;
+  margin:0;padding:0;line-height:1.45;overflow-wrap:normal;text-align:left;width:100%;
+}
+html:not(.original-index) #top #home #creative-index .index-link .index-ja {
+  font-size:clamp(11px,2.96vw,13px);letter-spacing:.025em;
+  color:#c9c8c6;padding-left:calc(var(--index-icon-size) + 8px);
+}
+html:not(.original-index) #top #home #creative-index .index-link .arrow {display:none}
+html:not(.original-index) #top #home #creative-index #index-about-heading + ul .index-link {
+  min-height:87px!important;padding-inline:4px!important;
+}
+html:not(.original-index) #top #home #creative-index #index-about-heading + ul .index-en {
+  flex-direction:column;align-items:center;gap:9px;
+  font-size:clamp(11.2px,3.01vw,14px);letter-spacing:.04em;
+}
+html:not(.original-index) #top #home #creative-index #index-about-heading + ul .index-icon {
+  width:clamp(22px,6vw,26px);height:auto;aspect-ratio:1;color:var(--directory-key);
+}
+html:not(.original-index) #top #home #creative-index #index-about-heading + ul .index-ja {
+  padding:0;text-align:center;
+}
+html:not(.original-index) #top #home #creative-index #index-works-heading + ul li:last-of-type:nth-of-type(odd) {
+  grid-column:1/-1;
+}
+html:not(.original-index) #top #home #creative-index #index-works-heading + ul li:last-of-type:nth-of-type(odd) .index-link {
+  flex-direction:row;align-items:center;justify-content:flex-start;gap:14px!important;min-height:57px!important;
+}
+html:not(.original-index) #top #home #creative-index #index-works-heading + ul li:last-of-type:nth-of-type(odd) .index-link span {
+  padding:0;width:auto;
+}
+html:not(.original-index) #top #home #creative-index .index-items .index-link:is(:hover,:focus-visible,:active) {
+  background:#15130f;outline-offset:-2px;
+}
+html:not(.original-index) #top #xen-news a:is(:hover,:focus-visible) .xen-news-title {
+  color:var(--directory-key);
+}
+@media(min-width:720px) {
+  html:not(.original-index) #top #xen-news .xen-news-title {font-size:14px}
+  html:not(.original-index) #top #home #creative-index .index-items .index-link {
+    min-height:77px!important;
+  }
+}
+@media(max-width:359px) {
+  html:not(.original-index) #top #home #creative-index .index-link .index-en {
+    gap:6px;font-size:10.6px;letter-spacing:.02em;
+  }
+  html:not(.original-index) #top #home #creative-index .index-link .index-ja {
+    padding-left:calc(var(--index-icon-size) + 6px);
+  }
+  html:not(.original-index) #top #home #creative-index .index-items .index-link {
+    padding-inline:7px 4px!important;
+  }
+}
+
+html.original-index #xen-news .xen-news-thumb {display:none}
+@media(max-width:359px) {
+  html:not(.original-index) #top #xen-news .xen-news-link {grid-template-columns:30% minmax(0,1fr);column-gap:8px}
+  html:not(.original-index) #top #xen-news .xen-news-meta {font-size:10.5px;gap:2px 6px}
+}

@@ -23,12 +23,14 @@ body#top.creator-page #main-content #xen-bio .xb-heading h2.xb-h{align-items:cen
 #xen-bio .xb-copy+.xb-copy{margin-top:.64em}
 #xen-bio .xb-anchor{display:inline;color:#e6cd99;text-decoration:underline;text-decoration-color:#846e49;text-underline-offset:.27em;text-decoration-thickness:1px}
 #xen-bio .xb-foot a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;letter-spacing:.06em}
-#xen-bio .xb-more{margin-top:12px;border-top:1px solid var(--xb-thin)}
 #xen-bio .xb-subtitle{min-height:56px;display:grid;grid-template-columns:minmax(0,1fr) 30px;align-items:center;gap:10px;padding:13px 0}
 #xen-bio .xb-subtitle .xb-sign{width:13px;height:13px}
 #xen-bio .xb-subname{font-size:14px;letter-spacing:.08em}
 /* Leave the original career pictogram grid and its SVG connectors intact. */
-#xen-bio #background .ce-evolution{margin-top:14px}
+#xen-bio #background .ce-evolution{margin-top:12px;padding-top:26px;border-top:1px solid var(--xb-thin)}
+#xen-bio #background .xb-copy{max-width:none;text-wrap:wrap}
+#xen-bio #background .xb-foot{margin-top:4px}
+#xen-bio #background .ce2-intro h3 span{font-size:13px;color:#e1ddd7}
 @media(min-width:721px){
  #xen-bio #background .ce-evolution{position:relative;right:calc((var(--xb-indent) - 3px) / 2)}
 }

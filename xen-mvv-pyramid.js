@@ -11,6 +11,29 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let selected = null, animation = null, finishTimer = 0, played = false;
 
+  // The three paths share the dimensions of the original equilateral pyramid.
+  const defs=['存在意義','目指す未来','4つの行動指針'];
+  const outlines=['M100 172 H1 L100 1 199 172 Z','M200 172 H1 L100 1 H300 L399 172 Z','M300 172 H1 L100 1 H500 L599 172 Z'];
+  const svgNS='http://www.w3.org/2000/svg';
+  for(const [i,b] of buttons.entries()){
+    const label=b.querySelector('.mvv-layer-label');
+    const sub=document.createElement('small');sub.lang='ja';sub.textContent=defs[i];label.append(sub);
+    const svg=b.querySelector('svg');
+    const stroke=document.createElementNS(svgNS,'path');
+    for(const [k,v] of Object.entries({d:outlines[i],pathLength:'1',class:'mvv-gold-ink',fill:'none','vector-effect':'non-scaling-stroke'}))stroke.setAttribute(k,v);
+    svg.append(stroke);
+    b.style.setProperty('--order',2-i);
+  }
+  const rail=scene.querySelector('.mvv-outline');
+  rail.innerHTML='<g fill="none" stroke="#846841" stroke-width=".85"><path d="M300 -18V-6 M-16 519.6H-4 M604 519.6H616 M85 346.4H96 M504 346.4H515 M186 173.2H196 M404 173.2H414"/><path stroke-dasharray="2 8" d="M300 -5V-16 M5 528H595"/></g>';
+  const replay=document.createElement('button');
+  replay.type='button';replay.className='rv-replay';replay.setAttribute('aria-label','理念のアニメーションをもう一度見る');
+  replay.innerHTML='<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.6 9a9 9 0 1 1-.1 6"/></svg>もう一度見る';
+  replay.addEventListener('click',()=>{
+    finish();scene.getBoundingClientRect();played=false;play();
+  });
+  root.querySelector('.mvv-hint').append(replay);
+
   function finish() {
     clearTimeout(finishTimer);
     root.dataset.mvvState = 'complete';
@@ -20,7 +43,7 @@
     played = true;
     if (reduced.matches || document.hidden) { finish(); return; }
     root.dataset.mvvState = 'assembling';
-    finishTimer = setTimeout(finish, 2600);
+    finishTimer = setTimeout(finish, 1570);
   }
   function settleDrawer() {
     if (animation) { animation.onfinish = null; animation.cancel(); animation = null; }
@@ -43,7 +66,7 @@
   buttons.forEach((button,index) => {
     button.disabled = false;
     button.setAttribute('aria-expanded','false');
-    button.addEventListener('click', () => { if (!played) play(); select(button.dataset.mvvSelect); });
+    button.addEventListener('click', () => { played = true;finish();select(button.dataset.mvvSelect); });
     button.addEventListener('keydown', event => {
       const offsets = {ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1};
       if (event.key in offsets) { event.preventDefault(); buttons[(index + offsets[event.key] + 3) % 3].focus(); }

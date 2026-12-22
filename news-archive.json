@@ -14,7 +14,12 @@
     "title": "かわいいに耐性がない男、シナモロールの世界へ。",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "go"
+    ],
+    "label": "＆GO",
+    "preview": "./xen-news-video-Jgv3Lb8JrzI-383475e5.webp"
   },
   {
     "id": "video-p8NfrwE_r4g",
@@ -31,7 +36,12 @@
     "title": "メンバー限定｜【未公開映像】銀座のクリスマス、想像以上にアートだった。",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "clover"
+    ],
+    "label": "＆CLOVER",
+    "preview": "./xen-news-video-p8NfrwE_r4g-2f0fe1ac.webp"
   },
   {
     "id": "video-oYzvNs70dy4",
@@ -48,7 +58,12 @@
     "title": "イルミより飯。「次、何食べる？」で忙しい【新豊洲クリスマスマーケット2026】",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "go"
+    ],
+    "label": "＆GO",
+    "preview": "./xen-news-video-oYzvNs70dy4-aff3fff7.webp"
   },
   {
     "id": "news-20261221-places-winter",
@@ -66,7 +81,12 @@
     "body": "",
     "listed": true,
     "displayCategory": "PLACES",
-    "thumbnail": "./xen-header-logo.png"
+    "thumbnail": "./xen-news-video-Jgv3Lb8JrzI-383475e5.webp",
+    "topics": [
+      "places"
+    ],
+    "label": "おでかけガイド",
+    "preview": "./xen-news-video-Jgv3Lb8JrzI-383475e5.webp"
   },
   {
     "id": "video-czYyh9VmcUA",
@@ -83,7 +103,13 @@
     "title": "クリスマスプレゼントって、動くっけ？【アニメコント】",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "comedy",
+      "animation"
+    ],
+    "label": "＆COMEDY",
+    "preview": "./xen-youtube-czYyh9VmcUA.webp"
   },
   {
     "id": "video-hiUfmlXskM8",
@@ -100,7 +126,13 @@
     "title": "クリスマスツリーに地球が混ざっていた【アニメコント】",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "comedy",
+      "animation"
+    ],
+    "label": "＆COMEDY",
+    "preview": "./xen-youtube-hiUfmlXskM8.webp"
   },
   {
     "id": "video-DNIpit38Wno",
@@ -117,7 +149,13 @@
     "title": "寝ようとしたら、勝手にニュース番組を始めた【アニメコント】",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "comedy",
+      "animation"
+    ],
+    "label": "＆COMEDY",
+    "preview": "./xen-youtube-DNIpit38Wno.webp"
   },
   {
     "id": "video-GPZpoQcmSN4",
@@ -134,7 +172,12 @@
     "title": "メンバー限定｜シロワシとタコレオの制作秘話【オフトーーク！】",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "clover"
+    ],
+    "label": "＆CLOVER",
+    "preview": "./xen-youtube-GPZpoQcmSN4.webp"
   },
   {
     "id": "video-yyv2a1BefM4",
@@ -151,7 +194,13 @@
     "title": "「おやすみ」のあと、LINEが45通続いた【アニメコント】",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "comedy",
+      "animation"
+    ],
+    "label": "＆COMEDY",
+    "preview": "./xen-youtube-yyv2a1BefM4.webp"
   },
   {
     "id": "news-2026-12-16-artworks",
@@ -172,7 +221,19 @@
     "body": "",
     "listed": true,
     "displayCategory": "ART GALLERY",
-    "thumbnail": "./xen-artwork-20261216-karappobus-hedgehog.png"
+    "thumbnail": "./xen-artwork-20261216-karappobus-hedgehog.png",
+    "topics": [
+      "art"
+    ],
+    "label": "アート",
+    "preview": "./xen-artwork-20261216-karappobus-hedgehog.png",
+    "slides": [
+      "./xen-artwork-20261216-karappobus-hedgehog.png",
+      "./xen-artwork-20261216-karappobus-koro-thumb.webp",
+      "./xen-artwork-20261216-karappobus-mame-thumb.webp",
+      "./xen-artwork-20261216-karappobus-rabbit-thumb.webp",
+      "./xen-artwork-20261216-karappobus-squirrel-thumb.webp"
+    ]
   },
   {
     "id": "video-p2aufX3ViJ8",
@@ -189,7 +250,13 @@
     "title": "「もう寝た？」って聞かなきゃよかった【アニメコント】",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "comedy",
+      "animation"
+    ],
+    "label": "＆COMEDY",
+    "preview": "./xen-youtube-p2aufX3ViJ8.webp"
   },
   {
     "id": "video-BkB7NxpB3jI",
@@ -206,7 +273,12 @@
     "title": "少年の初めての旅は、列車の最後の旅だった。｜短編アニメ『世界の果てまで、君と。』15秒予告",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "animation"
+    ],
+    "label": "アニメ",
+    "preview": "./xen-youtube-BkB7NxpB3jI.webp"
   },
   {
     "id": "video-x7TjuTEvrRA",
@@ -223,7 +295,12 @@
     "title": "かっぱ寿司の食べ放題は絶対に元が取れない！？限界まで徹底検証",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "go"
+    ],
+    "label": "＆GO",
+    "preview": "./xen-youtube-x7TjuTEvrRA.webp"
   },
   {
     "id": "video-U9ZUXdH7JLg",
@@ -240,7 +317,12 @@
     "title": "メンバー限定｜タコレオとシロワシの声、こうやって録ってます【アニメコント】銭湯に白米を持ち込むシロワシ",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "clover"
+    ],
+    "label": "＆CLOVER",
+    "preview": "./xen-youtube-U9ZUXdH7JLg.webp"
   },
   {
     "id": "video-SNeJ8CpgBHY",
@@ -257,7 +339,13 @@
     "title": "銭湯に白米を持ち込むシロワシ【アニメコント】",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "comedy",
+      "animation"
+    ],
+    "label": "＆COMEDY",
+    "preview": "./xen-youtube-SNeJ8CpgBHY.webp"
   },
   {
     "id": "video-z8sJBNqMuls",
@@ -274,7 +362,12 @@
     "title": "メンバー限定｜【11月の活動報告】チャンネルの数字を公開！12月の予定も話します",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "clover"
+    ],
+    "label": "＆CLOVER",
+    "preview": "./xen-youtube-z8sJBNqMuls.webp"
   },
   {
     "id": "video-zjyORw8Bz4k",
@@ -292,7 +385,13 @@
     "body": "",
     "secondaryCategory": "YOUTUBE",
     "listed": true,
-    "displayCategory": "MUSIC / YouTube"
+    "displayCategory": "MUSIC / YouTube",
+    "topics": [
+      "clover",
+      "music"
+    ],
+    "label": "＆CLOVER",
+    "preview": "./xen-youtube-zjyORw8Bz4k.webp"
   },
   {
     "id": "video-MW9e26T_niw",
@@ -310,7 +409,13 @@
     "body": "",
     "secondaryCategory": "YOUTUBE",
     "listed": true,
-    "displayCategory": "MUSIC / YouTube"
+    "displayCategory": "MUSIC / YouTube",
+    "topics": [
+      "music",
+      "animation"
+    ],
+    "label": "＆MUSIC",
+    "preview": "./xen-youtube-MW9e26T_niw.webp"
   },
   {
     "id": "video-1TGWb06xeH8",
@@ -327,7 +432,12 @@
     "title": "夜のポケモンフォレスト、昼間とはまるで別世界だった【ポケパークカントー後編】",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "go"
+    ],
+    "label": "＆GO",
+    "preview": "./xen-youtube-1TGWb06xeH8.webp"
   },
   {
     "id": "video-N4sH_S7m2uQ",
@@ -344,7 +454,12 @@
     "title": "ポケモンの知識が止まってる男がポケパークへ行った結果【ポケパークカントー前編】",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "go"
+    ],
+    "label": "＆GO",
+    "preview": "./xen-youtube-N4sH_S7m2uQ.webp"
   },
   {
     "id": "news-20261202-streaming",
@@ -361,7 +476,12 @@
     "title": "『途中のままで』各音楽配信サービスで配信中",
     "body": "MUSICページから各音楽配信サービスへアクセスできます。",
     "listed": true,
-    "displayCategory": "MUSIC"
+    "displayCategory": "MUSIC",
+    "topics": [
+      "music"
+    ],
+    "label": "＆MUSIC",
+    "preview": "./xen-tochu-no-mamade-cover.jpg"
   },
   {
     "id": "news-20261202-artworks",
@@ -396,7 +516,33 @@
     "title": "19作品追加",
     "body": "キャラクター、クリスマス、タイポグラフィなどの作品を追加しました。",
     "listed": true,
-    "displayCategory": "ART GALLERY"
+    "displayCategory": "ART GALLERY",
+    "topics": [
+      "art"
+    ],
+    "label": "アート",
+    "preview": "./xen-artwork-20261202-18-thumb.webp",
+    "slides": [
+      "./xen-artwork-20261202-01-thumb.webp",
+      "./xen-artwork-20261202-02-thumb.webp",
+      "./xen-artwork-20261202-03-thumb.webp",
+      "./xen-artwork-20261202-04-thumb.webp",
+      "./xen-artwork-20261202-05-thumb.webp",
+      "./xen-artwork-20261202-06-thumb.webp",
+      "./xen-artwork-20261202-07-thumb.webp",
+      "./xen-artwork-20261202-08-thumb.webp",
+      "./xen-artwork-20261202-09-thumb.webp",
+      "./xen-artwork-20261202-10-thumb.webp",
+      "./xen-artwork-20261202-11-thumb.webp",
+      "./xen-artwork-20261202-12-thumb.webp",
+      "./xen-artwork-20261202-13-thumb.webp",
+      "./xen-artwork-20261202-14-thumb.webp",
+      "./xen-artwork-20261202-15-thumb.webp",
+      "./xen-artwork-20261202-16-thumb.webp",
+      "./xen-artwork-20261202-17-thumb.webp",
+      "./xen-artwork-20261202-18-thumb.webp",
+      "./xen-artwork-20261202-19-thumb.webp"
+    ]
   },
   {
     "id": "news-20261202-apparel",
@@ -419,7 +565,12 @@
     "title": "7商品追加",
     "body": "クリスマスデザインやキャラクター、グラフィックの新作7点をご覧いただけます。",
     "listed": true,
-    "displayCategory": "APPAREL"
+    "displayCategory": "APPAREL",
+    "topics": [
+      "shop"
+    ],
+    "label": "ショップ",
+    "preview": "./xen-news-apparel-20261202.webp"
   },
   {
     "id": "news-2026-11-29-artworks",
@@ -449,7 +600,21 @@
     "body": "",
     "listed": true,
     "displayCategory": "ART GALLERY",
-    "thumbnail": "./xen-artwork-20261129-01.jpeg"
+    "thumbnail": "./xen-artwork-20261129-01.jpeg",
+    "topics": [
+      "art"
+    ],
+    "label": "アート",
+    "preview": "./xen-artwork-20261129-01.jpeg",
+    "slides": [
+      "./xen-artwork-20261129-01.jpeg",
+      "./xen-artwork-20261129-02.jpeg",
+      "./xen-artwork-20261129-04.jpeg",
+      "./xen-artwork-20261129-05.jpeg",
+      "./xen-artwork-20261129-06.jpeg",
+      "./xen-artwork-20261129-07.jpeg",
+      "./xen-artwork-20261129-08.jpeg"
+    ]
   },
   {
     "id": "video-wnMa_3qzxLM",
@@ -466,7 +631,12 @@
     "title": "推しには何万円も使うのにデート代は高い？男の本音【推し活と恋愛】",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "talk"
+    ],
+    "label": "＆TALK",
+    "preview": "./xen-youtube-wnMa_3qzxLM.webp"
   },
   {
     "id": "video-6lNcVufTY_U",
@@ -483,7 +653,12 @@
     "title": "池袋でちいかわ巡りしてたら、なぜか「野菜マシ、背脂マシ」【ちいかわラーメン豚】",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "go"
+    ],
+    "label": "＆GO",
+    "preview": "./xen-youtube-6lNcVufTY_U.webp"
   },
   {
     "id": "video-nXEr7iRr-Hw",
@@ -500,7 +675,12 @@
     "title": "池袋の壁に999円払ったら、なぜかゲーセンで運がバグった【壁占い】",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "go"
+    ],
+    "label": "＆GO",
+    "preview": "./xen-youtube-nXEr7iRr-Hw.webp"
   },
   {
     "id": "video-3560Kj1jJ-U",
@@ -517,7 +697,12 @@
     "title": "ガチャ嫌いのミニマリストをガシャポンのデパートに連れて行った結果…【池袋】",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "go"
+    ],
+    "label": "＆GO",
+    "preview": "./xen-youtube-3560Kj1jJ-U.webp"
   },
   {
     "id": "news-2026-11-02-youtube",
@@ -535,7 +720,12 @@
     "body": "",
     "indexTitle": "このコスプレ、いくつわかる？ 片っ端から声かけてみた【渋谷ハロウィン2026】",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "go"
+    ],
+    "label": "＆GO",
+    "preview": "./xen-youtube-t2yCr8lV_vM.webp"
   },
   {
     "id": "news-2026-11-01-sound",
@@ -554,7 +744,13 @@
     "indexTitle": "『途中のままで』MV公開",
     "secondaryCategory": "ANIMATION",
     "listed": true,
-    "displayCategory": "MUSIC / ANIMATION"
+    "displayCategory": "MUSIC / ANIMATION",
+    "topics": [
+      "music",
+      "animation"
+    ],
+    "label": "＆MUSIC",
+    "preview": "./xen-youtube-VkJ_Zfj7FVg.webp"
   },
   {
     "id": "news-2026-10-26-snap",
@@ -587,7 +783,31 @@
     "title": "17作品追加",
     "body": "",
     "listed": true,
-    "displayCategory": "PHOTOGRAPHY"
+    "displayCategory": "PHOTOGRAPHY",
+    "topics": [
+      "photo"
+    ],
+    "label": "写真",
+    "preview": "./news-images/2026-10-26-snap.webp",
+    "slides": [
+      "./DSC00518.jpg",
+      "./DSC00529.jpg",
+      "./DSC00532.jpg",
+      "./DSC06004.jpg",
+      "./DSC06048.jpg",
+      "./DSC06144.jpg",
+      "./DSC06168--2.jpg",
+      "./DSC07100.jpg",
+      "./DSC07138.jpg",
+      "./DSC07144-2.jpg",
+      "./DSC09495-2.jpg",
+      "./DSC09519-2-2.jpg",
+      "./DSC09530-2.jpg",
+      "./DSC09535-2.jpg",
+      "./DSC09557-2.jpg",
+      "./DSC09621-2.jpg",
+      "./IMG_5039-2.jpg"
+    ]
   },
   {
     "id": "news-2026-10-24-design",
@@ -607,7 +827,12 @@
     "title": "4作品追加",
     "body": "",
     "listed": true,
-    "displayCategory": "DESIGN"
+    "displayCategory": "DESIGN",
+    "topics": [
+      "design"
+    ],
+    "label": "デザイン",
+    "preview": "./news-images/2026-10-24-design.webp"
   },
   {
     "id": "news-2026-10-24-sound",
@@ -625,7 +850,12 @@
     "title": "楽曲『新しい輪郭』『空に溶ける』を掲載しました。",
     "body": "",
     "listed": true,
-    "displayCategory": "MUSIC"
+    "displayCategory": "MUSIC",
+    "topics": [
+      "music"
+    ],
+    "label": "＆MUSIC",
+    "preview": "./news-images/2026-10-24-sound.webp"
   },
   {
     "id": "news-2026-10-23-sound",
@@ -642,7 +872,12 @@
     "title": "楽曲『ひかりのありか』を掲載しました。",
     "body": "",
     "listed": true,
-    "displayCategory": "MUSIC"
+    "displayCategory": "MUSIC",
+    "topics": [
+      "music"
+    ],
+    "label": "＆MUSIC",
+    "preview": "./news-images/2026-10-23-sound.webp"
   },
   {
     "id": "news-2026-10-23-design",
@@ -660,7 +895,12 @@
     "title": "2作品追加",
     "body": "",
     "listed": true,
-    "displayCategory": "DESIGN"
+    "displayCategory": "DESIGN",
+    "topics": [
+      "design"
+    ],
+    "label": "デザイン",
+    "preview": "./news-images/2026-10-23-design.webp"
   },
   {
     "id": "news-2026-10-23-artworks",
@@ -719,7 +959,47 @@
     "title": "43作品追加",
     "body": "",
     "listed": true,
-    "displayCategory": "ART GALLERY"
+    "displayCategory": "ART GALLERY",
+    "topics": [
+      "art"
+    ],
+    "label": "アート",
+    "preview": "./news-images/2026-10-23-artworks.webp",
+    "slides": [
+      "./xen-artwork-20261023-02-thumb.webp",
+      "./xen-artwork-20261023-03-thumb.webp",
+      "./xen-artwork-20261023-04-thumb.webp",
+      "./xen-artwork-20261023-05-thumb.webp",
+      "./xen-artwork-20261023-06-thumb.webp",
+      "./xen-artwork-20261023-07-thumb.webp",
+      "./xen-artwork-20261023-08-thumb.webp",
+      "./xen-artwork-20261023-09-thumb.webp",
+      "./xen-artwork-20261023-10-thumb.webp",
+      "./xen-artwork-20261023-13-thumb.webp",
+      "./xen-artwork-20261023-14-thumb.webp",
+      "./xen-artwork-20261023-15-thumb.webp",
+      "./xen-artwork-20261023-16-thumb.webp",
+      "./xen-artwork-20261023-17-thumb.webp",
+      "./xen-artwork-20261023-18-thumb.webp",
+      "./xen-artwork-20261023-20-thumb.webp",
+      "./xen-artwork-20261023-21-thumb.webp",
+      "./xen-artwork-20261023-23-thumb.webp",
+      "./xen-artwork-20261023-24-thumb.webp",
+      "./xen-artwork-20261023-25-thumb.webp",
+      "./xen-artwork-20261023-26-thumb.webp",
+      "./xen-artwork-20261023-27-thumb.webp",
+      "./xen-artwork-20261023-28-thumb.webp",
+      "./xen-artwork-20261023-29-thumb.webp",
+      "./xen-artwork-20261023-33-thumb.webp",
+      "./xen-artwork-20261023-sketch-01-thumb.webp",
+      "./xen-artwork-20261023-sketch-04-thumb.webp",
+      "./xen-artwork-20261023-sketch-05-thumb.webp",
+      "./xen-artwork-20261023-sketch-06-thumb.webp",
+      "./xen-artwork-20261023-sketch-07-thumb.webp",
+      "./xen-artwork-20261023-sketch-08-thumb.webp",
+      "./xen-artwork-20261023-sketch-09-thumb.webp",
+      "./xen-artwork-20261023-sketch-10-thumb.webp"
+    ]
   },
   {
     "id": "news-2026-10-22-sound",
@@ -736,7 +1016,12 @@
     "title": "楽曲『途中のままで』を掲載しました。",
     "body": "",
     "listed": true,
-    "displayCategory": "MUSIC"
+    "displayCategory": "MUSIC",
+    "topics": [
+      "music"
+    ],
+    "label": "＆MUSIC",
+    "preview": "./news-images/2026-10-22-sound.webp"
   },
   {
     "id": "website-renewal-20261020",
@@ -747,7 +1032,12 @@
     "url": "https://xencsj.github.io/portfolio/",
     "listed": true,
     "displayCategory": "NEWS",
-    "thumbnail": "./xen-header-logo.png"
+    "thumbnail": "./xen-header-logo.png",
+    "topics": [
+      "website"
+    ],
+    "label": "サイト更新",
+    "preview": "./xen-header-logo.png"
   },
   {
     "id": "news-2026-10-19-artworks",
@@ -770,7 +1060,18 @@
     "title": "7作品追加",
     "body": "",
     "listed": true,
-    "displayCategory": "ART GALLERY"
+    "displayCategory": "ART GALLERY",
+    "topics": [
+      "art"
+    ],
+    "label": "アート",
+    "preview": "./news-images/2026-10-19-artworks.webp",
+    "slides": [
+      "./xen-artwork-20261019-01-thumb.jpg",
+      "./xen-artwork-20261019-04-thumb.jpg",
+      "./xen-artwork-20261019-05-thumb.jpg",
+      "./xen-artwork-20261019-06-thumb.jpg"
+    ]
   },
   {
     "id": "news-2026-10-16-snap",
@@ -940,7 +1241,159 @@
     "title": "154作品追加",
     "body": "",
     "listed": true,
-    "displayCategory": "PHOTOGRAPHY"
+    "displayCategory": "PHOTOGRAPHY",
+    "topics": [
+      "photo"
+    ],
+    "label": "写真",
+    "preview": "./news-images/2026-10-16-snap.webp",
+    "slides": [
+      "./SNAP%20%28100%29.JPEG",
+      "./SNAP%20%28101%29.JPEG",
+      "./SNAP%20%28102%29.JPEG",
+      "./SNAP%20%28103%29.JPEG",
+      "./SNAP%20%28105%29.JPEG",
+      "./SNAP%20%28106%29.JPEG",
+      "./SNAP%20%28107%29.JPEG",
+      "./SNAP%20%28108%29.JPEG",
+      "./SNAP%20%28109%29.JPEG",
+      "./SNAP%20%28111%29.JPEG",
+      "./SNAP%20%28112%29.JPEG",
+      "./SNAP%20%28113%29.JPEG",
+      "./SNAP%20%28115%29.JPEG",
+      "./SNAP%20%28116%29.JPEG",
+      "./SNAP%20%28117%29.JPEG",
+      "./SNAP%20%28118%29.JPEG",
+      "./SNAP%20%28119%29.JPEG",
+      "./SNAP%20%28120%29.JPEG",
+      "./SNAP%20%28121%29.JPEG",
+      "./SNAP%20%28122%29.JPEG",
+      "./SNAP%20%28124%29.JPEG",
+      "./SNAP%20%28125%29.JPEG",
+      "./SNAP%20%28126%29.JPEG",
+      "./SNAP%20%28127%29.JPEG",
+      "./SNAP%20%28128%29.JPEG",
+      "./SNAP%20%28129%29.JPEG",
+      "./SNAP%20%28130%29.JPEG",
+      "./SNAP%20%28131%29.JPEG",
+      "./SNAP%20%28132%29.JPEG",
+      "./SNAP%20%28133%29.JPEG",
+      "./SNAP%20%28134%29.JPEG",
+      "./SNAP%20%28135%29.JPEG",
+      "./SNAP%20%28137%29.JPEG",
+      "./SNAP%20%28138%29.JPEG",
+      "./SNAP%20%28139%29.JPEG",
+      "./SNAP%20%28140%29.JPEG",
+      "./SNAP%20%28141%29.JPEG",
+      "./SNAP%20%28142%29.JPEG",
+      "./SNAP%20%28143%29.JPEG",
+      "./SNAP%20%28144%29.JPEG",
+      "./SNAP%20%28145%29.JPEG",
+      "./SNAP%20%28146%29.JPEG",
+      "./SNAP%20%28147%29.JPEG",
+      "./SNAP%20%28148%29.JPEG",
+      "./SNAP%20%28149%29.JPEG",
+      "./SNAP%20%28201%29.JPEG",
+      "./SNAP%20%28202%29.JPEG",
+      "./SNAP%20%28203%29.JPEG",
+      "./SNAP%20%28204%29.JPEG",
+      "./SNAP%20%28205%29.JPEG",
+      "./SNAP%20%28207%29.JPEG",
+      "./SNAP%20%28208%29.JPEG",
+      "./SNAP%20%28209%29.JPEG",
+      "./SNAP%20%2821%29.JPEG",
+      "./SNAP%20%28210%29.JPEG",
+      "./SNAP%20%28211%29.JPEG",
+      "./SNAP%20%28212%29.JPEG",
+      "./SNAP%20%28213%29.JPEG",
+      "./SNAP%20%28214%29.JPEG",
+      "./SNAP%20%28215%29.JPEG",
+      "./SNAP%20%28216%29.JPEG",
+      "./SNAP%20%28217%29.JPEG",
+      "./SNAP%20%28219%29.JPEG",
+      "./SNAP%20%2822%29.JPEG",
+      "./SNAP%20%28220%29.JPEG",
+      "./SNAP%20%28221%29.JPEG",
+      "./SNAP%20%28222%29.JPEG",
+      "./SNAP%20%28223%29.JPEG",
+      "./SNAP%20%28224%29.JPEG",
+      "./SNAP%20%28225%29.JPEG",
+      "./SNAP%20%2823%29.JPEG",
+      "./SNAP%20%2824%29.JPEG",
+      "./SNAP%20%2825%29.JPEG",
+      "./SNAP%20%2826%29.JPEG",
+      "./SNAP%20%2827%29.JPEG",
+      "./SNAP%20%2828%29.JPEG",
+      "./SNAP%20%2829%29.JPEG",
+      "./SNAP%20%2830%29.JPEG",
+      "./SNAP%20%2831%29.JPEG",
+      "./SNAP%20%2832%29.JPEG",
+      "./SNAP%20%2833%29.JPEG",
+      "./SNAP%20%2834%29.JPEG",
+      "./SNAP%20%2835%29.JPEG",
+      "./SNAP%20%2836%29.JPEG",
+      "./SNAP%20%2837%29.JPEG",
+      "./SNAP%20%2838%29.JPEG",
+      "./SNAP%20%2839%29.JPEG",
+      "./SNAP%20%2840%29.JPEG",
+      "./SNAP%20%2841%29.JPEG",
+      "./SNAP%20%2842%29.JPEG",
+      "./SNAP%20%2843%29.JPEG",
+      "./SNAP%20%2844%29.JPEG",
+      "./SNAP%20%2845%29.JPEG",
+      "./SNAP%20%2846%29.JPEG",
+      "./SNAP%20%2847%29.JPEG",
+      "./SNAP%20%2848%29.JPEG",
+      "./SNAP%20%2849%29.JPEG",
+      "./SNAP%20%2850%29.JPEG",
+      "./SNAP%20%2851%29.JPEG",
+      "./SNAP%20%2852%29.JPEG",
+      "./SNAP%20%2853%29.JPEG",
+      "./SNAP%20%2854%29.JPEG",
+      "./SNAP%20%2855%29.JPEG",
+      "./SNAP%20%2856%29.JPEG",
+      "./SNAP%20%2857%29.JPEG",
+      "./SNAP%20%2858%29.JPEG",
+      "./SNAP%20%2859%29.JPEG",
+      "./SNAP%20%2860%29.JPEG",
+      "./SNAP%20%2861%29.JPEG",
+      "./SNAP%20%2862%29.JPEG",
+      "./SNAP%20%2863%29.JPEG",
+      "./SNAP%20%2864%29.JPEG",
+      "./SNAP%20%2865%29.JPEG",
+      "./SNAP%20%2866%29.JPEG",
+      "./SNAP%20%2867%29.JPEG",
+      "./SNAP%20%2868%29.JPEG",
+      "./SNAP%20%2869%29.JPEG",
+      "./SNAP%20%2870%29.JPEG",
+      "./SNAP%20%2871%29.JPEG",
+      "./SNAP%20%2872%29.JPEG",
+      "./SNAP%20%2873%29.JPEG",
+      "./SNAP%20%2874%29.JPEG",
+      "./SNAP%20%2875%29.JPEG",
+      "./SNAP%20%2876%29.JPEG",
+      "./SNAP%20%2877%29.JPEG",
+      "./SNAP%20%2879%29.JPEG",
+      "./SNAP%20%2880%29.JPEG",
+      "./SNAP%20%2881%29.JPEG",
+      "./SNAP%20%2882%29.JPEG",
+      "./SNAP%20%2883%29.JPEG",
+      "./SNAP%20%2884%29.JPEG",
+      "./SNAP%20%2885%29.JPEG",
+      "./SNAP%20%2886%29.JPEG",
+      "./SNAP%20%2887%29.JPEG",
+      "./SNAP%20%2888%29.JPEG",
+      "./SNAP%20%2889%29.JPEG",
+      "./SNAP%20%2890%29.JPEG",
+      "./SNAP%20%2891%29.JPEG",
+      "./SNAP%20%2892%29.JPEG",
+      "./SNAP%20%2893%29.JPEG",
+      "./SNAP%20%2894%29.JPEG",
+      "./SNAP%20%2896%29.JPEG",
+      "./SNAP%20%2897%29.JPEG",
+      "./SNAP%20%2898%29.JPEG",
+      "./SNAP%20%2899%29.JPEG"
+    ]
   },
   {
     "id": "news-2026-10-10-youtube",
@@ -957,7 +1410,12 @@
     "title": "『【異物混入】サンリオを知らない男がピューロランドへ！推しはできるのか？初心者目線で完全攻略』を公開しました。",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "go"
+    ],
+    "label": "＆GO",
+    "preview": "./xen-youtube-5AQmdt1HvXI.webp"
   },
   {
     "id": "video-JJFrPKjZK8M",
@@ -974,7 +1432,12 @@
     "title": "【スシロー】人気TOP10を当てるまで帰れま10！予想外の結果に大苦戦www",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "go"
+    ],
+    "label": "＆GO",
+    "preview": "./xen-youtube-JJFrPKjZK8M.webp"
   },
   {
     "id": "news-2026-09-24-youtube",
@@ -1008,7 +1471,12 @@
     "title": "「性格が一番」は綺麗事？結局、恋愛は見た目と体の相性で決まるのか",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "talk"
+    ],
+    "label": "＆TALK",
+    "preview": "./xen-youtube-olea-dUJQVY.webp"
   },
   {
     "id": "news-2026-09-04-youtube",
@@ -1025,7 +1493,12 @@
     "title": "『女性が言う「普通の男」が全然普通じゃない理由｜令和の恋愛市場』を公開しました。",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "talk"
+    ],
+    "label": "＆TALK",
+    "preview": "./xen-youtube-IykFCu-sYKk.webp"
   },
   {
     "id": "news-2026-09-03-youtube",
@@ -1042,7 +1515,12 @@
     "title": "『ちいかわって結局なに？知識0でちいかわパークに行ったら、まんまとハマった』を公開しました。",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "go"
+    ],
+    "label": "＆GO",
+    "preview": "./xen-youtube-Df4ekWvuGng.webp"
   },
   {
     "id": "video-LGXJYua1h5k",
@@ -1059,7 +1537,12 @@
     "title": "【賛否】男は奢るべき？年収5000万は高望み？恋愛の本音を全部話した",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "talk"
+    ],
+    "label": "＆TALK",
+    "preview": "./xen-youtube-LGXJYua1h5k.webp"
   },
   {
     "id": "video-JPXQ3pF18jk",
@@ -1076,7 +1559,12 @@
     "title": "情緒が安定してる女は、人を本気で好きにならない？恋愛の本音を語った",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "talk"
+    ],
+    "label": "＆TALK",
+    "preview": "./xen-youtube-JPXQ3pF18jk.webp"
   },
   {
     "id": "video-ft-aq7ndwNM",
@@ -1093,7 +1581,12 @@
     "title": "歌舞伎町では逮捕者の4人に1人が大学生…元スカウトが語る“バイト感覚”の実態",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "talk"
+    ],
+    "label": "＆TALK",
+    "preview": "./xen-youtube-ft-aq7ndwNM.webp"
   },
   {
     "id": "video-U_oZV5Rs0gQ",
@@ -1110,7 +1603,12 @@
     "title": "男は結局、何をすれば垢抜ける？美容に300万円以上使った2人の結論とは",
     "body": "",
     "listed": true,
-    "displayCategory": "YouTube"
+    "displayCategory": "YouTube",
+    "topics": [
+      "talk"
+    ],
+    "label": "＆TALK",
+    "preview": "./xen-youtube-U_oZV5Rs0gQ.webp"
   },
   {
     "id": "news-2026-02-02-sound",
@@ -1127,7 +1625,12 @@
     "title": "『BLUE SLEEP』を公開しました。",
     "body": "",
     "listed": true,
-    "displayCategory": "MUSIC"
+    "displayCategory": "MUSIC",
+    "topics": [
+      "music"
+    ],
+    "label": "＆MUSIC",
+    "preview": "./news-images/2026-02-02-sound.webp"
   },
   {
     "id": "news-2026-01-02-sound",
@@ -1144,7 +1647,12 @@
     "title": "『Celestial Lake』を公開しました。",
     "body": "",
     "listed": true,
-    "displayCategory": "MUSIC"
+    "displayCategory": "MUSIC",
+    "topics": [
+      "music"
+    ],
+    "label": "＆MUSIC",
+    "preview": "./news-images/2026-01-02-sound.webp"
   },
   {
     "id": "news-2025-12-19-sound",
@@ -1161,6 +1669,11 @@
     "title": "『NIGHT'S AWAKENING』を公開しました。",
     "body": "",
     "listed": true,
-    "displayCategory": "MUSIC"
+    "displayCategory": "MUSIC",
+    "topics": [
+      "music"
+    ],
+    "label": "＆MUSIC",
+    "preview": "./news-images/2025-12-19-sound.webp"
   }
 ]

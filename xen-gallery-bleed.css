@@ -1,0 +1,53 @@
+/* Keep the page title in its existing column. Only the image rows run edge to edge. */
+body#top.xen-gallery-page > main,
+body#top.xen-gallery-page > main > section:not(.hero),
+body#top.xen-gallery-page > main > section > .image-gallery.xen-tile-gallery {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+body#top.xen-gallery-page > main > section > .image-gallery.xen-tile-gallery {
+  margin-block: 0;
+  padding-block: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+}
+
+/* Keep text and navigation clear of the edges. */
+body#top.discovery-page #discovery-main > :is(.xd-intro, .xd-explorer),
+body#top.artworks-page #main-content :is(.artwork-saved-toolbar, .artwork-saved-empty) {
+  box-sizing: border-box;
+  width: calc(100% - 64px);
+  max-width: 916px;
+  margin-inline: auto;
+}
+
+@media (max-width: 767px) {
+  body#top.discovery-page #discovery-main > :is(.xd-intro, .xd-explorer),
+  body#top.artworks-page #main-content :is(.artwork-saved-toolbar, .artwork-saved-empty) {
+    width: calc(100% - 36px);
+  }
+}
+
+/* All original artwork is square. Match the regenerated tiles without cropping. */
+body#top.artworks-page #artwork-grid > .gallery-item > img {
+  padding: 0;
+}
+
+/* Match the photography page's one-pixel grid to its black backdrop. */
+body#top.snap-page .snap-gallery.xen-tile-gallery,
+body#top.snap-page .snap-gallery.xen-tile-gallery > .gallery-item {
+  background-color: #000;
+}
+body#top.snap-page .snap-gallery.xen-tile-gallery > .gallery-item {
+  outline: none;
+}
+body#top.snap-page .snap-gallery.xen-tile-gallery > .gallery-item:focus-visible {
+  outline: 2px solid var(--rv-gold);
+  outline-offset: -3px;
+  z-index: 1;
+}

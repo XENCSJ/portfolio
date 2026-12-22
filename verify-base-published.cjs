@@ -5,11 +5,25 @@ const fs = require('node:fs');
 const expected = JSON.parse(fs.readFileSync('base-products.json','utf8'));
 const feedIds = [163232279,162561554,159175661,157787639,157783299,156849283,167270162,167236524,167289456,156850693,156851036,156851056];
 const staticIds = [94767782,73386875,160077299,'lapis-lazuli-ring'];
-const expectedIds=[...feedIds,...staticIds].map(String).sort();
+// Independently derive the expected first 18 rows and the complete product set.
+const localData=fs.readFileSync('xen-shop-v2-data.js','utf8');
+const localProducts=JSON.parse(localData.slice(localData.indexOf('['),localData.indexOf('];')+1));
+function newest(catalog=[]){
+  const dates=new Map(localProducts.map(row=>[String(row.id),Date.parse(row.created_at)||0]));
+  for(const row of catalog){
+    const id=String(row.id);
+    dates.set(id,Date.parse(row.created_at)||dates.get(id)||0);
+  }
+  return [...dates.keys()].sort((a,b)=>dates.get(b)-dates.get(a));
+}
+const firstPageSize=18;
+const expectedIds=localProducts.map(record=>String(record.id)).sort();
+for(const id of [...feedIds,...staticIds]) assert.ok(expectedIds.includes(String(id)), 'Retain product '+id);
 const catalog=Array.isArray(expected.catalog)?expected.catalog:[];
 const currentPrices=new Map([...expected.items,...catalog].map(item=>[String(item.id),item]));
 const expandedIds=[...new Set([...expectedIds,...catalog.map(row=>String(row.id))])].sort();
 const names={
+  ...Object.fromEntries(localProducts.map(row=>[row.id,row.name])),
   159175661:'脚下照顧',167270162:'DONUT PARTY',156850693:'XEN K18 SIGNET RING',94767782:'XEN LOGO HOODIE',
   157783299:'たこれお',156851036:'K18 Sculpted Choker',160077299:'日日是好日',157787639:'しろわし',
   73386875:'XEN BUCKET HAT',167236524:'LUNCH BOX',156851056:'K18 Sculpted Bangle',163232279:'STATE OF MIND',
@@ -35,15 +49,20 @@ const card=(page,id)=>page.locator(`#cards [id="base-product-${id}"]`);
       await page.waitForFunction(()=>document.body.dataset.feed==='ready');
       assert.equal(await page.locator('body').getAttribute('data-feed-updated-at'),expected.updated_at,'Use the exact published BASE timestamp');
       assert.equal(await page.locator('#feed-notice:visible').count(),0,'No BASE update banner in the storefront');
-      await page.locator('#cards .card').nth(15).waitFor();
-      const actualIds=await page.locator('#cards .card .select').evaluateAll(els=>els.map(e=>e.dataset.open).sort());
-      assert.deepEqual(actualIds,expectedIds);
-      assert.equal(await card(page,160058456).count(),0);
-      for(const image of await page.locator('#cards .card .first').all()){
+      const order=newest(catalog);
+      const ids=()=>page.locator('#cards .card .select').evaluateAll(els=>els.map(e=>e.dataset.open));
+      await page.locator('#cards .card').nth(firstPageSize-1).waitFor();
+      assert.deepEqual(await ids(),order.slice(0,firstPageSize));
+      if(order.length>firstPageSize)await page.locator('#load-more').click();
+      await page.locator('#cards .card').nth(order.length-1).waitFor();
+      assert.deepEqual(await ids(),order,'Newest first after expansion');
+      assert.deepEqual((await ids()).sort(),expandedIds);
+      const localCards=page.locator(expectedIds.map(id=>'#cards #base-product-'+id).join(','));
+      for(const image of await localCards.locator('.first').all()){
         await image.scrollIntoViewIfNeeded();
         await image.evaluate(img=>img.decode());
       }
-      const images=await page.locator('#cards .card .first').evaluateAll(nodes=>nodes.map(img=>({loaded:img.complete&&img.naturalWidth>0,meaningful:!!img.alt,square:Math.abs(img.clientWidth-img.clientHeight)<2})));
+      const images=await localCards.locator('.first').evaluateAll(nodes=>nodes.map(img=>({loaded:img.complete&&img.naturalWidth>0,meaningful:!!img.alt,square:Math.abs(img.clientWidth-img.clientHeight)<2})));
       assert.equal(images.length,expectedIds.length);
       assert.ok(images.every(img=>img.loaded&&img.meaningful&&img.square),'All curated product cover images load and remain square');
       for(const id of expectedIds){
@@ -91,7 +110,7 @@ const card=(page,id)=>page.locator(`#cards [id="base-product-${id}"]`);
       }));
       assert.ok(gallery.every(row=>row.square&&row.below&&row.touch&&!row.overflow),'Responsive product cards');
       const columns=await page.locator('#cards').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
-      assert.ok(columns>=2&&columns<=4);
+      assert.equal(columns,3);
       assert.equal(await page.locator('.all-store a').evaluate(a=>a.href),shop);
       const filmIds=['OvsxT_ngrWg','PQs_Ii2_hI8','yBNfm0PbP4Y'];
       const embeds=await page.locator('template[data-xen-youtube]').evaluateAll(nodes=>nodes.map(n=>new URL(n.content.querySelector('iframe').src).pathname.split('/').pop()));
@@ -107,12 +126,6 @@ const card=(page,id)=>page.locator(`#cards [id="base-product-${id}"]`);
       assert.deepEqual(errors,[]);
       await page.locator('#items').screenshot({path:`base-products-qa/published-${width}.png`});
       if(expandedIds.length>expectedIds.length){
-        const before=await page.locator('#cards .card [data-open]').evaluateAll(nodes=>nodes.map(n=>n.dataset.open));
-        await page.locator('#load-more').click();
-        await page.locator('#cards .card').nth(expandedIds.length-1).waitFor();
-        const expanded=await page.locator('#cards .card [data-open]').evaluateAll(nodes=>nodes.map(n=>n.dataset.open));
-        assert.deepEqual(expanded.slice(0,before.length),before,'Featured products stay in position after expansion');
-        assert.deepEqual([...expanded].sort(),expandedIds,'Public catalog ID union is exact with no duplicate items');
         const extras=catalog.filter(row=>!expectedIds.includes(String(row.id)));
         const sample=extras.find(row=>row.id===160058456)||extras[0];
         await card(page,sample.id).locator('.select').click();
@@ -123,7 +136,7 @@ const card=(page,id)=>page.locator(`#cards [id="base-product-${id}"]`);
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
         assert.deepEqual(errors,[]);
       }
-      results.push({width,cards:expectedIds.length,expandedCards:expandedIds.length,columns,imagesLoaded:images.length,namesAndPricesMatch:true,linksMatch:true,designDetails:4,films:3,horizontalOverflow:false,pageErrors:errors});
+      results.push({width,cards:firstPageSize,expandedCards:expandedIds.length,columns,imagesLoaded:images.length,namesAndPricesMatch:true,linksMatch:true,designDetails:4,films:3,horizontalOverflow:false,pageErrors:errors});
       await context.close();
     }
     // Confirm every destination and the official shop link respond successfully.

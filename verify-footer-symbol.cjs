@@ -5,7 +5,8 @@ const http = require('node:http');
 const assert = require('node:assert/strict');
 const htmlFiles = fs.readdirSync('.').filter(file => file.endsWith('.html'));
 const isNewsPage = file => /^news(?:-\d+)?\.html$/.test(file);
-const sharedPages = htmlFiles.filter(file => fs.readFileSync(file, 'utf8').includes('class="xen-footer-symbol"'));
+const current = htmlFiles.filter(file => fs.readFileSync(file, 'utf8').includes('class="rv-footer"'));
+const sharedPages = htmlFiles.filter(file => current.includes(file) || fs.readFileSync(file, 'utf8').includes('class="xen-footer-symbol"'));
 // SHOP uses the same shared footer as the rest of the portfolio.
 const pages = sharedPages;
 const requiredPages = [
@@ -17,10 +18,12 @@ const requiredPages = [
   'index', 'price-list', 'shirowashi', 'snap', 'sns-management', 'sound', 'space',
   'storybooks', 'studio', 'studio-logo-review', 'takoleo', 'what-is-xen'
 ].map(name => name + '.html');
-assert.deepEqual(sharedPages.filter(file => !isNewsPage(file)).sort(), requiredPages.sort(),
+const directoryPages = htmlFiles.filter(file => /^places-[a-z0-9-]+\.html$/.test(file));
+assert.deepEqual(sharedPages.filter(file => !isNewsPage(file)).sort(), [...new Set([...requiredPages,...directoryPages])].sort(),
   'Every portfolio page, including both character profiles, has the shared footer');
 assert.deepEqual(sharedPages.filter(isNewsPage), htmlFiles.filter(isNewsPage), 'Every generated NEWS page has the shared footer');
 assert(htmlFiles.includes('apparel.html'),'SHOP page must exist');
+assert.deepEqual(current.sort(),pages.filter(file=>file!=='studio-logo-review.html').sort(),'Common footer on every public page');
 const out = 'footer-symbol-evidence';
 fs.mkdirSync(out, {recursive: true});
 const mime = {'.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.webp':'image/webp'};
@@ -32,6 +35,53 @@ const server = http.createServer((req,res) => {
   fs.createReadStream(file).pipe(res);
 });
 const results = [];
+async function checkShared(page, file, width, mode, label) {
+  const footer=page.locator('footer.rv-footer');
+  await footer.locator('.rv-logo').scrollIntoViewIfNeeded();
+  await footer.locator('.rv-logo img').evaluate(img=>img.decode());
+  const v=await footer.evaluate(el=>{
+    const box=node=>node.getBoundingClientRect();
+    const center=node=>box(node).left + box(node).width/2;
+    const link=el.querySelector('.rv-logo'), img=link.querySelector('img');
+    const credits=el.querySelector('.rv-end > p'), up=el.querySelector('[data-rv-up]');
+    const menu=el.querySelector('[data-rv-menu]');
+    const buttons=[...el.querySelectorAll('.rv-actions a')];
+    return {version:el.dataset.footerVersion, count:el.querySelectorAll('.rv-logo').length,
+      image:box(img).width, ratio:box(img).height/box(img).width, source:img.getAttribute('src'),
+      href:link.getAttribute('href'), loaded:img.complete&&img.naturalWidth>0,
+      background:getComputedStyle(el).backgroundColor, text:credits.textContent.trim(),
+      centered:[img,link,credits].every(n=>Math.abs(center(n)-center(el))<1),
+      ordered:box(menu).bottom <= box(link).top && box(img).bottom <= box(credits).top,
+      shortcuts:[menu,up].map(n=>n.textContent.trim()), up:up.getAttribute('href'),
+      targets:[menu,up,...buttons].every(n=>box(n).height>=44&&box(n).width>=44),
+      actions:buttons.map(n=>n.textContent.trim()), hrefs:buttons.map(n=>n.getAttribute('href')),
+      aligned:buttons.every(n=>Math.abs(center(n)-center(n.querySelector('span')))<1),
+      overflow:document.documentElement.scrollWidth>innerWidth+1||[el,credits,...buttons].some(n=>n.scrollWidth>n.clientWidth+1)};
+  });
+  assert.equal(v.version,'20261027-vertical1');assert.equal(v.count,1);
+  assert(v.loaded);assert.equal(v.source,'./XEN_logo_fixed_black.svg');assert.equal(v.href,'./');
+  assert.equal(v.image,width<760?49:57);assert.ok(Math.abs(v.ratio-2293/2232)<.01);
+  assert.equal(v.background,'rgb(0, 0, 0)');assert.equal(v.text,'© XEN CREATIVE STUDIO JAPAN');
+  assert(v.centered&&v.ordered&&v.targets&&v.aligned&&!v.overflow,JSON.stringify(v));
+  assert.deepEqual(v.shortcuts,['ページ一覧','ページ上部へ']);assert.equal(v.up,'#top');
+  assert.deepEqual(v.actions,file==='index.html'?[]:['制作について相談する','料金一覧を見る']);
+  if(file!=='index.html'){
+    assert.equal(v.hrefs[0],file==='studio.html'?'#contact':'./studio.html#contact');
+    assert.match(v.hrefs[1],/^(?:\.\/price-list\.html(?:#price-section-\d+)?|#price-contents)$/);
+  }
+  await page.screenshot({path:out+'/'+label.replace('.html','.png')});
+  if(mode!=='no-js'){
+    await footer.locator('[data-rv-menu]').click();
+    await page.locator('#xen-drawer[open]').waitFor({state:'visible'});
+    await page.locator('.xen-drawer-close').click();
+    await page.locator('#xen-drawer[open]').waitFor({state:'hidden'});
+  }
+  await footer.locator('[data-rv-up]').click();
+  const deadline=Date.now()+10000;
+  while(await page.evaluate(()=>window.scrollY>=2)&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,100));
+  assert(await page.evaluate(()=>window.scrollY<2),'Return to page top');
+  return v;
+}
 async function inspect(page, width) {
   await page.locator('.xen-footer-symbol img').evaluate(img => img.decode());
   const v = await page.locator('footer').evaluate(footer => {
@@ -80,6 +130,11 @@ async function run(browser,engine,base,width,mode='normal',chosen=pages) {
     const label=`${engine}-${width}-${mode}-${file}`;
     try {
       await page.goto(`${base}${file}?footer-check=20261027-vertical1`,{waitUntil:'domcontentloaded'});
+      if(current.includes(file)){
+        const details=await checkShared(page,file,width,mode,label);
+        results.push({label,pass:true,details}); console.log('PASS',label);
+        continue;
+      }
       if(mode!=='no-js') await page.waitForFunction(()=>document.querySelector('footer')?.dataset.footerReady==='true');
       await page.locator('.xen-footer-credits').scrollIntoViewIfNeeded();
       await page.waitForTimeout(1000);

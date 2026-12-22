@@ -12,7 +12,8 @@ assert.deepEqual(Buffer.from(embedded[1],'base64'),fs.readFileSync('xen-header-l
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp'};
 const server=http.createServer((req,res)=>{
  if(req.url.split('?')[0]==='/sound-header-baseline.html'){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end(html.replace(/data:image\/png;base64,[^"]+/, './xen-header-logo.png').replace('loading="eager" decoding="sync"','decoding="async"').replace(/<style id="music-static-header">[\s\S]*?<\/style>/,''));}
- const f=path.resolve('.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
+ const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+ const f=path.resolve('.'+(pathname==='/'?'/index.html':pathname));
  if(!f.startsWith(process.cwd()+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);return res.end();}
  res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(res);
 });
@@ -27,7 +28,7 @@ async function visible(page,label){
  });
  assert(s.loaded,label+' image');assert.equal(s.top,0,label+' fixed position');assert.equal(s.height,56,label+' bar size');
  assert.equal(s.logoHeight,15,label+' logo size');assert(Math.abs(s.logoWidth-6731/1520*15)<.1,label+' aspect ratio');
- assert(!s.overlap&&!s.overflow,label+' layout');assert.equal(s.href,'./index.html');assert.equal(s.motion,0);
+ assert(!s.overlap&&!s.overflow,label+' layout');assert.equal(s.href,'./');assert.equal(s.motion,0);
  for(const c of s.states){assert.equal(c.opacity,'1',label);assert.equal(c.visibility,'visible',label);assert.notEqual(c.display,'none',label);assert.equal(c.transform,'none',label);assert.equal(c.animation,'none',label);}
 }
 async function run(browser,engine,width,height,base,baseline=false){
@@ -59,7 +60,7 @@ async function run(browser,engine,width,height,base,baseline=false){
    console.log('SKIP navigation',label,'original header cannot complete INDEX navigation in this WebKit build');
   }else{
    await page.waitForLoadState('load');navigationStarted=true;
-   await Promise.all([page.waitForURL('**/index.html',{waitUntil:'domcontentloaded'}),page.locator('.xen-header-home').click()]);
+   await Promise.all([page.waitForURL(base+'/',{waitUntil:'domcontentloaded'}),page.locator('.xen-header-home').click()]);
    await page.waitForFunction(()=>document.querySelector('.xen-header-logo')?.naturalWidth>0);await visible(page,'INDEX link');
    await page.goBack({waitUntil:'domcontentloaded'});await visible(page,'history return');
    navigationResults.push({label,pass:true});

@@ -5,6 +5,15 @@ const base=process.env.DISCOVERY_BASE_URL||'http://127.0.0.1:8765/';
 const source=fs.readFileSync('what-is-xen.html','utf8');
 const catalog=JSON.parse(fs.readFileSync('xen-discovery-gallery.json','utf8'));
 const workById=new Map(catalog.works.map(w=>[w.id,w]));
+// The gallery also merges newly published public videos between catalog updates.
+const latest=JSON.parse(fs.readFileSync('youtube-latest.json','utf8'));
+const knownVideos=new Set(catalog.works.map(work=>work.videoId));
+for(const video of latest.items){
+ if(video.membersOnly || knownVideos.has(video.id))continue;
+ assert.match(video.id,/^[-_a-zA-Z0-9]{11}$/);
+ assert(video.url && video.thumbnail && video.title);
+ workById.set('video-'+video.id,{genre:'YOUTUBE',image:video.thumbnail,membersOnly:false});
+}
 const genres=[...new Set(catalog.genres)].sort();
 const genreOf=id=>workById.get(id)?.genre;
 function checkOpening(values){
@@ -22,7 +31,7 @@ function checkOpening(values){
 const ids=[...source.matchAll(/class="xd-tile[^"]*"[^>]*data-work="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(ids.length,21);assert.equal(new Set(ids).size,21);
 assert(!source.includes('DISCOVERY GALLERY'));assert(!source.includes('気になる作品をタップ'));
-assert(source.includes('直感で触れる、動きで知る。'));
+assert(!source.includes('直感で触れる、動きで知る。'));
 assert(ids.every(id=>catalog.works.some(w=>w.id===id)));
 async function waitDeploy(){
  if(!process.env.DISCOVERY_WAIT_FOR_DEPLOY)return;
@@ -66,7 +75,7 @@ async function verifyMotion(browser,width,engine){
  };
  const before=await assertUnique(21),beforeVisible=await visible(),startCount=await count();
  checkOpening(before);
- assert.equal(startCount,0);assert.equal(await toggle.getAttribute('aria-pressed'),'false');
+ assert.equal(startCount,0);assert.equal(await toggle.count(),0);
  await page.waitForFunction(()=>document.querySelector('.xd-gallery').dataset.transitioning==='1',null,{timeout:10000});
  await waitOne(startCount);
  const first=await assertUnique(21);
@@ -89,13 +98,13 @@ async function verifyMotion(browser,width,engine){
  await settle();const modal=await assertUnique(21),modalCount=await count();
  await page.waitForTimeout(2600);assert.deepEqual(await read(),modal);assert.equal(await count(),modalCount);
  await page.keyboard.press('Escape');await page.locator('.xd-work-dialog').waitFor({state:'hidden'});
- // The user's pause choice remains effective after scroll; expansion cannot re-add visible IDs.
- await toggle.click();assert.equal(await toggle.getAttribute('aria-pressed'),'true');await settle();
+ // The system's motion setting takes effect immediately and survives expansion.
+ await page.emulateMedia({reducedMotion:'reduce'});await settle();
  const paused=await assertUnique(21),pausedCount=await count();
  await page.waitForTimeout(2600);assert.deepEqual(await read(),paused);assert.equal(await count(),pausedCount);
  await gallery.locator('.xd-view-more').click();const expanded=await assertUnique(42);
  assert.deepEqual(expanded.slice(0,21),paused);
- await toggle.click();assert.equal(await toggle.getAttribute('aria-pressed'),'false');
+ await page.emulateMedia({reducedMotion:'no-preference'});
  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.mouse.move(1,1);
  const resumedCount=await count(),resumedVisible=await visible();
  await waitOne(resumedCount);

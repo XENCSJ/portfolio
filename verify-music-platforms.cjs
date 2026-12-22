@@ -40,14 +40,21 @@ try{
  const releaseURLs={"void-to-form": {"title": "VOID TO FORM", "bigup": "https://big-up.style/Inno3PlgIt", "spotify": "https://open.spotify.com/album/3gctpaDVfWyTIEOQqJCoJW", "apple-music": "https://music.apple.com/jp/album/void-to-form/1862015320?l=en&ls=1&app=music", "line-music": "https://music.line.me/launch?target=album&item=mb0000000004e379d1&cc=JP&v=1", "youtube-music": "https://music.youtube.com/playlist?list=OLAK5uy_nXY1X_13U3-6h7INr_4sOLwwIviNojBAI"}, "blue-sleep": {"title": "BLUE SLEEP", "bigup": "https://big-up.style/FNgAp3vScI", "spotify": "https://open.spotify.com/album/3Q44x33F8fkmWPARoD9x1D", "apple-music": "https://music.apple.com/jp/album/blue-sleep/1872882836?l=en&ls=1&app=music", "line-music": "https://music.line.me/launch?target=album&item=mb0000000004fbbc06&cc=JP&v=1", "youtube-music": "https://music.youtube.com/playlist?list=OLAK5uy_klyQLSz8qxzMTe5ZgyECFDOOd-kjT_VXg"}};
  assert.deepEqual(await page.locator('.music-intro > p').allTextContents(),[introText.join('')]);
  const intro=await page.locator('.music-intro').evaluate(e=>{
-  const r=e.getBoundingClientRect(),h=document.querySelector('.hero h1').getBoundingClientRect(),c=document.querySelector('.sound-showcase').getBoundingClientRect();
+  const r=e.getBoundingClientRect(),h=document.querySelector('.rv-titlebar h1.rv-title').getBoundingClientRect(),c=document.querySelector('.sound-showcase').getBoundingClientRect();
   return {width:r.width,afterTitle:r.top>=h.bottom-1,beforeCarousel:r.bottom<=c.top+1,overflow:e.scrollWidth>e.clientWidth+1};
  });
  assert(intro.afterTitle&&intro.beforeCarousel&&!intro.overflow&&intro.width<=761,JSON.stringify(intro));
  const typography=e=>{const c=getComputedStyle(e);return Object.fromEntries(['fontFamily','fontSize','lineHeight','textAlign','whiteSpace','wordBreak','overflowWrap','lineBreak'].map(k=>[k,c[k]]));};
  const introType=await page.locator('.music-intro > p').first().evaluate(typography);
  const design=await context.newPage();
- try{await design.goto(base+'/design.html',{waitUntil:'load'});assert.deepEqual(introType,await design.locator('.hero .xen-description').evaluate(typography));}finally{await design.close();}
+ try{
+  await design.goto(base+'/design.html',{waitUntil:'load'});
+  const lead=await design.locator('.rv-intro > .lead.xen-description').evaluate(typography);
+  // DESIGN uses a responsive lead while MUSIC retains the 14px body text. Both wrap naturally.
+  const size=Math.min(16,Math.max(14,width*.0342));
+  assert(Math.abs(parseFloat(lead.fontSize)-size)<.05&&Math.abs(parseFloat(lead.lineHeight)-size*1.95)<.1);
+  for(const prop of ['fontFamily','textAlign','whiteSpace','wordBreak','overflowWrap','lineBreak'])assert.equal(introType[prop],lead[prop],prop);
+ }finally{await design.close();}
  assert.equal(introType.fontSize,'14px');assert.equal(introType.lineHeight,'28px');assert.equal(introType.textAlign,'left');
  for(const [id,urls] of Object.entries(releaseURLs)){
   const card=page.locator('#'+id);

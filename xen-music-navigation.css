@@ -1,6 +1,6 @@
 /* MUSIC's editorial index. Release cards and the cover carousel keep their owners. */
 body#top.sound-page main .sound-category-nav.music-index {
-  display:block; width:100%; max-width:880px; margin:48px auto 0;
+  display:block; width:100%; max-width:880px; margin:40px auto 0;
   border:0; border-top:1px solid #303034; background:transparent;
 }
 body#top.sound-page main .music-index .sound-category-drawer {
@@ -8,18 +8,18 @@ body#top.sound-page main .music-index .sound-category-drawer {
   border-radius:0; background:transparent; box-shadow:none;
 }
 body#top.sound-page main .music-index .sound-category-drawer > summary {
-  display:grid; grid-template-columns:30px minmax(0,1fr) 24px;
-  align-items:center; gap:20px; min-height:104px; padding:20px 8px;
+  display:grid; grid-template-columns:26px minmax(0,1fr) 24px;
+  align-items:center; gap:16px; min-height:86px; padding:16px 8px;
   border:0; border-radius:0; background:transparent; list-style:none;
   cursor:pointer; touch-action:manipulation; color:#fff;
 }
 .music-index summary::-webkit-details-marker { display:none; }
 .music-index summary::marker { content:''; }
-body#top.sound-page main .music-index-number { color:var(--music-gold,#c7b184); font:12px/1.5 Arial,sans-serif; letter-spacing:.12em; align-self:start; padding-top:5px; }
+body#top.sound-page main .music-index-number { color:var(--music-gold,#c7b184); font:11px/1.4 Arial,sans-serif; font-variant-numeric:tabular-nums; letter-spacing:.09em; align-self:center; }
 body#top.sound-page main .music-index-label { display:block; min-width:0; }
 body#top.sound-page main .music-index .sound-category-en {
-  display:table; max-width:100%; position:relative; padding:0 0 6px; margin:0;
-  color:#fff; font-size:clamp(20px,2vw,24px); font-weight:400;
+  display:table; max-width:100%; position:relative; padding:0 0 3px; margin:0;
+  color:#fff; font-size:clamp(15px,1.45vw,17px); font-weight:400;
   line-height:1.35; letter-spacing:.045em; overflow-wrap:anywhere;
   transition:color 350ms ease-in-out;
 }
@@ -37,7 +37,7 @@ body#top.sound-page main .music-index .sound-category-ja {
 .music-index [open]:not([data-expanded="false"]) .music-index-toggle::after { transform:rotate(0deg); }
 body#top.sound-page main .music-index [open]:not([data-expanded="false"]) .sound-category-en { color:var(--music-gold,#c7b184); }
 .music-index [open]:not([data-expanded="false"]) .sound-category-en::after { transform:scaleX(1); }
-body#top.sound-page main .music-index .sound-category-links { padding:0 8px 22px 58px; border:0; }
+body#top.sound-page main .music-index .sound-category-links { padding:0 8px 22px 50px; border:0; }
 body#top.sound-page main .music-index .sound-category-links .music-index-link {
   display:grid; grid-template-columns:88px minmax(0,1fr) 24px; align-items:center;
   gap:22px; min-height:112px; margin:0; padding:12px 0;
@@ -53,7 +53,7 @@ body#top.sound-page main .music-index-cover { display:block; width:88px; height:
 .music-index-artist { display:block; margin-top:5px; color:#b8b8bd; font-size:11px; letter-spacing:.14em; }
 .music-index-arrow { width:20px; height:20px; color:var(--music-gold,#c7b184); }
 body#top.sound-page main .music-index :is(summary,a):focus-visible { outline:1px solid var(--music-gold,#c7b184); outline-offset:4px; }
-body#top.sound-page main :is(#j-pop,#edm-electronic,#ambient-chill) > .series-title { border:0; background:transparent; box-shadow:none; padding:0; font-size:clamp(16px,2vw,22px); }
+body#top.sound-page main :is(#j-pop,#edm-electronic,#ambient-chill) > .series-title { border:0; background:transparent; box-shadow:none; padding:0; font-size:clamp(14px,3.55vw,17px); font-weight:400; letter-spacing:.045em; }
 body#top.sound-page main :is(#j-pop,#edm-electronic,#ambient-chill) > .series-title::before,
 body#top.sound-page main :is(#j-pop,#edm-electronic,#ambient-chill) > .series-title::after { content:none; }
 body#top.sound-page main :is(#j-pop,#edm-electronic,#ambient-chill) > .series-title :is(.sound-number,.sound-section-ja) { display:none; }
@@ -66,11 +66,11 @@ body#top.sound-page main :is(#j-pop,#edm-electronic,#ambient-chill) > .series-ti
   body#top.sound-page main .music-index .music-index-link:hover { color:var(--music-gold,#c7b184); }
 }
 @media (max-width:700px) {
-  body#top.sound-page main .sound-category-nav.music-index { margin-top:32px; }
-  body#top.sound-page main .music-index .sound-category-drawer > summary { grid-template-columns:22px minmax(0,1fr) 20px; gap:12px; min-height:88px; padding:16px 0; }
-  body#top.sound-page main .music-index-number { font-size:11px; padding-top:3px; }
-  body#top.sound-page main .music-index .sound-category-en { font-size:clamp(16px,4vw,18px); letter-spacing:.015em; }
-  body#top.sound-page main .music-index .sound-category-ja { font-size:12px; }
+  body#top.sound-page main .sound-category-nav.music-index { margin-top:26px; }
+  body#top.sound-page main .music-index .sound-category-drawer > summary { grid-template-columns:19px minmax(0,1fr) 20px; gap:11px; min-height:74px; padding:13px 0; }
+  body#top.sound-page main .music-index-number { font-size:10.5px; }
+  body#top.sound-page main .music-index .sound-category-en { font-size:clamp(13.5px,3.5vw,15px); letter-spacing:.04em; }
+  body#top.sound-page main .music-index .sound-category-ja { font-size:11.5px; line-height:1.5; }
   body#top.sound-page main .music-index .sound-category-links { padding:0 0 16px; }
   body#top.sound-page main .music-index .sound-category-links .music-index-link { grid-template-columns:68px minmax(0,1fr) 20px; gap:14px; min-height:92px; }
   body#top.sound-page main .music-index-cover { width:68px; height:68px; }

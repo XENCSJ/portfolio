@@ -5,16 +5,20 @@
   const grid = $('#cards'), detail = $('#item'), slides = $('#slides'), prefs = matchMedia('(prefers-reduced-motion: reduce)');
   const ids = new Map(products.map(item=>[item.id,item]));
   const storageKey = 'xen.shop.saved.v1';
-  const featuredCount=products.length;
+  const firstPageSize=18;
+  const createdAt=item=>Date.parse(item.created_at)||0;
   const types={"Tシャツ":[163232279,162561554,160058456,159175661,72518730,72373034,74215320,74215327,73386660,73206216,73206188,75809158,76469196,74572813,72518715,72436735,72436710,72372613,72372641,72374183,72374071,72372826,72374147,72372803],"パーカー":[167507109,167470220,156945692,156849283,94767782,72373812,72373837,73048575,72542037,72473298,72538855,72617328,72617322,72382610,72374251,72381817,72381851,157787639,157783299,167444111],"スウェット":[167438420,167289456,167236524,167334581,160077299,72404942,72374432,72374440,167270162],"ハット":[73386879,73386875],"ジュエリー":[156850693,156851036,156851056]};
   const kindById=new Map(Object.entries(types).flatMap(([kind,items])=>items.map(id=>[String(id),kind])));
   let expanded=false;
   const requestedSaved=new Set();
   function registerCatalog(rows){
-    // Keep the curated order, pictures and text for the featured 16.
+    // Keep the curated photography and copy, but take dates from the catalog.
     for(const row of rows){
       const id=String(row.id);
-      if(ids.has(id))continue;
+      if(ids.has(id)){
+        if(createdAt(row))ids.get(id).created_at=row.created_at;
+        continue;
+      }
       const name=row.name.trim();
       const kind=kindById.get(id)||'';
       const key='store-'+id;
@@ -31,14 +35,14 @@
         /^(?:XEN|◽︎×-|monogram)$/i.test(name)?'logo':
         id==='160058456'?'graphic':'collection';
       const item={id,name,category,kind,photos:[key],alt:name+(kind?' の'+kind:''),url:row.url,
-        price:row.price,available:row.available,sales_status:row.sales_status,description:'',fromStore:true};
+        price:row.price,available:row.available,sales_status:row.sales_status,created_at:row.created_at,description:'',fromStore:true};
       products.push(item);
       ids.set(id,item);
       if(requestedSaved.has(id))saved.add(id);
     }
     requestedSaved.clear();
   }
-  let saved = new Set(), favorites = false, category = 'all', view = 'normal', active = null, photoIndex = 0;
+  let saved = new Set(), favorites = false, category = 'all', view = 'compact', active = null, photoIndex = 0;
   const icon = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
   const feed = window.XENShopFeed;
   const amount = feed.amount;
@@ -119,12 +123,18 @@
       '<span class="text"><span class="name">'+name+'</span><span class="product-meta"><span class="price">'+amount(item)+'</span><span class="kind">'+item.kind+'</span></span>'+(stock(item)?'<span class="stock">'+stock(item)+'</span>':'')+'</span></button>'+
       '<button class="favorite tool" data-id="'+item.id+'">'+icon('heart')+'</button></article>';
   }
+  function sortedItems() {
+    const items=products.filter(item=>favorites?saved.has(item.id):category==='all'||item.category===category);
+    const ord=$('#order').value;
+    if(ord==='new')items.sort((a,b)=>createdAt(b)-createdAt(a));
+    if(ord==='low'||ord==='high')items.sort((a,b)=>priceOrder(a,b,ord==='low'?1:-1));
+    return items;
+  }
   function draw(toStart=true) {
-    const source=expanded||favorites?products:products.slice(0,featuredCount);
-    const shown = source.filter(item=>favorites?saved.has(item.id):category==='all'||item.category===category);
-    $('#expand-catalog').hidden=favorites || expanded || category!=='all' || products.length===featuredCount;
-    let ord=$('#order').value;
-    if(ord!=='pick')shown.sort((a,b)=>priceOrder(a,b,ord==='low'?1:-1));
+    const items=sortedItems();
+    const limited=!favorites && !expanded && category==='all' && items.length>firstPageSize;
+    const shown=limited?items.slice(0,firstPageSize):items;
+    $('#expand-catalog').hidden=!limited;
     const headerBottom=$('#xen-site-header').getBoundingClientRect().bottom;
     const pastTabs=$('.filterline').getBoundingClientRect().top<=headerBottom+1;
     $('#heading').textContent = favorites ? 'SAVED' : 'SHOP';
@@ -151,16 +161,12 @@
     });
   }
   $('#load-more').onclick=()=>{
-    const firstExtra=products[featuredCount];
-    if(!firstExtra)return;
     expanded=true;
     draw(false);
-    const first=grid.querySelector('[data-open="'+firstExtra.id+'"]');
-    const sorted=$('#order').value!=='pick';
-    const next=sorted?grid.querySelector('.select'):first;
+    const next=grid.querySelectorAll('.select')[firstPageSize];
     next?.focus({preventScroll:true});
     next?.scrollIntoView({block:'start',behavior:motion()});
-    all('.card').slice(featuredCount,featuredCount+8).forEach((node,i)=>
+    all('.card').slice(firstPageSize,firstPageSize+8).forEach((node,i)=>
       animate(node,[{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}],390,i*30));
   };
   function showSaved(value){
@@ -174,7 +180,7 @@
   all('[data-category]').forEach(b=>b.onclick=()=>{if(category!==b.dataset.category){category=b.dataset.category;draw()}});
   all('[data-view]').forEach(b=>b.onclick=()=>{if(view!==b.dataset.view){view=b.dataset.view;draw()}});
   $('#order').onchange=e=>{
-    $('.order span').textContent={low:'安い順',high:'高い順',pick:'並び替え'}[e.target.value];
+    $('.order span').textContent={low:'安い順',high:'高い順',pick:'おすすめ',new:'新しい順'}[e.target.value];
     draw();
   };
   grid.addEventListener('click',event=>{
@@ -329,8 +335,9 @@
     const entry=legacy[hash] || (hash.startsWith('base-product-')?[hash.slice(13)]:ids.has(hash)?[hash]:null);
     if(entry&&ids.has(entry[0])){
       if(detail.open)detail.close();
-      if(ids.get(entry[0]).fromStore)expanded=true;
-      category='all';favorites=false;draw(false);
+      category='all';favorites=false;
+      if(sortedItems().indexOf(ids.get(entry[0]))>=firstPageSize)expanded=true;
+      draw(false);
       const card=document.getElementById('base-product-'+entry[0]);
       card?.scrollIntoView({block:'center',behavior:'instant'});
       card?.querySelector('.select')?.focus({preventScroll:true});
@@ -362,7 +369,7 @@
     if(result.ok && result.catalog?.length)registerCatalog(result.catalog);
     document.body.dataset.feedUpdatedAt=result.updatedAt||'';
     document.body.dataset.feed=result.ok?'ready':'fallback';
-    if(!result.changed && products.length===featuredCount)return;
+    if(!result.changed && !result.catalog?.length)return;
     if(detail.open&&active){updatePurchase(active);pendingRedraw=true;}
     else draw(false);
     const target=location.hash.slice(1).replace(/^base-product-/,'');

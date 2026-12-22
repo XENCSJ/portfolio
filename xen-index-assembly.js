@@ -18,6 +18,22 @@
     return Array.from({length: end - first}, (_, j) => (first + j) % n);
   });
   const span = 1 / sections.length;
+  // Give both text rows a shared tap area. End each arc midway through
+  // the adjacent gap, keeping the four cardinal labels and the logo free.
+  const tapArcs = links.map(link => {
+    const path = document.createElementNS(orbit.namespaceURI, 'path');
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', 'transparent');
+    path.setAttribute('stroke-width', '88');
+    path.setAttribute('pointer-events', 'stroke');
+    path.setAttribute('aria-hidden', 'true');
+    link.prepend(path);
+    return path;
+  });
+  const point = turn => {
+    const angle = (turn + .5) * Math.PI * 2;
+    return [300 + 253 * Math.cos(angle), 300 + 253 * Math.sin(angle)].join(' ');
+  };
 
   function arrange() {
     const outer = orbit.querySelector('#circle').getTotalLength();
@@ -43,6 +59,9 @@
     let offset = gaps[n - 1] / 2;
     widths.forEach((width, i) => {
       const centre = offset + width / 2;
+      const start = offset - gaps[(i + n - 1) % n] / 2;
+      const end = offset + width + gaps[i] / 2;
+      tapArcs[i].setAttribute('d', `M ${point(start)} A 253 253 0 0 1 ${point(end)}`);
       links[i].querySelectorAll('textPath').forEach(p => p.setAttribute('startOffset', (centre * 100).toFixed(6) + '%'));
       if (i === top && sections.length === 4) orbit.style.rotate = (1.25 - centre) * 360 + 'deg';
       offset += width + gaps[i];

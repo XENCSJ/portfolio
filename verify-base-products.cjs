@@ -7,9 +7,22 @@ const origin = 'http://127.0.0.1:8765';
 const shop = 'https://xen.official.ec/';
 const expected = JSON.parse(fs.readFileSync('base-products.json','utf8'));
 const pinnedIds = [163232279,162561554,160058456,159175661,157787639,157783299,156849283,156850693,156851036,156851056,167270162,167236524,167289456];
-const feedIds = pinnedIds.filter(id => id !== 160058456);
+// Independently derive the expected first 18 rows and the complete product set.
+const localData=fs.readFileSync('xen-shop-v2-data.js','utf8');
+const localProducts=JSON.parse(localData.slice(localData.indexOf('['),localData.indexOf('];')+1));
+function newest(catalog=[]){
+  const dates=new Map(localProducts.map(row=>[String(row.id),Date.parse(row.created_at)||0]));
+  for(const row of catalog){
+    const id=String(row.id);
+    dates.set(id,Date.parse(row.created_at)||dates.get(id)||0);
+  }
+  return [...dates.keys()].sort((a,b)=>dates.get(b)-dates.get(a));
+}
+const firstPageSize=18;
+const feedIds = pinnedIds;
 const localIds = [94767782,73386875,160077299,'lapis-lazuli-ring'];
-const allIds = [...feedIds,...localIds].map(String);
+const allIds = newest();
+for (const id of [...feedIds,...localIds]) assert.ok(allIds.includes(String(id)), 'Retain product '+id);
 // Fixed-list tests intentionally omit the optional full catalog. A refreshed
 // checked-in catalog must not leak into synthetic fixtures for the old shape.
 const {catalog:unusedCatalog,...fixedFeed} = expected;
@@ -53,13 +66,18 @@ const close = async page => {
   await page.locator('#item .quit').click();
   await page.locator('#item:not([open])').waitFor({state:'attached'});
 };
-const waitFeed = async (page,valid) => {
+const waitFeed = async (page,valid,expand=true) => {
   await page.waitForFunction(status=>document.body.dataset.feed===status,valid?'ready':'fallback');
   const updatedAt=await page.locator('body').getAttribute('data-feed-updated-at');
   if(valid)assert.equal(updatedAt,fixture.updated_at,'Use exact feed timestamp even without the update banner');
   else assert.ok(!updatedAt,'An unavailable feed has no update timestamp');
   assert.equal(await page.locator('#feed-notice:visible').count(),0,'Keep update metadata out of the product list');
-  await page.locator('#cards .card').nth(15).waitFor();
+  await page.locator('#cards .card').nth(firstPageSize-1).waitFor();
+  if(expand){
+    assert.deepEqual((await readCards(page)).map(row=>row.id), allIds.slice(0,firstPageSize));
+    await page.locator('#load-more').click();
+    await page.locator('#cards .card').nth(allIds.length-1).waitFor();
+  }
 };
 (async()=>{
   fs.mkdirSync('base-products-qa',{recursive:true});
@@ -93,7 +111,7 @@ const waitFeed = async (page,valid) => {
       assert.deepEqual(curated.map(r=>r.id),fallback.map(r=>r.id),'The approved card order never depends on feed order');
       assert.deepEqual(curated.map(r=>r.name),fallback.map(r=>r.name),'Curated titles never accept feed HTML or fixture names');
       assert.equal(await page.locator('#cards .name img').count(),0);
-      assert.equal(await card(page,160058456).count(),0,'Do not substitute the T-shirt for 日日是好日 sweatshirt');
+      assert.notEqual(await card(page,160058456).locator('.kind').textContent(),await card(page,160077299).locator('.kind').textContent(),'T-shirt and sweatshirt have separate identities');
       for(const id of feedIds){
         const item=fixture.items.find(row=>row.id===id);
         assert.equal(await card(page,id).locator('.price').textContent(),priceText(item),`Exact price mapping for ${id}`);
@@ -169,11 +187,12 @@ const waitFeed = async (page,valid) => {
       await page.unroute('**/base-products.json');
       await page.route('**/base-products.json',route=>route.fulfill({json:complete}));
       await page.reload();
-      await waitFeed(page,true);
-      await expectIdentity(page);
+      await waitFeed(page,true,false);
       const before=await readCards(page);
-      assert.deepEqual(before.map(r=>r.id),fallback.map(r=>r.id),'No full-catalog items before expansion');
-      assert.equal(await card(page,160058456).count(),0,'The related T-shirt is not the featured sweatshirt');
+      assert.deepEqual(before.map(r=>r.id),newest(complete.catalog).slice(0,firstPageSize),'Newest 18 products before expansion');
+      await page.locator('#load-more').click();
+      const union=[...new Set([...allIds,...complete.catalog.map(r=>String(r.id))])].sort();
+      await page.locator('#cards .card').nth(union.length-1).waitFor();
       for(const id of localIds.filter(Number.isInteger)){
         const item=complete.catalog.find(r=>r.id===id);
         assert.equal(await card(page,id).locator('.price').textContent(),priceText(item),'Full catalog price for '+id);
@@ -183,11 +202,6 @@ const waitFeed = async (page,valid) => {
         if(!item.available)assert.match(await page.locator('#item').innerText(),/SOLD OUT/);
         await close(page);
       }
-      const more=page.locator('#load-more');
-      await more.waitFor({state:'visible'});
-      await more.click();
-      const union=[...new Set([...allIds,...complete.catalog.map(r=>String(r.id))])].sort();
-      await page.locator('#cards .card').nth(union.length-1).waitFor();
       const expanded=await readCards(page);
       assert.deepEqual(expanded.slice(0,before.length),before,'Expansion preserves the featured sequence and prices');
       assert.deepEqual(expanded.map(row=>row.id).sort(),union,'Catalog appends each new ID exactly once');

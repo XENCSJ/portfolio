@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { chromium, webkit } = require('playwright');
 const base = process.env.NEWS_TEST_URL || 'http://127.0.0.1:8765/';
-const expected = require('./news-archive.json').filter(record => record.listed).slice(0, 50);
+const expected = require('./news-archive.json').filter(record => record.listed);
 const configs = [
   ['desktop', chromium, 1440, 1000], ['iphone', webkit, 390, 844],
   ['small-phone', chromium, 320, 750], ['reduced', webkit, 390, 844],
@@ -80,11 +80,13 @@ async function verify(name, engine, width, height, baseURL = base) {
       }
     }
     await page.goto(baseURL + 'news.html');
-    for (let start = 0; start < Math.max(1, expected.length); start += 10) {
+    for (let start = 0; start < Math.min(50, Math.max(1, expected.length)); start += 10) {
       const number = start / 10 + 1;
       if (start) await page.getByRole('link', { name: '次のページ' }).click();
       const list = page.locator('#news-list');
-      const records = expected.slice(start, start + 10);
+      const records = expected.slice(start, number === 5 ? undefined : start + 10);
+      assert.equal(await list.locator('#news-results').count(), 1);
+      if (name !== 'no-js' && expected.length) await list.locator('.news-picker').waitFor({state:'visible'});
       assert.deepEqual(await list.locator('li').evaluateAll(rows => rows.map(row => row.dataset.newsId)), records.map(row => row.id));
       assert.equal(await page.locator('.news-pages [aria-current]').textContent(), String(number));
       // Slides replace their image nodes. Scroll the stable frame and inspect its current image.
@@ -106,7 +108,7 @@ async function verify(name, engine, width, height, baseURL = base) {
             text.left > frame.right && text.right <= innerWidth;
         }));
         if (record.id === 'video-wnMa_3qzxLM' || record.id === 'video-6lNcVufTY_U') {
-          assert.equal(await frame.locator('img').first().getAttribute('src'), record.thumbnail);
+          assert.equal(await frame.locator('img').first().getAttribute('src'), record.preview);
         }
       }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

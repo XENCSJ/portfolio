@@ -16,7 +16,7 @@ DISPLAY_CATEGORIES.update({'APPAREL': 'APPAREL', 'YOUTUBE': 'YouTube', 'WEBSITE'
 WORK_ADDITIONS = {'SNAP', 'ARTWORKS', 'DESIGN', 'APPAREL', 'ARCHITECTURE',
                   'SPACE', 'CINEMATIC', 'ANIMATION', 'STORYBOOKS'}
 PAGE_SIZE = 10
-MAX_ARTICLES = 50
+MAX_PAGES = 5
 LOGO = './xen-header-logo.png'
 CATEGORIES = ('SNAP', 'ARTWORKS', 'DESIGN', 'APPAREL', 'ARCHITECTURE', 'SPACE', 'SOUND', 'CINEMATIC', 'ANIMATION', 'STORYBOOKS', 'YOUTUBE', 'WEBSITE', 'VIDEO', 'MUSIC', 'EVENT', 'NEWS', 'PLACES')
 RELEASE_CATEGORIES = ('SOUND', 'CINEMATIC', 'ANIMATION', 'YOUTUBE', 'MUSIC', 'VIDEO')
@@ -105,7 +105,7 @@ def groups(events, today=None):
         result.append(g)
     return sorted(result, key=lambda g: (g['date'], g['publishedAt'], g['id']), reverse=True)
 
-def articles(events, pin, today=None):
+def articles(events, pin, today=None, *, previous=()):
     """Keep all groups in the archive, including explicitly withdrawn notices."""
     validate_pin(pin)
     today = today or datetime.now(JST).date().isoformat()
@@ -136,7 +136,82 @@ def articles(events, pin, today=None):
             image = next((c[6:] for c in ids if c.startswith('image:')), None)
             item['thumbnail'] = ('https://i.ytimg.com/vi/' + video + '/hqdefault.jpg' if video else
                                  './' + quote(image) if image else LOGO)
-    return sorted(available, key=lambda g: (g['date'], g.get('publishedAt', ''), g['id']), reverse=True)
+    ordered = sorted(available, key=lambda g: (g['date'], g.get('publishedAt', ''), g['id']), reverse=True)
+    presentation(ordered, previous)
+    return ordered
+
+TOPIC_LABELS = {
+    'go': '＆GO', 'comedy': '＆COMEDY', 'talk': '＆TALK', 'music': '＆MUSIC',
+    'clover': '＆CLOVER', 'animation': 'アニメ', 'art': 'アート', 'design': 'デザイン',
+    'photo': '写真', 'places': 'おでかけガイド', 'shop': 'ショップ', 'website': 'サイト更新',
+}
+TOPIC_FOR = {'SNAP': 'photo', 'ARTWORKS': 'art', 'DESIGN': 'design', 'APPAREL': 'shop',
+             'SOUND': 'music', 'MUSIC': 'music', 'ANIMATION': 'animation',
+             'PLACES': 'places', 'WEBSITE': 'website'}
+
+def topics_for(item, previous):
+    # Keep editorial series assignments by article ID, never by list position.
+    # A public release must lose its membership badge, even when the ID is unchanged.
+    title = item['title']
+    member = title.startswith('メンバー限定｜')
+    topics = [key for key in previous.get('topics', []) if key in TOPIC_LABELS and key != 'clover']
+    if not topics:
+        if not member:
+            if 'アニメコント' in title or re.search(r'[&＆]COMEDY\b', title, re.I):
+                topics.extend(['comedy', 'animation'])
+            elif re.search(r'[&＆]GO\b', title, re.I):
+                topics.append('go')
+            elif re.search(r'[&＆]TALK\b', title, re.I):
+                topics.append('talk')
+            elif '短編アニメ' in title:
+                topics.append('animation')
+        if re.search(r'[&＆]MUSIC\b|Music Video|ミュージックビデオ', title, re.I):
+            topics.append('music')
+        for category in (item['category'], item.get('secondaryCategory')):
+            if category in TOPIC_FOR:
+                topics.append(TOPIC_FOR[category])
+    if member:
+        topics.insert(0, 'clover')
+    # An unclassified release remains visible under All with its original category.
+    return list(dict.fromkeys(topics)) or [item['category'].lower()]
+
+def presentation(archive, previous):
+    previous = {row['id']: row for row in previous}
+    videos = {}
+    for item in archive:
+        if not item['listed']:
+            continue
+        old = previous.get(item['id'], {})
+        ids = item.get('contentIds', [])
+        if old.get('contentIds', []) != ids:
+            old = {}
+        item['topics'] = topics_for(item, old)
+        item['label'] = TOPIC_LABELS.get(item['topics'][0], item['displayCategory'])
+        item['preview'] = old.get('preview') or item['thumbnail']
+        slides = old.get('slides') or ['./' + quote(c[6:]) for c in ids if c.startswith('image:')]
+        if slides:
+            item['slides'] = slides
+        if item.get('publishedAt') and len(ids) == 1 and ids[0].startswith('youtube:'):
+            videos[ids[0][8:]] = item
+    # A single cover for a multi-guide notice, selected by verified release time.
+    for item in archive:
+        if not item['listed'] or item['category'] != 'PLACES':
+            continue
+        candidates = []
+        for ref in item.get('contentIds', []):
+            if not re.fullmatch(r'place:[a-z0-9-]+', ref):
+                continue
+            page = ROOT / ('places-' + ref[6:] + '.html')
+            if not page.is_file():
+                continue
+            for anchor in re.findall(r'<a\s[^>]*\bxen-cinema-cover\b[^>]*>', page.read_text()):
+                match = re.search(r'(?:youtu\.be/|youtube\.com/watch\?v=)([\w-]{11})', anchor)
+                if match and match[1] in videos:
+                    candidates.append(videos[match[1]])
+        if candidates:
+            newest = max(candidates, key=lambda row: datetime.fromisoformat(row['publishedAt'].replace('Z', '+00:00')))
+            item['preview'] = newest['preview']
+        item['thumbnail'] = item['preview']
 
 def category_label(item):
     categories = [item['category']]
@@ -146,17 +221,19 @@ def category_label(item):
     return ' / '.join(dict.fromkeys(labels))
 
 
-def display_title(item):
-    title = item.get('indexTitle', item['title']) if item['category'] != 'YOUTUBE' else item['title']
-    title = title.removesuffix('を公開しました。').removesuffix('を掲載しました。')
-    if item['category'] == 'YOUTUBE':
-        title = re.sub(r'^『(.+)』$', r'\1', title)
+def display_title(item, home=False):
+    title = item.get('indexTitle', item['title']) if home else item['title']
+    title = title.removeprefix('メンバー限定｜')
+    if home and 'comedy' in item.get('topics', []):
+        title = title.removesuffix('【アニメコント】')
     return title
 
 
 def paginate(archive):
-    visible = [item for item in archive if item['listed']][:MAX_ARTICLES]
-    return [visible[i:i + PAGE_SIZE] for i in range(0, len(visible), PAGE_SIZE)] or [[]]
+    visible = [item for item in archive if item['listed']]
+    # Keep the five existing page URLs. The final page also holds the oldest releases.
+    last = min(MAX_PAGES - 1, max(0, len(visible) - 1) // PAGE_SIZE) * PAGE_SIZE
+    return [visible[i:i + PAGE_SIZE] for i in range(0, last, PAGE_SIZE)] + [visible[last:]]
 
 class Gallery(HTMLParser):
     def __init__(self): super().__init__(); self.paths = set()
@@ -220,30 +297,9 @@ def article_url(item):
             url = None
     return url
 
-PIN_SVG = '<svg class="xen-news-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m9 3 6 0-1 6 4 4v2H6v-2l4-4-1-6ZM12 15v6"/></svg><span class="xen-news-sr">固定記事</span>'
-
 def index_news_rows(archive):
-    # The archive is already ordered by date and publication time.
     recent = [item for item in archive if item['listed']][:6]
-    rows = []
-    for item in recent:
-        date = item['date']
-        label = category_label(item)
-        pin = PIN_SVG if item['id'] == PIN_ID else ''
-        body = ''.join(f'<span class="xen-news-body">{html.escape(part)}</span>'
-                       for part in item.get('body', '').split('\n\n') if part)
-        title = display_title(item)
-        url = article_url(item)
-        tag = 'a' if url else 'div'
-        href = f' href="{html.escape(url)}"' if url else ''
-        arrow = '<span class="xen-news-arrow" aria-hidden="true"></span>' if url else ''
-        rows.append(f'<li class="xen-news-item" data-news-id="{html.escape(item["id"])}">'
-                    f'<{tag} class="xen-news-link"{href}><span class="xen-news-meta">'
-                    f'<time class="xen-news-date" datetime="{date}">{date.replace("-", ".")}</time>'
-                    f'<span class="xen-news-category" lang="en">{pin}{html.escape(label)}</span></span>'
-                    f'<span class="xen-news-copy"><span class="xen-news-title">{html.escape(title)}</span>'
-                    f'{body}</span>{arrow}</{tag}></li>')
-    return '\n'.join(rows)
+    return '\n'.join(card(item, home=True) for item in recent)
 
 def replace_news_block(template, contents):
     block = '<!-- NEWS:GENERATED:START -->\n' + contents + '\n<!-- NEWS:GENERATED:END -->'
@@ -251,22 +307,40 @@ def replace_news_block(template, contents):
     if count != 1: raise ValueError('Exactly one NEWS output block required')
     return result
 
-def card(item, eager=False):
+def card(item, eager=False, home=False):
     esc = html.escape
     date = item['date']
-    thumb = item['thumbnail']
-    logo = ' is-logo' if thumb == LOGO else ''
+    thumb = item.get('preview') or item['thumbnail']
+    label = item.get('label') or item['displayCategory']
+    lang = 'en' if label.startswith('＆') or label.isascii() else 'ja'
+    member = 'clover' in item.get('topics', [])
+    css = 'xen-news-thumb' if home else 'news-thumb'
+    if thumb == LOGO: css += ' is-logo'
+    if member: css += ' news-member'
+    badge = '<span class="news-exclusive">メンバー限定</span>' if member else ''
+    cover = (f'<span class="{css}"><img src="{esc(thumb)}" alt="" width="480" height="270" '
+             f'loading="{"eager" if eager else "lazy"}" decoding="async"'
+             + (' fetchpriority="high"' if eager else '') + f'>{badge}</span>')
     url = article_url(item)
-    title = display_title(item)
     tag = 'a' if url else 'div'
     href = f' href="{esc(url)}"' if url else ''
-    return (f'<li data-news-id="{esc(item["id"])}"><{tag} class="news-card"{href}>'
-            f'<span class="news-thumb{logo}"><img src="{esc(thumb)}" alt="" width="480" height="270" '
-            f'loading="{"eager" if eager else "lazy"}" decoding="async"'
-            + (' fetchpriority="high"' if eager else '') + '></span><span class="news-copy">'
-            f'<span class="news-meta"><time datetime="{date}">{date.replace("-", ".")}</time>'
-            f'<span class="news-tag" lang="en">{esc(item["displayCategory"])}</span></span>'
-            f'<span class="news-title">{esc(title)}</span></span></{tag}></li>')
+    if url and urlsplit(url).hostname in ('youtu.be', 'www.youtube.com', 'youtube.com'):
+        href += ' data-video="true"'
+    title = esc(display_title(item, home))
+    if home:
+        body = ''.join(f'<span class="xen-news-body">{esc(part)}</span>'
+                       for part in item.get('body', '').split('\n\n') if part)
+        return (f'<li class="xen-news-item" data-news-id="{esc(item["id"])}">'
+                f'<{tag} class="xen-news-link"{href}>{cover}<span class="xen-news-meta">'
+                f'<time class="xen-news-date" datetime="{date}">{date.replace("-", ".")}</time>'
+                f'<span class="xen-news-category" lang="{lang}">{esc(label)}</span></span>'
+                f'<span class="xen-news-copy"><span class="xen-news-title">{title}</span>'
+                f'{body}</span></{tag}></li>')
+    return (f'<li data-news-id="{esc(item["id"])}"><{tag} class="news-card"{href}>{cover}'
+            f'<span class="news-copy"><span class="news-meta">'
+            f'<time datetime="{date}">{date.replace("-", ".")}</time>'
+            f'<span class="news-tag" lang="{lang}">{esc(label)}</span></span>'
+            f'<span class="news-title">{title}</span></span></{tag}></li>')
 
 def page_name(number):
     return 'news.html' if number == 1 else f'news-{number}.html'
@@ -402,13 +476,14 @@ def pager(number, count):
     return '<nav class="news-pages" aria-label="お知らせのページ切り替え">' + ''.join(links) + '</nav>'
 
 def generate(check=False):
-    archive = articles(read('news-events.json'), read('news-pinned.json'))
+    previous = read('news-archive.json') if (ROOT / 'news-archive.json').is_file() else []
+    archive = articles(read('news-events.json'), read('news-pinned.json'), previous=previous)
     pages = paginate(archive)
     template = (ROOT / 'news.html').read_text()
     files = {'news-archive.json': json.dumps(archive, ensure_ascii=False, indent=2) + '\n'}
     files['index.html'] = replace_news_block((ROOT / 'index.html').read_text(), index_news_rows(archive))
     for number, items in enumerate(pages, 1):
-        listing = '<ul class="news-list">' + '\n'.join(card(e, eager=i == 0) for i, e in enumerate(items)) + '</ul>' if items else '<p>現在、お知らせはありません。</p>'
+        listing = '<ul class="news-list" id="news-results">' + '\n'.join(card(e, eager=i == 0) for i, e in enumerate(items)) + '</ul>' if items else '<ul class="news-list" id="news-results"></ul><p>現在、お知らせはありません。</p>'
         result = replace_news_block(template, listing + '\n' + pager(number, len(pages)))
         result, count = re.subn(r'<!-- NEWS:META:START -->.*?<!-- NEWS:META:END -->',
                                 lambda _: news_metadata(number, items), result, flags=re.S)
@@ -416,7 +491,7 @@ def generate(check=False):
             raise ValueError('Expected one NEWS metadata block')
         files[page_name(number)] = result
     files['sitemap.xml'] = sitemap(len(pages), files)
-    obsolete = [ROOT / page_name(n) for n in range(len(pages) + 1, MAX_ARTICLES // PAGE_SIZE + 1)
+    obsolete = [ROOT / page_name(n) for n in range(len(pages) + 1, MAX_PAGES + 1)
                 if (ROOT / page_name(n)).exists()]
     for path in obsolete:
         if '<!-- NEWS:GENERATED:START -->' not in path.read_text():

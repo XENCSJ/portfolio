@@ -14,8 +14,22 @@ const server=http.createServer((req,res)=>{
   res.setHeader('Content-Type',mime[path.extname(name).toLowerCase()]||'application/octet-stream');
   fs.createReadStream(file).pipe(res);
 });
+// Independently derive the expected first 18 rows and the complete product set.
+const localData=fs.readFileSync('xen-shop-v2-data.js','utf8');
+const localProducts=JSON.parse(localData.slice(localData.indexOf('['),localData.indexOf('];')+1));
+function newest(catalog=[]){
+  const dates=new Map(localProducts.map(row=>[String(row.id),Date.parse(row.created_at)||0]));
+  for(const row of catalog){
+    const id=String(row.id);
+    dates.set(id,Date.parse(row.created_at)||dates.get(id)||0);
+  }
+  return [...dates.keys()].sort((a,b)=>dates.get(b)-dates.get(a));
+}
+const firstPageSize=18;
 const legacyProducts={'graphic-kyakka-shoko':'159175661','graphic-nichinichi-kore-kojitsu':'160077299','graphic-zenin-zenka':'162561554','graphic-state-of-mind':'163232279'};
 const originalOrder=['159175661','167270162','156850693','94767782','157783299','156851036','160077299','157787639','73386875','167236524','156851056','163232279','156849283','162561554','167289456','lapis-lazuli-ring'];
+const initialIds=newest(expected.catalog).slice(0,firstPageSize);
+assert.deepEqual(localProducts.slice(0,originalOrder.length).map(p=>p.id),originalOrder);
 const archivedImages={f475cac02654:'brand',bff9d975c1af:'logo-t'};
 const discoveryAnchors=['466b57eb2367','f475cac02654','e5442beef419','bff9d975c1af','4eea912c464d','9d58b61e88de','fb2ecf6501cf','4ffdb61b71d6','e383897c2978'];
 (async()=>{
@@ -37,13 +51,13 @@ const discoveryAnchors=['466b57eb2367','f475cac02654','e5442beef419','bff9d975c1
       assert.equal(await page.locator('body').getAttribute('data-feed-updated-at'),expected.updated_at,'Use the exact published BASE timestamp');
       assert.equal(await page.locator('#feed-notice:visible').count(),0,'No BASE update banner in the storefront');
       const cards=page.locator('#cards .card');
-      await cards.nth(15).waitFor();
-      assert.equal(await cards.count(),16);
-      assert.deepEqual(await cards.locator('.select').evaluateAll(nodes=>nodes.map(n=>n.dataset.open)),originalOrder,'Keep the published SHOP order');
+      await cards.nth(firstPageSize-1).waitFor();
+      assert.equal(await cards.count(),firstPageSize);
+      assert.deepEqual(await cards.locator('.select').evaluateAll(nodes=>nodes.map(n=>n.dataset.open)),initialIds,'Show the newest 18 products');
       assert.equal(await page.locator('.statement:visible').count(),0,'No separate brand section between catalog and films');
       assert.equal(await page.locator('#cards img[src*="-look-back."],#cards img[src*="-look-front."]').count(),0,'Remove the eight outdoor shots from covers and hover previews');
       const first=await cards.first().locator('.select').getAttribute('data-open');
-      const normalCols=await page.locator('#cards').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+      const compactCols=await page.locator('#cards').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
       const layout=await page.evaluate(()=>{
         const hero=document.querySelector('#items').getBoundingClientRect();
         const films=document.querySelector('#films').getBoundingClientRect();
@@ -52,18 +66,23 @@ const discoveryAnchors=['466b57eb2367','f475cac02654','e5442beef419','bff9d975c1
         return {overflow:document.documentElement.scrollWidth>innerWidth+1,sequence:hero.bottom<=films.top&&films.bottom<=media.top&&media.bottom<=foot.top};
       });
       assert.ok(!layout.overflow&&layout.sequence);
-      for(const [category,count] of [['graphic',4],['character',6],['jewelry',4],['logo',2],['all',16]]){
+      assert.equal(compactCols,3);
+      const counts=[];
+      for(const category of ['graphic','character','jewelry','logo','all']){
         const filter=page.locator(`[data-category="${category}"]`);
         await filter.click();
         assert.equal(await filter.getAttribute('aria-pressed'),'true');
-        assert.equal(await cards.count(),count);
+        const shown=await cards.locator('.select').evaluateAll(nodes=>nodes.map(n=>n.dataset.open));
+        counts.push(shown.length);
+        if(category==='all')assert.deepEqual(shown,initialIds);
+        else for(const item of localProducts.filter(row=>row.category===category))assert.ok(shown.includes(item.id),category+' '+item.id);
         if(category!=='all')assert.ok(await cards.evaluateAll((nodes,value)=>nodes.every(node=>node.classList.contains(value)),category));
       }
-      await page.locator('[data-view="compact"]').click();
-      const compactCols=await page.locator('#cards').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
-      assert.ok(compactCols>normalCols);
       await page.locator('[data-view="normal"]').click();
-      assert.equal(await page.locator('#cards').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),normalCols);
+      const normalCols=await page.locator('#cards').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+      assert.equal(normalCols,2);
+      await page.locator('[data-view="compact"]').click();
+      assert.equal(await page.locator('#cards').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),compactCols);
       for(const value of ['low','high']){
         await page.locator('#order').selectOption(value);
         const prices=(await cards.locator('.price').allTextContents()).map(value=>value.startsWith('¥')?Number(value.replace(/[^0-9]/g,'')):null);
@@ -72,6 +91,8 @@ const discoveryAnchors=['466b57eb2367','f475cac02654','e5442beef419','bff9d975c1
         assert.deepEqual(prices,[...numeric,...prices.filter(value=>value===null)],'Unknown prices sort after numeric prices');
       }
       await page.locator('#order').selectOption('pick');
+      assert.deepEqual((await cards.locator('.select').evaluateAll(els=>els.map(el=>el.dataset.open))).slice(0,originalOrder.length),originalOrder);
+      await page.locator('#order').selectOption('new');
       assert.equal(await cards.first().locator('.select').getAttribute('data-open'),first);
       const saved=page.locator('#saved');
       const heart=cards.first().locator('.favorite');
@@ -81,15 +102,15 @@ const discoveryAnchors=['466b57eb2367','f475cac02654','e5442beef419','bff9d975c1
       assert.equal(await cards.count(),1);
       assert.equal(await cards.first().locator('.select').getAttribute('data-open'),first);
       await saved.click();
-      assert.equal(await cards.count(),16);
+      assert.equal(await cards.count(),firstPageSize);
       await page.reload({waitUntil:'domcontentloaded'});
-      await cards.nth(15).waitFor();
+      await cards.nth(firstPageSize-1).waitFor();
       assert.equal(await cards.first().locator('.favorite').getAttribute('aria-pressed'),'true','Favorites survive reload');
       await cards.first().locator('.favorite').click();
       await saved.click();
       assert.equal(await page.locator('#empty').isVisible(),true);
       await page.locator('#empty button').click();
-      assert.equal(await cards.count(),16);
+      assert.equal(await cards.count(),firstPageSize);
       for(const image of await cards.locator('img.first').all()){
         await image.scrollIntoViewIfNeeded();
         await image.evaluate(img=>img.decode());
@@ -101,7 +122,7 @@ const discoveryAnchors=['466b57eb2367','f475cac02654','e5442beef419','bff9d975c1
         return {square:Math.abs(visual.width-visual.height)<2,belowImage:name.top>=visual.bottom-1,clickable:control.width>=44&&control.height>=44,overflow:card.scrollWidth>card.clientWidth+1};
       }));
       assert.ok(geometry.every(value=>value.square&&value.belowImage&&value.clickable&&!value.overflow));
-      const openCard=cards.first().locator('.select');
+      const openCard=page.locator('#base-product-159175661 .select');
       await openCard.click();
       await page.locator('#item[open]').waitFor();
       const gallery=page.locator('#slides .slide');
@@ -153,12 +174,12 @@ const discoveryAnchors=['466b57eb2367','f475cac02654','e5442beef419','bff9d975c1
       await page.locator('#items').screenshot({path:`${out}/catalog-${width}.jpg`,type:'jpeg',quality:92});
       await page.screenshot({path:`${out}/after-${width}-full.jpg`,fullPage:true,type:'jpeg',quality:85});
       if(Array.isArray(expected.catalog)){
-        const union=[...new Set([...originalOrder,...expected.catalog.map(row=>String(row.id))])];
+        const union=newest(expected.catalog);
         if(union.length>originalOrder.length){
           await page.locator('#load-more').click();
           await cards.nth(union.length-1).waitFor();
           const idsAfter=await cards.locator('[data-open]').evaluateAll(nodes=>nodes.map(n=>n.dataset.open));
-          assert.deepEqual(idsAfter.slice(0,originalOrder.length),originalOrder,'Featured order after expansion');
+          assert.deepEqual(idsAfter.slice(0,initialIds.length),initialIds,'Featured order after expansion');
           assert.deepEqual([...idsAfter].sort(),union.sort(),'All distinct product IDs appear after loading more');
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
           await page.reload({waitUntil:'domcontentloaded'});
@@ -202,7 +223,7 @@ const discoveryAnchors=['466b57eb2367','f475cac02654','e5442beef419','bff9d975c1
         }
       }
       assert.deepEqual(errors,[]);
-      results.push({width,normalColumns:normalCols,compactColumns:compactCols,filters:[16,4,6,4,2],favorites:true,sort:true,details:true,legacyDiscoveryAnchors:true,videoDestinations:true,menu:true,...layout,catalog:16});
+      results.push({width,normalColumns:normalCols,compactColumns:compactCols,filters:counts,favorites:true,sort:true,details:true,legacyDiscoveryAnchors:true,videoDestinations:true,menu:true,...layout,catalog:firstPageSize});
       await context.close();
     }
     fs.writeFileSync(`${out}/results.json`,JSON.stringify({base,results},null,2));
