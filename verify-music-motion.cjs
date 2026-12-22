@@ -41,9 +41,9 @@ async function records(page){
  const records=await page.evaluate(()=>window.motionRecords.map(r=>({name:r.node.id||r.node.className,frames:r.frames,options:r.options,count:window.motionRecords.filter(x=>x.node===r.node).length})));
  assert(records.length>0,'No shared entrances observed');
  for(const r of records){
-  assert.equal(r.count,1,'Repeated entrance: '+r.name);assert.equal(r.options.duration,700);
-  assert.equal(r.options.delay%120,0);assert.equal(r.options.easing,'cubic-bezier(0.22, 1, 0.36, 1)');
-  assert.deepEqual(r.frames,[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'translateY(0px)'}]);
+  assert.equal(r.count,1,'Repeated entrance: '+r.name);assert.equal(r.options.duration,420);
+  assert.equal(r.options.delay%32,0);assert.ok(r.options.delay>=0&&r.options.delay<=160);assert.equal(r.options.easing,'cubic-bezier(0.22, 1, 0.36, 1)');
+  assert.deepEqual(r.frames,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0px)'}]);
  }
  return records.length;
 }
@@ -137,6 +137,6 @@ async function fallback(browser,engine,kind,base){
  }
  fs.writeFileSync(`${out}/report.json`,JSON.stringify({base,results},null,2));
  const pass=results.filter(x=>x.pass).length;
- if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,`## MUSIC shared motion\n${pass}/${results.length} checks passed.\n\n700 ms / 16 px / 120 ms stagger / cubic-bezier(0.22, 1, 0.36, 1).\n\nAuthored content and links unchanged; responsive controls, single entrance, reduced motion, history and missing JS/API checks included.\n`);
+ if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,`## MUSIC shared motion\n${pass}/${results.length} checks passed.\n\n420 ms / 8 px / 32 ms stagger (160 ms max) / cubic-bezier(0.22, 1, 0.36, 1).\n\nAuthored content and links unchanged; responsive controls, single entrance, reduced motion, history and missing JS/API checks included.\n`);
  if(pass!==results.length)process.exitCode=1;
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

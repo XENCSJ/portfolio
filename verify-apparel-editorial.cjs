@@ -208,7 +208,7 @@ const discoveryAnchors=['466b57eb2367','f475cac02654','e5442beef419','bff9d975c1
           assert.equal(await page.locator('#buy').evaluate(a=>a.href),'https://xen.official.ec/items/'+id);
           const prefix='xen-shop26-'+hash.slice('graphic-'.length)+'-';
           const paths=await page.locator('#slides img').evaluateAll(images=>images.map(img=>new URL(img.src).pathname.split('/').pop()));
-          const retained=['back','front','motif',...(id==='159175661'?['detail','look-detail']:[])];
+          const retained=['back','front','motif',...(id==='159175661'?['detail']:[])];
           assert.deepEqual(paths,retained.map(part=>prefix+part+'.webp'),'Keep original product views and detail images only for '+hash);
           assert.equal(await page.locator('#thumbs .thumb').count(),paths.length,'Thumbnail count follows the filtered gallery');
           await page.locator('#item .quit').click();
