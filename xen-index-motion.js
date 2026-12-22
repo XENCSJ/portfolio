@@ -246,7 +246,25 @@
     const mark=template.content.firstElementChild;
     const paths=strokes.map(path=>path.getAttribute('d'));
     mark.querySelector('[data-square]').setAttribute('d',paths.slice(8,15).join(' '));
-    mark.querySelector('[data-zen]').setAttribute('d',paths.slice(0,8).concat(paths.slice(15)).join(' '));
+    const zen=mark.querySelector('[data-zen]');
+    if(name==='xen-center'){
+      const shape=indices=>indices.map(i=>paths[i]).join(' ');
+      // Only the four corners take part in the final zoom.
+      zen.setAttribute('d',shape([0,4,18,22]));
+      // Match the fade-ins of xc-x, xc-e and xc-n, keeping every row lit.
+      const rows=[
+        [[3,6,15,19],0,125],
+        [[2,7,16,20],480,120],
+        [[1,5,17,21],1010,120]
+      ];
+      for(const [indices,delay,fade] of rows){
+        const row=svg('path',{d:shape(indices)});
+        row.style.animation=`xc-appear ${fade}ms cubic-bezier(.333333,0,.666667,1) ${delay}ms both`;
+        mark.append(row);
+      }
+    }else{
+      zen.setAttribute('d',paths.slice(0,8).concat(paths.slice(15)).join(' '));
+    }
     return mark;
   }
 
