@@ -201,7 +201,7 @@
   const initialRows = Array.from(results.children);
   results.style.setProperty('--story-count', String(Math.max(1, initialRows.length - 1)));
   const rows = new Map(initialRows.map(li => [li.dataset.newsId, li]));
-  const archive = fetch('./news-archive.json?v=20261223-feature1', { cache: 'no-cache' })
+  const archive = fetch('./news-archive.json?v=20261223-compact2', { cache: 'no-cache' })
     .then(response => {
       if (!response.ok) throw new Error('NEWS archive unavailable');
       return response.json();
@@ -314,13 +314,29 @@
     return button;
   }
   archive.then(items => {
-    if (!items.length) { start(); return; }
-    const trigger=document.createElement('button');
-    trigger.type='button';
-    trigger.className='ed-filter';
-    trigger.innerHTML='<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 7h3m6 0h11M2 17h11m6 0h3"/><circle cx="8" cy="7" r="2.8"/><circle cx="16" cy="17" r="2.8"/></svg><span></span>';
-    trigger.setAttribute('aria-haspopup','dialog');
-    trigger.setAttribute('aria-controls','ed-choose');
+    if (!items.length) {
+      document.querySelector('.ed-head .ed-filter:disabled')?.remove();
+      start();
+      return;
+    }
+    // A visit may still have the previous page shell in the browser cache.
+    const titleBar = document.querySelector('.rv-titlebar');
+    let head = titleBar.querySelector('.ed-head');
+    if (!head) {
+      head = build('div', 'ed-head');
+      head.append(titleBar.querySelector('h1'));
+      titleBar.append(head);
+    }
+    let trigger = head.querySelector('.ed-filter');
+    if (!trigger) {
+      trigger = build('button', 'ed-filter');
+      trigger.type = 'button';
+      trigger.innerHTML = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 7h3m6 0h11M2 17h11m6 0h3"/><circle cx="8" cy="7" r="2.8"/><circle cx="16" cy="17" r="2.8"/></svg><span>カテゴリー</span>';
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.setAttribute('aria-controls', 'ed-choose');
+      head.append(trigger);
+    }
+    trigger.disabled = false;
     const dialog=document.createElement('dialog');
     dialog.className="ed-choose";dialog.id='ed-choose';
     dialog.setAttribute('aria-labelledby','ed-choose-title');
@@ -329,7 +345,6 @@
     const tabs=dialog.querySelector('.ed-list');
     const dismiss=dialog.querySelector('button');
     const display=trigger.querySelector('span');
-    const head = document.querySelector('.rv-titlebar .ed-head');
     tabs.append(...groups.map(([key, label]) => {
       const button = build('button','',label);
       button.type = 'button';
@@ -337,7 +352,6 @@
       button.setAttribute('aria-controls','news-results');
       return button;
     }));
-    head.append(trigger);
     trigger.addEventListener('click', () => {
       dialog.showModal();
       tabs.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
