@@ -1,5 +1,5 @@
 {
-  "version": "20261220-motion2-animation1",
+  "version": "20261223-gallery2",
   "sourceCommit": "e63824fc26ce7f49040e215b45f64e2c16522b61",
   "genres": [
     "YOUTUBE",
@@ -1083,19 +1083,6 @@
       "href": "./sound.html#atarashii-rinkaku",
       "position": "50% 50%",
       "source": "sound.html",
-      "sourceAlt": "",
-      "titleSource": "existing heading or image alternative text",
-      "date": "2026-10-24"
-    },
-    {
-      "id": "apparel-466b57eb2367",
-      "genre": "SHOP",
-      "title": "XEN SIGNATURE 2025 - IMAGE FILM",
-      "description": "",
-      "image": "./xen-signature-2025-thumbnail-20261024.jpg",
-      "href": "./apparel.html#discovery-work-466b57eb2367",
-      "position": "50% 50%",
-      "source": "apparel.html",
       "sourceAlt": "",
       "titleSource": "existing heading or image alternative text",
       "date": "2026-10-24"

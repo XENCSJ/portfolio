@@ -139,11 +139,10 @@
   return Boolean(w.videoId)||w.id.startsWith('apparel-')||
    ['ARCHITECTURE','SPACE','STORYBOOKS','DESIGN','MUSIC'].includes(w.genre);
  }
- // Square thumbnails only. Keep both cuffs in frame and the model's face visible.
+ // Square thumbnails only. Keep both cuffs in frame.
  const tilePositions=new Map([
   ['apparel-4eea912c464d','50% 74%'],
-  ['apparel-e383897c2978','50% 65%'],
-  ['apparel-466b57eb2367','75% 50%']
+  ['apparel-e383897c2978','50% 65%']
  ]);
  function setIdentity(node,w){
   node.classList.toggle('xd-video-tile',Boolean(w.videoId));
@@ -533,12 +532,13 @@
  function readJSON(path){
   return fetch(path).then(r=>{if(!r.ok)throw new Error('Catalog unavailable');return r.json()});
  }
- Promise.all([readJSON('./xen-discovery-gallery.json?v=20261223-official9'),
+ Promise.all([readJSON('./xen-discovery-gallery.json?v=20261223-gallery2'),
    readJSON('./youtube-latest.json').catch(()=>null)]).then(([data,latest])=>{
   const base=Array.isArray(data.works)?data.works:[];
   const known=new Set(base.map(w=>w.videoId).filter(Boolean));
   const updates=(Array.isArray(latest?.items)?latest.items:[]).filter(v=>
-    v&&!v.membersOnly&&!known.has(v.id)&&/^[-_a-zA-Z0-9]{11}$/.test(v.id)&&v.title&&v.thumbnail&&v.url
+    // Do not re-import the retired gallery entry from YouTube.
+    v&&v.id!=='yBNfm0PbP4Y'&&!v.membersOnly&&!known.has(v.id)&&/^[-_a-zA-Z0-9]{11}$/.test(v.id)&&v.title&&v.thumbnail&&v.url
   ).map(v=>({id:'video-'+v.id,genre:'YOUTUBE',title:v.title,description:'',image:v.thumbnail,
     href:v.url,videoId:v.id,videoUrl:v.url,date:String(v.publishedAt||'').slice(0,10),source:'creator.html',position:'50% 50%'}));
   works=ordered([...base,...updates]);
