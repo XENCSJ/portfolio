@@ -86,7 +86,22 @@ async function verify(name, engine, width, height, baseURL = base) {
       const list = page.locator('#news-list');
       const records = expected.slice(start, number === 5 ? undefined : start + 10);
       assert.equal(await list.locator('#news-results').count(), 1);
-      if (name !== 'no-js' && expected.length) await list.locator('.news-picker').waitFor({state:'visible'});
+      if (name !== 'no-js' && expected.length) {
+        const trigger = page.locator('.ed-head .ed-filter');
+        await trigger.waitFor({state:'visible'});
+        assert.ok(await page.locator('.ed-head h1 .rv-icon').isVisible());
+        if (number === 1) {
+          await trigger.click();
+          const chooser = page.locator('#ed-choose[open]');
+          assert.equal(await chooser.locator('[data-topic]').count(), 9);
+          await chooser.locator('[data-topic="go"]').click();
+          assert.deepEqual(await list.locator('li').evaluateAll(rows => rows.map(row => row.dataset.newsId)),
+            expected.filter(entry => entry.topics.includes('go')).map(entry => entry.id));
+          assert.ok(await list.locator('.news-pages').isHidden());
+          await trigger.click();
+          await chooser.locator('[data-topic="all"]').click();
+        }
+      }
       assert.deepEqual(await list.locator('li').evaluateAll(rows => rows.map(row => row.dataset.newsId)), records.map(row => row.id));
       assert.equal(await page.locator('.news-pages [aria-current]').textContent(), String(number));
       // Slides replace their image nodes. Scroll the stable frame and inspect its current image.
@@ -104,8 +119,11 @@ async function verify(name, engine, width, height, baseURL = base) {
         assert.ok(await frame.evaluate(element => {
           const frame = element.getBoundingClientRect();
           const text = element.closest('.news-card').querySelector('.news-copy').getBoundingClientRect();
-          return Math.abs(frame.width / frame.height - 16 / 9) < .01 &&
-            text.left > frame.right && text.right <= innerWidth;
+          const lead = element.closest('li').matches(':first-child');
+          const layout = lead
+            ? text.top >= frame.bottom && Math.abs(frame.width - element.closest('.news-card').getBoundingClientRect().width) < 1
+            : text.left > frame.right;
+          return Math.abs(frame.width / frame.height - 16 / 9) < .01 && layout && text.right <= innerWidth + 1;
         }));
         if (record.id === 'video-wnMa_3qzxLM' || record.id === 'video-6lNcVufTY_U') {
           assert.equal(await frame.locator('img').first().getAttribute('src'), record.preview);

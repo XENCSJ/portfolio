@@ -199,8 +199,9 @@
   const picker = list.querySelector('.news-picker');
   const pager = list.querySelector('.news-pages');
   const initialRows = Array.from(results.children);
+  results.style.setProperty('--story-count', String(Math.max(1, initialRows.length - 1)));
   const rows = new Map(initialRows.map(li => [li.dataset.newsId, li]));
-  const archive = fetch('./news-archive.json?v=20261223-official9', { cache: 'no-cache' })
+  const archive = fetch('./news-archive.json?v=20261223-feature1', { cache: 'no-cache' })
     .then(response => {
       if (!response.ok) throw new Error('NEWS archive unavailable');
       return response.json();
@@ -314,29 +315,50 @@
   }
   archive.then(items => {
     if (!items.length) { start(); return; }
-    const tabs = build('div','news-categories');
-    tabs.setAttribute('role','group');
-    tabs.setAttribute('aria-label','カテゴリー');
-    for (const batch of [groups.slice(0,5), groups.slice(5)]) {
-      const row = build('div','news-options');
-      row.append(...batch.map(choice));
-      tabs.append(row);
-    }
-    const bar = build('div','news-selection');
-    const title = build('span','news-selection-label');
+    const trigger=document.createElement('button');
+    trigger.type='button';
+    trigger.className='ed-filter';
+    trigger.innerHTML='<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 7h3m6 0h11M2 17h11m6 0h3"/><circle cx="8" cy="7" r="2.8"/><circle cx="16" cy="17" r="2.8"/></svg><span></span>';
+    trigger.setAttribute('aria-haspopup','dialog');
+    trigger.setAttribute('aria-controls','ed-choose');
+    const dialog=document.createElement('dialog');
+    dialog.className="ed-choose";dialog.id='ed-choose';
+    dialog.setAttribute('aria-labelledby','ed-choose-title');
+    dialog.innerHTML='<div class="ed-inner"><div class="ed-caption"><h2 id="ed-choose-title">カテゴリー</h2><button aria-label="閉じる" type="button"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2.5 2.5l15 15m0-15-15 15"/></svg></button></div><div class="ed-list"></div></div>';
+    document.body.append(dialog);
+    const tabs=dialog.querySelector('.ed-list');
+    const dismiss=dialog.querySelector('button');
+    const display=trigger.querySelector('span');
+    const head = document.querySelector('.rv-titlebar .ed-head');
+    tabs.append(...groups.map(([key, label]) => {
+      const button = build('button','',label);
+      button.type = 'button';
+      button.dataset.topic = key;
+      button.setAttribute('aria-controls','news-results');
+      return button;
+    }));
+    head.append(trigger);
+    trigger.addEventListener('click', () => {
+      dialog.showModal();
+      tabs.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+    });
+    dismiss.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
     const sub = build('div','news-narrow');
     sub.setAttribute('role','group');
     sub.setAttribute('aria-label','詳しいカテゴリー');
-    const total = build('span','news-total');
+    const total = build('p','ed-count');
+    results.after(total);
     const report = build('span','xen-news-sr');
     report.setAttribute('role','status');
-    bar.append(title,sub,total,report);
-    picker.append(tabs,bar);
+    picker.append(sub,report);
     picker.hidden = false;
     let current, parent;
     const select = (value, save = false) => {
       const group = groups.find(([id]) => id===value || subsets[id]?.some(([key]) => key===value)) || groups[0];
-      const [id,,heading] = group;
+      const [id,label,heading] = group;
       const topic = group===groups[0] ? 'all' : value;
       if (current===topic) return;
       const children = subsets[id] || [];
@@ -351,8 +373,10 @@
         history.pushState(null,'',url);
       }
       if (parent!==id) {
-        title.textContent = heading;
-        title.hidden = !!children.length;
+        display.textContent = all ? 'カテゴリー' : label;
+        trigger.classList.toggle('is-active', !all);
+        trigger.setAttribute('aria-label','カテゴリーを選ぶ、現在は' + label);
+        document.body.toggleAttribute('data-series', !all && label.startsWith('＆'));
         sub.hidden = !children.length;
         sub.replaceChildren(...(children.length ? [[id,'すべて'],...children].map(choice) : []));
         for (const button of tabs.querySelectorAll('button')) button.setAttribute('aria-pressed',String(button.dataset.topic===id));
@@ -365,11 +389,19 @@
         pager.hidden = !all;
         window.XENMotion?.refresh();
       }
+      results.style.setProperty('--story-count', String(Math.max(1, results.childElementCount - 1)));
       parent = id;
       current = topic;
       start();
     };
     const restore = () => select(new URL(location.href).searchParams.get('category') || 'all');
+    tabs.addEventListener('click', event => {
+      const button = event.target.closest('[data-topic]');
+      if (!button) return;
+      dialog.close();
+      select(button.dataset.topic,true);
+      window.scrollTo({top:0,behavior:'instant'});
+    });
     picker.addEventListener('click',event=>{
       const button = event.target.closest('[data-topic]');
       if (button) select(button.dataset.topic,true);
