@@ -1264,5 +1264,20 @@
       "video": "https://www.youtube.com/watch?v=Jgv3Lb8JrzI",
       "playlist": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYuIs5YtItcCox9GrriivLA"
     }
+  },
+  {
+    "id": "website-renewal-20261223",
+    "article": true,
+    "category": "WEBSITE",
+    "date": "2026-12-23",
+    "title": "サイトリニューアル",
+    "url": "https://xencsj.github.io/portfolio/",
+    "contentIds": [
+      "website:renewal-20261223"
+    ],
+    "evidence": {
+      "site": "https://xencsj.github.io/portfolio/",
+      "release": "https://github.com/XENCSJ/portfolio/commit/d2b4649b319ee03c369b0672bc5bde93f69396aa"
+    }
   }
 ]

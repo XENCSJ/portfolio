@@ -93,11 +93,20 @@ async function verify(name, engine, width, height, baseURL = base) {
         if (number === 1) {
           await trigger.click();
           const chooser = page.locator('#ed-choose[open]');
-          assert.equal(await chooser.locator('[data-topic]').count(), 9);
+          assert.equal(await chooser.locator('[data-topic]').count(), 8);
           await chooser.locator('[data-topic="go"]').click();
           assert.deepEqual(await list.locator('li').evaluateAll(rows => rows.map(row => row.dataset.newsId)),
             expected.filter(entry => entry.topics.includes('go')).map(entry => entry.id));
           assert.ok(await list.locator('.news-pages').isHidden());
+          await trigger.click();
+          await chooser.locator('[data-topic="works"]').click();
+          const designTopics = ['design', 'shop', 'website'];
+          const worksTopics = ['art', 'photo', 'animation', ...designTopics];
+          const idsFor = topics => expected.filter(entry => entry.topics.some(tag => topics.includes(tag))).map(entry => entry.id);
+          const visibleIds = () => list.locator('li').evaluateAll(rows => rows.map(row => row.dataset.newsId));
+          assert.deepEqual(await visibleIds(), idsFor(worksTopics));
+          await page.locator('.news-narrow [data-topic="design"]').click();
+          assert.deepEqual(await visibleIds(), idsFor(designTopics));
           await trigger.click();
           await chooser.locator('[data-topic="all"]').click();
         }

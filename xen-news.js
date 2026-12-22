@@ -201,7 +201,7 @@
   const initialRows = Array.from(results.children);
   results.style.setProperty('--story-count', String(Math.max(1, initialRows.length - 1)));
   const rows = new Map(initialRows.map(li => [li.dataset.newsId, li]));
-  const archive = fetch('./news-archive.json?v=20261223-compact2', { cache: 'no-cache' })
+  const archive = fetch('./news-archive.json?v=20261223-renewal3', { cache: 'no-cache' })
     .then(response => {
       if (!response.ok) throw new Error('NEWS archive unavailable');
       return response.json();
@@ -260,13 +260,14 @@
     ['music','＆MUSIC','楽曲・ミュージックビデオ'],
     ['clover','＆CLOVER','メンバー限定'],
     ['works','作品','作品'],
-    ['places','おでかけ','おでかけガイド'],
-    ['updates','お知らせ','お知らせ']
+    ['places','おでかけ','おでかけガイド']
   ];
   const subsets = {
-    works: [['art','アート'],['design','デザイン'],['photo','写真'],['animation','アニメ']],
-    updates: [['shop','ショップ'],['website','サイト更新']]
+    works: [['art','アート'],['design','デザイン'],['photo','写真'],['animation','アニメ']]
   };
+  // Keep the original story labels and links while grouping related items in the filter.
+  const topicSets = { design: ['design','shop','website'] };
+  const legacyTopics = new Map([['shop','design'], ['website','design'], ['updates','design']]);
   function build(tag, css, text = '') {
     const el = document.createElement(tag);
     el.className = css;
@@ -371,13 +372,15 @@
     picker.hidden = false;
     let current, parent;
     const select = (value, save = false) => {
+      value = legacyTopics.get(value) || value;
       const group = groups.find(([id]) => id===value || subsets[id]?.some(([key]) => key===value)) || groups[0];
       const [id,label,heading] = group;
       const topic = group===groups[0] ? 'all' : value;
       if (current===topic) return;
       const children = subsets[id] || [];
       const all = topic==='all';
-      const keys = children.length && topic===id ? children.map(entry=>entry[0]) : [topic];
+      const selected = children.length && topic===id ? children.map(entry=>entry[0]) : [topic];
+      const keys = selected.flatMap(key => topicSets[key] || [key]);
       const matches = all ? items : items.filter(item=>item.topics.some(tag=>keys.includes(tag)));
       const focused = children.find(([key])=>key===topic);
       if (save) {
