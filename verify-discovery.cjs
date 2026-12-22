@@ -102,7 +102,7 @@ for(const engine of (process.env.DISCOVERY_CHROMIUM_EXECUTABLE?[chromium]:[chrom
   const context=await browser.newContext({viewport:{width,height},isMobile:width<768,hasTouch:width<768,reducedMotion:'reduce'});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await ready(page);
-  ok((await page.title()).includes('DISCOVER XEN'),'page title');
+  ok((await page.title()).includes('作品と歩み｜DISCOVER｜'),'page title');
   ok((await page.locator('.xd-theme').evaluateAll(nodes=>nodes.map(n=>n.dataset.theme))).join()===themes.join(),'four themes in order');
   ok(await page.locator('.xd-sign').count()===16,'16 signs');
   ok(await page.locator('.xd-sign-main[href]').count()===16,'16 verified primary destinations');

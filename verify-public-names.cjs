@@ -8,7 +8,7 @@ const results = {base, sha:process.env.GITHUB_SHA, cases:[], interactions:[]};
 const save = () => fs.writeFileSync(out+'/results.json', JSON.stringify(results,null,2));
 const pages = ['index','what-is-xen',...Object.keys(titles),'studio-logo-review'];
 const expected = Object.fromEntries(Object.entries(titles).map(([slug,t])=>[slug,[t.en,t.navigationJa||t.ja]]));
-expected['what-is-xen']=['DISCOVER XEN','XENを知る'];
+expected['what-is-xen']=['DISCOVER','作品と歩み'];
 expected['price-list']=['PRICING','料金案内'];
 const plain = s=>s.replace(/\s+/g,' ').trim();
 async function main(){

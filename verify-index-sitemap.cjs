@@ -5,7 +5,7 @@ const base=process.env.PUBLISHED==='true'?'https://xencsj.github.io/portfolio/':
 const root='http://127.0.0.1:8765/';
 const evidence='index-sitemap-evidence';fs.mkdirSync(evidence,{recursive:true});
 const widths=[375,390,430,768,1024,1280,1440,1920];
-const names=['INDEX','NEWS','DISCOVER XEN','STUDIO','CREATOR','DESIGN','ART GALLERY','ANIMATION','MUSIC','STORYBOOKS','ARCHITECTURE','SPACE','PHOTOGRAPHY','CINEMATIC','SHOP','SNS MANAGEMENT','PRICING','CONTACT'];
+const names=['INDEX','NEWS','DISCOVER','STUDIO','PROFILE','DESIGN','ART GALLERY','ANIMATION','MUSIC','STORYBOOKS','ARCHITECTURE','SPACE','PHOTOGRAPHY','CINEMATIC','SHOP','SNS MANAGEMENT','PRICING','CONTACT'];
 const hrefs=['','news.html','what-is-xen.html','studio.html','creator.html','design.html','artworks.html','animation.html','sound.html','storybooks.html','architecture.html','space.html','snap.html','cinematic.html','apparel.html','sns-management.html','price-list.html','studio.html#contact'];
 const results=[];
 const works=hrefs.slice(names.indexOf('DESIGN'),names.indexOf('PRICING')).map(h=>'./'+h);

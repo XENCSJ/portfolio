@@ -13,9 +13,10 @@ HOME = ("INDEX", "トップページ", "./")
 TITLES = json.loads((ROOT / "category-titles.json").read_text())
 def category(slug):
     return (TITLES[slug]["en"], TITLES[slug].get("navigationJa", TITLES[slug].get("navigationJa", TITLES[slug].get("navigationJa", TITLES[slug]["ja"]))), "./" + slug + ".html")
-ABOUT = [("DISCOVER XEN", "XENを知る", "./what-is-xen.html")] + [category(slug) for slug in ("studio", "creator")]
+DISCOVER = ("DISCOVER", "作品と歩み", "./what-is-xen.html")
+ABOUT = [category(slug) for slug in ("studio", "creator")]
 # Keep the WORKS directory and shared menu independent of the INDEX orbit.
-WORKS = [category(slug) for slug in (
+WORKS = [DISCOVER] + [category(slug) for slug in (
     "design", "artworks", "animation", "sound", "storybooks", "architecture",
     "space", "snap", "cinematic", "apparel", "sns-management",
 )]
@@ -50,7 +51,15 @@ def navigation(page, directory=False):
         current_url = "./" if page == "index.html" else "./" + page
         current = ' aria-current="page"' if href == current_url else ""
         arrow = '<span class="arrow" aria-hidden="true">↗</span>' if directory else ""
-        return f'<a class="{prefix}-link {extra}" href="{href}"{current}>{label(en, ja, prefix)}{arrow}</a>'
+        content = label(en, ja, prefix)
+        if not directory and href in ("./creator.html", "./what-is-xen.html"):
+            extra = "xen-menu-icon-row"
+            icon = ('<circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path>'
+                    if href == "./creator.html" else
+                    '<circle cx="12" cy="12" r="9"></circle><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"></path>')
+            content = ('<svg class="xen-menu-icon" viewBox="0 0 24 24" width="20" height="20" '
+                       'aria-hidden="true" focusable="false">' + icon + '</svg>' + content)
+        return f'<a class="{prefix}-link {extra}" href="{href}"{current}>{content}{arrow}</a>'
     parts = [link(HOME, prefix + "-home")]
     for en, ja, entries in GROUPS:
         if isinstance(entries, str):

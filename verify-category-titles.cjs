@@ -7,7 +7,7 @@ const titles = require('./category-titles.json');
 const orbitJapanese = {
  animation: 'アニメ', sound: '音楽', cinematic: '映像', architecture: '建築',
  artworks: 'アート', 'sns-management': 'SNS運用', 'price-list': '料金表',
- studio: 'スタジオ', creator: 'クリエイター'
+ studio: 'スタジオ'
 };
 // Page titles and navigation descriptions serve different roles.
 const navigation = key => key === 'price-list'
