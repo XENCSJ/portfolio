@@ -34,17 +34,17 @@ module.exports=async function(page,base,width,label){
    assert.deepEqual(sns.map(x=>x.text),['YouTube','Instagram','TikTok','X','Spotify']);assert(sns[0].svg&&!sns[0].svg.includes('data-icon="globe"'));
    await page.goto(base+'/what-is-xen.html');await page.locator('[data-gallery-ready="true"]').waitFor();await pageChecks(page);
    const title=await page.locator('#xd-page-title .rv-en').evaluate(e=>({height:e.getBoundingClientRect().height,line:parseFloat(getComputedStyle(e).lineHeight)}));assert(title.height<title.line*1.8,'English gallery heading wrapped');
-   const initial=await page.locator('.xd-tile').evaluateAll(els=>els.map(e=>e.dataset.work));assert(initial.every(x=>!blocked.has(x)));
-   await page.locator('.xd-mosaic').scrollIntoViewIfNeeded();
+   const initial=await page.locator('#random-discovery > .xd-mosaic > .xd-tile').evaluateAll(els=>els.map(e=>e.dataset.work));assert(initial.every(x=>!blocked.has(x)));
+   await page.locator('#random-discovery > .xd-mosaic').scrollIntoViewIfNeeded();
    await page.waitForFunction(()=>Number(document.querySelector('.xd-gallery').dataset.changeCount)>=3,{},{timeout:20000});
-   const updated=await page.locator('.xd-tile').evaluateAll(els=>els.map(e=>e.dataset.work));assert(updated.every(x=>!blocked.has(x)));
-   await page.locator('.xd-tile').first().click();await page.locator('.xd-work-dialog[open]').waitFor();const firstWork=await page.locator('.xd-tile').first().getAttribute('data-work');assert.equal(await page.locator('.xd-work-origin-link').isVisible(),firstWork==='artworks-9c96fa42b34a','Origin link belongs to Mies only');await page.locator('.xd-work-dialog .xd-work-close').click();
+   const updated=await page.locator('#random-discovery > .xd-mosaic > .xd-tile').evaluateAll(els=>els.map(e=>e.dataset.work));assert(updated.every(x=>!blocked.has(x)));
+   await page.locator('#random-discovery > .xd-mosaic > .xd-tile').first().click();await page.locator('.xd-work-dialog[open]').waitFor();const firstWork=await page.locator('#random-discovery > .xd-mosaic > .xd-tile').first().getAttribute('data-work');assert.equal(await page.locator('.xd-work-origin-link').isVisible(),firstWork==='artworks-9c96fa42b34a','Origin link belongs to Mies only');await page.locator('.xd-work-dialog .xd-work-close').click();
    await page.locator('[data-theme="past"]').click();await page.locator('[data-sign="past-1"] a').click();await page.waitForURL('**/creator.html#creative-origin');
    await page.waitForTimeout(1600);
    const originTop=await page.locator('#creative-origin').evaluate(e=>e.getBoundingClientRect().top);assert(originTop>=0&&originTop<220,'Origin anchor not visible '+originTop);
    await page.goBack();await page.locator('[data-panel="past"]:not([hidden])').waitFor();assert.equal(await page.locator('#xd-origin-detail').count(),0);await page.locator('.xd-theme-close').click();await page.waitForFunction(()=>!document.querySelector('.xd-theme-dialog').open&&!/^#(past|present|future|together)$/.test(location.hash));
    for(const theme of ['present','future','together']){await page.locator('[data-theme="'+theme+'"]').click();await page.locator('[data-panel="'+theme+'"]:not([hidden])').waitFor();await page.locator('.xd-theme-close').click();await page.waitForFunction(()=>!document.querySelector('.xd-theme-dialog').open&&!/^#(past|present|future|together)$/.test(location.hash));}
-   await page.reload();await page.locator('[data-gallery-ready="true"]').waitFor();assert((await page.locator('.xd-tile').evaluateAll(els=>els.map(e=>e.dataset.work))).every(x=>!blocked.has(x)));
+   await page.reload();await page.locator('[data-gallery-ready="true"]').waitFor();assert((await page.locator('#random-discovery > .xd-mosaic > .xd-tile').evaluateAll(els=>els.map(e=>e.dataset.work))).every(x=>!blocked.has(x)));
    await page.goto(base+'/sound.html');await page.locator('.music-reader-open').first().waitFor();await pageChecks(page);
    const cards=await page.locator('.sound-release-card').count();assert.equal(cards,8);
    const lyricsBefore=await page.locator('.sound-song-lyrics').allTextContents();
