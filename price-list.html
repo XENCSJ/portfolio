@@ -564,4 +564,17 @@ footer .xen-powered{font-size:10px;color:#999;letter-spacing:.12em;margin:20px 0
     <a class="xen-footer-symbol" href="https://xencsj.github.io/portfolio/" aria-label="XEN CREATIVE INDEXへ戻る"><img src="./XEN_logo_fixed_black.svg" alt="" width="2232" height="2293" decoding="async"></a>
     <div class="xen-footer-credits"><p class="xen-footer-powered">Powered by XEN</p><p class="xen-footer-legal">© XEN CREATIVE STUDIO JAPAN</p></div>
   </div>
-</footer><script src="./xen-shared.js?v=20261023-image-only1" defer></script><script src="./xen-price-list.js?v=20261016-table3" defer></script></body></html>
+</footer><script src="./xen-shared.js?v=20261023-image-only1" defer></script><script src="./xen-price-list.js?v=20261016-table3" defer></script>
+<script>
+// Position the incoming SNS link after the price tables have collapsed.
+if (location.hash === '#price-section-5' && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+  window.addEventListener('pageshow', () => {
+    requestAnimationFrame(() => {
+      if (location.hash === '#price-section-5') {
+        document.getElementById('price-section-5')?.scrollIntoView({block:'start',behavior:'instant'});
+      }
+    });
+  }, {once:true});
+}
+</script>
+</body></html>
