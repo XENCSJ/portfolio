@@ -275,7 +275,7 @@ body#top #xen-site-header .xen-menu .xen-menu-heading .xen-menu-en {
   color: var(--xen-brand-gold);
   font-weight: 600;
 }
-body#top #xen-site-header .xen-menu .xen-menu-heading .xen-menu-ja { color: var(--xen-brand-gold); }
+body#top #xen-site-header .xen-menu .xen-menu-heading .xen-menu-ja { color: #fff; }
 body#top #xen-site-header #xen-drawer .xen-menu a::before,
 body#top #xen-site-header #xen-drawer .xen-menu a::after { content: none; }
 body#top #xen-site-header #xen-drawer .xen-menu a[aria-current="page"] .xen-menu-en { font-weight: 700; }
