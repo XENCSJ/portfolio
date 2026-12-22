@@ -134,8 +134,17 @@
   render();document.documentElement.classList.remove('xd-preparing');measureFallback();
  }
  function fillsFrame(w){
-  return Boolean(w.videoId)||['ARCHITECTURE','SPACE','STORYBOOKS','DESIGN'].includes(w.genre);
+  // Apparel photos and album covers fill their cells. Keep the original
+  // framing of white-background shop cutouts and works on paper.
+  return Boolean(w.videoId)||w.id.startsWith('apparel-')||
+   ['ARCHITECTURE','SPACE','STORYBOOKS','DESIGN','MUSIC'].includes(w.genre);
  }
+ // Square thumbnails only. Keep both cuffs in frame and the model's face visible.
+ const tilePositions=new Map([
+  ['apparel-4eea912c464d','50% 74%'],
+  ['apparel-e383897c2978','50% 65%'],
+  ['apparel-466b57eb2367','75% 50%']
+ ]);
  function setIdentity(node,w){
   node.classList.toggle('xd-video-tile',Boolean(w.videoId));
   node.classList.toggle('xd-cover-tile',fillsFrame(w));
@@ -146,7 +155,7 @@
  function makeImage(w){
   const img=new Image();
   img.width=640;img.height=640;img.alt=w.title;img.decoding='async';
-  img.style.objectPosition=w.position||'50% 50%';
+  img.style.objectPosition=tilePositions.get(w.id)||w.position||'50% 50%';
   return img;
  }
  function initialTile(w,i,isRelated=false){

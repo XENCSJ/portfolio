@@ -5,9 +5,9 @@ const assert=require('node:assert/strict'),{createHash}=require('node:crypto');
 const out='music-motion-qa';fs.mkdirSync(out,{recursive:true});
 const results=[];
 const hash=s=>createHash('sha256').update(s).digest('hex');
-// Approved shared titlebar and local video posters. Keep the full MUSIC content fingerprint.
+// Approved carousel-first layout and local video posters. Keep the full MUSIC content fingerprint.
 const main=fs.readFileSync('sound.html','utf8').match(/<main[\s\S]*?<\/main>/)[0].replace(/ data-soft-reveal(?:="")?/g,'');
-assert.equal(hash(main),'7e8af35f3481b405b2444c205f319b031131d5f87e9814e4880ff954525f8735');
+assert.equal(hash(main),'375a2f3ee26d4c7730a8bd67bc1b733d11d58ec9c48fdb0e6511e34f1d49c4ea');
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp'};
 const server=http.createServer((req,res)=>{
  const file=path.resolve('.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
@@ -26,7 +26,7 @@ async function settled(page){await page.waitForFunction(()=>document.getAnimatio
 async function visible(page){
  const state=await page.evaluate(()=>({
   overflow:document.documentElement.scrollWidth-innerWidth,
-  hidden:[...document.querySelectorAll('.rv-titlebar h1,.music-intro,.sound-release-card')].filter(e=>getComputedStyle(e).opacity!=='1'||getComputedStyle(e).visibility==='hidden').map(e=>e.id||e.className),
+  hidden:[...document.querySelectorAll('.rv-titlebar h1,.sound-showcase,.sound-release-card')].filter(e=>getComputedStyle(e).opacity!=='1'||getComputedStyle(e).visibility==='hidden').map(e=>e.id||e.className),
   nested:[...document.querySelectorAll('[data-ql-motion]')].filter(e=>e.parentElement.closest('[data-ql-motion]')).length
  }));
  assert(state.overflow<=1,JSON.stringify(state));assert.deepEqual(state.hidden,[]);assert.equal(state.nested,0);
@@ -57,7 +57,7 @@ async function run(browser,engine,width,height,base){
  try{
   await page.goto(base+'/sound.html',{waitUntil:'load'});await page.locator('[data-music-navigation-ready]').waitFor();
   await settled(page);await visible(page);
-  assert.equal(await page.locator('[data-soft-reveal][data-ql-motion]').count(),8);
+  assert.equal(await page.locator('[data-soft-reveal][data-ql-motion]').count(),7);
   assert.equal(await page.locator('.sound-release-card[data-ql-motion]').count(),8);
   assert.equal(await page.locator('.sound-slide[data-ql-motion],.sound-cover-frame[data-ql-motion],.music-reader-dialog [data-ql-motion]').count(),0);
   if([1440,390].includes(width))await shot(page,label+'-top');

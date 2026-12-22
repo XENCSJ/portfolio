@@ -35,27 +35,24 @@ try{
  await page.goto(base+'/sound.html',{waitUntil:'domcontentloaded'});await page.locator('.music-reader-open').first().waitFor();
  // The load handler restores a deep link without focus; let it finish before testing a user navigation.
  await page.waitForLoadState('load');
- // Intro + direct platform routing, checked at every Chromium/WebKit viewport.
- const introText=["日常の中で生まれる思考や感情。", "デザインをはじめとする視覚表現だけでは伝えきれない想いを、音楽と言葉にのせて形にしています。", "言葉にならない感覚や、心の奥にある感情。", "音楽には、そうした目に見えないものを伝える力があると感じています。"];
+ // Jacket carousel and direct platform routing at every Chromium/WebKit viewport.
  const releaseURLs={"void-to-form": {"title": "VOID TO FORM", "bigup": "https://big-up.style/Inno3PlgIt", "spotify": "https://open.spotify.com/album/3gctpaDVfWyTIEOQqJCoJW", "apple-music": "https://music.apple.com/jp/album/void-to-form/1862015320?l=en&ls=1&app=music", "line-music": "https://music.line.me/launch?target=album&item=mb0000000004e379d1&cc=JP&v=1", "youtube-music": "https://music.youtube.com/playlist?list=OLAK5uy_nXY1X_13U3-6h7INr_4sOLwwIviNojBAI"}, "blue-sleep": {"title": "BLUE SLEEP", "bigup": "https://big-up.style/FNgAp3vScI", "spotify": "https://open.spotify.com/album/3Q44x33F8fkmWPARoD9x1D", "apple-music": "https://music.apple.com/jp/album/blue-sleep/1872882836?l=en&ls=1&app=music", "line-music": "https://music.line.me/launch?target=album&item=mb0000000004fbbc06&cc=JP&v=1", "youtube-music": "https://music.youtube.com/playlist?list=OLAK5uy_klyQLSz8qxzMTe5ZgyECFDOOd-kjT_VXg"}};
- assert.deepEqual(await page.locator('.music-intro > p').allTextContents(),[introText.join('')]);
- const intro=await page.locator('.music-intro').evaluate(e=>{
-  const r=e.getBoundingClientRect(),h=document.querySelector('.rv-titlebar h1.rv-title').getBoundingClientRect(),c=document.querySelector('.sound-showcase').getBoundingClientRect();
-  return {width:r.width,afterTitle:r.top>=h.bottom-1,beforeCarousel:r.bottom<=c.top+1,overflow:e.scrollWidth>e.clientWidth+1};
+ assert.equal(await page.locator('main .music-intro').count(),0,'MUSIC opens with the jacket carousel');
+ const opening=await page.locator('main .sound-showcase').evaluate(e=>{
+  const h=document.querySelector('.rv-titlebar h1.rv-title').getBoundingClientRect(),r=e.getBoundingClientRect();
+  return {afterTitle:r.top>=h.bottom-1,visible:r.width>0&&r.height>0,inside:r.left>=-1&&r.right<=innerWidth+1};
  });
- assert(intro.afterTitle&&intro.beforeCarousel&&!intro.overflow&&intro.width<=761,JSON.stringify(intro));
- const typography=e=>{const c=getComputedStyle(e);return Object.fromEntries(['fontFamily','fontSize','lineHeight','textAlign','whiteSpace','wordBreak','overflowWrap','lineBreak'].map(k=>[k,c[k]]));};
- const introType=await page.locator('.music-intro > p').first().evaluate(typography);
+ assert(opening.afterTitle&&opening.visible&&opening.inside,JSON.stringify(opening));
+ // DESIGN still uses the responsive lead.
  const design=await context.newPage();
  try{
   await design.goto(base+'/design.html',{waitUntil:'load'});
-  const lead=await design.locator('.rv-intro > .lead.xen-description').evaluate(typography);
-  // DESIGN uses a responsive lead while MUSIC retains the 14px body text. Both wrap naturally.
+  const lead=await design.locator('.rv-intro > .lead.xen-description').evaluate(e=>{
+   const {fontSize,lineHeight}=getComputedStyle(e);return {fontSize,lineHeight};
+  });
   const size=Math.min(16,Math.max(14,width*.0342));
   assert(Math.abs(parseFloat(lead.fontSize)-size)<.05&&Math.abs(parseFloat(lead.lineHeight)-size*1.95)<.1);
-  for(const prop of ['fontFamily','textAlign','whiteSpace','wordBreak','overflowWrap','lineBreak'])assert.equal(introType[prop],lead[prop],prop);
  }finally{await design.close();}
- assert.equal(introType.fontSize,'14px');assert.equal(introType.lineHeight,'28px');assert.equal(introType.textAlign,'left');
  for(const [id,urls] of Object.entries(releaseURLs)){
   const card=page.locator('#'+id);
   for(const [attr,key] of [['spotify','spotify'],['apple-music','appleMusic'],['line-music','lineMusic'],['youtube-music','youtubeMusic']]){
