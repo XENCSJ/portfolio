@@ -3,8 +3,8 @@
   "selection": "fixed",
   "source": "BASE API v2",
   "shop_url": "https://xen.official.ec/",
-  "updated_at": "2026-12-20T00:54:56Z",
-  "public_count": 76,
+  "updated_at": "2026-12-25T20:23:58Z",
+  "public_count": 78,
   "items": [
     {
       "id": 163232279,
@@ -138,6 +138,26 @@
     }
   ],
   "catalog": [
+    {
+      "id": 169289265,
+      "name": "ポプラム",
+      "price": 13000,
+      "url": "https://xen.official.ec/items/169289265",
+      "image_url": "https://baseec-img-mng.akamaized.net/images/item/origin/2523d6a33b257ae80c14cf64931141a4.png?imformat=generic&q=90&im=Resize,width=640,type=normal",
+      "created_at": "2026-12-13T21:23:31Z",
+      "available": true,
+      "sales_status": "item_now_on_sale"
+    },
+    {
+      "id": 169266978,
+      "name": "ポプラム",
+      "price": 13000,
+      "url": "https://xen.official.ec/items/169266978",
+      "image_url": "https://baseec-img-mng.akamaized.net/images/item/origin/e8992bca8ead3e883d2c6b39b46b18ba.png?imformat=generic&q=90&im=Resize,width=640,type=normal",
+      "created_at": "2026-12-13T20:47:51Z",
+      "available": true,
+      "sales_status": "item_now_on_sale"
+    },
     {
       "id": 167507109,
       "name": "AXIS",
