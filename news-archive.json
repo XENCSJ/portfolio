@@ -1,5 +1,28 @@
 [
   {
+    "id": "news-20261226-apparel-popram",
+    "date": "2026-12-26",
+    "category": "APPAREL",
+    "publishedAt": "",
+    "url": "./apparel.html",
+    "contentIds": [
+      "base:169266978",
+      "base:169289265"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://baseec-img-mng.akamaized.net/images/item/origin/2523d6a33b257ae80c14cf64931141a4.png?imformat=generic&q=90&im=Resize,width=1280,type=normal",
+    "count": 2,
+    "title": "2商品追加",
+    "body": "ポプラムのクルーネックスウェット2点をオンラインストアに追加しました。",
+    "listed": true,
+    "displayCategory": "APPAREL",
+    "topics": [
+      "shop"
+    ],
+    "label": "ショップ",
+    "preview": "https://baseec-img-mng.akamaized.net/images/item/origin/2523d6a33b257ae80c14cf64931141a4.png?imformat=generic&q=90&im=Resize,width=1280,type=normal"
+  },
+  {
     "id": "website-renewal-20261223",
     "date": "2026-12-23",
     "category": "WEBSITE",
