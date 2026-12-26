@@ -1,5 +1,43 @@
 const products=[
   {
+    "id": "169289265",
+    "name": "ポプラム",
+    "kind": "スウェット",
+    "category": "character",
+    "price": 13000,
+    "url": "https://xen.official.ec/items/169289265",
+    "alt": "ポプラムの黒のスウェットの背面",
+    "description": "ポプラムのグラフィックをあしらった黒のクルーネックスウェット。12ozの生地とベロア裏地を採用。",
+    "photos": [
+      "popram-169289265-back",
+      "popram-169289265-front",
+      "popram-169289265-detail-1",
+      "popram-169289265-detail-2",
+      "popram-169289265-detail-3",
+      "popram-169289265-detail-4"
+    ],
+    "created_at": "2026-12-13T21:23:31Z"
+  },
+  {
+    "id": "169266978",
+    "name": "ポプラム",
+    "kind": "スウェット",
+    "category": "character",
+    "price": 13000,
+    "url": "https://xen.official.ec/items/169266978",
+    "alt": "ポプラムのアイボリー系のスウェットの背面",
+    "description": "ポプラムのグラフィックをあしらったアイボリー系のクルーネックスウェット。12ozの生地とベロア裏地を採用。",
+    "photos": [
+      "popram-169266978-back",
+      "popram-169266978-front",
+      "popram-169266978-detail-1",
+      "popram-169266978-detail-2",
+      "popram-169266978-detail-3",
+      "popram-169266978-detail-4"
+    ],
+    "created_at": "2026-12-13T20:47:51Z"
+  },
+  {
     "id": "159175661",
     "name": "脚下照顧",
     "kind": "Tシャツ",
@@ -395,6 +433,18 @@ const products=[
   }
 ];
 const photos={
+  "popram-169289265-back": "https://baseec-img-mng.akamaized.net/images/item/origin/2523d6a33b257ae80c14cf64931141a4.png?imformat=generic&q=90&im=Resize,width=1280,type=normal",
+  "popram-169289265-front": "https://baseec-img-mng.akamaized.net/images/item/origin/b1cc629fff0d7e20ae356430e931c940.png?imformat=generic&q=90&im=Resize,width=1280,type=normal",
+  "popram-169289265-detail-1": "https://baseec-img-mng.akamaized.net/images/item/origin/78b9b57650aa42f1a48ad15dcb314d0e.png?imformat=generic&q=90&im=Resize,width=1280,type=normal",
+  "popram-169289265-detail-2": "https://baseec-img-mng.akamaized.net/images/item/origin/f0c50c761358dd7327ab967aa563003c.png?imformat=generic&q=90&im=Resize,width=1280,type=normal",
+  "popram-169289265-detail-3": "https://baseec-img-mng.akamaized.net/images/item/origin/e42c720f058cac626dc5e946217578c5.png?imformat=generic&q=90&im=Resize,width=1280,type=normal",
+  "popram-169289265-detail-4": "https://baseec-img-mng.akamaized.net/images/item/origin/1bba143212b766fd693bb07235953765.png?imformat=generic&q=90&im=Resize,width=1280,type=normal",
+  "popram-169266978-back": "https://baseec-img-mng.akamaized.net/images/item/origin/e8992bca8ead3e883d2c6b39b46b18ba.png?imformat=generic&q=90&im=Resize,width=1280,type=normal",
+  "popram-169266978-front": "https://baseec-img-mng.akamaized.net/images/item/origin/ab8a5aefb087fe38f71c7795286c5417.png?imformat=generic&q=90&im=Resize,width=1280,type=normal",
+  "popram-169266978-detail-1": "https://baseec-img-mng.akamaized.net/images/item/origin/e3a7d56355c5a5589cbf378161e4937b.png?imformat=generic&q=90&im=Resize,width=1280,type=normal",
+  "popram-169266978-detail-2": "https://baseec-img-mng.akamaized.net/images/item/origin/3b350360f37ab2f2352e357d7789cfda.png?imformat=generic&q=90&im=Resize,width=1280,type=normal",
+  "popram-169266978-detail-3": "https://baseec-img-mng.akamaized.net/images/item/origin/91b81189504cdd6a5186cff9a1cc0d82.png?imformat=generic&q=90&im=Resize,width=1280,type=normal",
+  "popram-169266978-detail-4": "https://baseec-img-mng.akamaized.net/images/item/origin/35021d86a5afe8771bc6b8b834979fb3.png?imformat=generic&q=90&im=Resize,width=1280,type=normal",
   "wordmark": "./xen-shop26-wordmark.webp",
   "hoodie-product.jpg": "./xen-shop26-hoodie-product.jpg",
   "bucket-hat-product.jpg": "./xen-shop26-bucket-hat-product.jpg",
