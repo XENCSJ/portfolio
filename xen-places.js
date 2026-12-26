@@ -707,6 +707,22 @@ SOFTWARE. */
       });
     });
   }
+  // Keep the invitation at the end of the guide, above sources and related links.
+  document.querySelectorAll("main article.plwrap").forEach(article => {
+    if (article.querySelector('a[href$="creator.html#meet-xen"]')) return;
+    const row = document.createElement("div");
+    row.className = "pl-links";
+    const link = document.createElement("a");
+    link.className = "textlink";
+    link.href = "./creator.html#meet-xen";
+    link.textContent = "XENと一緒に行く";
+    const arrow = document.createElement("span");
+    arrow.className = "pl-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    link.append(arrow);
+    row.append(link);
+    article.insertBefore(row, article.querySelector(":scope > .pl-ref"));
+  });
   // Use the first YouTube release for the article, including two-part visits.
   // Each playback link keeps its own publication date and duration.
   const firstRelease = values => values.flatMap(value =>
