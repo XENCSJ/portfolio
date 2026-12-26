@@ -1,43 +1,5 @@
 const products=[
   {
-    "id": "169289265",
-    "name": "ポプラム",
-    "kind": "スウェット",
-    "category": "character",
-    "price": 13000,
-    "url": "https://xen.official.ec/items/169289265",
-    "alt": "ポプラムの黒のスウェットの背面",
-    "description": "ポプラムのグラフィックをあしらった黒のクルーネックスウェット。12ozの生地とベロア裏地を採用。",
-    "photos": [
-      "popram-169289265-back",
-      "popram-169289265-front",
-      "popram-169289265-detail-1",
-      "popram-169289265-detail-2",
-      "popram-169289265-detail-3",
-      "popram-169289265-detail-4"
-    ],
-    "created_at": "2026-12-13T21:23:31Z"
-  },
-  {
-    "id": "169266978",
-    "name": "ポプラム",
-    "kind": "スウェット",
-    "category": "character",
-    "price": 13000,
-    "url": "https://xen.official.ec/items/169266978",
-    "alt": "ポプラムのアイボリー系のスウェットの背面",
-    "description": "ポプラムのグラフィックをあしらったアイボリー系のクルーネックスウェット。12ozの生地とベロア裏地を採用。",
-    "photos": [
-      "popram-169266978-back",
-      "popram-169266978-front",
-      "popram-169266978-detail-1",
-      "popram-169266978-detail-2",
-      "popram-169266978-detail-3",
-      "popram-169266978-detail-4"
-    ],
-    "created_at": "2026-12-13T20:47:51Z"
-  },
-  {
     "id": "159175661",
     "name": "脚下照顧",
     "kind": "Tシャツ",
@@ -430,6 +392,44 @@ const products=[
     "characterUrls": [
       "./shirowashi.html"
     ]
+  },
+  {
+    "id": "169289265",
+    "name": "ポプラム",
+    "kind": "スウェット",
+    "category": "character",
+    "price": 13000,
+    "url": "https://xen.official.ec/items/169289265",
+    "alt": "ポプラムの黒のスウェットの背面",
+    "description": "ポプラムのグラフィックをあしらった黒のクルーネックスウェット。12ozの生地とベロア裏地を採用。",
+    "photos": [
+      "popram-169289265-back",
+      "popram-169289265-front",
+      "popram-169289265-detail-1",
+      "popram-169289265-detail-2",
+      "popram-169289265-detail-3",
+      "popram-169289265-detail-4"
+    ],
+    "created_at": "2026-12-13T21:23:31Z"
+  },
+  {
+    "id": "169266978",
+    "name": "ポプラム",
+    "kind": "スウェット",
+    "category": "character",
+    "price": 13000,
+    "url": "https://xen.official.ec/items/169266978",
+    "alt": "ポプラムのアイボリー系のスウェットの背面",
+    "description": "ポプラムのグラフィックをあしらったアイボリー系のクルーネックスウェット。12ozの生地とベロア裏地を採用。",
+    "photos": [
+      "popram-169266978-back",
+      "popram-169266978-front",
+      "popram-169266978-detail-1",
+      "popram-169266978-detail-2",
+      "popram-169266978-detail-3",
+      "popram-169266978-detail-4"
+    ],
+    "created_at": "2026-12-13T20:47:51Z"
   }
 ];
 const photos={
