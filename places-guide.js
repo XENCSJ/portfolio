@@ -3,7 +3,7 @@
   const main = document.getElementById('main-content');
   const filters = main.querySelector('.p-filters');
   const tabs = [...filters.querySelectorAll('[data-p-filter]')];
-  const feature = main.querySelector('#winter');
+  const feature = main.querySelector('.p-front');
   const locations = main.querySelector('#locations');
   const guides = main.querySelector('#guides');
   const firstRow = locations.querySelector('[data-p-place="0"]');
@@ -18,8 +18,8 @@
   sorter.addEventListener('change', sortRows);
 
   function select(index) {
-    tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(index === i)));
-    feature.hidden = index !== 0;
+    tabs.forEach(tab => tab.setAttribute('aria-pressed', String(index === Number(tab.dataset.pFilter))));
+    if (feature) feature.hidden = index !== 0;
     locations.hidden = index === 2;
     firstRow.hidden = index !== 1;
     sorter.parentElement.hidden = index !== 1;
@@ -30,11 +30,13 @@
 
   function matchSection() {
     const hash = location.hash;
-    select(hash === '#locations' ? 1 : hash === '#guides' ? 2 : 0);
+    select(hash === '#guides' ? 2 : hash === '#locations' || hash === '#winter' ? 1 : Number(tabs[0].dataset.pFilter));
   }
-  tabs.forEach((tab, index) => tab.addEventListener('click', () => {
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    const index = Number(tab.dataset.pFilter);
     select(index);
-    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    const hash = index === 2 ? '#guides' : index === 1 ? '#locations' : '';
+    history.replaceState(history.state, '', location.pathname + location.search + hash);
   }));
   filters.hidden = false;
   matchSection();
