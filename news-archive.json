@@ -44,6 +44,28 @@
     "preview": "./xen-news-video-Jgv3Lb8JrzI-383475e5.webp"
   },
   {
+    "id": "places-guide-cinnamoroll-park",
+    "date": "2026-12-22",
+    "category": "PLACES",
+    "publishedAt": "2026-12-21T18:05:46Z",
+    "url": "./places-cinnamoroll-park.html",
+    "contentIds": [
+      "place:cinnamoroll-park"
+    ],
+    "countKnown": true,
+    "thumbnail": "./xen-news-video-Jgv3Lb8JrzI-383475e5.webp",
+    "count": 1,
+    "title": "ふわふわんだーシナモロールパークのおでかけガイドを追加",
+    "body": "",
+    "listed": true,
+    "displayCategory": "PLACES",
+    "topics": [
+      "places"
+    ],
+    "label": "PLACES",
+    "preview": "./xen-news-video-Jgv3Lb8JrzI-383475e5.webp"
+  },
+  {
     "id": "video-p8NfrwE_r4g",
     "date": "2026-12-22",
     "category": "YOUTUBE",
@@ -88,27 +110,26 @@
     "preview": "./xen-news-video-oYzvNs70dy4-aff3fff7.webp"
   },
   {
-    "id": "news-20261221-places-winter",
-    "date": "2026-12-21",
+    "id": "places-guide-shintoyosu-christmas-2026",
+    "date": "2026-12-22",
     "category": "PLACES",
-    "publishedAt": "",
-    "url": "./places.html#winter",
+    "publishedAt": "2026-12-21T16:33:07Z",
+    "url": "./places-shintoyosu-christmas-2026.html",
     "contentIds": [
-      "place:cinnamoroll-park",
       "place:shintoyosu-christmas-2026"
     ],
     "countKnown": true,
-    "count": 2,
-    "title": "おでかけガイドに新豊洲のクリスマスマーケットとシナモロールパークを追加",
+    "thumbnail": "./xen-news-video-oYzvNs70dy4-aff3fff7.webp",
+    "count": 1,
+    "title": "東京クリスマスマーケット2026 新豊洲のおでかけガイドを追加",
     "body": "",
     "listed": true,
     "displayCategory": "PLACES",
-    "thumbnail": "./xen-news-video-Jgv3Lb8JrzI-383475e5.webp",
     "topics": [
       "places"
     ],
-    "label": "おでかけガイド",
-    "preview": "./xen-news-video-Jgv3Lb8JrzI-383475e5.webp"
+    "label": "PLACES",
+    "preview": "./xen-news-video-oYzvNs70dy4-aff3fff7.webp"
   },
   {
     "id": "video-czYyh9VmcUA",
@@ -484,6 +505,28 @@
     "preview": "./xen-youtube-N4sH_S7m2uQ.webp"
   },
   {
+    "id": "places-guide-pokepark",
+    "date": "2026-12-05",
+    "category": "PLACES",
+    "publishedAt": "2026-12-05T10:00:36Z",
+    "url": "./places-pokepark.html",
+    "contentIds": [
+      "place:pokepark"
+    ],
+    "countKnown": true,
+    "thumbnail": "./xen-youtube-N4sH_S7m2uQ.webp",
+    "count": 1,
+    "title": "ポケパーク カントーのおでかけガイドを追加",
+    "body": "",
+    "listed": true,
+    "displayCategory": "PLACES",
+    "topics": [
+      "places"
+    ],
+    "label": "PLACES",
+    "preview": "./xen-youtube-N4sH_S7m2uQ.webp"
+  },
+  {
     "id": "news-20261202-streaming",
     "date": "2026-12-02",
     "category": "SOUND",
@@ -683,6 +726,28 @@
     "preview": "./xen-youtube-6lNcVufTY_U.webp"
   },
   {
+    "id": "places-guide-ramen",
+    "date": "2026-11-27",
+    "category": "PLACES",
+    "publishedAt": "2026-11-27T10:00:19Z",
+    "url": "./places-ramen.html",
+    "contentIds": [
+      "place:ramen"
+    ],
+    "countKnown": true,
+    "thumbnail": "./xen-youtube-6lNcVufTY_U.webp",
+    "count": 1,
+    "title": "ちいかわラーメン 豚 池袋PARCO店のおでかけガイドを追加",
+    "body": "",
+    "listed": true,
+    "displayCategory": "PLACES",
+    "topics": [
+      "places"
+    ],
+    "label": "PLACES",
+    "preview": "./xen-youtube-6lNcVufTY_U.webp"
+  },
+  {
     "id": "video-nXEr7iRr-Hw",
     "date": "2026-11-24",
     "category": "YOUTUBE",
@@ -705,6 +770,28 @@
     "preview": "./xen-youtube-nXEr7iRr-Hw.webp"
   },
   {
+    "id": "places-guide-ikebukuro-kabeuranai",
+    "date": "2026-11-24",
+    "category": "PLACES",
+    "publishedAt": "2026-11-24T10:00:13Z",
+    "url": "./places-ikebukuro-kabeuranai.html",
+    "contentIds": [
+      "place:ikebukuro-kabeuranai"
+    ],
+    "countKnown": true,
+    "thumbnail": "./xen-youtube-nXEr7iRr-Hw.webp",
+    "count": 1,
+    "title": "池袋の壁占いのおでかけガイドを追加",
+    "body": "",
+    "listed": true,
+    "displayCategory": "PLACES",
+    "topics": [
+      "places"
+    ],
+    "label": "PLACES",
+    "preview": "./xen-youtube-nXEr7iRr-Hw.webp"
+  },
+  {
     "id": "video-3560Kj1jJ-U",
     "date": "2026-11-22",
     "category": "YOUTUBE",
@@ -724,6 +811,28 @@
       "go"
     ],
     "label": "＆GO",
+    "preview": "./xen-youtube-3560Kj1jJ-U.webp"
+  },
+  {
+    "id": "places-guide-gashapon",
+    "date": "2026-11-22",
+    "category": "PLACES",
+    "publishedAt": "2026-11-22T03:00:39Z",
+    "url": "./places-gashapon.html",
+    "contentIds": [
+      "place:gashapon"
+    ],
+    "countKnown": true,
+    "thumbnail": "./xen-youtube-3560Kj1jJ-U.webp",
+    "count": 1,
+    "title": "ガシャポンのデパート池袋総本店のおでかけガイドを追加",
+    "body": "",
+    "listed": true,
+    "displayCategory": "PLACES",
+    "topics": [
+      "places"
+    ],
+    "label": "PLACES",
     "preview": "./xen-youtube-3560Kj1jJ-U.webp"
   },
   {
@@ -1418,6 +1527,28 @@
     ]
   },
   {
+    "id": "places-guide-puroland",
+    "date": "2026-10-10",
+    "category": "PLACES",
+    "publishedAt": "",
+    "url": "./places-puroland.html",
+    "contentIds": [
+      "place:puroland"
+    ],
+    "countKnown": true,
+    "thumbnail": "./xen-youtube-5AQmdt1HvXI.webp",
+    "count": 1,
+    "title": "サンリオピューロランドのおでかけガイドを追加",
+    "body": "",
+    "listed": true,
+    "displayCategory": "PLACES",
+    "topics": [
+      "places"
+    ],
+    "label": "PLACES",
+    "preview": "./xen-youtube-5AQmdt1HvXI.webp"
+  },
+  {
     "id": "news-2026-10-10-youtube",
     "date": "2026-10-10",
     "category": "YOUTUBE",
@@ -1521,6 +1652,28 @@
     ],
     "label": "＆TALK",
     "preview": "./xen-youtube-IykFCu-sYKk.webp"
+  },
+  {
+    "id": "places-guide-chiikawa",
+    "date": "2026-09-03",
+    "category": "PLACES",
+    "publishedAt": "",
+    "url": "./places-chiikawa.html",
+    "contentIds": [
+      "place:chiikawa"
+    ],
+    "countKnown": true,
+    "thumbnail": "./xen-youtube-Df4ekWvuGng.webp",
+    "count": 1,
+    "title": "ちいかわパークのおでかけガイドを追加",
+    "body": "",
+    "listed": true,
+    "displayCategory": "PLACES",
+    "topics": [
+      "places"
+    ],
+    "label": "PLACES",
+    "preview": "./xen-youtube-Df4ekWvuGng.webp"
   },
   {
     "id": "news-2026-09-03-youtube",

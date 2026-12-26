@@ -219,3 +219,17 @@ body#top #xen-site-header #xen-drawer .xen-menu a.xen-menu-link {
 body#top #xen-site-header #xen-drawer .xen-menu .xen-menu-icon-row > :is(.xen-menu-en,.xen-menu-ja) {
   white-space: normal; overflow-wrap: anywhere;
 }
+/* The lower navigation follows the same light surface as the content. */
+body#top:is(.rv-paper,.discovery-page,.shop-page) .rv-footer{
+ --rv-gold:#88612e;--rv-line:#d6d4d2;background:#fff!important;color:#181817!important;
+}
+body#top:is(.rv-paper,.discovery-page,.shop-page) .rv-footer a.rv-action{
+ background:#fff!important;color:#181817!important;border-color:#a58961;
+}
+body#top:is(.rv-paper,.discovery-page,.shop-page) .rv-footer a.rv-action:is(:hover,:focus-visible){background:#f4f0e8!important}
+body#top:is(.rv-paper,.discovery-page,.shop-page) .rv-footer :is(.rv-shortcuts a,.rv-shortcuts button,.rv-end>p){color:#42403d!important}
+body#top:is(.rv-paper,.discovery-page,.shop-page) .rv-footer :is(.rv-logo img,.xen-footer-symbol img){filter:brightness(0)!important}
+body#top.discovery-page .xd-main .xd-theme :is(.xd-word-no,svg){color:var(--xd-gold)!important}
+body#top.discovery-page .xd-dialog :is(.xd-sign-icon,.xd-theme-switches svg){color:var(--xd-gold)!important}
+body#top.home-page .index-items .index-link .index-en{font-weight:400}
+body#top.creator-page #creator-profile-title .rv-en{font-weight:400!important}

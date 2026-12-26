@@ -12,13 +12,15 @@ HOME = ("INDEX", "トップページ", "./")
 # Stable URL stems are separate from the canonical display labels.
 TITLES = json.loads((ROOT / "category-titles.json").read_text())
 def category(slug):
+    if slug == "places":
+        return ("PLACES", "おでかけガイド", "./places.html")
     return (TITLES[slug]["en"], TITLES[slug].get("navigationJa", TITLES[slug].get("navigationJa", TITLES[slug].get("navigationJa", TITLES[slug]["ja"]))), "./" + slug + ".html")
-DISCOVER = ("DISCOVER", "作品と歩み", "./what-is-xen.html")
+DISCOVER = ("DISCOVER", "全作品一覧", "./what-is-xen.html")
 ABOUT = [category(slug) for slug in ("studio", "creator")]
 # Keep the WORKS directory and shared menu independent of the INDEX orbit.
 WORKS = [DISCOVER] + [category(slug) for slug in (
     "design", "artworks", "animation", "sound", "storybooks", "architecture",
-    "space", "snap", "cinematic", "apparel", "sns-management",
+    "space", "snap", "cinematic", "places", "apparel", "sns-management",
 )]
 NEWS = ("NEWS", "お知らせ・最新情報", "./news.html")
 GROUPS = [NEWS, ("ABOUT XEN", "XENについて", ABOUT), ("WORKS", "制作・作品", WORKS),

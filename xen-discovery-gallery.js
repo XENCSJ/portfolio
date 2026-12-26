@@ -439,7 +439,7 @@
   return others.sort((a,b)=>score(b)-score(a)).slice(0,6);
  }
  function renderDetail(w){
-  current=w;dialog.dataset.work=w.id;stopPlayer();
+  current=w;dialog.dataset.work=w.id;dialog.classList.toggle("xd-current-video",Boolean(w.videoId));stopPlayer();
   image.src=w.detailImage||w.image;image.alt=w.title;
   dialog.querySelector('#xd-work-title').textContent=w.title;
   dialog.querySelector('.xd-work-genre').textContent=w.genre;
@@ -532,7 +532,7 @@
  function readJSON(path){
   return fetch(path).then(r=>{if(!r.ok)throw new Error('Catalog unavailable');return r.json()});
  }
- Promise.all([readJSON('./xen-discovery-gallery.json?v=20261223-gallery2'),
+ Promise.all([readJSON('./xen-discovery-gallery.json?v=20261226-pending1'),
    readJSON('./youtube-latest.json').catch(()=>null)]).then(([data,latest])=>{
   const base=Array.isArray(data.works)?data.works:[];
   const known=new Set(base.map(w=>w.videoId).filter(Boolean));

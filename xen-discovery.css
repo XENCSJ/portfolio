@@ -114,3 +114,14 @@ html.xd-preparing .xd-gallery:not([data-gallery-ready]) .xd-mosaic>.xd-tile:not(
 body.discovery-page.detail-page .xd-gallery>.xd-mosaic>.xd-tile.xg-enter>img:first-child{animation:none}
 body.discovery-page.detail-page .xd-gallery>.xd-mosaic>.xd-tile[data-develop]{background:#11100f}
 body.discovery-page.detail-page .xd-gallery>.xd-mosaic>.xd-tile[data-develop]>img:first-child{opacity:0}
+/* Detail and related previews use a consistent landscape frame, at every width. */
+body#top.discovery-page .xd-work-dialog .xd-work-media .xd-work-image{
+ width:100%;height:auto;aspect-ratio:16/9;max-height:none;object-fit:contain;background:#fff;
+}
+body#top.discovery-page .xd-work-dialog.xd-current-video .xd-work-media .xd-work-image{object-fit:cover}
+body#top.discovery-page .xd-work-dialog .xd-related-grid .xd-tile{
+ aspect-ratio:16/9;background:#fff;
+}
+body#top.discovery-page .xd-work-dialog .xd-related-grid .xd-tile img{object-fit:contain;background:#fff}
+body#top.discovery-page .xd-work-dialog .xd-related-grid .xd-video-tile img{object-fit:cover}
+body#top.discovery-page .xd-work-dialog .xd-related-grid .xd-tile::before{padding-top:56.25%}

@@ -422,3 +422,11 @@ span.xg-copy, span.xg-dim {
 }
 span.xg-copy::backdrop {background:none;pointer-events:none}
 span.xg-dim {inset:0!important;background:rgba(0,0,0,.8);z-index:2147483645}
+/* Paper pages follow their original light canvas; the modal drawer remains dark. */
+body#top:is(.rv-paper,.discovery-page,.shop-page) #xen-site-header{
+ --xen-header-surface:#fff;--xen-header-ink:#181817;--xen-header-logo-filter:brightness(0);
+ background:#fff!important;color:#181817!important;
+}
+body#top:is(.rv-paper,.discovery-page,.shop-page) #xen-site-header #xen-drawer{
+ --xen-header-surface:#000;--xen-header-ink:#fff;--xen-header-logo-filter:brightness(0) invert(1);
+}

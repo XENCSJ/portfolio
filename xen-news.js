@@ -259,8 +259,8 @@
     ['talk','＆TALK','トーク動画'],
     ['music','＆MUSIC','楽曲・ミュージックビデオ'],
     ['clover','＆CLOVER','メンバー限定'],
-    ['works','作品','作品'],
-    ['places','おでかけ','おでかけガイド']
+    ['works','CREATIVE','作品・制作'],
+    ['places','PLACES','おでかけガイド']
   ];
   const subsets = {
     works: [['art','アート'],['design','デザイン'],['photo','写真'],['animation','アニメ']]
@@ -298,7 +298,7 @@
     const time = build('time','',item.date.replaceAll('-','.'));
     time.dateTime = item.date;
     const label = build('span','news-tag',item.label);
-    label.lang = item.label.startsWith('＆') ? 'en' : 'ja';
+    label.lang = item.label.startsWith('＆') || /^[A-Z ]+$/.test(item.label) ? 'en' : 'ja';
     meta.append(time,label);
     copy.append(meta,build('span','news-title',item.title.replace(/^メンバー限定｜/,'')));
     link.append(frame,copy);

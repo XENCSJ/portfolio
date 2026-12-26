@@ -51,6 +51,17 @@ SOFTWARE. */
   const button = header.querySelector('.xen-header-toggle');
   const menu = header.querySelector('#xen-menu');
   if (!button || !menu) return;
+  // Normalize the shared navigation on every page, including older generated HTML.
+  const discoverLink=menu.querySelector('a[href="./what-is-xen.html"]');
+  const discoverLabel=discoverLink?.querySelector('.xen-menu-ja');
+  if(discoverLabel) discoverLabel.textContent='全作品一覧';
+  const placesLink=menu.querySelector('a[href="./places.html"]');
+  if(!placesLink && discoverLink){
+    const li=document.createElement('li');
+    li.innerHTML='<a class="xen-menu-link" href="./places.html"><span class="xen-menu-en" lang="en">PLACES</span><span class="xen-menu-ja" lang="ja">おでかけガイド</span></a>';
+    const cinema=menu.querySelector('a[href="./cinematic.html"]')?.closest('li');
+    (cinema || discoverLink.closest('li'))?.after(li);
+  }
   // Older static headers can still contain NEWS under ABOUT, or omit it entirely.
   const newsLink = menu.querySelector('a[href="./news.html"]');
   if (!newsLink?.classList.contains('xen-menu-category-link')) {
@@ -67,6 +78,7 @@ SOFTWARE. */
   // UI policy: no decorative emoji in navigation. Use existing gold SVG icons only;
   // CONTACT keeps its left icon and plain label, with no trailing symbol or replacement.
   const menuIcons = {
+    "PLACES": '<path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.7"></circle>',
     "NEWS": '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h5v5H6zM14 8h4m-4 4h4M6 16h12"/>',
     "ABOUT XEN": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 16v-4\" /><path d=\"M12 8h.01\" />",
     "STUDIO": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" /><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" /><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />",

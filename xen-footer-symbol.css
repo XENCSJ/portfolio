@@ -147,3 +147,10 @@ body#top.home-page footer#xen-footer.xen-unified-footer {
     transform: none !important;
   }
 }
+/* The shared signature must not reintroduce a dark block on white pages. */
+body#top:is(.rv-paper,.discovery-page,.shop-page) footer.xen-unified-footer{
+ --footer-ink:#181817;--footer-muted:#52504c;background:#fff!important;color:var(--footer-ink)!important;
+}
+body#top:is(.rv-paper,.discovery-page,.shop-page) .xen-unified-footer .xen-footer-symbol img{filter:brightness(0)}
+body#top:is(.rv-paper,.discovery-page,.shop-page) .xen-unified-footer .xen-footer-credits p{color:#52504c}
+body#top:is(.rv-paper,.discovery-page,.shop-page) .xen-unified-footer .xen-footer-return:is(:hover,:focus-visible){color:#181817}

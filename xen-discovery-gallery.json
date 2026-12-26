@@ -1,5 +1,5 @@
 {
-  "version": "20261223-gallery2",
+  "version": "20261226-pending1",
   "sourceCommit": "e63824fc26ce7f49040e215b45f64e2c16522b61",
   "genres": [
     "YOUTUBE",
@@ -2937,6 +2937,42 @@
       "sourceAlt": "XEN K18 SCULPTED BANGLE",
       "titleSource": "official product name",
       "date": ""
+    },
+    {
+      "id": "video-Jgv3Lb8JrzI",
+      "genre": "YOUTUBE",
+      "title": "かわいいに耐性がない男、シナモロールの世界へ。",
+      "description": "",
+      "href": "https://www.youtube.com/watch?v=Jgv3Lb8JrzI",
+      "videoId": "Jgv3Lb8JrzI",
+      "videoUrl": "https://www.youtube.com/watch?v=Jgv3Lb8JrzI",
+      "date": "2026-12-22",
+      "position": "50% 50%",
+      "source": "creator.html",
+      "membersOnly": false,
+      "image": "./xen-news-video-Jgv3Lb8JrzI-383475e5.webp",
+      "tileImage": "./xen-news-video-Jgv3Lb8JrzI-383475e5.webp",
+      "detailImage": "./xen-news-video-Jgv3Lb8JrzI-383475e5.webp",
+      "motionThumbnail": true,
+      "originalImage": "https://i.ytimg.com/vi/Jgv3Lb8JrzI/hqdefault.jpg"
+    },
+    {
+      "id": "video-oYzvNs70dy4",
+      "genre": "YOUTUBE",
+      "title": "イルミより飯。「次、何食べる？」で忙しい【新豊洲クリスマスマーケット2026】",
+      "description": "",
+      "href": "https://www.youtube.com/watch?v=oYzvNs70dy4",
+      "videoId": "oYzvNs70dy4",
+      "videoUrl": "https://www.youtube.com/watch?v=oYzvNs70dy4",
+      "date": "2026-12-22",
+      "position": "50% 50%",
+      "source": "creator.html",
+      "membersOnly": false,
+      "image": "./xen-news-video-oYzvNs70dy4-aff3fff7.webp",
+      "tileImage": "./xen-news-video-oYzvNs70dy4-aff3fff7.webp",
+      "detailImage": "./xen-news-video-oYzvNs70dy4-aff3fff7.webp",
+      "motionThumbnail": true,
+      "originalImage": "https://i.ytimg.com/vi/oYzvNs70dy4/hqdefault.jpg"
     }
   ]
 }
