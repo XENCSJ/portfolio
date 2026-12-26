@@ -1395,5 +1395,36 @@
       "video": "https://youtu.be/Df4ekWvuGng",
       "guide": "https://xencsj.github.io/portfolio/places-chiikawa.html"
     }
+  },
+  {
+    "id": "news-20261226-apparel-popram",
+    "article": true,
+    "date": "2026-12-26",
+    "category": "APPAREL",
+    "title": "ポプラムのスウェット2商品を追加",
+    "body": "ポプラムのクルーネックスウェット2点をオンラインストアに追加しました。",
+    "url": "./apparel.html",
+    "contentIds": [
+      "base:169289265",
+      "base:169266978"
+    ],
+    "thumbnail": "https://baseec-img-mng.akamaized.net/images/item/origin/2523d6a33b257ae80c14cf64931141a4.png?imformat=generic&q=90&im=Resize,width=1280,type=normal",
+    "evidence": {
+      "products": [
+        {
+          "available": true,
+          "image": "https://baseec-img-mng.akamaized.net/images/item/origin/2523d6a33b257ae80c14cf64931141a4.png?imformat=generic&q=90&im=Resize,width=1280,type=normal",
+          "title": "ポプラム",
+          "url": "https://xen.official.ec/items/169289265"
+        },
+        {
+          "available": true,
+          "image": "https://baseec-img-mng.akamaized.net/images/item/origin/e8992bca8ead3e883d2c6b39b46b18ba.png?imformat=generic&q=90&im=Resize,width=1280,type=normal",
+          "title": "ポプラム",
+          "url": "https://xen.official.ec/items/169266978"
+        }
+      ],
+      "note": "Both official BASE product pages were verified. Date identifies this announcement, not the individual product release dates."
+    }
   }
 ]
