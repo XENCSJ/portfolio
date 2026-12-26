@@ -707,8 +707,24 @@ SOFTWARE. */
       });
     });
   }
-  // Keep the invitation at the end of the guide, above sources and related links.
   document.querySelectorAll("main article.plwrap").forEach(article => {
+    // Keep category names and return links in sync with the PLACES filters.
+    const label = article.querySelector(".pl-backrow > span");
+    if (label) {
+      label.textContent = label.textContent.replace("ロケ体験記", "動画のロケ地").replace("訪問前ガイド", "行きたい場所");
+      const section = label.textContent.includes("行きたい場所") ? "guides" : "locations";
+      const page = article.closest(".page.article") || article;
+      page.querySelectorAll('a[href="./places.html#winter"], a[href="./places.html#all"]').forEach(back => {
+        back.href = "./places.html#" + section;
+      });
+    }
+    article.querySelectorAll(":scope > .pl-ref").forEach(ref => {
+      ref.childNodes.forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE) node.data = node.data.replace("訪問前ガイド", "行きたい場所");
+      });
+    });
+
+    // Keep the invitation at the end of the guide, above sources and related links.
     if (article.querySelector('a[href$="creator.html#meet-xen"]')) return;
     const row = document.createElement("div");
     row.className = "pl-links";
