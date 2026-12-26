@@ -8,7 +8,8 @@ body#top.places-page main#main-content{width:100%;max-width:840px;padding-inline
 .p-places button,#p-sheet button{font:inherit;color:inherit;margin:0;padding:0;appearance:none;background:none;border:0;border-radius:0;cursor:pointer}
 :is(.p-places,#p-sheet) .ico{display:block;flex:none}
 :is(.p-places,#p-sheet) :is(a,button,summary):focus-visible{outline:2px solid var(--p-gold);outline-offset:2px}
-.p-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.p-filters{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#p-list .p-locationlist{scroll-margin-top:84px}
 .p-filters button{position:relative;border-bottom:1px solid var(--p-line);color:var(--p-muted);min-height:47px;font-size:.85rem;line-height:1.45;letter-spacing:0;text-align:center}
 .p-filters button[aria-pressed=true]{color:var(--p-gold)}
 .p-filters button[aria-pressed=true]::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--p-gold)}
