@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="ティム・バートン、ムーミン、スヌーピーの1分クイズ。人気ランキングや3ヒント、○×など全18企画に挑戦。">
+<link rel="canonical" href="https://xencsj.github.io/portfolio/quiz.html">
+<title>1分クイズ｜XEN CREATIVE INDEX</title>
+<style>:root{--bg:#090909;--fg:#f8f7f2;--muted:#bbb9b3;--gold:#e0c194;--line:#383735;--green:#93d7b7;--coral:#ffa99c;--gutter:clamp(16px,5vw,44px);font-family:"Helvetica Neue",Arial,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color-scheme:dark;-webkit-text-size-adjust:100%;font-feature-settings:"palt" 0}
+*{box-sizing:border-box}html{scrollbar-gutter:stable}
+body{background:var(--bg);color:var(--fg);margin:0;line-height:1.7;letter-spacing:.025em;min-height:100svh;padding:env(safe-area-inset-top) var(--gutter) env(safe-area-inset-bottom);font-size:15px}
+a{color:inherit;text-underline-offset:4px}button,input{color:inherit;font:inherit;letter-spacing:inherit;border:0;border-radius:0;min-width:0;touch-action:manipulation}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:none;padding:0;min-height:44px;-webkit-tap-highlight-color:transparent}button:disabled{opacity:.4;cursor:default}button:active:not(:disabled){opacity:.7}
+:is(a,button,input,summary):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0;font-weight:400}ul,ol{list-style:none}h1,h2,h3{line-height:1.48;text-wrap:pretty;line-break:strict}svg{display:block;flex-shrink:0}svg.icon{width:21px;height:21px}a,summary,button,input{user-select:auto}small{font-size:12px}main,.mast,footer{max-width:924px;margin-inline:auto}main:focus{outline:0}main{min-height:calc(100svh - 156px);padding-bottom:36px}
+.mast,footer,.bar,.between,.action,.topics,.headrow,.reviewrow,.hostrow,.score,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mast{height:clamp(61px,8.3vw,77px);border-bottom:1px solid var(--line);position:relative}
+.mast::after{content:"";position:absolute;bottom:-1px;width:32px;height:1px;background:var(--gold)}
+.mast img{filter:brightness(0) invert(1);display:block;width:clamp(70px,11vw,95px);height:auto}
+.mast a{display:flex;align-items:center;min-height:44px}
+.mast button,.minor{font-size:13px;letter-spacing:.04em}
+.mast svg,.minor svg{color:var(--gold);width:17px;height:17px}.proof{color:var(--muted);font-size:11px;letter-spacing:.055em;margin-left:auto}
+footer{border-top:1px solid var(--line);color:#a9a8a4;flex-wrap:wrap;font-size:11px;letter-spacing:.07em;min-height:75px;padding:16px 0}footer a{text-decoration:none;color:var(--gold);letter-spacing:.12em}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:clamp(24px,4vw,44px) 0}
+.hero h1{font-size:clamp(32px,6.5vw,56px);line-height:1.25;font-weight:500;letter-spacing:.045em}
+.eyebrow{font:500 11px/1.45 Arial,sans-serif;letter-spacing:.17em;color:var(--gold);margin-bottom:10px}
+.lead,.note{font-size:clamp(12.5px,2.9vw,14px);color:var(--muted);line-height:1.85;margin-top:10px;overflow-wrap:anywhere}
+.dial{width:clamp(92px,26vw,152px);height:auto;color:var(--gold);font-family:Arial,sans-serif}
+.topics{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1.26fr .85fr .95fr}
+.topics button{min-height:56px;letter-spacing:.02em;font-size:clamp(12px,3.42vw,16px);position:relative;color:#bab9b5;white-space:nowrap;padding:0 1px}
+.topics button[aria-pressed=true]{color:var(--gold);font-weight:500;background:linear-gradient(180deg,transparent,#d7b0820c)}
+.topics button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--gold)}
+.list{display:grid;grid-template-columns:1fr;gap:0 clamp(24px,4vw,46px);margin-top:10px}
+.list>button{width:100%;text-align:left;display:grid;grid-template-columns:32px minmax(0,1fr) auto 17px;min-height:76px;gap:12px;border-bottom:1px solid var(--line);padding:13px 0}
+.list .no{color:var(--gold);font:400 16px/1.5 Arial;letter-spacing:.06em}
+.list .lt{font-size:clamp(14px,3.94vw,18px);line-height:1.58;overflow-wrap:anywhere}
+.list .num{color:var(--muted);font-size:12px;white-space:nowrap;line-height:1.55}
+.list .icon{width:17px;height:17px;color:var(--gold)}
+.list .best{display:block;font-size:11px;color:var(--gold)}
+.tip{color:var(--muted);font-size:12px;line-height:1.9;margin-top:22px}
+.minor{color:var(--muted)}.minor[aria-pressed=true]{color:var(--gold)}.bar{padding:8px 0;flex-wrap:wrap}
+.bar .minor{min-height:40px}
+.bar .sub{font-size:12px;color:var(--muted)}
+.inner{max-width:680px;margin:0 auto}
+.ready{padding:clamp(12px,4vw,38px) 0 22px}
+.ready h1,.review h1,.result h1{font-size:clamp(23px,4.6vw,33px);letter-spacing:.02em}
+.ready p{max-width:38em}
+.actions{border-top:1px solid var(--line);padding-top:22px;margin:0}
+.legend{font-size:14px;font-weight:500;margin-bottom:12px}
+.modes{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:6px}
+.modes button,.secondary,.choice,.pick,.hostrow button,.players button {border:1px solid #4a4946;background:#111;color:var(--fg);padding:10px 12px;line-height:1.5;min-height:48px}
+.modes button{padding-inline:4px;font-size:clamp(13px,3.4vw,15px)}
+.modes button[aria-pressed=true],.players button[aria-pressed=true],.pick[aria-pressed=true],.hostrow button[aria-pressed=true]{background:#2a2217;border-color:var(--gold);color:#f1d7b1}
+#help{min-height:4.8em;margin:11px 0 10px;color:var(--muted);font-size:14px;line-height:1.8}
+.primary{color:#171108;background:var(--gold);font-weight:600;min-height:56px;padding:12px 16px;letter-spacing:.035em;font-size:15px}
+.wide{width:100%}.secondary{font-size:14px;min-height:50px}
+.players{display:flex;gap:8px;margin:0 0 16px}.players button{font-size:13px;flex:1}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 0;line-height:1.65;font-size:15px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'＋';color:var(--gold);margin-left:auto}details[open]>summary:after{content:'−'}
+.reviewrow span{color:var(--gold);font-size:13px;min-width:21px}
+.reviewrow small{color:var(--muted);font-size:12px;white-space:nowrap}
+.reviewrow b{font-weight:500;flex:1}
+.review .topics{margin-top:20px}
+.review details[open] .reviewrow{color:var(--gold)}
+.review details .note{margin:0 0 18px}
+.sources{padding:16px 0 24px;display:grid;gap:9px;font-size:12px;color:var(--muted)}
+.sources a{width:fit-content;text-decoration:underline;text-decoration-color:#635240}
+.sources a span{color:var(--gold)}
+.reply{display:grid;grid-template-columns:minmax(30px,auto) 1fr;align-items:baseline;gap:12px;border-top:1px solid #2a2928;padding:13px 0;font-size:14px;line-height:1.65}
+.reply .qid{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.reply b{color:var(--gold);font-size:15px;font-weight:500}.reply em{font-size:12px;color:var(--muted);display:block;font-style:normal;margin-top:4px}
+.reply.good .qid,.reply.good b,.yes{color:var(--green)}
+.reply.bad .qid,.reply.bad em.user,.nope{color:var(--coral)}
+.reply .answer {margin-top:3px}
+.review .reply .answer{margin-top:2px}
+.round h1{font-size:clamp(19px,4vw,25px);margin:14px 0 7px}.round .tag{font-size:12px;color:var(--gold)}
+.tickbox{position:sticky;top:0;z-index:3;background:var(--bg);padding:10px 0 13px}
+.tickline{height:3px;background:var(--line);margin-top:8px;overflow:hidden}
+#fill{display:block;background:var(--gold);width:100%;height:100%;transform-origin:left}
+#clock{font-size:clamp(27px,6vw,35px);font-family:Arial,sans-serif;line-height:1.25;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.hurry #clock{color:var(--coral)}.hurry #fill{background:var(--coral)}
+#score{font-weight:500;letter-spacing:.02em;font-size:14px}
+.prompt{margin:18px 0 16px;min-height:118px}
+.prompt h2{font-size:clamp(18px,4.6vw,23px);line-height:1.7;font-weight:500;word-break:normal;overflow-wrap:anywhere}
+.numq{font:500 12px/1.4 Arial;letter-spacing:.12em;color:var(--gold);margin-bottom:10px}
+.choices{display:grid;gap:10px}.choice{justify-content:flex-start;gap:18px;padding:15px 18px;text-align:left;font-size:16px;min-height:60px}
+.choice .abc{color:var(--gold);font-size:14px}
+.binary{grid-template-columns:1fr 1fr}.binary .choice{font:300 46px/1.4 "Hiragino Sans",Arial;justify-content:center;color:var(--gold);min-height:98px}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pick{font-size:clamp(12px,3.26vw,15px);overflow-wrap:anywhere;line-height:1.55;text-wrap:pretty;position:relative;min-height:52px;padding:9px 6px}
+.pick[aria-pressed=true]::before{content:"";width:6px;height:6px;position:absolute;right:3px;top:3px;background:var(--gold);border-radius:50%}
+.rankbar{font-size:13px;margin:2px 0 16px;color:var(--muted)}
+.confirm{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:var(--bg);z-index:2}
+.confirm .primary{min-height:48px;width:100%}
+.form{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:12px}
+.form input{border:1px solid #675b4b;background:#141414;padding:12px;font-size:16px;min-height:52px;width:100%}
+.form .primary{padding:8px 20px;min-height:52px}
+.status{min-height:30px;font-size:13px}
+.found{padding:10px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.found li{border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:8px;padding:9px 0;font-size:13px;line-height:1.5}
+.found li span{font-size:11px;color:var(--muted);white-space:nowrap}
+.hostrow{gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
+.hostrow .problem{font-size:13.5px;color:#ddd}
+.hostrow button{font-size:12px;min-width:50px;min-height:44px;padding:8px}
+.hostrow .hmark{display:flex;gap:6px;flex-shrink:0}
+.hostrow b{color:var(--gold);font-weight:500;font-size:15px}
+.hostrow small{font-size:11px;color:var(--muted)}
+.buttons{gap:10px;flex-wrap:wrap}.buttons>*{flex:1;min-height:50px;padding:12px 6px}
+.result .points{font-family:Arial,sans-serif;line-height:1.2;color:var(--gold);font-weight:400;font-size:clamp(40px,8vw,60px);margin:15px 0 8px}
+.result .points:has(small){font-variant-numeric:tabular-nums}.result .points:not(:has(small)){font-size:clamp(22px,5.5vw,36px)}.result .points small{font-size:22px;margin-left:8px}
+.result .note{margin:4px 0 24px}
+.result h2{margin:28px 0 14px;font-size:18px}
+.result article{display:block}.result .actions{margin-top:14px}
+.tiny{font-size:12px;color:var(--muted);margin:10px 0}
+[hidden]{display:none!important}
+@media(min-width:755px){.list{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}.list>button{min-height:104px}.topics button{min-height:62px}.picks{grid-template-columns:repeat(4,1fr)}.pick{min-height:76px}.round.rank{max-width:none}.list .lt{font-size:17px}.list .no{font-size:17px}}
+@media(max-width:365px){.proof{font-size:10px}.mast{gap:8px}.list>button{grid-template-columns:24px minmax(0,1fr) auto 14px;gap:7px;min-height:66px}.list .no{font-size:14px}.list .lt{font-size:13.5px}.hero h1{font-size:29px}.hero .lead{font-size:12px}.topics button{font-size:11.5px}.pick{font-size:12px}.modes button{font-size:12px}.hostrow{gap:6px}.hostrow button{min-width:42px}.hostrow .hmark{gap:4px}.reply{gap:6px}.hostrow .problem{font-size:12.5px}}
+@media(hover:hover){button:not(:disabled):hover{color:var(--gold)}.primary:not(:disabled):hover{background:#f0d6b0;color:#15110d}.list button:hover,.pick[aria-pressed=false]:hover,.choice:hover{background:#1c1915}.sources a:hover{color:var(--gold)}}
+@media(prefers-reduced-motion:no-preference){button{transition:color .13s,background .13s,border-color .13s}}
+#paper{display:none}
+@page{size:684px 1072px;margin:0}
+@media print {
+ :root{color-scheme:light;--fg:#222;--bg:white;--gold:#845513;--line:#dedbd6;--muted:#565656}
+ html,body{padding:0;margin:0;scrollbar-gutter:auto;background:white;min-height:0}
+ body>*:not(#paper){display:none!important}
+ #paper{display:block;color:#222;font-family:'Noto Sans CJK JP',sans-serif;letter-spacing:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sheet{width:684px;height:1071px;position:relative;break-after:page;padding:32px 35px 46px;background:white}
+ .sheet:last-child{break-after:auto}
+ .sheet .p-top,.sheet .p-base{display:flex;align-items:center;justify-content:space-between}
+ .sheet .p-top{color:#715023;font:500 12px/1.6 "Noto Sans CJK JP",sans-serif;letter-spacing:.1em}
+ .p-top strong{font-family:Arial,sans-serif;font-size:12px;letter-spacing:.15em}
+ .sheet h1{font-weight:700;letter-spacing:.03em;font-size:27px;line-height:1.32;margin:8px 0 15px}
+ .pset{border-top:1.5px solid #38312b;padding:8px 0 12px}
+ .pset h2{font-weight:700;font-size:17px;display:flex;gap:11px;align-items:center;line-height:1.5}
+ .pset h2 span{color:var(--gold);font:600 14px/1.5 Arial,sans-serif}
+ .pset h2 i{font-size:12px;font-weight:400;font-style:normal;color:#685a4a;margin-left:auto}
+ .pset .p-intro{font-size:12px;color:#59524b;margin:4px 0 6px;line-height:1.6}
+ .pline{display:grid;grid-template-columns:25px minmax(0,1fr) 153px;align-items:center;column-gap:8px;font-size:13px;line-height:1.52;min-height:30px;border-bottom:1px solid #e5e1dc;padding:4px 0}
+ .pline .p-id,.prank .p-id{font-size:11px;color:#625d56;font-family:Arial,'Noto Sans CJK JP',sans-serif}
+ .pline b,.prank b{font-size:13px;font-weight:600;color:#764a12}
+ .pline small{display:block;font-size:11.7px;color:#615b55;margin-top:2px}
+ .sheet:nth-child(odd) .pset{padding:12px 0 19px}.sheet:nth-child(odd) .pline{min-height:35px}.sheet:nth-child(odd) .prank{min-height:33px}.sheet:first-child .pset:nth-of-type(2) .pline{grid-template-columns:25px minmax(0,1fr) 198px}.pbool .pline{grid-template-columns:25px minmax(0,1fr) 34px;min-height:57px}
+ .pbool .pline b{font-size:21px}
+ .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+ .prank{display:grid;grid-template-columns:34px 1fr;align-items:center;min-height:29px;border-bottom:1px solid #e5e1dc;padding:4px 0;line-height:1.5}
+ .prank b{font-size:12.5px}
+ .plink{font-size:10.5px;color:#61594d;line-height:1.65;margin-top:6px;display:flex;align-items:center;gap:10px}
+ .plink a{display:inline-block;text-decoration:none;border-bottom:1px solid #b69562;color:#714d1f}
+ .p-base{position:absolute;bottom:22px;left:35px;right:35px;border-top:1px solid #ccc9c1;color:#766d61;font-size:10.8px;padding-top:8px}
+}
+</style></head>
+<body>
+<header class="mast"><a href="./" aria-label="XEN CREATIVE INDEX ホーム"><img src="data:image/png;base64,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" alt="XEN" width="90" height="20"></a><button id="review">問題と正解</button></header>
+<main id="screen" tabindex="-1"></main>
+<noscript>このクイズで遊ぶにはJavaScriptを有効にしてください。</noscript>
+<footer><a href="./">XEN CREATIVE INDEX <span aria-hidden="true">↗</span></a><span>非公式ファンクイズ</span></footer>
+<template id="dial"><svg class="dial" viewBox="0 0 160 160" aria-hidden="true"><g stroke="currentColor"><path transform="rotate(0 80 80)" d="M80 4v10" stroke-width="1.65" opacity="1"/><path transform="rotate(6 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(12 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(18 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(24 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(30 80 80)" d="M80 4v10" stroke-width="1.65" opacity="1"/><path transform="rotate(36 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(42 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(48 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(54 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(60 80 80)" d="M80 4v10" stroke-width="1.65" opacity="1"/><path transform="rotate(66 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(72 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(78 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(84 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(90 80 80)" d="M80 4v10" stroke-width="1.65" opacity="1"/><path transform="rotate(96 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(102 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(108 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(114 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(120 80 80)" d="M80 4v10" stroke-width="1.65" opacity="1"/><path transform="rotate(126 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(132 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(138 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(144 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(150 80 80)" d="M80 4v10" stroke-width="1.65" opacity="1"/><path transform="rotate(156 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(162 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(168 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(174 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(180 80 80)" d="M80 4v10" stroke-width="1.65" opacity="1"/><path transform="rotate(186 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(192 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(198 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(204 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(210 80 80)" d="M80 4v10" stroke-width="1.65" opacity="1"/><path transform="rotate(216 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(222 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(228 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(234 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(240 80 80)" d="M80 4v10" stroke-width="1.65" opacity="1"/><path transform="rotate(246 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(252 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(258 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(264 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(270 80 80)" d="M80 4v10" stroke-width="1.65" opacity="1"/><path transform="rotate(276 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(282 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(288 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(294 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(300 80 80)" d="M80 4v10" stroke-width="1.65" opacity="1"/><path transform="rotate(306 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(312 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(318 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(324 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(330 80 80)" d="M80 4v10" stroke-width="1.65" opacity="1"/><path transform="rotate(336 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(342 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(348 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/><path transform="rotate(354 80 80)" d="M80 4v4" stroke-width="1" opacity="0.55"/></g><circle cx="80" cy="80" r="57" fill="none" stroke="currentColor" opacity=".18" /><path d="M80 4v49" stroke="currentColor" stroke-width="1.2"/><circle cx="80" cy="5" r="3.4" fill="currentColor"/><text x="80" y="89" font-size="47" font-weight="300" text-anchor="middle" fill="currentColor">60</text><text x="80" y="108" font-size="9.5" letter-spacing="2" text-anchor="middle" fill="currentColor">SEC</text></svg></template>
+<script type="application/json" id="data">[{"name":"ティム・バートン","key":"burton","sets":[{"title":"人気映画 TOP10","desc":"「みんなのランキング」2026年11月25日版。監督作に加え、原案・製作で参加した映画も選ばれています。","type":"rank","sources":[["みんなのランキング｜2026年11月25日更新・136人参加","https://ranking.net/rankings/best-timburton-movies"],["ディズニー公式｜ナイトメアーの制作陣","https://www.disney.co.jp/fc/nbc"]],"items":[["1位","シザーハンズ",["シザーハンド","Edward Scissorhands","Scissorhands"]],["2位","チャーリーとチョコレート工場",["チャーリーとチョコレートこうじょう","チャーリーとチョコ工場","チャーリーとチョコこうじょう","チャリチョコ","チャリチョコ工場","チャリチョコこうじょう","Charlie and the Chocolate Factory"]],["3位","ナイトメアー・ビフォア・クリスマス",["ティム・バートン ナイトメアー・ビフォア・クリスマス","ナイトメア・ビフォア・クリスマス","ナイトメアー・ビフォー・クリスマス","ナイトメア・ビフォー・クリスマス","ナイトメア","ナイトメアー","The Nightmare Before Christmas","Nightmare Before Christmas"]],["4位","ティム・バートンのコープスブライド",["コープスブライド","コープス・ブライド","Corpse Bride","Tim Burton's Corpse Bride"]],["5位","ビッグ・フィッシュ",["ビッグフィッシュ","Big Fish"]],["6位","エド・ウッド",["エドウッド","Ed Wood"]],["7位","スリーピー・ホロウ",["スリーピーホロウ","スリーピー・ホロー","Sleepy Hollow"]],["8位","アリス・イン・ワンダーランド（2010年）",["アリス・イン・ワンダーランド","アリスインワンダーランド","アリスインワンダーランド2010","アリス","Alice in Wonderland"]],["9位","バットマン（1989年）",["バットマン","バットマン1989","Batman","Batman 1989"]],["10位","フランケンウィニー",["フランケンウイニー","Frankenweenie"]]],"decoys":["ビートルジュース","ダンボ","マーズ・アタック！","ダーク・シャドウ","ミス・ペレグリンと奇妙なこどもたち","PLANET OF THE APES 猿の惑星"]},{"title":"3ヒントで映画当て","desc":"3つの手がかりが指す映画のタイトルは？","type":"text","sources":[["ディズニー公式｜ダンボ","https://www.disney.co.jp/fc/live-action/dumbo"],["ワーナー公式｜チャーリーとチョコレート工場","https://www.warnerbros.co.jp/home_entertainment/9fru16lgqjp/"],["20世紀スタジオ公式｜シザーハンズ","https://www.20thcenturystudios.jp/movies/scissorhands"],["ディズニー公式｜アリス・イン・ワンダーランド","https://www.disney.co.jp/fc/live-action/alice-in-wonderland"],["ディズニー公式｜フランケンウィニー","https://www.disney.co.jp/studio/animation/1166"]],"items":[["サーカス ／ 大きな耳 ／ 子ゾウ","ダンボ",["Dumbo"]],["賢いリス ／ ガラスのエレベーター ／ チョコの川","チャーリーとチョコレート工場",["チャーリーとチョコレートこうじょう","チャーリーとチョコ工場","チャーリーとチョコこうじょう","チャリチョコ","チャリチョコ工場","チャリチョコこうじょう","Charlie and the Chocolate Factory"]],["発明家の屋敷 ／ 人造人間 ／ ハサミの手","シザーハンズ",["シザーハンド","Edward Scissorhands","Scissorhands"]],["ウサギを追って穴に落ちる ／ 帽子職人 ／ 赤の女王","アリス・イン・ワンダーランド",["アリスインワンダーランド","アリスインワンダーランド2010","アリス","Alice in Wonderland"]],["白黒アニメ ／ 禁断の実験 ／ よみがえる愛犬","フランケンウィニー",["フランケンウイニー","Frankenweenie"]]]},{"title":"ハロウィン・タウンの住人","desc":"『ナイトメアー・ビフォア・クリスマス』のキャラクター名を当てよう。","type":"text","sources":[["ディズニー公式｜キャラクター紹介","https://www.disney.co.jp/fc/nbc"]],"items":[["自分でクリスマスを開こうとするカボチャ王は？","ジャック・スケリントン",["ジャック","ジャックスケリントン","Jack","Jack Skellington"]],["ジャックに恋する、つぎはぎの人形は？","サリー",["Sally"]],["鼻先のカボチャが光る、ジャックの幽霊犬は？","ゼロ",["Zero","0"]],["袋の体に虫がぎっしり詰まっているのは？","ウギー・ブギー",["ウギーブギー","ウギー","ブギー","Oogie Boogie"]],["ロック、ショック、あと一人。最年少の男の子は？","バレル",["Barrel"]]]},{"title":"答えは全部、数字！","desc":"チケットの枚数から主人公の年齢まで。数字だけで答えよう。","type":"text","sources":[["ワーナー公式｜ビートルジュース ビートルジュース","https://www.warnerbros.co.jp/home_entertainment/2caf5o0ii/"],["映画.com｜チャーリーとチョコレート工場","https://eiga.com/movie/1032/"],["ディズニー公式｜ナイトメアー・ビフォア・クリスマス","https://www.disney.co.jp/fc/nbc"],["ディズニー公式｜アリス・イン・ワンダーランド","https://www.disney.co.jp/fc/live-action/alice-in-wonderland"],["映画.com｜スウィーニー・トッド","https://eiga.com/movie/34270/"]],"items":[["ビートルジュースを呼び出すには、名前を何回言う？","3",["3回","三","三回","さん","さんかい"]],["ウォンカがチョコに隠した工場への招待券は全部で何枚？","5",["5枚","五","五枚","ご","ごまい"]],["ハロウィン・タウンの町長には顔がいくつある？","2",["2つ","二","二つ","ふたつ","に","2個","2面","二面","2人分"]],["2010年の映画で、ウサギを追って穴に落ちるアリスは何歳？","19",["19歳","十九","十九歳","19才","十九才","じゅうきゅう","じゅうきゅうさい","じゅうく","じゅうくさい"]],["スウィーニー・トッドがロンドンに戻るのは何年ぶり？","15",["15年","十五","十五年","15年ぶり","十五年ぶり","じゅうご","じゅうごねん"]]],"others":[["2回","4回"],["3枚","7枚"],["3つ","4つ"],["16歳","21歳"],["10年","20年"]]},{"title":"ジョニー・デップの役名は？","desc":"映画と役どころをヒントに、演じたキャラクターの名前を答えよう。","type":"text","sources":[["ワーナー公式｜チャーリーとチョコレート工場","https://www.warnerbros.co.jp/home_entertainment/9fru16lgqjp/"],["ディズニー公式｜アリス・イン・ワンダーランド","https://www.disney.co.jp/fc/live-action/alice-in-wonderland"],["映画.com｜シザーハンズ","https://eiga.com/movie/14029/"],["ワーナー公式｜コープスブライド","https://www.warnerbros.co.jp/home_entertainment/trambmuo1e/"],["パラマウント公式｜スリーピー・ホロウ","https://paramount.jp/search/detail.php?id=8325"]],"items":[["『チャーリーとチョコレート工場』の工場主は？","ウィリー・ウォンカ",["ウォンカ","ウィリー","ウィリーウォンカ","ウイリーウォンカ","Willy Wonka","Wonka"]],["『アリス・イン・ワンダーランド』の帽子職人は？","マッドハッター",["マッド・ハッター","ハッター","Mad Hatter","The Mad Hatter","Hatter","タラント・ハイトップ","タラント"]],["『シザーハンズ』の人造人間は？","エドワード",["エドワード・シザーハンズ","エドワードシザーハンズ","Edward","Edward Scissorhands"]],["『コープスブライド』で死者の世界に連れていかれる青年は？","ビクター",["ヴィクター","ビクター・ヴァン・ドート","ヴィクター・ヴァン・ドート","ビクター・バン・ドート","Victor","Victor Van Dort"]],["『スリーピー・ホロウ』で首なし騎士を追う捜査官は？","イカボッド・クレーン",["イカボッド","クレーン","イカボッドクレーン","イカボット","イカボットクレーン","Ichabod Crane","Ichabod","Crane"]]]},{"title":"監督はバートン？ ○×","desc":"ティム・バートンが監督なら○。共同監督も○に含めます。","type":"bool","sources":[["ディズニー公式｜アリス・イン・ワンダーランド","https://www.disney.co.jp/fc/live-action/alice-in-wonderland"],["ディズニー公式｜アリス・イン・ワンダーランド／時間の旅","https://www.disney.co.jp/movie/alice-time/"],["ワーナー公式｜ビートルジュース ビートルジュース","https://www.warnerbros.co.jp/home_entertainment/2caf5o0ii/"],["ワーナー公式｜コープスブライド","https://www.warnerbros.co.jp/home_entertainment/trambmuo1e/"],["ディズニー公式｜ナイトメアー・ビフォア・クリスマス","https://www.disney.co.jp/fc/nbc"]],"items":[["『アリス・イン・ワンダーランド』（2010年）","○",[],"実写版の第1作はティム・バートンが監督。"],["『アリス・イン・ワンダーランド／時間の旅』","×",[],"続編の監督はジェームズ・ボビン。バートンは製作を担当。"],["『ビートルジュース ビートルジュース』","○",[],"2024年の続編もティム・バートンが監督。"],["『ティム・バートンのコープスブライド』","○",[],"マイク・ジョンソンと共同で監督。"],["『ナイトメアー・ビフォア・クリスマス』","×",[],"監督はヘンリー・セリック。バートンは原案・キャラクター設定・製作を担当。"]]}]},{"name":"ムーミン","key":"moomin","sets":[{"title":"人気キャラ TOP10","desc":"ウレぴあ総研の人気投票（2013〜2016年）。7位と10位はそれぞれ同率で、10位以内に11人が入りました。","type":"rank","sources":[["ウレぴあ総研｜好きなキャラクター投票（2013〜2016年）","https://ure.pia.co.jp/articles/-/12318/votes"],["ムーミン公式｜フローレンの呼び名","https://www.moomin.co.jp/news/blogs/47584"]],"items":[["1位","スナフキン",["Snufkin"]],["2位","ミイ",["ミィ","ミー","リトルミイ","リトルミィ","リトルミー","ちびのミイ","ちびのミィ","ちびのミー","Little My"]],["3位","ムーミンママ",["ママ","Moominmamma"]],["4位","ニョロニョロ",["Hattifatteners"]],["5位","ムーミントロール",["ムーミン","Moomin","Moomintroll"]],["6位","ムーミンパパ",["パパ","Moominpappa"]],["7位","スティンキー",["スティンキィ","Stinky"]],["7位","ヨクサル",["Joxter","The Joxter"]],["9位","ミムラ姉さん",["ミムラねえさん","ミムラのお姉さん","ミムラお姉さん","ミムラ姉","ミムラねえ"]],["10位","フローレン",["スノークのおじょうさん","スノークのお嬢さん","スノークの女の子","スノークメイデン","ノンノン","Snorkmaiden"]],["10位","スニフ",["Sniff"]]],"decoys":["ヘムレン","フィリフヨンカ","スノーク","モラン","トゥーティッキー"]},{"title":"3ヒントで誰だ？","desc":"ムーミン谷の仲間を、3つの手がかりから当てよう。","type":"text","sources":[["ムーミン公式｜キャラクター完全ガイド","https://www.moomin.co.jp/index.php/news/blogs/6a4c795c105fd"],["ムーミン公式｜リトルミイ","https://www.moomin.co.jp/moomins/characters/little-my"]],"items":[["いたずら好き・とても小柄・オレンジのおだんご頭","リトルミイ",["ミィ","ミイ","ミー","リトルミィ","リトルミー","ちびのミイ","ちびのミィ","ちびのミー","Little My"]],["細長い体・種から育つ・雷雨でビリビリ","ニョロニョロ",["Hattifatteners"]],["こわがり・宝石に夢中・ムーミンの弟のような存在","スニフ",["Sniff"]],["冷たい体・光に近づく・孤独な女の魔物","モラン",["Groke","The Groke"]],["悪党の評判が自慢・悪だくみは失敗続き・家具まで食べる","スティンキー",["スティンキィ","Stinky"]]]},{"title":"この落とし物、誰の？","desc":"ムーミン谷に届いた落とし物。持ち主の名前を答えてね。","type":"text","sources":[["ムーミン公式｜ムーミンパパ","https://www.moomin.co.jp/moomins/characters/moominpappa"],["ムーミン公式｜スナフキン","https://www.moomin.co.jp/moomins/characters/snufkin"],["ムーミン公式｜ムーミンママ","https://www.moomin.co.jp/moomins/characters/moominmamma"],["ムーミン公式｜スノークのおじょうさん","https://www.moomin.co.jp/moomins/characters/snorkmaiden"],["ムーミン公式｜トゥーティッキ","https://www.moomin.co.jp/moomins/characters/tooticky"]],"items":[["黒いシルクハットとステッキ","ムーミンパパ",["パパ","Moominpappa"]],["羽根を挿した緑の帽子とハーモニカ","スナフキン",["Snufkin"]],["黒いハンドバッグと赤白のしましまエプロン","ムーミンママ",["ママ","Moominmamma"]],["おしゃれな前髪が自慢の子の、金のアンクレット","スノークのおじょうさん",["スノークのお嬢さん","フローレン","ノンノン","スノークメイデン","スノークの女の子","Snorkmaiden"]],["ぽんぽん付きのニット帽と、春を告げる手回しオルガン","トゥーティッキ",["トゥーティッキー","トゥーティッキ―","おしゃまさん","トーティッキ","トゥーティッキおしゃまさん","Too-ticky"]]]},{"title":"親友と家族をたどれ！","desc":"親友、きょうだい、親子。つながりから名前を当てよう。","type":"text","sources":[["ムーミン公式｜キャラクター完全ガイド","https://www.moomin.co.jp/index.php/news/blogs/6a4c795c105fd"],["ムーミン公式｜スノーク","https://www.moomin.co.jp/moomins/characters/snork"],["ムーミン公式｜リトルミイ","https://www.moomin.co.jp/moomins/characters/little-my"],["ムーミン公式｜スニフ","https://www.moomin.co.jp/moomins/characters/sniff"]],"items":[["ムーミントロールの大親友で、旅が大好きなのは？","スナフキン",["Snufkin"]],["スノークのおじょうさんの、生真面目なお兄さんは？","スノーク",["Snork"]],["リトルミイのお姉さんで、作り話が得意なのは？","ミムラねえさん",["ミムラ姉さん","ミムラのお姉さん","ミムラお姉さん","ミムラ姉","ミムラねえ"]],["ムーミンパパの親友でもある、スナフキンの父親は？","ヨクサル",["Joxter","The Joxter"]],["小説で両親のロッドユールとソースユールとはぐれたのは？","スニフ",["Sniff"]]]},{"title":"小説タイトルの穴埋め","desc":"物語のヒントを読んで、書名の【？】に入る言葉を答えよう。","type":"text","sources":[["ムーミン公式｜原作小説とあらすじ","https://www.moomin.co.jp/moomins/books/novels"]],"items":[["冬眠の途中で目が覚めた！『ムーミン谷の【？】』","冬",["ふゆ","ムーミン谷の冬","ムーミンだにのふゆ"]],["天文台で、地球に迫る星を調べる『ムーミン谷の【？】』","彗星",["すいせい","ムーミン谷の彗星","ムーミンだにのすいせい"]],["一家で灯台の島へ引っ越す『ムーミンパパ【？】へいく』","海",["うみ","ムーミンパパ海へいく","ムーミンパパ海へ行く","ムーミンパパうみへいく"]],["流れ着いた劇場でお芝居！『ムーミン谷の【？】』","夏まつり",["夏祭り","夏祭","なつまつり","ムーミン谷の夏まつり","ムーミン谷の夏祭り","ムーミンだにのなつまつり"]],["一家が留守の屋敷に仲間が集まる最終作『ムーミン谷の【？】』","十一月",["11月","じゅういちがつ","ムーミン谷の十一月","ムーミン谷の11月","ムーミンだにのじゅういちがつ"]]],"others":[["秋","春"],["月","流れ星"],["山","森"],["春まつり","冬まつり"],["五月","十二月"]]},{"title":"ムーミン谷のウソ・ホント","desc":"原作小説や仲間の意外なひみつ。本当なら○、ウソなら×！","type":"bool","sources":[["ムーミン公式｜キャラクター完全ガイド","https://www.moomin.co.jp/index.php/news/blogs/6a4c795c105fd"],["ムーミン公式｜スナフキン","https://www.moomin.co.jp/moomins/characters/snufkin"],["ムーミン公式｜スノークのおじょうさん","https://www.moomin.co.jp/moomins/characters/snorkmaiden"],["ムーミン公式｜ムーミンママ","https://www.moomin.co.jp/moomins/characters/moominmamma"]],"items":[["リトルミイはスナフキンの妹だ。","×",[],"リトルミイのほうがお姉さん。ふたりは母親が同じです。"],["小説のスノーク族は、気分で体の色が変わる。","○",[],"ムーミン族にそっくりでも、色が変わるのはスノーク族の特徴です。"],["ニョロニョロは食事も睡眠もとらない。","○",[],"食べることも眠ることもなく、水平線を目指します。"],["ムーミンママは初登場のときからエプロン姿だった。","×",[],"初登場のときはエプロンなし。ハンドバッグはすでに持っていました。"],["トフスランとビフスランのうち、赤い帽子をかぶるのはビフスランだ。","×",[],"そっくりなふたりのうち、赤い帽子が目印なのはトフスランです。"]]}]},{"name":"スヌーピー","key":"peanuts","sets":[{"title":"人気キャラ TOP10","desc":"ねとらぼの「ピーナッツ」人気投票（2024年10月・782票）。上位10人を当てよう。","type":"rank","sources":[["ねとらぼ｜2024年10月の投票結果・調査概要","https://nlab.itmedia.co.jp/research/articles/3090701/"],["ねとらぼ｜4〜10位の結果","https://nlab.itmedia.co.jp/research/articles/3090701/3/"],["ねとらぼ｜11〜16位の結果","https://nlab.itmedia.co.jp/research/articles/3090701/2/"]],"items":[["1位","スヌーピー",["Snoopy","スヌーピ"]],["2位","ウッドストック",["Woodstock"]],["3位","チャーリー・ブラウン",["チャーリーブラウン","チャーリー","チャーリィブラウン","Charlie Brown","Charlie","チャック","チャールズ"]],["4位","ライナス",["ライナス・ヴァン・ペルト","ライナス・バン・ペルト","Linus","Linus van Pelt"]],["5位","オラフ",["Olaf"]],["6位","アンディ",["アンディー","Andy"]],["7位","ペパーミント パティ",["ペパーミントパティ","ペパーミント・パティ","ペパーミントパティー","Peppermint Patty","Patricia Reichardt","パトリシア・ライカート"]],["8位","シュローダー",["シュローダ","シュレーダー","Schroeder"]],["9位","ルーシー",["ルーシィ","ルーシー・ヴァン・ペルト","ルーシー・バン・ペルト","Lucy","Lucy van Pelt"]],["10位","サリー",["サリー・ブラウン","サリーブラウン","Sally","Sally Brown"]]],"decoys":["フランクリン","マーブルス","ピッグペン","スパイク","マーシー","ベル"]},{"title":"3ヒントで誰だ？","desc":"野球の監督から空のエースまで、3つの手がかりから名前を当てよう。","type":"text","sources":[["テレビ東京｜キャラクター紹介","https://www.tv-tokyo.co.jp/anime/peanuts/sp/chara/index.html"],["PEANUTS公式｜スヌーピー","https://www.peanuts.com/about/snoopy"],["PEANUTS公式｜ウッドストック","https://www.peanuts.com/about/woodstock"],["PEANUTS公式｜シュローダー","https://www.peanuts.com/about/schroeder"],["PEANUTS公式｜ライナス","https://www.peanuts.com/about/linus"]],"items":[["野球チームの監督／ピッチャー／スヌーピーの飼い主","チャーリー・ブラウン",["チャーリーブラウン","チャーリー","チャーリィブラウン","Charlie Brown","Charlie","チャック","チャールズ"]],["飛ぶのが苦手／黄色い小鳥／スヌーピーの親友","ウッドストック",["Woodstock"]],["読書家／空想の中では撃墜王／犬小屋の上で昼寝","スヌーピー",["Snoopy","スヌーピ"]],["哲学好き／かぼちゃ畑で待ちぼうけ／安心毛布","ライナス",["ライナス・ヴァン・ペルト","ライナス・バン・ペルト","Linus","Linus van Pelt"]],["スケート好き／ベートーベンに夢中／ピアノの天才","シュローダー",["シュローダ","シュレーダー","Schroeder"]]]},{"title":"親友と片思い","desc":"親友の呼び方や恋の相手から、仲間たちの名前を答えよう。","type":"text","sources":[["テレビ東京｜キャラクター紹介","https://www.tv-tokyo.co.jp/anime/peanuts/sp/chara/index.html"],["PEANUTS公式｜ルーシー","https://www.peanuts.com/about/lucy"],["PEANUTS公式｜サリー","https://www.peanuts.com/about/sally"],["PEANUTS公式｜マーシー","https://www.peanuts.com/about/marcie"],["PEANUTS公式｜ペパーミント パティ","https://www.peanuts.com/about/peppermint-patty"]],"items":[["チャーリー・ブラウンの妹で、ライナスに夢中なのは誰？","サリー",["サリー・ブラウン","サリーブラウン","Sally","Sally Brown"]],["ライナスの姉で、シュローダーに片思いしているのは誰？","ルーシー",["ルーシィ","ルーシー・ヴァン・ペルト","ルーシー・バン・ペルト","Lucy","Lucy van Pelt"]],["マーシーが「サー」と呼ぶ親友は誰？","ペパーミント パティ",["ペパーミントパティ","ペパーミント・パティ","ペパーミントパティー","Peppermint Patty","Patricia Reichardt","パトリシア・ライカート"]],["ペパーミント パティが「チャック」と呼ぶ、片思いの相手は誰？","チャーリー・ブラウン",["チャーリーブラウン","チャーリー","チャーリィブラウン","Charlie Brown","Charlie","チャールズ"]],["チャーリー・ブラウンを「チャールズ」と呼ぶ、ペパーミント パティの親友は？","マーシー",["マーシィ","マーシ","Marcie"]]]},{"title":"スヌーピーのきょうだい","desc":"砂漠の住人に、スニーカー好き。原作に登場するきょうだい5匹を見分けよう。","type":"text","sources":[["スヌーピーミュージアム｜きょうだい紹介","https://snoopymuseum.tokyo/s/smt/news/detail/10284?ima=0000"],["PEANUTS公式｜きょうだいのプロフィール","https://www.peanuts.com/faqs"]],"items":[["砂漠に住んで、帽子と口ひげが目印のお兄さんは？","スパイク",["Spike"]],["原作で、カンザス・シティに息子と住む女きょうだいは？","ベル",["Belle"]],["ふわふわの毛が目印。オラフと一緒に旅をするのは？","アンディ",["アンディー","Andy"]],["ブチ模様の体に、お気に入りのスニーカー。頭の切れるこの子は？","マーブルス",["マーブルズ","Marbles"]],["アンディと仲良し。丸くてふっくらした体つきの子は？","オラフ",["Olaf"]]]},{"title":"数字で答えて！","desc":"相談料から読書のペースまで、答えは全部数字。","type":"text","sources":[["PEANUTS公式｜ルーシーの相談料","https://www.peanuts.com/faqs"],["PEANUTS公式｜スヌーピーの読書","https://www.peanuts.com/about/snoopy"],["シュルツ美術館｜新聞連載の始まり","https://schulzmuseum.org/about-schulz/frequently-asked-questions/"],["PEANUTS公式｜ウッドストックの命名","https://www.peanuts.com/about/woodstock"]],"items":[["ルーシーの相談室で、看板に出ている定番の料金は何セント？","5",["5セント","五","五セント","ご","ごせんと"]],["スヌーピーが『戦争と平和』を読むペースは、1日に何語？","1",["1語","一","一語","いち","いちご"]],["原作コミック『ピーナッツ』が新聞で連載を始めたのは西暦何年？","1950",["1950年","一九五〇","千九百五十","千九百五十年"]],["連載初日に『ピーナッツ』を載せた新聞は何紙？","7",["7紙","七","七紙","なな","しち"]],["あの小鳥が「ウッドストック」と名付けられたのは西暦何年？","1970",["1970年","一九七〇","千九百七十","千九百七十年"]]],"others":[["1","10"],["3","10"],["1945","1955"],["3","12"],["1968","1972"]]},{"title":"犬小屋のひみつ ○×","desc":"スヌーピーの変身や原作の意外な設定。どこまで本当？","type":"bool","sources":[["PEANUTS公式｜スヌーピー","https://www.peanuts.com/about/snoopy"],["シュルツ美術館｜初登場と犬小屋の謎","https://schulzmuseum.org/about-schulz/frequently-asked-questions/"],["PEANUTS公式｜アニメの音作り","https://www.peanuts.com/faqs"]],"items":[["スヌーピーはビーグル犬だ。","○",[],"読書も小説を書くのも好きなビーグル犬です。"],["スヌーピーは新聞連載の第1回から登場した。","×",[],"連載開始は1950年10月2日。スヌーピーの初登場は2日後の10月4日です。"],["ジョー・クールは、空を飛んでレッド・バロンと戦う姿だ。","×",[],"空で戦うのはフライング・エース。ジョー・クールは大学の人気者です。"],["原作コミックでは、スヌーピーの犬小屋の中を見られない。","○",[],"持ち物の話はあっても、原作で室内は描かれません。1981年のテレビアニメでは公開されました。"],["アニメで先生の声を表現するのに、トロンボーンを使った。","○",[],"トロンボーンにミュートを当て、あの独特な声を作りました。"]]}]}]</script>
+<script>(()=>{
+'use strict';
+const $=s=>document.querySelector(s);
+const data=JSON.parse($('#data').textContent),screen=$('#screen'),review=$('#review'),dial=$('#dial').innerHTML;
+const paths={back:'M20 12H4m6-6-6 6 6 6',next:'M4 12h16m-6-6 6 6-6 6',go:'M9 5l7 7-7 7',list:'M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1',reload:'M3 5v6h6M3.5 10a9 9 0 1 1 1.3 7',paper:'M4 4h16v16H4zM8 9h8M8 14h5',tick:'M5 12l5 5L19 7'};
+const icon=k=>'<svg class="icon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
+const esc=x=>String(x).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const pad=n=>String(n).padStart(2,'0');
+const norm=t=>String(t).normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)+96)).replace(/[\s\u3000・．.,。、！!？?「」『』（）()’'":：\-‐−/／]/g,'');
+const correct=(n,x)=>[current().items[n][1],...current().items[n][2]].some(a=>norm(a)===norm(x));
+function shuffled(values){const out=[...values];for(let i=out.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[out[i],out[k]]=[out[k],out[i]]}return out}
+let topic=0,set=0,mode='tap',players=1,phase='home',game=null,timer=null,reviewReturn='home';
+const current=()=>data[topic].sets[set], theme=()=>data[topic].name;
+const section=()=>current().title;
+const number=q=>q.items.length+(q.type==='rank'?'枠':'問');
+const isRank=()=>current().type==='rank';
+const sessions=new Map();
+const label=()=>theme()+'　/　'+pad(set+1);
+const button=(key,txt,style='minor')=>'<button type="button" class="'+style+'" data-action="'+key+'">'+txt+'</button>';
+const bar=(right='')=>'<div class="bar">'+button('home',icon('back')+'クイズ一覧')+right+'</div>';
+const topics=()=>'<nav class="topics" aria-label="テーマ">'+data.map((t,n)=>'<button type="button" data-action="theme" data-i="'+n+'" aria-pressed="'+(topic===n)+'">'+t.name+'</button>').join('')+'</nav>';
+function resetTimer(){clearInterval(timer);timer=null}
+function render(state,html){
+  resetTimer();phase=state;
+  document.body.dataset.page=state;
+  review.innerHTML=state==='play'?icon('reload')+'リセット':state==='review'?icon('back')+'戻る':icon('paper')+'問題と正解';
+  screen.innerHTML=html;
+  screen.focus({preventScroll:true});window.scrollTo(0,0);
+}
+function home(){
+  game=null;
+  render('home','<section class="hero"><div><p class="eyebrow" lang="en">ONE MINUTE QUIZ</p><h1>1分クイズ</h1><p class="lead">60秒で、いくつ当てられる？</p></div>'+dial+'</section>'+topics()+
+    '<div class="list">'+data[topic].sets.map((q,i)=>{
+      const best=sessions.get(topic+'/'+i);
+      return '<button type="button" data-action="select" data-i="'+i+'"><span class="no">'+pad(i+1)+'</span><span class="lt">'+q.title+(best!=null?'<span class="best">ベスト '+best+' / '+q.items.length+'</span>':'')+'</span><span class="num">'+number(q)+'</span>'+icon('go')+'</button>';
+    }).join('')+'</div><p class="tip">各テーマ6企画。ひとりで挑戦するほか、出題者が口頭の回答を採点することもできます。</p>');
+}
+function sources(q){
+ return '<div class="sources"><span>出典・参考資料</span>'+q.sources.map(([txt,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(txt)+' <span aria-hidden="true">↗</span></a>').join('')+'</div>';
+}
+function answers(q,g=null){
+ return '<ol>'+q.items.map(([question,answer,aliases,why],i)=>{
+   const rank=q.type==='rank',state=g?(g.hits[i]?'good':'bad'):'',p=rank?question:'Q'+(i+1);
+   let note='';
+   if(g&&g.mode==='host')note=g.hits[i]?(g.players===1?'正解':(g.hits[i]===1?'XEN':'LEO')+' が正解'):'未獲得';
+   else if(g&&!g.hits[i])note=rank?'選択なし':g.given[i]?'あなたの回答　'+esc(g.given[i]):'未回答';
+   return '<li class="reply '+state+'"><span class="qid">'+(g?(g.hits[i]?'✓ ':'– '):'')+p+'</span><div>'+(rank?'':'<p>'+esc(question)+'</p>')+'<p class="answer"><b>'+esc(answer)+'</b></p>'+(note?'<em class="user">'+note+'</em>':'')+(why?'<em>'+esc(why)+'</em>':'')+'</div></li>';
+ }).join('')+'</ol>';
+}
+function showReview(expand=-1){
+ render('review','<section class="review inner">'+bar(button('all','すべて開く'))+'<h1>問題と正解</h1><p class="note">企画名をタップすると、問題・正解・出典が開きます。</p>'+topics()+
+    data[topic].sets.map((q,i)=>'<details '+(i===expand?'open':'')+'><summary class="reviewrow"><span>'+pad(i+1)+'</span><b>'+q.title+'</b><small>'+number(q)+'</small></summary><p class="note">'+q.desc+'</p>'+answers(q)+sources(q)+button('select-'+i,'このクイズに挑戦 '+icon('next'),'secondary wide')+'<br><br></details>').join('')+'</section>');
+ const items=[...screen.querySelectorAll('details')];
+ const expandButton=screen.querySelector('[data-action="all"]');
+ const update=()=>expandButton.textContent=items.every(el=>el.open)?'すべて閉じる':'すべて開く';
+ items.forEach(el=>el.ontoggle=update);
+ if(expand>0)items[expand].scrollIntoView({block:'start'});
+}
+function ready(){
+ const q=current();
+ if(q.type==='bool'&&mode==='type')mode='tap';
+ const options=[['tap','タップ'],...(q.type==='bool'?[]:[['type','文字入力']]),['host','出題者用']];
+ render('ready','<section class="inner">'+bar('<span class="sub">制限時間 60秒　／　'+number(q)+'</span>')+'<div class="ready"><p class="eyebrow">'+label()+'</p><h1>'+section()+'</h1><p class="lead">'+q.desc+'</p></div><section class="actions"><p class="legend">遊び方を選ぶ</p><div class="modes">'+options.map(([v,l])=>'<button type="button" data-action="mode" data-key="'+v+'" aria-pressed="'+(v===mode)+'">'+l+'</button>').join('')+'</div><p id="help"></p><div id="players" class="players"></div>'+button('start','60秒スタート '+icon('next'),'primary wide')+'</section><details><summary class="reviewrow">問題と正解を先に見る</summary>'+answers(q)+sources(q)+'</details></section>');
+ chooseMode();
+}
+function chooseMode(){
+ const q=current(),n=q.items.length;
+ let msg;
+ if(mode==='host') msg='出題者の画面に正解も表示します。口頭で答えてもらい、正解した人をタップ。もう一度押すと取り消せます。';
+ else if(isRank())msg=mode==='tap'?'16候補から10位以内の'+n+(topic===0?'作品':'人')+'を選択。順不同で、時間内なら選び直せます。':'思いついた順に1つずつ送信。ひらがなでもOK。同じ答えは1回だけ数えます。';
+ else msg=mode==='tap'?(q.type==='bool'?'○か×を選ぶと次の問題に進みます。':'3つの選択肢から正解をタップ。')+' 5問まとめて60秒です。':'1問ずつ入力して送信。カタカナの名前はひらがなでも正解です。わからないときはパスできます。';
+ $('#help').textContent=msg;
+ screen.querySelectorAll('[data-action="mode"]').forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.key)));
+ $('#players').hidden=mode!=='host';
+ $('#players').innerHTML=['1人を採点','XEN 対 LEO'].map((name,i)=>'<button type="button" data-action="players" data-i="'+(i+1)+'" aria-pressed="'+(i+1===players)+'">'+name+'</button>').join('');
+}
+function start(){
+ const q=current(),n=q.items.length;
+ game={topic,set,mode,players,total:n,hits:Array(n).fill(0),given:Array(n).fill(''),at:0,picks:new Set(),candidates:[],start:Date.now()};
+ const g=game;
+ render('play','<section class="round inner '+(isRank()&&mode==='tap'?'rank':'')+'"><h1>'+section()+'</h1><div class="tag">'+theme()+'　／　'+(mode==='host'?'出題者用・正解を表示中':number(q))+'</div><div class="tickbox"><div class="between"><span id="clock" role="timer">01:00</span><span id="score" aria-live="polite"></span></div><div class="tickline"><b id="fill"></b></div></div><div id="board"></div><div id="last"></div></section>');
+ $('#last').innerHTML='<div class="bar">'+button('quit',icon('back')+'中断')+button('end','ここで終了 '+icon('next'))+'</div>';
+ if(mode==='host')hostBoard();
+ else if(isRank())rankBoard();
+ else ask();
+ score();g.start=Date.now();timer=setInterval(tick,100);tick();
+}
+function tick(){
+ if(phase!=='play')return;
+ const ms=Math.min(60000,60000-(Date.now()-game.start)),left=Math.max(0,Math.ceil(ms/1000));
+ if(ms<=0){finish(true);return}
+ const label=left===60?'01:00':'00:'+pad(left);
+ if($('#clock').textContent!==label)$('#clock').textContent=label;
+ $('.tickbox').classList.toggle('hurry',ms<=10000);
+ $('#fill').style.transform='scaleX('+ms/60000+')';
+}
+function valid(){
+ if(phase!=='play')return false;
+ if(Date.now()-game.start>=60000){finish(true);return false}
+ return true;
+}
+function points(g){return g.hits.filter(Boolean).length}
+function duel(g){return 'XEN '+g.hits.filter(n=>n===1).length+' ｜ LEO '+g.hits.filter(n=>n===2).length}
+function score(){
+ const g=game;
+ $('#score').textContent=mode==='host'&&players===2?duel(g):isRank()&&mode==='tap'?'選択 '+g.picks.size+' / '+g.total:'正解 '+points(g)+' / '+g.total;
+}
+function hostBoard(){
+ const q=current(),rank=isRank();
+ $('#board').innerHTML='<p class="rankbar">'+(rank?'10位以内なら順不同。答えが出た項目をタップ。':'問題を読み、正解したら右のボタンをタップ。')+'</p>'+q.items.map(([text,ans],i)=>'<div class="hostrow"><div><div class="problem"><small>'+(rank?text:'Q'+(i+1))+'</small> '+(rank?'':text)+'</div><b>'+ans+'</b></div><div class="hmark">'+(players===1?['正解']:['XEN','LEO']).map((name,j)=>'<button type="button" data-action="mark" data-i="'+i+'" data-player="'+(j+1)+'" aria-pressed="false" aria-label="'+(i+1)+'番 '+name+'">'+name+'</button>').join('')+'</div></div>').join('');
+}
+function field(){
+ return '<form class="form" id="response"><input type="text" maxlength="100" aria-label="答え" id="responseText" autocomplete="off" spellcheck="false" placeholder="答えを入力" enterkeyhint="send"><button type="submit" class="primary">送信</button></form><div role="status" class="status" id="status"></div>';
+}
+function rankBoard(){
+ const g=game,q=current();
+ if(mode==='tap'){
+   g.candidates=shuffled([...q.items.map(v=>v[1]),...q.decoys]);
+   $('#board').innerHTML='<p class="rankbar">10位以内の'+g.total+(topic===0?'作品':'人')+'をタップ。'+(topic===1?'同率あり。':'')+'順不同・選び直し可</p><div class="picks">'+g.candidates.map((v,i)=>'<button class="pick" type="button" data-action="pick" data-i="'+i+'" aria-pressed="false">'+esc(v)+'</button>').join('')+'</div><div class="confirm">'+button('submitRank','この内容で答え合わせ','primary')+'</div>';
+   $('#last').innerHTML=button('quit',icon('back')+'中断');
+ }else{
+   $('#board').innerHTML='<p class="rankbar">10位以内の'+(topic===0?'作品名':'名前')+'を順不同で入力。</p>'+field()+'<ol class="found"></ol>';
+   drawFound();$('#responseText').focus({preventScroll:true});
+ }
+}
+function drawFound(){
+ $('.found').innerHTML=current().items.map(([rank,answer],i)=>'<li><span>'+rank+'</span>'+(game.hits[i]?'<b class="yes">'+esc(answer)+'</b>':'—')+'</li>').join('');
+}
+function ask(){
+ const g=game,q=current(),i=g.at;
+ const title='<div class="prompt"><div class="numq">Q '+pad(i+1)+' / '+pad(g.total)+'</div><h2 id="question" aria-live="polite">'+esc(q.items[i][0])+'</h2></div>';
+ if(mode==='tap'){
+   const binary=q.type==='bool';
+   const others=q.others?q.others[i]:shuffled(q.items.map(v=>v[1]).filter(v=>v!==q.items[i][1])).slice(0,2);
+   g.options=binary?['○','×']:shuffled([q.items[i][1],...others]);
+   $('#board').innerHTML=title+'<div class="choices '+(binary?'binary':'')+'">'+g.options.map((v,j)=>'<button class="choice" type="button" data-action="answer" data-i="'+j+'">'+(binary?'':'<span class="abc">'+'ABC'[j]+'</span>')+esc(v)+'</button>').join('')+'</div>';
+ }else{
+   if(!$('#response'))$('#board').innerHTML=title+field()+button('pass','パスして次へ '+icon('next'));
+   else{$('.prompt').outerHTML=title;$('#responseText').value=''}
+   $('#responseText').focus({preventScroll:true});
+ }
+}
+function input(){
+ if(!valid()||mode!=='type')return;
+ const box=$('#responseText'),value=box.value.trim();
+ if(!norm(value)){$('#status').textContent='答えを入力してください。';return}
+ if(isRank()){
+   const g=game,idx=current().items.findIndex((_,i)=>correct(i,value)),feedback=$('#status');
+   if(idx<0){feedback.textContent='今回は10位以内にありません。';feedback.className='status nope'}
+   else if(g.hits[idx]){feedback.textContent='すでに正解しています。';feedback.className='status'}
+   else{
+     g.hits[idx]=1;g.given[idx]=value;feedback.className='status yes';
+     feedback.textContent='正解！ '+current().items[idx][0]+'　'+current().items[idx][1];
+     score();drawFound();
+     if(points(g)===g.total){finish(false);return}
+   }
+   box.value='';box.focus({preventScroll:true});
+ }else answer(value);
+}
+function answer(value){
+ const g=game;
+ if(!valid()||g.at>=g.total)return;
+ const n=g.at;
+ g.given[n]=value;g.hits[n]=value&&correct(n,value)?1:0;g.at++;
+ score();
+ if(g.at>=g.total){finish(false);return}
+ ask();
+ if(mode==='type')$('#status').textContent=g.hits[n]?'前の問題は正解です。':value?'前の問題は不正解です。':'パスしました。';
+}
+function chooseCandidate(i,btn){
+ const g=game;
+ if(g.picks.has(i))g.picks.delete(i);
+ else if(g.picks.size<g.total)g.picks.add(i);
+ btn.setAttribute('aria-pressed',String(g.picks.has(i)));
+ screen.querySelectorAll('.pick').forEach((el,v)=>{el.disabled=g.picks.size===g.total&&!g.picks.has(v)});
+ score();
+}
+function mark(btn,i){
+ const g=game,k=Number(btn.dataset.player);
+ g.hits[i]=g.hits[i]===k?0:k;
+ btn.parentElement.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(g.hits[i]===Number(el.dataset.player))));
+ score();
+}
+function finish(timedOut){
+ if(phase!=='play')return;
+ resetTimer();
+ const g=game,q=current(),dual=g.mode==='host'&&g.players===2;
+ let missed=[];
+ if(isRank()&&mode==='tap'){
+   const chosen=[...g.picks].map(i=>g.candidates[i]);
+   g.hits=q.items.map(v=>chosen.includes(v[1])?1:0);
+   missed=chosen.filter(s=>!q.items.some(v=>v[1]===s));
+ }
+ const p=points(g),elapsed=Math.min(60,Math.ceil((Date.now()-g.start)/1000));
+ if(g.mode!=='host'){const key=topic+'/'+set;sessions.set(key,Math.max(p,sessions.get(key)||0))}
+ const result=dual?duel(g):p+'<small> / '+g.total+' 正解</small>';
+ const headline=dual?(g.hits.filter(n=>n===1).length===g.hits.filter(n=>n===2).length?'引き分け':(g.hits.filter(n=>n===1).length>g.hits.filter(n=>n===2).length?'XEN':'LEO')+' の勝ち！'):timedOut?'時間終了':p===g.total?'全問正解！':'結果発表';
+ render('result','<section class="inner result">'+bar()+'<div class="eyebrow">'+label()+'　'+section()+'</div><h1>'+headline+'</h1><div class="points">'+result+'</div><p class="note">'+elapsed+'秒経過　／　制限時間60秒</p><div class="buttons">'+button('retry',icon('reload')+'もう一度','secondary')+button('next','次のクイズ '+icon('next'),'primary')+'</div><h2>答え合わせ</h2>'+(missed.length?'<p class="tiny nope">10位圏外　'+missed.map(esc).join('、')+'</p>':'')+answers(q,g)+sources(q)+button('home','クイズ一覧に戻る','secondary wide')+'</section>');
+}
+review.onclick=()=>{
+ if(phase==='play'){if(valid())ready();return}
+ if(phase==='review'){
+   if(reviewReturn==='ready')ready();else home();
+   return;
+ }
+ reviewReturn=phase==='ready'?'ready':'home';
+ showReview(phase==='ready'?set:-1);
+};
+screen.addEventListener('submit',e=>{e.preventDefault();input()});
+screen.addEventListener('click',e=>{
+ const btn=e.target.closest('button[data-action]');if(!btn||btn.disabled)return;
+ const a=btn.dataset.action,i=Number(btn.dataset.i);
+ if(phase==='play'&&!valid())return;
+ if(a.startsWith('select-')){set=Number(a.slice(7));ready();return}
+ switch(a){
+  case 'home':home();break;
+  case 'theme':topic=i;set=0;reviewReturn='home';if(phase==='review')showReview();else home();break;
+  case 'select':set=i;mode='tap';ready();break;
+  case 'mode':mode=btn.dataset.key;chooseMode();break;
+  case 'players':players=i;chooseMode();break;
+  case 'all':{const list=[...screen.querySelectorAll('details')];const all=list.every(d=>d.open);list.forEach(d=>d.open=!all);break}
+  case 'start':start();break;
+  case 'pick':chooseCandidate(i,btn);break;
+  case 'answer':answer(game.options[i]);break;
+  case 'pass':answer('');break;
+  case 'mark':mark(btn,i);break;
+  case 'quit':case 'retry':ready();break;
+  case 'submitRank':case 'end':finish(false);break;
+  case 'next':set++;if(set>=6){set=0;topic=(topic+1)%data.length}ready();break;
+ }
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&phase==='play')tick()});
+window.addEventListener('pageshow',()=>{if(phase==='play')tick()});
+function printPages(){
+ const paper=document.createElement('div');paper.id='paper';
+ for(const [t,theme] of data.entries())for(let side=0;side<2;side++){
+ const page=document.createElement('div');page.className='sheet';
+ page.innerHTML='<div class="p-top"><strong>XEN　 /　 ONE MINUTE QUIZ</strong><span>問題と正解　各企画60秒</span></div><h1>'+theme.name+'</h1>'+
+ theme.sets.slice(side*3,side*3+3).map((q,j)=>{
+ const rank=q.type==='rank', yn=q.type==='bool';
+ return '<section class="pset '+(yn?'pbool':'')+'"><h2><span>'+pad(side*3+j+1)+'</span>'+q.title+'<i>'+number(q)+'</i></h2>'+
+ '<p class="p-intro">'+esc(q.desc)+'</p><div class="'+(rank?'rgrid':'pgrid')+'">'+q.items.map(([question,answer,aliases,note],i)=>rank?'<div class="prank"><span class="p-id">'+question+'</span><b>'+answer+'</b></div>':
+ '<div class="pline"><span class="p-id">'+pad(i+1)+'</span><div>'+esc(question)+(note?'<small>'+esc(note)+'</small>':'')+'</div><b>'+esc(answer)+'</b></div>').join('')+
+ '</div><div class="plink"><span>出典</span>'+q.sources.map(([name,url],u)=>'<a href="'+esc(url)+'" title="'+esc(name)+'">'+esc(name.split('｜')[0])+(q.sources.length>1?' '+(u+1):'')+'</a>').join('')+'</div></section>';
+ }).join('')+'<div class="p-base"><span>1分クイズ　／　問題・正解一覧　　　出典名から資料を開けます。</span><span>'+pad(t*2+side+1)+'　/　06</span></div>';
+ paper.append(page);
+ }
+ document.body.append(paper)
+}
+window.addEventListener('beforeprint',()=>{if(!$('#paper'))printPages()});
+window.addEventListener('afterprint',()=>$('#paper')?.remove());
+
+home();
+})();
+</script>
+</body></html>

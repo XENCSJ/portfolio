@@ -92,6 +92,38 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/portfolio/favicon-192x192.png?v=xen-mono80-20261028">
 <link rel="apple-touch-icon" sizes="180x180" href="/portfolio/apple-touch-icon.png?v=xen-mono80-20261028">
 <link rel="manifest" href="/portfolio/manifest.webmanifest?v=xen-mono80-20261028">
+<style>
+#films{margin:0 auto;width:min(calc(100% - 2 * var(--rv-pad)),880px);--film-gap:clamp(7px,2.2vw,18px);color:var(--rv-text)}
+#films .xf-screen{display:block;position:relative;aspect-ratio:16/9;background:#141414;overflow:hidden}
+#films :is(.xf-screen a,.xf-screen iframe,.xf-screen img,.xf-image img){width:100%;height:100%;display:block;object-fit:cover;border:0}
+#films .xf-overlay{position:absolute;inset:0;display:grid;place-items:center}
+#films .xf-overlay svg{box-sizing:border-box;width:clamp(48px,8vw,64px);height:auto;fill:white;stroke:none;background:#0009;border:1px solid #fffb;border-radius:50%;padding:14px;transition:background .18s}
+#films .xf-caption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0 clamp(12px,1.7vw,20px)}
+#films .xf-caption h2{font-size:clamp(13px,3.75vw,19px);font-weight:500;line-height:1.45;letter-spacing:.045em}
+#films .xf-caption a{display:inline-flex;align-items:center;gap:5px;min-height:44px;flex-shrink:0;font-size:12px;color:var(--rv-gold)}
+#films .xf-caption svg{width:13px;height:13px}
+#films .xf-heading{display:flex;gap:10px;align-items:center;padding:0 0 12px;border-bottom:1px solid var(--rv-line)}
+#films .xf-heading h3{font-weight:500;font-size:clamp(15px,4vw,16px);letter-spacing:.06em}
+#films .xf-heading svg{width:19px;height:19px;color:var(--rv-gold)}
+#films .xf-heading span{margin-left:auto;font-size:13px;color:var(--rv-gold)}
+#films .xf-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--film-gap);margin-top:16px}
+#films .xf-card{display:block;font-size:clamp(12px,1.8vw,14px);line-height:1.5;letter-spacing:.025em;min-width:0;user-select:none}
+#films .xf-card[aria-current=true]{color:var(--rv-gold)}
+#films .xf-image{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;margin-bottom:8px;background:#171717}
+#films .xf-card[aria-current=true] .xf-image:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 2px var(--rv-gold);pointer-events:none}
+#films .xf-image .xf-overlay{inset:auto 5px 5px auto}
+#films .xf-image svg{width:clamp(21px,5.6vw,36px);padding:4px}
+#films :is(a,button):focus-visible{outline:2px solid var(--rv-gold);outline-offset:-2px}
+#films a:hover .xf-overlay svg{background:#000c}
+@media(max-width:620px){
+  #films .xf-prefix{display:none}
+  #films .xf-card{text-align:center;font-size:13px;letter-spacing:.07em}
+  #films .xf-card[aria-current=true]{font-weight:600}
+  #films .xf-image{margin-bottom:5px}
+  #films .xf-overlay{pointer-events:none}
+}
+@media(max-width:350px){#films .xf-caption h2{font-size:12px}}
+</style>
 </head>
 <body id="top" class="detail-page xen-polished shop-page" data-rv-key="apparel">
 <svg height="0" width="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -106,7 +138,7 @@
 </svg>
 <header id="xen-site-header" class="bar">
   <a class="brand xen-header-home" href="./" aria-label="XEN トップページ"><img class="xen-header-logo" data-img="wordmark" src="./xen-shop26-wordmark.webp" decoding="async" alt="XEN"></a>
-  <nav class="jump" aria-label="ページ内メニュー"><a href="#top">SHOP</a><a href="#films">FILMS</a><a href="#media">MEDIA</a></nav>
+  <nav class="jump" aria-label="ページ内メニュー"><a href="#items">SHOP</a><a href="#films">FILMS</a><a href="#media">MEDIA</a></nav>
   <div class="tools">
     <a href="https://xen.official.ec/" class="xen-header-cart" data-placement="header" target="_blank" rel="noopener noreferrer" aria-label="XENオンラインストア（新しいタブで開く）" title="XENオンラインストア"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M2 3h3l2.5 12h12L22 6H5.625"></path><path d="M7.5 15 7 18h13"></path><circle cx="9" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle></svg></a>
     <button id="saved" class="tool" aria-label="お気に入りを見る" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"></use></svg><span hidden="">0</span></button>
@@ -127,6 +159,18 @@
     <circle cx="9" cy="21" r="1"></circle>
     <circle cx="19" cy="21" r="1"></circle>
   </svg><span class="rv-en" lang="en" id="heading">SHOP</span><small class="page-title-ja" lang="ja">ショップ</small></h1></div><main id="main-content">
+  <section id="films" data-placement="shop_films" aria-label="アパレル映像">
+    <div class="xf-screen" id="xf-screen">
+      <a href="https://youtu.be/OvsxT_ngrWg" aria-label="XEN COLLECTION 2023 を再生" target="_blank" rel="noopener noreferrer"><img src="./xen-shop26-OvsxT_ngrWg.webp" width="880" height="495" alt="" decoding="async" fetchpriority="high"><span class="xf-overlay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></a>
+    </div>
+    <div class="xf-caption"><h2 aria-live="polite">XEN COLLECTION 2023</h2><a class="video-source" href="https://youtu.be/OvsxT_ngrWg" target="_blank" rel="noopener noreferrer">YouTubeで視聴<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    <div class="xf-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/></svg><h3 id="xf-label">アパレル映像</h3><span>全3作品</span></div>
+    <nav class="xf-strip" id="xf-strip" aria-labelledby="xf-label">
+      <a class="xf-card" data-xf="OvsxT_ngrWg" href="https://youtu.be/OvsxT_ngrWg" target="_blank" rel="noopener noreferrer" aria-label="XEN COLLECTION 2023 を再生" aria-controls="xf-screen" aria-current="true" draggable="false"><span class="xf-image"><img data-img="OvsxT_ngrWg" id="discovery-work-fb2ecf6501cf" src="./xen-shop26-OvsxT_ngrWg.webp" width="880" height="495" alt="" draggable="false" decoding="async"><span class="xf-overlay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></span><span><span class="xf-prefix">XEN COLLECTION </span>2023</span></a>
+      <a class="xf-card" data-xf="PQs_Ii2_hI8" href="https://youtu.be/PQs_Ii2_hI8" target="_blank" rel="noopener noreferrer" aria-label="XEN COLLECTION 2024 を再生" aria-controls="xf-screen" draggable="false"><span class="xf-image"><img data-img="PQs_Ii2_hI8" id="discovery-work-4ffdb61b71d6" src="./xen-shop26-PQs_Ii2_hI8.webp" width="880" height="495" alt="" draggable="false" decoding="async"><span class="xf-overlay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></span><span><span class="xf-prefix">XEN COLLECTION </span>2024</span></a>
+      <a class="xf-card" data-xf="yBNfm0PbP4Y" href="https://youtu.be/yBNfm0PbP4Y" target="_blank" rel="noopener noreferrer" aria-label="XEN SIGNATURE 2025 を再生" aria-controls="xf-screen" draggable="false"><span class="xf-image"><img data-img="yBNfm0PbP4Y" id="discovery-work-466b57eb2367" src="./xen-shop26-yBNfm0PbP4Y.webp" width="880" height="495" alt="" draggable="false" decoding="async"><span class="xf-overlay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></span><span><span class="xf-prefix">XEN SIGNATURE </span>2025</span></a>
+    </nav>
+  </section>
   <section id="items" aria-labelledby="heading" data-placement="shop_products">
     <div class="hero rv-intro rv-empty">
       
@@ -163,14 +207,6 @@
     <div class="all-store"><a href="https://xen.official.ec/" rel="noopener noreferrer" target="_blank">オンラインストアですべての商品を見る<svg aria-hidden="true"><use href="#arrow"></use></svg></a></div>
   </section>
   <div class="dark">
-    <section id="films" data-placement="shop_films">
-      <div class="section-title"><h2>FILMS</h2><span>アパレル映像</span></div>
-      <div class="films">
-        <div class="film-card"><a class="video-source" href="https://youtu.be/yBNfm0PbP4Y" target="_blank" rel="noopener noreferrer"><div><img data-img="yBNfm0PbP4Y" src="./xen-shop26-yBNfm0PbP4Y.webp" decoding="async" loading="lazy" id="discovery-work-466b57eb2367" alt=""></div>XEN SIGNATURE 2025<svg aria-hidden="true"><use href="#arrow"></use></svg></a><button class="film-play" data-film="yBNfm0PbP4Y" aria-label="XEN SIGNATURE 2025 を再生"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 4v16l12-8z"></path></svg></button></div>
-        <div class="film-card"><a class="video-source" href="https://youtu.be/PQs_Ii2_hI8" target="_blank" rel="noopener noreferrer"><div><img data-img="PQs_Ii2_hI8" src="./xen-shop26-PQs_Ii2_hI8.webp" decoding="async" loading="lazy" id="discovery-work-4ffdb61b71d6" alt=""></div>XEN COLLECTION 2024<svg aria-hidden="true"><use href="#arrow"></use></svg></a><button class="film-play" data-film="PQs_Ii2_hI8" aria-label="XEN COLLECTION 2024 を再生"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 4v16l12-8z"></path></svg></button></div>
-        <div class="film-card"><a class="video-source" href="https://youtu.be/OvsxT_ngrWg" target="_blank" rel="noopener noreferrer"><div><img data-img="OvsxT_ngrWg" src="./xen-shop26-OvsxT_ngrWg.webp" decoding="async" loading="lazy" id="discovery-work-fb2ecf6501cf" alt=""></div>XEN COLLECTION 2023<svg aria-hidden="true"><use href="#arrow"></use></svg></a><button class="film-play" data-film="OvsxT_ngrWg" aria-label="XEN COLLECTION 2023 を再生"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 4v16l12-8z"></path></svg></button></div>
-      </div>
-    </section>
     <section id="media">
       <div class="section-title"><h2>MEDIA</h2><span>着用実績</span></div>
       <div class="press">
@@ -207,4 +243,52 @@
 <dialog id="film-player" aria-label="映像を再生"><div class="film-player-frame"></div><a class="film-direct" target="_blank" rel="noopener noreferrer">YouTubeで視聴 ↗</a><button class="tool quit" aria-label="映像を閉じる" autofocus=""><svg aria-hidden="true"><use href="#close"></use></svg></button></dialog>
 
 
+<script>
+(()=>{
+  const films=document.getElementById('films'), strip=document.getElementById('xf-strip');
+  const stage=document.getElementById('xf-screen'), cover=stage.querySelector('a');
+  const title=films.querySelector('h2'), direct=films.querySelector('.video-source');
+  const cards=[...strip.querySelectorAll('a')], saved=document.getElementById('saved');
+  let selected=cards[0];
+  function select(card,play){
+    selected=card;
+    for(const other of cards)if(other===card)other.setAttribute('aria-current','true');else other.removeAttribute('aria-current');
+    title.textContent=card.textContent.trim();
+    direct.href=cover.href=card.href;
+    cover.setAttribute('aria-label',card.getAttribute('aria-label'));
+    cover.querySelector('img').src=card.querySelector('img').src;
+    if(!play){stage.replaceChildren(cover);return}
+    const player=document.createElement('iframe');
+    player.title=title.textContent;
+    player.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
+    player.allowFullscreen=true;
+    player.referrerPolicy='strict-origin-when-cross-origin';
+    player.src='https://www.youtube-nocookie.com/embed/'+card.dataset.xf+'?autoplay=1&playsinline=1&rel=0';
+    stage.replaceChildren(player);
+    const bounds=stage.getBoundingClientRect(), top=document.getElementById('xen-site-header').getBoundingClientRect().bottom;
+    if(bounds.top<top||bounds.bottom>innerHeight)stage.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  function activate(event,card){
+    if(event.button||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||!/^https?:$/.test(location.protocol))return;
+    event.preventDefault();select(card,true);
+  }
+  cover.addEventListener('click',e=>activate(e,selected));
+  cards.forEach(card=>card.addEventListener('click',e=>activate(e,card)));
+  new MutationObserver(()=>{
+    films.hidden=saved.getAttribute('aria-pressed')==='true';
+    if(films.hidden&&stage.querySelector('iframe'))select(selected,false);
+  }).observe(saved,{attributes:true,attributeFilter:['aria-pressed']});
+  function link(){
+    const card=cards.find(c=>c.querySelector('img').id===location.hash.slice(1));
+    if(!card)return;
+    if(films.hidden)saved.click();
+    select(card,false);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      films.scrollIntoView({behavior:'instant',block:'start'});
+    }));
+  }
+  addEventListener('hashchange',link);
+  link();
+})();
+</script>
 </body></html>
