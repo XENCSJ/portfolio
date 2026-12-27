@@ -48,13 +48,13 @@ footer{border-top:1px solid var(--line);color:#a9a8a4;flex-wrap:wrap;font-size:1
 .actions{border-top:1px solid var(--line);padding-top:22px;margin:0}
 .legend{font-size:14px;font-weight:500;margin-bottom:12px}
 .modes{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:6px}
-.modes button,.secondary,.choice,.pick,.hostrow button,.players button {border:1px solid #4a4946;background:#111;color:var(--fg);padding:10px 12px;line-height:1.5;min-height:48px}
+.modes button,.secondary,.choice,.pick,.hostrow button {border:1px solid #4a4946;background:#111;color:var(--fg);padding:10px 12px;line-height:1.5;min-height:48px}
 .modes button{padding-inline:4px;font-size:clamp(13px,3.4vw,15px)}
-.modes button[aria-pressed=true],.players button[aria-pressed=true],.pick[aria-pressed=true],.hostrow button[aria-pressed=true]{background:#2a2217;border-color:var(--gold);color:#f1d7b1}
+.modes button[aria-pressed=true],.pick[aria-pressed=true],.hostrow button[aria-pressed=true]{background:#2a2217;border-color:var(--gold);color:#f1d7b1}
 #help{min-height:4.8em;margin:11px 0 10px;color:var(--muted);font-size:14px;line-height:1.8}
 .primary{color:#171108;background:var(--gold);font-weight:600;min-height:56px;padding:12px 16px;letter-spacing:.035em;font-size:15px}
 .wide{width:100%}.secondary{font-size:14px;min-height:50px}
-.players{display:flex;gap:8px;margin:0 0 16px}.players button{font-size:13px;flex:1}
+
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;padding:18px 0;line-height:1.65;font-size:15px}
 summary::-webkit-details-marker{display:none}
@@ -169,7 +169,7 @@ const pad=n=>String(n).padStart(2,'0');
 const norm=t=>String(t).normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)+96)).replace(/[\s\u3000・．.,。、！!？?「」『』（）()’'":：\-‐−/／]/g,'');
 const correct=(n,x)=>[current().items[n][1],...current().items[n][2]].some(a=>norm(a)===norm(x));
 function shuffled(values){const out=[...values];for(let i=out.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[out[i],out[k]]=[out[k],out[i]]}return out}
-let topic=0,set=0,mode='tap',players=1,phase='home',game=null,timer=null,reviewReturn='home';
+let topic=0,set=0,mode='tap',phase='home',game=null,timer=null,reviewReturn='home';
 const current=()=>data[topic].sets[set], theme=()=>data[topic].name;
 const section=()=>current().title;
 const number=q=>q.items.length+(q.type==='rank'?'枠':'問');
@@ -202,7 +202,7 @@ function answers(q,g=null){
  return '<ol>'+q.items.map(([question,answer,aliases,why],i)=>{
    const rank=q.type==='rank',state=g?(g.hits[i]?'good':'bad'):'',p=rank?question:'Q'+(i+1);
    let note='';
-   if(g&&g.mode==='host')note=g.hits[i]?(g.players===1?'正解':(g.hits[i]===1?'XEN':'LEO')+' が正解'):'未獲得';
+   if(g&&g.mode==='host')note=g.hits[i]?'正解':'未獲得';
    else if(g&&!g.hits[i])note=rank?'選択なし':g.given[i]?'あなたの回答　'+esc(g.given[i]):'未回答';
    return '<li class="reply '+state+'"><span class="qid">'+(g?(g.hits[i]?'✓ ':'– '):'')+p+'</span><div>'+(rank?'':'<p>'+esc(question)+'</p>')+'<p class="answer"><b>'+esc(answer)+'</b></p>'+(note?'<em class="user">'+note+'</em>':'')+(why?'<em>'+esc(why)+'</em>':'')+'</div></li>';
  }).join('')+'</ol>';
@@ -220,23 +220,22 @@ function ready(){
  const q=current();
  if(q.type==='bool'&&mode==='type')mode='tap';
  const options=[['tap','タップ'],...(q.type==='bool'?[]:[['type','文字入力']]),['host','出題者用']];
- render('ready','<section class="inner">'+bar('<span class="sub">制限時間 60秒　／　'+number(q)+'</span>')+'<div class="ready"><p class="eyebrow">'+label()+'</p><h1>'+section()+'</h1><p class="lead">'+q.desc+'</p></div><section class="actions"><p class="legend">遊び方を選ぶ</p><div class="modes">'+options.map(([v,l])=>'<button type="button" data-action="mode" data-key="'+v+'" aria-pressed="'+(v===mode)+'">'+l+'</button>').join('')+'</div><p id="help"></p><div id="players" class="players"></div>'+button('start','60秒スタート '+icon('next'),'primary wide')+'</section><details><summary class="reviewrow">問題と正解を先に見る</summary>'+answers(q)+sources(q)+'</details></section>');
+ render('ready','<section class="inner">'+bar('<span class="sub">制限時間 60秒　／　'+number(q)+'</span>')+'<div class="ready"><p class="eyebrow">'+label()+'</p><h1>'+section()+'</h1><p class="lead">'+q.desc+'</p></div><section class="actions"><p class="legend">遊び方を選ぶ</p><div class="modes">'+options.map(([v,l])=>'<button type="button" data-action="mode" data-key="'+v+'" aria-pressed="'+(v===mode)+'">'+l+'</button>').join('')+'</div><p id="help"></p>'+button('start','60秒スタート '+icon('next'),'primary wide')+'</section><details><summary class="reviewrow">問題と正解を先に見る</summary>'+answers(q)+sources(q)+'</details></section>');
  chooseMode();
 }
 function chooseMode(){
  const q=current(),n=q.items.length;
  let msg;
- if(mode==='host') msg='出題者の画面に正解も表示します。口頭で答えてもらい、正解した人をタップ。もう一度押すと取り消せます。';
+ if(mode==='host') msg='答えを見ながら、正解した項目の「正解」をタップしてください。もう一度タップすると取り消せます。';
  else if(isRank())msg=mode==='tap'?'16候補から10位以内の'+n+(topic===0?'作品':'人')+'を選択。順不同で、時間内なら選び直せます。':'思いついた順に1つずつ送信。ひらがなでもOK。同じ答えは1回だけ数えます。';
  else msg=mode==='tap'?(q.type==='bool'?'○か×を選ぶと次の問題に進みます。':'3つの選択肢から正解をタップ。')+' 5問まとめて60秒です。':'1問ずつ入力して送信。カタカナの名前はひらがなでも正解です。わからないときはパスできます。';
  $('#help').textContent=msg;
  screen.querySelectorAll('[data-action="mode"]').forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.key)));
- $('#players').hidden=mode!=='host';
- $('#players').innerHTML=['1人を採点','XEN 対 LEO'].map((name,i)=>'<button type="button" data-action="players" data-i="'+(i+1)+'" aria-pressed="'+(i+1===players)+'">'+name+'</button>').join('');
+
 }
 function start(){
  const q=current(),n=q.items.length;
- game={topic,set,mode,players,total:n,hits:Array(n).fill(0),given:Array(n).fill(''),at:0,picks:new Set(),candidates:[],start:Date.now()};
+ game={topic,set,mode,total:n,hits:Array(n).fill(0),given:Array(n).fill(''),at:0,picks:new Set(),candidates:[],start:Date.now()};
  const g=game;
  render('play','<section class="round inner '+(isRank()&&mode==='tap'?'rank':'')+'"><h1>'+section()+'</h1><div class="tag">'+theme()+'　／　'+(mode==='host'?'出題者用・正解を表示中':number(q))+'</div><div class="tickbox"><div class="between"><span id="clock" role="timer">01:00</span><span id="score" aria-live="polite"></span></div><div class="tickline"><b id="fill"></b></div></div><div id="board"></div><div id="last"></div></section>');
  $('#last').innerHTML='<div class="bar">'+button('quit',icon('back')+'中断')+button('end','ここで終了 '+icon('next'))+'</div>';
@@ -260,14 +259,13 @@ function valid(){
  return true;
 }
 function points(g){return g.hits.filter(Boolean).length}
-function duel(g){return 'XEN '+g.hits.filter(n=>n===1).length+' ｜ LEO '+g.hits.filter(n=>n===2).length}
 function score(){
  const g=game;
- $('#score').textContent=mode==='host'&&players===2?duel(g):isRank()&&mode==='tap'?'選択 '+g.picks.size+' / '+g.total:'正解 '+points(g)+' / '+g.total;
+ $('#score').textContent=isRank()&&mode==='tap'?'選択 '+g.picks.size+' / '+g.total:'正解 '+points(g)+' / '+g.total;
 }
 function hostBoard(){
  const q=current(),rank=isRank();
- $('#board').innerHTML='<p class="rankbar">'+(rank?'10位以内なら順不同。答えが出た項目をタップ。':'問題を読み、正解したら右のボタンをタップ。')+'</p>'+q.items.map(([text,ans],i)=>'<div class="hostrow"><div><div class="problem"><small>'+(rank?text:'Q'+(i+1))+'</small> '+(rank?'':text)+'</div><b>'+ans+'</b></div><div class="hmark">'+(players===1?['正解']:['XEN','LEO']).map((name,j)=>'<button type="button" data-action="mark" data-i="'+i+'" data-player="'+(j+1)+'" aria-pressed="false" aria-label="'+(i+1)+'番 '+name+'">'+name+'</button>').join('')+'</div></div>').join('');
+ $('#board').innerHTML='<p class="rankbar">'+(rank?'10位以内なら順不同。答えが出た項目をタップ。':'問題を読み、正解したら右のボタンをタップ。')+'</p>'+q.items.map(([text,ans],i)=>'<div class="hostrow"><div><div class="problem"><small>'+(rank?text:'Q'+(i+1))+'</small> '+(rank?'':text)+'</div><b>'+ans+'</b></div><div class="hmark"><button type="button" data-action="mark" data-i="'+i+'" aria-pressed="false" aria-label="'+(i+1)+'番 正解">正解</button></div></div>').join('');
 }
 function field(){
  return '<form class="form" id="response"><input type="text" maxlength="100" aria-label="答え" id="responseText" autocomplete="off" spellcheck="false" placeholder="答えを入力" enterkeyhint="send"><button type="submit" class="primary">送信</button></form><div role="status" class="status" id="status"></div>';
@@ -336,15 +334,14 @@ function chooseCandidate(i,btn){
  score();
 }
 function mark(btn,i){
- const g=game,k=Number(btn.dataset.player);
- g.hits[i]=g.hits[i]===k?0:k;
- btn.parentElement.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(g.hits[i]===Number(el.dataset.player))));
+ game.hits[i]=game.hits[i]?0:1;
+ btn.setAttribute('aria-pressed',String(Boolean(game.hits[i])));
  score();
 }
 function finish(timedOut){
  if(phase!=='play')return;
  resetTimer();
- const g=game,q=current(),dual=g.mode==='host'&&g.players===2;
+ const g=game,q=current();
  let missed=[];
  if(isRank()&&mode==='tap'){
    const chosen=[...g.picks].map(i=>g.candidates[i]);
@@ -353,8 +350,8 @@ function finish(timedOut){
  }
  const p=points(g),elapsed=Math.min(60,Math.ceil((Date.now()-g.start)/1000));
  if(g.mode!=='host'){const key=topic+'/'+set;sessions.set(key,Math.max(p,sessions.get(key)||0))}
- const result=dual?duel(g):p+'<small> / '+g.total+' 正解</small>';
- const headline=dual?(g.hits.filter(n=>n===1).length===g.hits.filter(n=>n===2).length?'引き分け':(g.hits.filter(n=>n===1).length>g.hits.filter(n=>n===2).length?'XEN':'LEO')+' の勝ち！'):timedOut?'時間終了':p===g.total?'全問正解！':'結果発表';
+ const result=p+'<small> / '+g.total+' 正解</small>';
+ const headline=timedOut?'時間終了':p===g.total?'全問正解！':'結果発表';
  render('result','<section class="inner result">'+bar()+'<div class="eyebrow">'+label()+'　'+section()+'</div><h1>'+headline+'</h1><div class="points">'+result+'</div><p class="note">'+elapsed+'秒経過　／　制限時間60秒</p><div class="buttons">'+button('retry',icon('reload')+'もう一度','secondary')+button('next','次のクイズ '+icon('next'),'primary')+'</div><h2>答え合わせ</h2>'+(missed.length?'<p class="tiny nope">10位圏外　'+missed.map(esc).join('、')+'</p>':'')+answers(q,g)+sources(q)+button('home','クイズ一覧に戻る','secondary wide')+'</section>');
 }
 review.onclick=()=>{
@@ -377,7 +374,6 @@ screen.addEventListener('click',e=>{
   case 'theme':topic=i;set=0;reviewReturn='home';if(phase==='review')showReview();else home();break;
   case 'select':set=i;mode='tap';ready();break;
   case 'mode':mode=btn.dataset.key;chooseMode();break;
-  case 'players':players=i;chooseMode();break;
   case 'all':{const list=[...screen.querySelectorAll('details')];const all=list.every(d=>d.open);list.forEach(d=>d.open=!all);break}
   case 'start':start();break;
   case 'pick':chooseCandidate(i,btn);break;
