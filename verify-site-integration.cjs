@@ -22,12 +22,28 @@ module.exports=async function(page,base,width,label){
    const works=await page.locator('#index-works-heading + .index-items > li a').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
    assert.equal(works.length,12);assert.equal(works[0],'./discover');
    const headings=page.locator('#creative-index .index-directory > section .index-heading');
-   assert.deepEqual(await headings.evaluateAll(rows=>rows.map(h=>h.id)),['index-about-heading','index-works-heading','index-places-heading']);
+   assert.deepEqual(await headings.evaluateAll(rows=>rows.map(h=>h.id)),[
+     'index-home-heading','index-news-heading','index-about-heading','index-works-heading',
+     'index-places-heading','index-pricing-heading','index-contact-heading'
+   ]);
    const heights=await headings.evaluateAll(rows=>rows.map(h=>h.getBoundingClientRect().height));
-   assert(heights[0]>=44 && heights.every(h=>h===heights[0]),'All three section headings have the same height');
+   assert(heights[0]>=44 && heights.every(h=>h===heights[0]),'All section headings have the same height');
    assert.equal(await page.locator('.index-directory a[href="./places"]').count(),1);
    assert.equal(await page.locator('#index-places-heading').evaluate(h=>h.closest('a').getAttribute('href')),'./places');
    assert.equal(await page.locator('#index-about-heading + ul a[href="./profile"]').count(),1);
+   // Keep each directory destination aligned with the drawer, including fragment links.
+   const navigation = (selector, prefix) => page.locator(selector).evaluateAll((links, prefix) =>
+     links.map(link => {
+       const en = link.querySelector('.' + prefix + '-en');
+       const ja = link.querySelector('.' + prefix + '-ja');
+       // Animated headings have two copies of the English text. Read only one.
+       return [link.getAttribute('href'), (en.querySelector('.xim-sr') || en).textContent.trim(), ja.textContent.trim()];
+     }), prefix);
+   const drawer = await navigation('#xen-menu a', 'xen-menu');
+   const directory = await navigation('#creative-index .index-directory a', 'index');
+   assert.deepEqual(directory, drawer, 'INDEX and menu links, labels and order');
+   assert.equal(new Set(directory.map(([href]) => href)).size, directory.length, 'Unique INDEX destinations');
+   assert.deepEqual(directory.slice(-2), [['./price','PRICING','料金案内'],['./studio#contact','CONTACT','制作相談']]);
    await screenshot(page,label+'-index');
    await page.goto(base+'/creator.html#creative-origin');await page.locator('#creative-origin img').scrollIntoViewIfNeeded();await page.waitForTimeout(1600);await pageChecks(page);
    const photo=await page.locator('#creative-origin img').evaluate(e=>({ok:e.complete&&e.naturalWidth>0&&/\/(?:xen-creator-sm-1215-13\.webp|creator-creative-origin-barcelona-pavilion\.jpeg)$/.test(e.currentSrc)&&e.getAttribute('width')==='1535',ratio:e.width/e.height,natural:e.naturalWidth/e.naturalHeight}));assert(photo.ok);assert(Math.abs(photo.ratio-photo.natural)<.01);

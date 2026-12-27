@@ -51,6 +51,9 @@ SOFTWARE. */
   const button = header.querySelector('.xen-header-toggle');
   const menu = header.querySelector('#xen-menu');
   if (!button || !menu) return;
+  // Match the main drawer on guides that still use the former DISCOVER label.
+  const discoverLabel = menu.querySelector('a[href="./discover"] .xen-menu-ja');
+  if (discoverLabel) discoverLabel.textContent = '全作品一覧';
   // Older static headers can still contain NEWS under ABOUT, or omit it entirely.
   const newsLink = menu.querySelector('a[href="./news"], a[href="./news.html"]');
   if (!newsLink?.classList.contains('xen-menu-category-link')) {
