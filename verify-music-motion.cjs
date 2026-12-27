@@ -10,7 +10,8 @@ const main=fs.readFileSync('sound.html','utf8').match(/<main[\s\S]*?<\/main>/)[0
 assert.equal(hash(main),'375a2f3ee26d4c7730a8bd67bc1b733d11d58ec9c48fdb0e6511e34f1d49c4ea');
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp'};
 const server=http.createServer((req,res)=>{
- const file=path.resolve('.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
+ const publicPath=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+ const file=path.resolve('.'+(publicPath==='/profile'?'/creator.html':publicPath));
  if(!file.startsWith(process.cwd()+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end();}
  res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res);
 });
@@ -94,7 +95,7 @@ async function run(browser,engine,width,height,base){
    }
    await page.goto(base+'/sound.html#blue-sleep',{waitUntil:'load'});await settled(page);await visible(page);
    await page.goto(base+'/design.html',{waitUntil:'load'});await page.goBack({waitUntil:'load'});await settled(page);await visible(page);
-   assert(page.url().endsWith('sound.html#blue-sleep'));
+   assert.equal(page.url(),base+(new URL(base).origin==='https://xencsj.github.io'?'/music':'/sound.html')+'#blue-sleep');
   }
   if([1440,390,375,320,768].includes(width))await require('./verify-site-integration.cjs')(page,base,width,label);
   // Native cross-document transition cancellation is expected during rapid history navigation.

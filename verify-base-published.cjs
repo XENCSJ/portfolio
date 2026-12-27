@@ -45,7 +45,7 @@ const card=(page,id)=>page.locator(`#cards [id="base-product-${id}"]`);
       page.setDefaultTimeout(30000);
       const errors=[];
       page.on('pageerror',error=>errors.push(error.message));
-      await page.goto(origin+'apparel.html?verify='+Date.now(),{waitUntil:'domcontentloaded'});
+      await page.goto(origin+'shop?verify='+Date.now(),{waitUntil:'domcontentloaded'});
       await page.waitForFunction(()=>document.body.dataset.feed==='ready');
       assert.equal(await page.locator('body').getAttribute('data-feed-updated-at'),expected.updated_at,'Use the exact published BASE timestamp');
       assert.equal(await page.locator('#feed-notice:visible').count(),0,'No BASE update banner in the storefront');
@@ -86,8 +86,7 @@ const card=(page,id)=>page.locator(`#cards [id="base-product-${id}"]`);
         }else if(id==='lapis-lazuli-ring'){
           assert.match(await page.locator('#cost').innerText(),/販売準備中/);
           assert.match(await buy.innerText(),/デザインを見る/);
-          assert.equal(new URL(await buy.evaluate(el=>el.href)).hash,'#lapis-lazuli-ring');
-          assert.match(new URL(await buy.evaluate(el=>el.href)).pathname,/\/design\.html$/);
+          assert.equal(await buy.evaluate(el=>el.href),origin+'design#lapis-lazuli-ring');
         }else{
           assert.equal(await buy.evaluate(el=>el.href),shop+'items/'+id);
           assert.match(await buy.innerText(),/オンラインストアで確認/);
@@ -95,7 +94,7 @@ const card=(page,id)=>page.locator(`#cards [id="base-product-${id}"]`);
         if(designTargets[id]){
           const link=page.locator('#more a').filter({hasText:'デザインを見る'});
           assert.equal(await link.count(),1);
-          assert.equal(await link.evaluate(a=>a.href),origin+'design.html#'+designTargets[id]);
+          assert.equal(await link.evaluate(a=>a.href),origin+'design#'+designTargets[id]);
           const destination=await page.context().newPage();
           await destination.goto(await link.evaluate(a=>a.href),{waitUntil:'domcontentloaded'});
           assert.equal(await destination.locator('#'+designTargets[id]).count(),1);

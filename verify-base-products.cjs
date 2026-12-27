@@ -129,8 +129,7 @@ const waitFeed = async (page,valid,expand=true) => {
         if(id==='lapis-lazuli-ring'){
           assert.match(await page.locator('#cost').innerText(),/販売準備中/);
           assert.match(await page.locator('#buy').innerText(),/デザインを見る/);
-          assert.equal(new URL(await page.locator('#buy').evaluate(a=>a.href)).hash,'#lapis-lazuli-ring');
-          assert.match(new URL(await page.locator('#buy').evaluate(a=>a.href)).pathname,/\/design\.html$/);
+          assert.equal(await page.locator('#buy').evaluate(a=>a.href),origin+'/design#lapis-lazuli-ring');
         }else{
           assert.equal(await page.locator('#buy').evaluate(a=>a.href),shop+'items/'+id);
           assert.match(await page.locator('#buy').innerText(),/オンラインストアで確認/);
@@ -142,11 +141,10 @@ const waitFeed = async (page,valid,expand=true) => {
         await open(page,id);
         const link=page.locator('#more a').filter({hasText:'デザインを見る'});
         const url=new URL(await link.evaluate(a=>a.href));
-        assert.match(url.pathname,/\/design\.html$/);
-        assert.equal(url.hash,'#'+target);
-        // Follow the link in a same-origin page, then verify the real DESIGN anchor.
+        assert.equal(url.href,origin+'/design#'+target);
+        // Python's fixture server needs the physical file for the public /design route.
         const destination=await page.context().newPage();
-        await destination.goto(origin+'/design.html#'+target);
+        await destination.goto(origin+'/design.html'+url.hash);
         assert.equal(await destination.locator('#'+target).isVisible(),true);
         await destination.close();
         await close(page);
@@ -215,7 +213,7 @@ const waitFeed = async (page,valid,expand=true) => {
       }
       assert.equal(await card(page,160077299).locator('.price').textContent(),priceText(complete.catalog.find(r=>r.id===160077299)));
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
-      // Preserve the original DESIGN disclosure and its legacy SHOP deep link.
+      // Preserve the original DESIGN disclosure and its SHOP deep link.
       await page.unroute('**/base-products.json');
       await page.route('**/base-products.json',route=>route.fulfill({json:fixture}));
       await page.goto(origin+'/design.html#kuro-usagi');
@@ -228,7 +226,7 @@ const waitFeed = async (page,valid,expand=true) => {
       const related=disclosure.locator('.base-product-link');
       await related.waitFor({state:'visible'});
       assert.equal(await related.getAttribute('href'),shop+'items/156849283');
-      assert.equal(await disclosure.locator('.design-apparel-page-link').getAttribute('href'),'./apparel.html#base-product-156849283');
+      assert.equal(await disclosure.locator('.design-apparel-page-link').getAttribute('href'),'./shop#base-product-156849283');
       await toggle.press('Enter');
       assert.equal(await toggle.getAttribute('aria-expanded'),'false');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);

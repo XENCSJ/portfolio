@@ -18,6 +18,9 @@ async function verify(name, engine, width, height, baseURL = base) {
       javaScriptEnabled: name !== 'no-js' });
     await page.route('**/*', route => {
       const request = route.request();
+      if (new URL(baseURL).hostname === '127.0.0.1' && request.url() === baseURL + 'profile') {
+        return route.fulfill({path: 'creator.html',contentType: 'text/html; charset=utf-8'});
+      }
       if (request.url().startsWith(baseURL) || request.resourceType() === 'image') return route.continue();
       return route.abort();
     });
@@ -37,10 +40,10 @@ async function verify(name, engine, width, height, baseURL = base) {
       await drawer.waitFor({state:'visible'});
       await drawer.locator('.xen-drawer-close').click();
       await drawer.waitFor({state:'hidden'});
-      const creator = page.locator('.orbit a[href="./creator.html"]');
+      const creator = page.locator('.orbit a[href="./profile"]');
       await creator.focus();
       await creator.press('Enter');
-      await page.waitForURL(baseURL + 'creator.html');
+      await page.waitForURL(baseURL + 'profile');
       const qa = page.locator('#xen-qa details');
       assert.equal(await qa.count(), 1);
       assert.equal(await qa.locator('.xen-qa-question').count(), 8);

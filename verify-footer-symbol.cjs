@@ -66,8 +66,8 @@ async function checkShared(page, file, width, mode, label) {
   assert.deepEqual(v.shortcuts,['ページ一覧','ページ上部へ']);assert.equal(v.up,'#top');
   assert.deepEqual(v.actions,file==='index.html'?[]:['制作について相談する','料金一覧を見る']);
   if(file!=='index.html'){
-    assert.equal(v.hrefs[0],file==='studio.html'?'#contact':'./studio.html#contact');
-    assert.match(v.hrefs[1],/^(?:\.\/price-list\.html(?:#price-section-\d+)?|#price-contents)$/);
+    assert.equal(v.hrefs[0],file==='studio.html'?'#contact':'./studio#contact');
+    assert.match(v.hrefs[1],/^(?:\.\/price(?:#price-section-\d+)?|#price-contents)$/);
   }
   await page.screenshot({path:out+'/'+label.replace('.html','.png')});
   if(mode!=='no-js'){

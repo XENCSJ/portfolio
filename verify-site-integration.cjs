@@ -20,7 +20,14 @@ module.exports=async function(page,base,width,label){
    const [left,right]=layout.about;
    assert(Math.abs(left.top-right.top)<1&&Math.abs(left.width-right.width)<1&&left.width>0&&left.right<=right.left+1,'Two equal ABOUT columns');
    const works=await page.locator('#index-works-heading + .index-items > li a').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
-   assert.equal(works.length,12);assert.equal(works[0],'./what-is-xen.html');
+   assert.equal(works.length,12);assert.equal(works[0],'./discover');
+   const headings=page.locator('#creative-index .index-directory > section .index-heading');
+   assert.deepEqual(await headings.evaluateAll(rows=>rows.map(h=>h.id)),['index-about-heading','index-works-heading','index-places-heading']);
+   const heights=await headings.evaluateAll(rows=>rows.map(h=>h.getBoundingClientRect().height));
+   assert(heights[0]>=44 && heights.every(h=>h===heights[0]),'All three section headings have the same height');
+   assert.equal(await page.locator('.index-directory a[href="./places"]').count(),1);
+   assert.equal(await page.locator('#index-places-heading').evaluate(h=>h.closest('a').getAttribute('href')),'./places');
+   assert.equal(await page.locator('#index-about-heading + ul a[href="./profile"]').count(),1);
    await screenshot(page,label+'-index');
    await page.goto(base+'/creator.html#creative-origin');await page.locator('#creative-origin img').scrollIntoViewIfNeeded();await page.waitForTimeout(1600);await pageChecks(page);
    const photo=await page.locator('#creative-origin img').evaluate(e=>({ok:e.complete&&e.naturalWidth>0&&/\/(?:xen-creator-sm-1215-13\.webp|creator-creative-origin-barcelona-pavilion\.jpeg)$/.test(e.currentSrc)&&e.getAttribute('width')==='1535',ratio:e.width/e.height,natural:e.naturalWidth/e.naturalHeight}));assert(photo.ok);assert(Math.abs(photo.ratio-photo.natural)<.01);
@@ -39,7 +46,7 @@ module.exports=async function(page,base,width,label){
    await page.waitForFunction(()=>Number(document.querySelector('.xd-gallery').dataset.changeCount)>=3,{},{timeout:20000});
    const updated=await page.locator('#random-discovery > .xd-mosaic > .xd-tile').evaluateAll(els=>els.map(e=>e.dataset.work));assert(updated.every(x=>!blocked.has(x)));
    await page.locator('#random-discovery > .xd-mosaic > .xd-tile').first().click();await page.locator('.xd-work-dialog[open]').waitFor();const firstWork=await page.locator('#random-discovery > .xd-mosaic > .xd-tile').first().getAttribute('data-work');assert.equal(await page.locator('.xd-work-origin-link').isVisible(),firstWork==='artworks-9c96fa42b34a','Origin link belongs to Mies only');await page.locator('.xd-work-dialog .xd-work-close').click();
-   await page.locator('[data-theme="past"]').click();await page.locator('[data-sign="past-1"] a').click();await page.waitForURL('**/creator.html#creative-origin');
+   await page.locator('[data-theme="past"]').click();await page.locator('[data-sign="past-1"] a').click();await page.waitForURL('**/profile#creative-origin');
    await page.waitForTimeout(1600);
    const originTop=await page.locator('#creative-origin').evaluate(e=>e.getBoundingClientRect().top);assert(originTop>=0&&originTop<220,'Origin anchor not visible '+originTop);
    await page.goBack();await page.locator('[data-panel="past"]:not([hidden])').waitFor();assert.equal(await page.locator('#xd-origin-detail').count(),0);await page.locator('.xd-theme-close').click();await page.waitForFunction(()=>!document.querySelector('.xd-theme-dialog').open&&!/^#(past|present|future|together)$/.test(location.hash));

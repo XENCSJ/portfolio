@@ -29,10 +29,15 @@ async function run() {
     page.on('pageerror', e=>errors.push(e.message));
     // Keep real local site assets; third-party media/analytics are outside this check.
     await page.route('**/*', route=>route.request().url().startsWith(base)?route.continue():route.abort());
+    // Match the Pages /shop alias on the workflow's static Python server.
+    if (new URL(base).hostname==='127.0.0.1') {
+      await page.route(base+'shop',route=>route.fulfill({path:'apparel.html',contentType:'text/html; charset=utf-8'}));
+    }
     try {
       for (const slug of pages) {
         console.log('CHECK',name,slug);
         assert.equal((await page.goto(base+slug+'.html',{waitUntil:'domcontentloaded'})).status(),200);
+        const pageURL=page.url();
         const header=page.locator('#xen-site-header');
         const cart=header.locator('.xen-header-cart');
         const toggle=header.locator('.xen-header-toggle');
@@ -55,7 +60,7 @@ async function run() {
         await toggle.click();
         await expect(page.locator('#xen-drawer')).toBeVisible();
         await expect(toggle).toHaveAttribute('aria-expanded','true');
-        const shop=page.locator('#xen-menu a[href="./apparel.html"]');
+        const shop=page.locator('#xen-menu a[href="./shop"]');
         await shop.scrollIntoViewIfNeeded();
         const menuIcon=shop.locator('svg');
         await rendered(menuIcon);
@@ -75,11 +80,11 @@ async function run() {
         if(slug==='index') {
           await page.waitForTimeout(9000);
           await page.screenshot({path:`${output}/${name}-index.png`});
-          const item=page.locator('.index-directory a[href="./apparel.html"]');
+          const item=page.locator('.index-directory a[href="./shop"]');
           await item.scrollIntoViewIfNeeded();
           await rendered(item.locator('svg'));
           await page.screenshot({path:`${output}/${name}-index-directory.png`});
-          await item.click(); await expect(page).toHaveURL(base+'apparel.html');
+          await item.click(); await expect(page).toHaveURL(base+'shop');
           await page.goto(base+slug+'.html',{waitUntil:'domcontentloaded'});
         }
         if(slug==='creator') {
@@ -91,10 +96,10 @@ async function run() {
           await page.screenshot({path:`${output}/${name}-creator.png`});
         }
         if(slug==='studio') {
-          const link=page.locator('.studio-service-link[href="./apparel.html"]');
+          const link=page.locator('.studio-service-link[href="./shop"]');
           await link.scrollIntoViewIfNeeded(); await rendered(link.locator('svg'));
           await page.screenshot({path:`${output}/${name}-studio.png`});
-          await link.click(); await expect(page).toHaveURL(base+'apparel.html');
+          await link.click(); await expect(page).toHaveURL(base+'shop');
           await page.goto(base+slug+'.html',{waitUntil:'domcontentloaded'});
         }
         // Isolate navigation from the external shop availability, checked separately on the live site.
@@ -103,13 +108,13 @@ async function run() {
         if(options.hasTouch) await cart.tap(); else await cart.click();
         const popup=await popupPromise;
         await expect(popup).toHaveURL('https://xen.official.ec/');
-        await expect(page).toHaveURL(base+slug+'.html');
+        await expect(page).toHaveURL(pageURL);
         assert.equal(await popup.evaluate(()=>window.opener),null);
         await popup.close();
         await ctx.unroute('https://xen.official.ec/');
         await page.goto(base+slug+'.html',{waitUntil:'domcontentloaded'});
-        await toggle.click(); await page.locator('#xen-menu a[href="./apparel.html"]').click();
-        await expect(page).toHaveURL(base+'apparel.html');
+        await toggle.click(); await page.locator('#xen-menu a[href="./shop"]').click();
+        await expect(page).toHaveURL(base+'shop');
         results.push({profile:name,page:slug,passed:true,geometry,menu:styles});
         console.log('PASS',name,slug);
       }

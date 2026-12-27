@@ -166,7 +166,7 @@ const discoveryAnchors=['466b57eb2367','f475cac02654','e5442beef419','bff9d975c1
       }
       await page.locator('#hamburger').click();
       await page.locator('#xen-drawer[open]').waitFor({state:'visible'});
-      assert.equal(await page.locator('#xen-menu a[aria-current="page"]').getAttribute('href'),'./apparel.html');
+      assert.equal(await page.locator('#xen-menu a[aria-current="page"]').getAttribute('href'),'./shop');
       await page.keyboard.press('Escape');
       await page.locator('#xen-drawer[open]').waitFor({state:'hidden'});
       await page.evaluate(()=>scrollTo(0,0));
