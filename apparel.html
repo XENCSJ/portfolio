@@ -93,6 +93,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/portfolio/apple-touch-icon.png?v=xen-mono80-20261028">
 <link rel="manifest" href="/portfolio/manifest.webmanifest?v=xen-mono80-20261028">
 <style>
+#media{background:var(--paper);color:var(--ink);padding:clamp(44px,5vw,90px) var(--pad);border-top:1px solid var(--edge)}
+#media .section-title span{color:var(--faint)}
+#media .press p{color:#49494e}
 #films{margin:0 auto;width:min(calc(100% - 2 * var(--rv-pad)),880px);--film-gap:clamp(7px,2.2vw,18px);color:var(--rv-text)}
 #films .xf-screen{display:block;position:relative;aspect-ratio:16/9;background:#141414;overflow:hidden}
 #films :is(.xf-screen a,.xf-screen iframe,.xf-screen img,.xf-image img){width:100%;height:100%;display:block;object-fit:cover;border:0}
@@ -206,16 +209,14 @@
     </div>
     <div class="all-store"><a href="https://xen.official.ec/" rel="noopener noreferrer" target="_blank">オンラインストアですべての商品を見る<svg aria-hidden="true"><use href="#arrow"></use></svg></a></div>
   </section>
-  <div class="dark">
-    <section id="media">
-      <div class="section-title"><h2>MEDIA</h2><span>着用実績</span></div>
-      <div class="press">
-        <div><h3>ABCテレビ『ミス・ターゲット』第3話</h3><p>XEN APPAREL フーディを<span>ご着用いただきました。</span></p></div>
-        <button data-viewer="drama"><img data-img="drama" src="./xen-shop26-drama.webp" width="630" height="1160" decoding="async" loading="lazy" id="discovery-work-ccc341888110" alt="『ミス・ターゲット』ポスターを拡大"></button>
-        <button data-viewer="grey"><img data-img="grey" src="./xen-shop26-grey.webp" width="866" height="1160" decoding="async" loading="lazy" id="discovery-work-e383897c2978" alt="グレーのXENフーディを拡大"></button>
-      </div>
-    </section>
-  </div>
+  <section id="media">
+    <div class="section-title"><h2>MEDIA</h2><span>着用実績</span></div>
+    <div class="press">
+      <div><h3>ABCテレビ『ミス・ターゲット』第3話</h3><p>XEN APPAREL フーディを<span>ご着用いただきました。</span></p></div>
+      <button data-viewer="drama"><img data-img="drama" src="./xen-shop26-drama.webp" width="630" height="1160" decoding="async" loading="lazy" id="discovery-work-ccc341888110" alt="『ミス・ターゲット』ポスターを拡大"></button>
+      <button data-viewer="grey"><img data-img="grey" src="./xen-shop26-grey.webp" width="866" height="1160" decoding="async" loading="lazy" id="discovery-work-e383897c2978" alt="グレーのXENフーディを拡大"></button>
+    </div>
+  </section>
 </main>
 <footer class="rv-footer" id="contact" data-footer-version="20261027-vertical1"><div class="rv-end"><nav aria-label="制作のご案内" class="rv-actions"><a class="rv-action rv-contact" href="./studio.html#contact"><svg class="rv-icon" width="21" height="21" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="m3 6 9 7 9-7"></path></svg><span>制作について相談する</span><svg class="rv-icon" width="17" height="17" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></a><a class="rv-action rv-price" href="./price-list.html"><svg class="rv-icon" width="21" height="21" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11Z"></path><circle cx="7.5" cy="7.5" r="1"></circle></svg><span>料金一覧を見る</span><svg class="rv-icon" width="17" height="17" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></a></nav><nav class="rv-shortcuts" aria-label="ページ移動"><button type="button" data-rv-menu=""><svg class="rv-icon" width="16" height="16" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg>ページ一覧</button><a href="#top" data-rv-up="">ページ上部へ<svg class="rv-icon" width="17" height="17" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 3v17l-6-6m6 6 6-6"></path></svg></a></nav><a class="rv-logo" href="./" aria-label="XEN トップページへ"><img src="./XEN_logo_fixed_black.svg" width="49" height="50" alt="XEN"></a><p>© XEN CREATIVE STUDIO JAPAN</p></div></footer>
 <dialog id="item" aria-labelledby="productTitle" data-placement="shop_detail">
