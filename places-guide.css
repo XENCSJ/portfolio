@@ -9,9 +9,9 @@ body#top.places-page main#main-content{width:100%;max-width:840px;padding-inline
 :is(.p-places,#p-sheet) .ico{display:block;flex:none}
 :is(.p-places,#p-sheet) :is(a,button,summary):focus-visible{outline:2px solid var(--p-gold);outline-offset:2px}
 .p-filters{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
-#p-list .p-locationlist{scroll-margin-top:84px}
-.p-filters button{position:relative;border-bottom:1px solid var(--p-line);color:var(--p-muted);min-height:47px;font-size:.85rem;line-height:1.45;letter-spacing:0;text-align:center}
-.p-filters button[aria-pressed=true]{color:var(--p-gold)}
+#p-list .p-locationlist{scroll-margin-top:168px}
+.p-places .p-filters :is(button,a){display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid var(--p-line);color:var(--p-muted);min-height:47px;font-size:.85rem;line-height:1.45;letter-spacing:0;text-align:center}
+.p-places .p-filters :is(button,a):hover,.p-places .p-filters button[aria-pressed=true]{color:var(--p-gold)}
 .p-filters button[aria-pressed=true]::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--p-gold)}
 .p-section-title{display:flex;align-items:center;gap:11px;line-height:1.32;padding:0 0 14px;border-bottom:1px solid var(--p-line);font-size:.89rem;font-weight:400;letter-spacing:.095em;margin:0}
 .p-section-title small{margin-left:auto;font-size:.79rem;letter-spacing:.025em;text-align:right;color:var(--p-gold)}
@@ -84,4 +84,6 @@ body#top.places-page main#main-content{width:100%;max-width:840px;padding-inline
 .p-places .p-order{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;min-height:46px;font-size:.82rem;color:var(--p-muted);border-bottom:1px solid var(--p-line)}
 .p-places .p-order select{background:#000;color:var(--p-gold);padding:0 2px 0 12px;min-height:44px;font:inherit;border:none;cursor:pointer}
 .p-places .p-order select:focus-visible{outline:1px solid var(--p-gold);outline-offset:-1px}
+.p-spotcopy .p-store-name{word-break:keep-all}
 .p-spotcopy time{color:var(--p-muted);margin-right:.9em;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:340px){.p-places .p-spot{gap:8px}.p-spotcopy{font-size:.81rem}}

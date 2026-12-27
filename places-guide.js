@@ -9,7 +9,8 @@
   const firstRow = locations.querySelector('[data-p-place="0"]');
 
   const sorter = locations.querySelector('#p-sort');
-  const rows = [...locations.querySelectorAll('.p-spot')];
+  // Guides with no published video stay above the YouTube date controls.
+  const rows = [...locations.querySelectorAll('.p-spot')].filter(row => row.querySelector('time'));
   const published = row => row.querySelector('time').dateTime;
   function sortRows() {
     const asc = sorter.value === 'old' && !sorter.parentElement.hidden;

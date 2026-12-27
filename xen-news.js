@@ -201,7 +201,7 @@
   const initialRows = Array.from(results.children);
   results.style.setProperty('--story-count', String(Math.max(1, initialRows.length - 1)));
   const rows = new Map(initialRows.map(li => [li.dataset.newsId, li]));
-  const archive = fetch('./news-archive.json?v=20261223-renewal3', { cache: 'no-cache' })
+  const archive = fetch('./news-archive.json?v=20261227-cover', { cache: 'no-cache' })
     .then(response => {
       if (!response.ok) throw new Error('NEWS archive unavailable');
       return response.json();
@@ -282,7 +282,7 @@
     link.href = item.url;
     if (item.contentIds?.some(id => id.startsWith('youtube:'))) link.dataset.video = 'true';
     const frame = build('span','news-thumb');
-    if (item.topics.includes('website')) frame.classList.add('is-logo');
+    if (item.preview === './xen-header-logo.png') frame.classList.add('is-logo');
     const image = new Image(480,270);
     image.alt = '';
     image.decoding = 'async';
