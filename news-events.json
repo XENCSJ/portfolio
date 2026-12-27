@@ -1428,4 +1428,43 @@
       "note": "Both official BASE product pages were verified. Date identifies this announcement, not the individual product release dates."
     }
   }
+,
+  {
+    "id": "video-fB921T_TP68",
+    "article": true,
+    "category": "YOUTUBE",
+    "date": "2026-12-27",
+    "publishedAt": "2026-12-27T11:41:09Z",
+    "title": "クリスマス、何が欲しい？街の女性に「過去最悪のプレゼント」まで聞いてみた",
+    "url": "https://www.youtube.com/watch?v=fB921T_TP68",
+    "thumbnail": "https://i.ytimg.com/vi/fB921T_TP68/hqdefault.jpg",
+    "contentIds": [
+      "youtube:fB921T_TP68"
+    ],
+    "membersOnly": false,
+    "evidence": {
+      "video": "https://www.youtube.com/watch?v=fB921T_TP68"
+    },
+    "metadataEvidence": {
+      "video": "https://www.youtube.com/watch?v=fB921T_TP68"
+    }
+  },
+  {
+    "id": "places-guide-shibuya-aonodokutsu-2026",
+    "article": true,
+    "category": "PLACES",
+    "date": "2026-12-27",
+    "title": "青の洞窟 SHIBUYA 2026のおでかけガイドを追加",
+    "url": "./places-shibuya-aonodokutsu-2026.html",
+    "contentIds": [
+      "place:shibuya-aonodokutsu-2026"
+    ],
+    "thumbnail": "https://i.ytimg.com/vi/fB921T_TP68/maxresdefault.jpg",
+    "evidence": {
+      "video": "https://www.youtube.com/watch?v=fB921T_TP68",
+      "guide": "https://xencsj.github.io/portfolio/places-shibuya-aonodokutsu-2026.html",
+      "official": "https://shibuya-aonodokutsu.jp/"
+    },
+    "publishedAt": "2026-12-27T11:41:09Z"
+  }
 ]
