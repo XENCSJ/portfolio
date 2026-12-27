@@ -52,16 +52,16 @@ SOFTWARE. */
   const menu = header.querySelector('#xen-menu');
   if (!button || !menu) return;
   // Older static headers can still contain NEWS under ABOUT, or omit it entirely.
-  const newsLink = menu.querySelector('a[href="./news.html"]');
+  const newsLink = menu.querySelector('a[href="./news"], a[href="./news.html"]');
   if (!newsLink?.classList.contains('xen-menu-category-link')) {
     const section = document.createElement('section');
     section.className = 'xen-menu-category';
-    section.innerHTML = '<h2 class="xen-menu-heading"><a class="xen-menu-link xen-menu-category-link" href="./news.html"><span class="xen-menu-en" lang="en">NEWS</span><span class="xen-menu-ja" lang="ja">お知らせ・最新情報</span></a></h2>';
+    section.innerHTML = '<h2 class="xen-menu-heading"><a class="xen-menu-link xen-menu-category-link" href="./news"><span class="xen-menu-en" lang="en">NEWS</span><span class="xen-menu-ja" lang="ja">お知らせ・最新情報</span></a></h2>';
     newsLink?.closest('li')?.remove();
     menu.querySelector('.xen-menu-home').after(section);
   }
   if (document.body.classList.contains('news-page')) {
-    menu.querySelector('a[href="./news.html"]')?.setAttribute('aria-current', 'page');
+    menu.querySelector('a[href="./news"], a[href="./news.html"]')?.setAttribute('aria-current', 'page');
   }
   // Reuse the INDEX line-art vocabulary; decorate only labels already in this menu.
   // UI policy: no decorative emoji in navigation. Use existing gold SVG icons only;
@@ -670,7 +670,7 @@ SOFTWARE. */
 
 ;
 (() => {
-  const live = location.origin === "https://xencsj.github.io" && /^\/portfolio\/places(?:-[a-z0-9-]+)?\.html$/.test(location.pathname);
+  const live = location.origin === "https://xencsj.github.io" && /^\/portfolio\/places(?:-[a-z0-9-]+)?(?:\.html)?$/.test(location.pathname);
   if (live) {
     if (!window.gtag) {
       window.dataLayer = window.dataLayer || [];
@@ -684,7 +684,7 @@ SOFTWARE. */
     }
     if (!window.__xenAnalyticsBound) {
       const a = document.createElement("script");
-      a.src = "./xen-analytics.js";
+      a.src = "./xen-analytics.js?v=20261227-paths1";
       document.head.append(a);
     }
   }
@@ -714,8 +714,8 @@ SOFTWARE. */
       label.textContent = label.textContent.replace("ロケ体験記", "動画のロケ地").replace("訪問前ガイド", "行きたい場所");
       const section = label.textContent.includes("行きたい場所") ? "guides" : "locations";
       const page = article.closest(".page.article") || article;
-      page.querySelectorAll('a[href="./places.html#winter"], a[href="./places.html#all"]').forEach(back => {
-        back.href = "./places.html#" + section;
+      page.querySelectorAll('a[href="./places#winter"], a[href="./places#all"]').forEach(back => {
+        back.href = "./places#" + section;
       });
     }
     article.querySelectorAll(":scope > .pl-ref").forEach(ref => {
@@ -725,12 +725,12 @@ SOFTWARE. */
     });
 
     // Keep the invitation at the end of the guide, above sources and related links.
-    if (article.querySelector('a[href$="creator.html#meet-xen"]')) return;
+    if (article.querySelector('a[href$="profile#meet-xen"]')) return;
     const row = document.createElement("div");
     row.className = "pl-links";
     const link = document.createElement("a");
     link.className = "textlink";
-    link.href = "./creator.html#meet-xen";
+    link.href = "./profile#meet-xen";
     link.textContent = "XENと一緒に行く";
     const arrow = document.createElement("span");
     arrow.className = "pl-arrow";
@@ -802,6 +802,6 @@ if(document.body.classList.contains('book')){
 if (location.protocol==="file:") {
   document.querySelectorAll('#xen-site-header a[href^="./"],#xen-menu a[href^="./"], footer a[href^="./"]').forEach(a=>{
     const u=a.getAttribute('href');
-    if(!u.includes('places.html'))a.href=new URL(u,"https://xencsj.github.io/portfolio/").href;
+    if(!u.startsWith('./places'))a.href=new URL(u,"https://xencsj.github.io/portfolio/").href;
   });
 }

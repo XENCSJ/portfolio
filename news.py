@@ -9,7 +9,7 @@ from urllib.parse import quote, unquote, urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parent
 JST = timezone(timedelta(hours=9))
-# Keep historical category IDs and URLs stable; translate labels only at render time.
+# Keep historical category IDs and source filenames for publication records.
 CATEGORY_TITLES = json.loads((ROOT / 'category-titles.json').read_text())
 DISPLAY_CATEGORIES = {category.upper(): titles['en'] for category, titles in CATEGORY_TITLES.items()}
 DISPLAY_CATEGORIES.update({'APPAREL': 'APPAREL', 'YOUTUBE': 'YouTube', 'WEBSITE': 'NEWS'})
@@ -321,7 +321,7 @@ def card(item, eager=False, home=False):
     cover = (f'<span class="{css}"><img src="{esc(thumb)}" alt="" width="480" height="270" '
              f'loading="{"eager" if eager else "lazy"}" decoding="async"'
              + (' fetchpriority="high"' if eager else '') + f'>{badge}</span>')
-    url = article_url(item)
+    url = public_href(article_url(item))
     tag = 'a' if url else 'div'
     href = f' href="{esc(url)}"' if url else ''
     if url and urlsplit(url).hostname in ('youtu.be', 'www.youtube.com', 'youtube.com'):
@@ -346,6 +346,34 @@ def page_name(number):
     return 'news.html' if number == 1 else f'news-{number}.html'
 
 SITE_URL = 'https://xencsj.github.io/portfolio/'
+# Public URLs only. Archive checks and content fingerprints use the original files.
+PUBLIC_PATHS = {
+    'creator.html': 'profile',
+    'what-is-xen.html': 'discover',
+    'artworks.html': 'art',
+    'snap.html': 'photo',
+    'sound.html': 'music',
+    'apparel.html': 'shop',
+    'sns-management.html': 'sns',
+    'storybooks.html': 'books',
+    'animation.html': 'anime',
+    'architecture.html': 'arch',
+    'cinematic.html': 'film',
+    'price-list.html': 'price',
+    'studio.html': 'studio',
+    'design.html': 'design',
+    'space.html': 'space',
+    'news.html': 'news',
+    'places.html': 'places',
+    'quiz.html': 'quiz'
+}
+
+def public_href(url):
+    if not url or not url.startswith('./'):
+        return url
+    path = urlsplit(url).path
+    return './' + PUBLIC_PATHS.get(path[2:], path[2:]) + url[len(path):]
+
 
 def news_metadata(number, items):
     title = 'XENの最新情報｜XEN CREATIVE INDEX' if number == 1 else f'NEWS（{number}ページ目）｜XEN CREATIVE INDEX'
@@ -354,7 +382,7 @@ def news_metadata(number, items):
         description = f'XENのお知らせ一覧、{number}ページ目。過去の作品公開や活動の記録を掲載。'
     if items:
         description += f'収録期間は{items[-1]["date"]}〜{items[0]["date"]}。'
-    url = SITE_URL + page_name(number)
+    url = SITE_URL + PUBLIC_PATHS.get(page_name(number), page_name(number))
     image = urljoin(SITE_URL, items[0]['thumbnail'] if items else LOGO)
     schema = {
         '@context': 'https://schema.org',
@@ -365,7 +393,7 @@ def news_metadata(number, items):
         'description': description,
         'inLanguage': 'ja',
         'isPartOf': {'@id': SITE_URL + '#website'},
-        'about': {'@id': SITE_URL + 'creator.html#xen'},
+        'about': {'@id': SITE_URL + 'profile#xen'},
         'breadcrumb': {
             '@type': 'BreadcrumbList',
             'itemListElement': [
@@ -445,9 +473,11 @@ def sitemap(page_count, generated=None):
         for filename in ['places.html', *guides.pages]:
             if filename not in paths and (filename in generated or (ROOT / filename).is_file()):
                 paths.append(filename)
+    if 'quiz.html' in generated or (ROOT / 'quiz.html').is_file():
+        paths.append('quiz.html')
     urls = []
     for path in paths:
-        url = SITE_URL + path
+        url = SITE_URL + PUBLIC_PATHS.get(path, path)
         name = path or 'index.html'
         source = generated.get(name)
         if source is None and (ROOT / name).exists():
@@ -467,7 +497,7 @@ def pager(number, count):
     def control(target, text, name, rel):
         if not 1 <= target <= count:
             return f'<span class="disabled" aria-disabled="true" aria-label="{name}">{text}</span>'
-        return f'<a href="./{page_name(target)}#news-list" aria-label="{name}"{rel}>{text}</a>'
+        return f'<a href="./{PUBLIC_PATHS.get(page_name(target), page_name(target))}#news-list" aria-label="{name}"{rel}>{text}</a>'
     links = [control(number - 1, '〈', '前のページ', ' rel="prev"')]
     for n in range(1, count + 1):
         links.append(f'<span aria-current="page" aria-label="{n}ページ目">{n}</span>' if n == number

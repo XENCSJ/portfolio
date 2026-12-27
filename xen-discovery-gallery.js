@@ -147,7 +147,7 @@
  function setIdentity(node,w){
   node.classList.toggle('xd-video-tile',Boolean(w.videoId));
   node.classList.toggle('xd-cover-tile',fillsFrame(w));
-  node.href=w.href;node.dataset.work=w.id;node.dataset.workId=w.id;
+  node.href=window.xenPublicHref?.(w.href) ?? w.href;node.dataset.work=w.id;node.dataset.workId=w.id;
   node.setAttribute('aria-label',w.title+' — '+w.genre+'の詳細を表示');
   node.setAttribute('aria-haspopup','dialog');
  }
@@ -421,7 +421,7 @@
  }
  function setLink(link,href,label){
   link.hidden=!href;if(!href)return;
-  link.href=href;
+  link.href=window.xenPublicHref?.(href) ?? href;
   const ext=/^https?:/i.test(href);
   if(ext){link.target='_blank';link.rel='noopener noreferrer'}
   else{link.removeAttribute('target');link.removeAttribute('rel')}

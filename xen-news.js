@@ -279,7 +279,7 @@
     const li = document.createElement('li');
     li.dataset.newsId = item.id;
     const link = build('a','news-card');
-    link.href = item.url;
+    link.href = window.xenPublicHref?.(item.url) ?? item.url;
     if (item.contentIds?.some(id => id.startsWith('youtube:'))) link.dataset.video = 'true';
     const frame = build('span','news-thumb');
     if (item.preview === './xen-header-logo.png') frame.classList.add('is-logo');

@@ -24,6 +24,12 @@ def video(id='ABCdef12345', title='作品名', members=True):
             'publishedAt': '2026-10-19T18:15:00Z', 'membersOnly': members}
 
 class NewsTests(unittest.TestCase):
+    def test_public_paths_preserve_queries_and_fragments(self):
+        self.assertEqual(news.public_href('./creator.html?from=top#meet-xen'), './profile?from=top#meet-xen')
+        self.assertEqual(news.public_href('./apparel.html'), './shop')
+        self.assertEqual(news.public_href('./places-chiikawa.html'), './places-chiikawa.html')
+        self.assertEqual(news.public_href('https://example.org/sound.html'), 'https://example.org/sound.html')
+
     def test_character_pages_have_stable_canonical_sitemap_entries(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(news, 'ROOT', Path(directory)):
             pages = {'shirowashi.html': 'Shiro', 'takoleo.html': 'Tako'}
@@ -52,9 +58,9 @@ class NewsTests(unittest.TestCase):
                 modified = news.sitemap(1)
                 dates = {e.findtext('{*}loc'): e.findtext('{*}lastmod') for e in ET.fromstring(modified)}
                 self.assertEqual(dates[news.SITE_URL], '2026-11-15')
-                self.assertEqual(dates[news.SITE_URL + 'creator.html'], '2026-11-22')
+                self.assertEqual(dates[news.SITE_URL + 'profile'], '2026-11-22')
                 # No fabricated update date for a page whose source is unavailable.
-                self.assertIsNone(dates[news.SITE_URL + 'sound.html'])
+                self.assertIsNone(dates[news.SITE_URL + 'music'])
 
     def test_sitemap_uses_pending_news_and_removes_obsolete_pages(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -67,7 +73,7 @@ class NewsTests(unittest.TestCase):
                 pending = {'news.html': 'new news', 'news-2.html': 'older news'}
                 updated = news.sitemap(2, pending)
                 entries = {e.findtext('{*}loc'): e.findtext('{*}lastmod') for e in ET.fromstring(updated)}
-                self.assertEqual(entries[news.SITE_URL + 'news.html'], '2026-11-16')
+                self.assertEqual(entries[news.SITE_URL + 'news'], '2026-11-16')
                 self.assertEqual(entries[news.SITE_URL + 'news-2.html'], '2026-11-16')
                 self.assertNotIn(news.SITE_URL + 'news-3.html', entries)
                 (root / 'sitemap.xml').write_text(updated)
@@ -211,7 +217,7 @@ class NewsTests(unittest.TestCase):
                         source = (root / news.page_name(number)).read_text()
                         raw = re.search(r'<script type="application/ld\+json">(.*?)</script>', source, re.S).group(1)
                         schema = json.loads(raw)
-                        expected = news.SITE_URL + news.page_name(number)
+                        expected = news.SITE_URL + ('news' if number == 1 else news.page_name(number))
                         self.assertEqual(schema['url'], expected)
                         self.assertEqual(schema['@id'], expected + '#webpage')
                         self.assertEqual(schema['breadcrumb']['itemListElement'][-1]['item'], expected)

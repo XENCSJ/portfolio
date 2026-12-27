@@ -66,7 +66,7 @@
  switches.forEach(button=>button.addEventListener('click',()=>select(button.dataset.switch)));
  dialog.querySelector('.xd-theme-close').addEventListener('click',()=>close());
  dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
- const sync=()=>{if(location.hash==='#past/origin'){location.replace('./creator.html#creative-origin');return;}const id=hashTheme();if(id){if(current!==id)open(id);}else close(false);};
+ const sync=()=>{if(location.hash==='#past/origin'){location.replace('./profile#creative-origin');return;}const id=hashTheme();if(id){if(current!==id)open(id);}else close(false);};
  addEventListener('popstate',sync);addEventListener('hashchange',sync);
  // Close before navigation is cached so Back restores the original exploration screen.
  addEventListener('pagehide',()=>{if(dialog.open){animation?.cancel();dialog.close();current='';closing=false;document.body.classList.remove('xd-modal-open');document.body.style.top='';}});

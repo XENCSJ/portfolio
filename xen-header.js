@@ -52,27 +52,38 @@ SOFTWARE. */
   const menu = header.querySelector('#xen-menu');
   if (!button || !menu) return;
   // Normalize the shared navigation on every page, including older generated HTML.
-  const discoverLink=menu.querySelector('a[href="./what-is-xen.html"]');
+  const discoverLink=menu.querySelector('a[href="./discover"], a[href="./what-is-xen.html"]');
   const discoverLabel=discoverLink?.querySelector('.xen-menu-ja');
   if(discoverLabel) discoverLabel.textContent='全作品一覧';
-  const placesLink=menu.querySelector('a[href="./places.html"]');
-  if(!placesLink && discoverLink){
-    const li=document.createElement('li');
-    li.innerHTML='<a class="xen-menu-link" href="./places.html"><span class="xen-menu-en" lang="en">PLACES</span><span class="xen-menu-ja" lang="ja">おでかけガイド</span></a>';
-    const cinema=menu.querySelector('a[href="./cinematic.html"]')?.closest('li');
-    (cinema || discoverLink.closest('li'))?.after(li);
+  // PLACES is a single top-level link, also on older pages with a WORKS list.
+  let placesLink = menu.querySelector('a[href="./places"], a[href="./places.html"]');
+  if (!placesLink?.classList.contains('xen-menu-category-link') && discoverLink) {
+    const section = document.createElement('section');
+    section.className = 'xen-menu-category';
+    const heading = document.createElement('h2');
+    heading.className = 'xen-menu-heading';
+    placesLink?.closest('li')?.remove();
+    if (!placesLink) {
+      placesLink = document.createElement('a');
+      placesLink.innerHTML = '<span class="xen-menu-en" lang="en">PLACES</span><span class="xen-menu-ja" lang="ja">おでかけ</span>';
+    }
+    placesLink.href = './places';
+    placesLink.classList.add('xen-menu-link', 'xen-menu-category-link');
+    heading.append(placesLink);
+    section.append(heading);
+    discoverLink.closest('.xen-menu-category')?.after(section);
   }
   // Older static headers can still contain NEWS under ABOUT, or omit it entirely.
-  const newsLink = menu.querySelector('a[href="./news.html"]');
+  const newsLink = menu.querySelector('a[href="./news"], a[href="./news.html"]');
   if (!newsLink?.classList.contains('xen-menu-category-link')) {
     const section = document.createElement('section');
     section.className = 'xen-menu-category';
-    section.innerHTML = '<h2 class="xen-menu-heading"><a class="xen-menu-link xen-menu-category-link" href="./news.html"><span class="xen-menu-en" lang="en">NEWS</span><span class="xen-menu-ja" lang="ja">お知らせ・最新情報</span></a></h2>';
+    section.innerHTML = '<h2 class="xen-menu-heading"><a class="xen-menu-link xen-menu-category-link" href="./news"><span class="xen-menu-en" lang="en">NEWS</span><span class="xen-menu-ja" lang="ja">お知らせ・最新情報</span></a></h2>';
     newsLink?.closest('li')?.remove();
     menu.querySelector('.xen-menu-home').after(section);
   }
   if (document.body.classList.contains('news-page')) {
-    menu.querySelector('a[href="./news.html"]')?.setAttribute('aria-current', 'page');
+    menu.querySelector('a[href="./news"], a[href="./news.html"]')?.setAttribute('aria-current', 'page');
   }
   // Reuse the INDEX line-art vocabulary; decorate only labels already in this menu.
   // UI policy: no decorative emoji in navigation. Use existing gold SVG icons only;

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://xencsj.github.io/portfolio/creator.html</loc>
+    <loc>https://xencsj.github.io/portfolio/profile</loc>
     <image:image>
       <image:loc>https://xencsj.github.io/portfolio/creator-profile-20261123.jpeg</image:loc>
     </image:image>
@@ -76,7 +76,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://xencsj.github.io/portfolio/design.html</loc>
+    <loc>https://xencsj.github.io/portfolio/design</loc>
     <image:image>
       <image:loc>https://xencsj.github.io/portfolio/xen-design-shirowashi-views.jpeg</image:loc>
     </image:image>
@@ -106,7 +106,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://xencsj.github.io/portfolio/animation.html</loc>
+    <loc>https://xencsj.github.io/portfolio/anime</loc>
     <image:image>
       <image:loc>https://i.ytimg.com/vi/yyv2a1BefM4/maxresdefault.jpg</image:loc>
     </image:image>
@@ -130,7 +130,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://xencsj.github.io/portfolio/artworks.html</loc>
+    <loc>https://xencsj.github.io/portfolio/art</loc>
     <image:image>
       <image:loc>https://xencsj.github.io/portfolio/xen-artwork-20261216-karappobus-koro-thumb.webp</image:loc>
     </image:image>
@@ -427,7 +427,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://xencsj.github.io/portfolio/apparel.html</loc>
+    <loc>https://xencsj.github.io/portfolio/shop</loc>
     <image:image>
       <image:loc>https://xencsj.github.io/portfolio/xen-apparel-hoodie-back.jpeg</image:loc>
     </image:image>
@@ -553,7 +553,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://xencsj.github.io/portfolio/sound.html</loc>
+    <loc>https://xencsj.github.io/portfolio/music</loc>
     <image:image>
       <image:loc>https://xencsj.github.io/portfolio/xen-blue-sleep-cover.jpg</image:loc>
     </image:image>

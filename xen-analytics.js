@@ -7,6 +7,37 @@
 
   const measurementId = 'G-E7KV6PL3GD';
   const basePath = new URL('./', window.location.href).pathname;
+  // Keep GA4 work categories stable across public URL changes.
+  const routes = new Map(Object.entries({
+    "creator.html": "profile",
+    "what-is-xen.html": "discover",
+    "artworks.html": "art",
+    "snap.html": "photo",
+    "sound.html": "music",
+    "apparel.html": "shop",
+    "sns-management.html": "sns",
+    "storybooks.html": "books",
+    "animation.html": "anime",
+    "architecture.html": "arch",
+    "cinematic.html": "film",
+    "price-list.html": "price",
+    "studio.html": "studio",
+    "design.html": "design",
+    "space.html": "space",
+    "news.html": "news",
+    "places.html": "places",
+    "quiz.html": "quiz"
+  }));
+  const sources = new Map([...routes].map(([file, slug]) => [slug, file]));
+  const sourceFile = pathname => {
+    const file = pathname.slice(basePath.length);
+    return sources.get(file) || file;
+  };
+  // Links coming from older NEWS and DISCOVER records may still use source filenames.
+  window.xenPublicHref = href => typeof href === 'string'
+    ? href.replace(/^(?:\.\/)?([a-z0-9-]+\.html)(?=[?#]|$)/, (match, file) =>
+        routes.has(file) ? './' + routes.get(file) : match)
+    : href;
   const works = new Set([
     'storybooks.html', 'animation.html', 'sound.html', 'cinematic.html',
     'snap.html', 'design.html', 'apparel.html', 'architecture.html',
@@ -51,7 +82,7 @@
       const id = code(link.closest('[data-news-id]').dataset.newsId);
       return ['xen_news_click', {destination_type: 'news', ...(id ? {news_id: id} : {})}];
     }
-    if (url.origin === window.location.origin && url.pathname === basePath + 'creator.html' &&
+    if (url.origin === window.location.origin && url.pathname.startsWith(basePath) && sourceFile(url.pathname) === 'creator.html' &&
         url.hash === '#creation-support') {
       return ['xen_support_view_click', {destination_type: 'support_section'}];
     }
@@ -77,7 +108,7 @@
         id = url.searchParams.get('v');
       }
       if (!/^[\w-]{11}$/.test(id || '')) return;
-      const category = window.location.pathname.endsWith('/animation.html') ? 'animation' : 'video';
+      const category = sourceFile(window.location.pathname) === 'animation.html' ? 'animation' : 'video';
       return ['xen_work_click', {
         destination_type: 'youtube_watch', work_id: id,
         work_type: code(link.dataset.workType) || category,
@@ -85,7 +116,7 @@
       }];
     }
     if (!url.pathname.startsWith(basePath)) return;
-    const file = url.pathname.slice(basePath.length);
+    const file = sourceFile(url.pathname);
     if (file === 'studio.html' && ['#contact', '#studio-contact'].includes(url.hash)) {
       return ['xen_contact_click', {destination_type: 'contact'}];
     }

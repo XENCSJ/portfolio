@@ -143,7 +143,7 @@
     fallback?.querySelectorAll('.base-product-character').forEach(link => links.append(link.cloneNode(true)));
     if (designTargets[item.id]) {
       const designLink = element('a', 'base-product-design-link', 'キャラクターデザインを見る →');
-      designLink.href = `./design.html#${designTargets[item.id]}`;
+      designLink.href = `./design#${designTargets[item.id]}`;
       links.append(designLink);
     }
     // Keep purchase visible below the DESIGN link; preserve every other card's order.
@@ -154,7 +154,7 @@
     const targets = { 156850693: 'k18-signet-ring', 156851036: 'product', 156851056: 'product' };
     const target = targets[item.id];
     const link = element('a', 'base-product-design-link', '詳細を見る →');
-    link.href = `./design.html#${target}`;
+    link.href = `./design#${target}`;
     link.setAttribute('aria-label', `${title} の詳細を見る（DESIGNページ）`);
     return link;
   }

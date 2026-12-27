@@ -1,5 +1,11 @@
 <!doctype html>
 <html lang="ja"><head>
+<script>
+if (location.origin === 'https://xencsj.github.io' && location.pathname !== '/portfolio/profile') {
+  history.replaceState(history.state, '', './profile' + location.search + location.hash);
+}
+</script>
+
 <!-- Google Analytics 4 | XEN CSJ -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E7KV6PL3GD"></script>
 <script>
@@ -8,19 +14,19 @@
   gtag('js', new Date());
   gtag('config', 'G-E7KV6PL3GD');
 </script>
-<script defer src="./xen-analytics.js?v=20261220-support-discover1"></script>
+<script defer src="./xen-analytics.js?v=20261227-paths1"></script>
 
 
 
 <meta charset="utf-8"><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"><meta content="#000000" name="theme-color"><meta name="description" content="XEN（ゼン）の公式プロフィール。建築設計から映像・音楽・キャラクターデザインへと活動を広げた経緯、創作の原点、シロワシとタコレオに関するQ＆A、公式SNSを紹介します。">
-<link rel="canonical" href="https://xencsj.github.io/portfolio/creator.html">
+<link rel="canonical" href="https://xencsj.github.io/portfolio/profile">
 <title>XEN（ゼン）プロフィール｜XEN CREATIVE INDEX</title>
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="XEN（ゼン）プロフィール｜XEN CREATIVE INDEX">
 <meta property="og:description" content="XEN（ゼン）の公式プロフィール。建築設計から映像・音楽・キャラクターデザインへと活動を広げた経緯、創作の原点、シロワシとタコレオに関するQ＆A、公式SNSを紹介します。">
 <meta property="og:site_name" content="XEN CREATIVE INDEX">
-<meta property="og:url" content="https://xencsj.github.io/portfolio/creator.html">
+<meta property="og:url" content="https://xencsj.github.io/portfolio/profile">
 <meta property="og:image" content="https://xencsj.github.io/portfolio/creator-profile-20261123.jpeg">
 <meta property="og:image:alt" content="XEN（ゼン）のプロフィール写真">
 <meta property="og:image:width" content="1237">
@@ -41,18 +47,18 @@
       "url": "https://xencsj.github.io/portfolio/",
       "inLanguage": "ja",
       "creator": {
-        "@id": "https://xencsj.github.io/portfolio/creator.html#xen"
+        "@id": "https://xencsj.github.io/portfolio/profile#xen"
       },
       "publisher": {
-        "@id": "https://xencsj.github.io/portfolio/creator.html#xen"
+        "@id": "https://xencsj.github.io/portfolio/profile#xen"
       }
     },
     {
       "@type": "Person",
-      "@id": "https://xencsj.github.io/portfolio/creator.html#xen",
+      "@id": "https://xencsj.github.io/portfolio/profile#xen",
       "name": "XEN",
       "alternateName": "ゼン",
-      "url": "https://xencsj.github.io/portfolio/creator.html",
+      "url": "https://xencsj.github.io/portfolio/profile",
       "description": "建築の構成力とエンターテインメントの演出力を融合し、映像・PV・写真・音楽・絵本・空間など、多層的なクリエイティブを展開。XEN | CREATIVE STUDIO JAPAN として、世界観設計から作品制作までを手がけている。",
       "jobTitle": "Creative Director & Designer",
       "sameAs": [
@@ -65,16 +71,16 @@
       ],
       "image": "https://xencsj.github.io/portfolio/creator-profile-20261123.jpeg",
       "mainEntityOfPage": {
-        "@id": "https://xencsj.github.io/portfolio/creator.html#profile"
+        "@id": "https://xencsj.github.io/portfolio/profile#profile"
       }
     },
     {
       "@type": "ProfilePage",
-      "@id": "https://xencsj.github.io/portfolio/creator.html#profile",
-      "url": "https://xencsj.github.io/portfolio/creator.html",
+      "@id": "https://xencsj.github.io/portfolio/profile#profile",
+      "url": "https://xencsj.github.io/portfolio/profile",
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "@id": "https://xencsj.github.io/portfolio/creator.html#profile-image",
+        "@id": "https://xencsj.github.io/portfolio/profile#profile-image",
         "url": "https://xencsj.github.io/portfolio/creator-profile-20261123.jpeg",
         "contentUrl": "https://xencsj.github.io/portfolio/creator-profile-20261123.jpeg",
         "caption": "XEN（ゼン）のプロフィール写真",
@@ -88,10 +94,10 @@
         "@id": "https://xencsj.github.io/portfolio/#website"
       },
       "about": {
-        "@id": "https://xencsj.github.io/portfolio/creator.html#xen"
+        "@id": "https://xencsj.github.io/portfolio/profile#xen"
       },
       "mainEntity": {
-        "@id": "https://xencsj.github.io/portfolio/creator.html#xen"
+        "@id": "https://xencsj.github.io/portfolio/profile#xen"
       },
       "breadcrumb": {
         "@type": "BreadcrumbList",
@@ -106,7 +112,7 @@
             "@type": "ListItem",
             "position": 2,
             "name": "PROFILE",
-            "item": "https://xencsj.github.io/portfolio/creator.html"
+            "item": "https://xencsj.github.io/portfolio/profile"
           }
         ]
       }
@@ -217,7 +223,7 @@ body#top.creator-page .cp-facts dd span { font-size: .85em; }
 }
 </style>
 <link rel="stylesheet" href="./xen-header.css?v=20261226-pending1">
-<script src="./xen-header.js?v=20261226-pending1" defer=""></script>
+<script src="./xen-header.js?v=20261227-paths1" defer=""></script>
 <link rel="stylesheet" href="./xen-footer.css?v=20261017-unified5">
 <style>
 /* Architecture works link in the first background item. */
@@ -784,11 +790,12 @@ body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading
 </style>
 <link rel="stylesheet" href="./common.css?v=20261226-pending1"><script defer="" src="./common.js?v=20261223-official9"></script></head><body id="top" class="xen-noir detail-page creator-page xen-polished" data-rv-key="creator"><a class="skip-link" href="#main-content">本文へ移動</a><header class="xen-header" id="xen-site-header"><a class="xen-header-home" href="./" aria-label="XEN CREATIVE INDEXへ"><img class="xen-header-logo" src="./xen-header-logo.png" alt="XEN" width="6731" height="1520" fetchpriority="high" decoding="async"></a><a class="xen-header-cart" href="https://xen.official.ec/" target="_blank" rel="noopener noreferrer" aria-label="XENオンラインストア（新しいタブで開く）"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><use href="./xen-shop-icon.svg#cart"></use></svg></a><button class="xen-header-toggle" type="button" aria-label="メニューを開く" aria-controls="xen-menu" aria-expanded="false"><span></span><span></span><span></span></button><nav class="xen-menu" id="xen-menu" aria-label="サイトメニュー" tabindex="-1" hidden="">
 <a class="xen-menu-link xen-menu-home" href="./"><span class="xen-menu-en" lang="en">INDEX</span><span class="xen-menu-ja" lang="ja">トップページ</span></a>
-<section class="xen-menu-category"><h2 class="xen-menu-heading"><a class="xen-menu-link xen-menu-category-link" href="./news.html"><span class="xen-menu-en" lang="en">NEWS</span><span class="xen-menu-ja" lang="ja">お知らせ・最新情報</span></a></h2></section>
-<section class="xen-menu-category"><h2 class="xen-menu-heading"><span class="xen-menu-en" lang="en">ABOUT XEN</span><span class="xen-menu-ja" lang="ja">XENについて</span></h2><ul class="xen-menu-items"><li><a class="xen-menu-link " href="./studio.html"><span class="xen-menu-en" lang="en">STUDIO</span><span class="xen-menu-ja" lang="ja">スタジオ紹介</span></a></li><li><a class="xen-menu-link xen-menu-icon-row" href="./creator.html" aria-current="page"><svg class="xen-menu-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg><span class="xen-menu-en" lang="en">PROFILE</span><span class="xen-menu-ja" lang="ja">プロフィール</span></a></li></ul></section>
-<section class="xen-menu-category"><h2 class="xen-menu-heading"><span class="xen-menu-en" lang="en">WORKS</span><span class="xen-menu-ja" lang="ja">制作・作品</span></h2><ul class="xen-menu-items"><li><a class="xen-menu-link xen-menu-icon-row" href="./what-is-xen.html"><svg class="xen-menu-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"></path></svg><span class="xen-menu-en" lang="en">DISCOVER</span><span class="xen-menu-ja" lang="ja">全作品一覧</span></a></li><li><a class="xen-menu-link " href="./design.html"><span class="xen-menu-en" lang="en">DESIGN</span><span class="xen-menu-ja" lang="ja">デザイン</span></a></li><li><a class="xen-menu-link " href="./artworks.html"><span class="xen-menu-en" lang="en">ART GALLERY</span><span class="xen-menu-ja" lang="ja">アート作品</span></a></li><li><a class="xen-menu-link " href="./animation.html"><span class="xen-menu-en" lang="en">ANIMATION</span><span class="xen-menu-ja" lang="ja">アニメーション</span></a></li><li><a class="xen-menu-link " href="./sound.html"><span class="xen-menu-en" lang="en">MUSIC</span><span class="xen-menu-ja" lang="ja">音楽</span></a></li><li><a class="xen-menu-link " href="./storybooks.html"><span class="xen-menu-en" lang="en">STORYBOOKS</span><span class="xen-menu-ja" lang="ja">絵本</span></a></li><li><a class="xen-menu-link " href="./architecture.html"><span class="xen-menu-en" lang="en">ARCHITECTURE</span><span class="xen-menu-ja" lang="ja">建築設計</span></a></li><li><a class="xen-menu-link " href="./space.html"><span class="xen-menu-en" lang="en">SPACE</span><span class="xen-menu-ja" lang="ja">空間デザイン</span></a></li><li><a class="xen-menu-link " href="./snap.html"><span class="xen-menu-en" lang="en">PHOTOGRAPHY</span><span class="xen-menu-ja" lang="ja">写真</span></a></li><li><a class="xen-menu-link " href="./cinematic.html"><span class="xen-menu-en" lang="en">CINEMATIC</span><span class="xen-menu-ja" lang="ja">映像作品</span></a></li><li><a class="xen-menu-link xen-menu-icon-row" href="./places.html"><svg class="xen-menu-icon" data-icon="map-pin" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.7"></circle></svg><span class="xen-menu-en" lang="en">PLACES</span><span class="xen-menu-ja" lang="ja">おでかけガイド</span></a></li><li><a class="xen-menu-link " href="./apparel.html"><span class="xen-menu-en" lang="en">SHOP</span><span class="xen-menu-ja" lang="ja">ショップ</span></a></li><li><a class="xen-menu-link " href="./sns-management.html"><span class="xen-menu-en" lang="en">SNS MANAGEMENT</span><span class="xen-menu-ja" lang="ja">SNS運用</span></a></li></ul></section>
-<section class="xen-menu-category"><h2 class="xen-menu-heading"><a class="xen-menu-link xen-menu-category-link" href="./price-list.html"><span class="xen-menu-en" lang="en">PRICING</span><span class="xen-menu-ja" lang="ja">料金案内</span></a></h2></section>
-<section class="xen-menu-category"><h2 class="xen-menu-heading"><a class="xen-menu-link xen-menu-category-link" href="./studio.html#contact"><span class="xen-menu-en" lang="en">CONTACT</span><span class="xen-menu-ja" lang="ja">制作相談</span></a></h2></section>
+<section class="xen-menu-category"><h2 class="xen-menu-heading"><a class="xen-menu-link xen-menu-category-link" href="./news"><span class="xen-menu-en" lang="en">NEWS</span><span class="xen-menu-ja" lang="ja">お知らせ・最新情報</span></a></h2></section>
+<section class="xen-menu-category"><h2 class="xen-menu-heading"><span class="xen-menu-en" lang="en">ABOUT XEN</span><span class="xen-menu-ja" lang="ja">XENについて</span></h2><ul class="xen-menu-items"><li><a class="xen-menu-link " href="./studio"><span class="xen-menu-en" lang="en">STUDIO</span><span class="xen-menu-ja" lang="ja">スタジオ紹介</span></a></li><li><a class="xen-menu-link xen-menu-icon-row" href="./profile" aria-current="page"><svg class="xen-menu-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg><span class="xen-menu-en" lang="en">PROFILE</span><span class="xen-menu-ja" lang="ja">プロフィール</span></a></li></ul></section>
+<section class="xen-menu-category"><h2 class="xen-menu-heading"><span class="xen-menu-en" lang="en">WORKS</span><span class="xen-menu-ja" lang="ja">制作・作品</span></h2><ul class="xen-menu-items"><li><a class="xen-menu-link xen-menu-icon-row" href="./discover"><svg class="xen-menu-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"></path></svg><span class="xen-menu-en" lang="en">DISCOVER</span><span class="xen-menu-ja" lang="ja">全作品一覧</span></a></li><li><a class="xen-menu-link " href="./design"><span class="xen-menu-en" lang="en">DESIGN</span><span class="xen-menu-ja" lang="ja">デザイン</span></a></li><li><a class="xen-menu-link " href="./art"><span class="xen-menu-en" lang="en">ART GALLERY</span><span class="xen-menu-ja" lang="ja">アート作品</span></a></li><li><a class="xen-menu-link " href="./anime"><span class="xen-menu-en" lang="en">ANIMATION</span><span class="xen-menu-ja" lang="ja">アニメーション</span></a></li><li><a class="xen-menu-link " href="./music"><span class="xen-menu-en" lang="en">MUSIC</span><span class="xen-menu-ja" lang="ja">音楽</span></a></li><li><a class="xen-menu-link " href="./books"><span class="xen-menu-en" lang="en">STORYBOOKS</span><span class="xen-menu-ja" lang="ja">絵本</span></a></li><li><a class="xen-menu-link " href="./arch"><span class="xen-menu-en" lang="en">ARCHITECTURE</span><span class="xen-menu-ja" lang="ja">建築設計</span></a></li><li><a class="xen-menu-link " href="./space"><span class="xen-menu-en" lang="en">SPACE</span><span class="xen-menu-ja" lang="ja">空間デザイン</span></a></li><li><a class="xen-menu-link " href="./photo"><span class="xen-menu-en" lang="en">PHOTOGRAPHY</span><span class="xen-menu-ja" lang="ja">写真</span></a></li><li><a class="xen-menu-link " href="./film"><span class="xen-menu-en" lang="en">CINEMATIC</span><span class="xen-menu-ja" lang="ja">映像作品</span></a></li><li><a class="xen-menu-link " href="./shop"><span class="xen-menu-en" lang="en">SHOP</span><span class="xen-menu-ja" lang="ja">ショップ</span></a></li><li><a class="xen-menu-link " href="./sns"><span class="xen-menu-en" lang="en">SNS MANAGEMENT</span><span class="xen-menu-ja" lang="ja">SNS運用</span></a></li></ul></section>
+<section class="xen-menu-category"><h2 class="xen-menu-heading"><a class="xen-menu-link xen-menu-category-link xen-menu-icon-row" href="./places"><svg class="xen-menu-icon" data-icon="map-pin" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.7"></circle></svg><span class="xen-menu-en" lang="en">PLACES</span><span class="xen-menu-ja" lang="ja">おでかけ</span></a></h2></section>
+<section class="xen-menu-category"><h2 class="xen-menu-heading"><a class="xen-menu-link xen-menu-category-link" href="./price"><span class="xen-menu-en" lang="en">PRICING</span><span class="xen-menu-ja" lang="ja">料金案内</span></a></h2></section>
+<section class="xen-menu-category"><h2 class="xen-menu-heading"><a class="xen-menu-link xen-menu-category-link" href="./studio#contact"><span class="xen-menu-en" lang="en">CONTACT</span><span class="xen-menu-ja" lang="ja">制作相談</span></a></h2></section>
 </nav></header><div class="rv-titlebar"><h1 class="rv-title" id="creator-profile-title"><svg class="rv-icon" width="23" height="23" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg><span class="rv-en" lang="en">PROFILE</span><small class="page-title-ja" lang="ja">プロフィール</small></h1></div><main id="main-content">
 <section class="cp-profile" id="profile" aria-labelledby="creator-profile-title">
  
@@ -839,7 +846,7 @@ body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading
     <p>真顔で独自の理屈を語る<a class="cp-character" href="./shirowashi.html" aria-label="シロワシを知る">シロワシ</a>と、関西弁でツッコミを入れる<a class="cp-character" href="./takoleo.html" aria-label="タコレオを知る">タコレオ</a>の、ちょっと不思議なアニメコント。</p>
     <nav class="cp-more-links" aria-label="作品の関連リンク">
       <a class="cp-recording" target="_blank" rel="noopener noreferrer" data-work-id="U9ZUXdH7JLg" data-work-type="recording" href="https://youtu.be/U9ZUXdH7JLg">メンバー限定｜銭湯コントの収録の裏側を見る</a>
-      <a href="./animation.html">アニメ一覧を見る</a>
+      <a href="./anime">アニメ一覧を見る</a>
     </nav>
    </div>
    <article class="cp-pick" aria-labelledby="pickup-tochu-title">
@@ -854,7 +861,7 @@ body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading
     <p class="cp-credit">作詞・作曲・編曲・歌唱｜XEN</p>
     <p>思い通りにいかなかった日々も、立ち止まった時間も、今の自分につながっている。XENが初めて作詞・作曲・歌唱を手がけた一曲に、未完成の自分を受け入れ、自分の歩幅で進んでいく思いを込めたアニメーションMV。</p>
     <nav class="cp-more-links" aria-label="途中のままでの関連リンク">
-      <a href="./sound.html#tochu-no-mamade">楽曲の詳細を見る</a>
+      <a href="./music#tochu-no-mamade">楽曲の詳細を見る</a>
     </nav>
    </div>
    <article class="cp-pick" aria-labelledby="pickup-sora-title">
@@ -869,7 +876,7 @@ body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading
     <p class="cp-credit">作詞・作曲・編曲・歌唱｜XEN</p>
     <p>夕暮れの空とともに移り変わる、ふたりの何気ない時間。隣にいる温もりや交わした言葉が、いつか大切な記憶になる。過ぎていく一瞬の美しさと儚さを、音楽とアニメーションで描いたオリジナルMV。</p>
     <nav class="cp-more-links" aria-label="空に溶けるの関連リンク">
-      <a href="./sound.html#sora-ni-tokeru">楽曲の詳細を見る</a>
+      <a href="./music#sora-ni-tokeru">楽曲の詳細を見る</a>
     </nav>
    </div>
   </div>
@@ -910,7 +917,7 @@ body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading
 <section class="cp-section" id="background" aria-labelledby="creator-career">
  <details class="xp-fold"><summary><h2 class="cp-section-heading" id="creator-career"><span lang="en">CAREER</span><small lang="ja">経歴</small></h2></summary>
  <div class="ce-context" data-nosnippet=""><p class="xen-description" id="about">建築設計を通じて、光と影の関係や構造の美しさを学んだ。<span id="career-entertainment">その後、エンターテインメントの現場で、人の心を動かす演出や心地よさを生む表現を磨いた。</span>現在は XEN | CREATIVE STUDIO JAPAN として、建築で培った構成力と演出力を生かし、映像・PV・写真・音楽・絵本・空間など、幅広い分野で世界観の設計から作品制作までを手がけている。</p>
-  <p class="cp-related-link"><a href="./architecture.html">建築設計を見る <span aria-hidden="true">↗</span></a></p>
+  <p class="cp-related-link"><a href="./arch">建築設計を見る <span aria-hidden="true">↗</span></a></p>
  </div>
  <div class="ce-evolution" data-ce-version="20261220-pictograms" aria-labelledby="creative-evolution-title">
 <div class="ce2-intro"><h3 id="creative-evolution-title">CREATIVE DEVELOPMENT<span lang="ja">活動の広がり</span></h3></div>
@@ -918,61 +925,61 @@ body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading
 <ol class="ce2-stages" aria-label="活動を開始した順に広がる5つの創作領域">
 <li class="ce2-stage" data-motion="reveal"><div class="ce2-heading"><span class="ce2-number">01</span><h4 lang="en">ARCHITECTURE</h4>
 </div><div class="ce2-branch"><svg class="ce2-wires" aria-hidden="true" focusable="false"></svg><div class="ce2-cards" style="--ce2-columns:1">
-<a class="ce2-card" href="./architecture.html" aria-label="建築設計の作品を見る" aria-describedby="ce2-help" style="--ce2-order:0;--ce2-x:6px" data-ce-card="0-0"><span class="ce2-image">
+<a class="ce2-card" href="./arch" aria-label="建築設計の作品を見る" aria-describedby="ce2-help" style="--ce2-order:0;--ce2-x:6px" data-ce-card="0-0"><span class="ce2-image">
 <svg class="career-glyph" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-5h6v5M8 11h1m3 0h1m3 0h1"></path></svg>
 </span><span class="ce2-caption" lang="ja">建築設計</span></a>
 </div></div><div class="ce2-stem" aria-hidden="true"></div></li>
 <li class="ce2-stage" data-motion="depth"><div class="ce2-heading"><span class="ce2-number">02</span><h4 lang="en">SPACE DESIGN</h4>
 </div><div class="ce2-branch"><svg class="ce2-wires" aria-hidden="true" focusable="false"></svg><div class="ce2-cards" style="--ce2-columns:1">
-<a class="ce2-card" href="./space.html" aria-label="空間デザインの作品を見る" aria-describedby="ce2-help" style="--ce2-order:0;--ce2-x:6px" data-ce-card="1-0"><span class="ce2-image">
+<a class="ce2-card" href="./space" aria-label="空間デザインの作品を見る" aria-describedby="ce2-help" style="--ce2-order:0;--ce2-x:6px" data-ce-card="1-0"><span class="ce2-image">
 <svg class="career-glyph" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v18h16M4 3l16 4v14M4 21l16-4M10 21V11l5 1v7"></path></svg>
 </span><span class="ce2-caption" lang="ja">空間デザイン</span></a>
 </div></div><div class="ce2-stem" aria-hidden="true"></div></li>
 <li class="ce2-stage" data-motion="expansion"><div class="ce2-heading"><span class="ce2-number">03</span><h4 lang="en">CREATIVE EXPANSION</h4>
 <p lang="ja">創作領域の拡張</p>
 </div><div class="ce2-branch"><svg class="ce2-wires" aria-hidden="true" focusable="false"></svg><div class="ce2-cards" style="--ce2-columns:5">
-<a class="ce2-card" href="./creator.html#latest-videos" aria-label="エンターテインメントの作品を見る" aria-describedby="ce2-help" style="--ce2-order:0;--ce2-x:6px" data-ce-card="2-0"><span class="ce2-image">
+<a class="ce2-card" href="./profile#latest-videos" aria-label="エンターテインメントの作品を見る" aria-describedby="ce2-help" style="--ce2-order:0;--ce2-x:6px" data-ce-card="2-0"><span class="ce2-image">
 <svg class="career-glyph" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8c4 2 7 2 10 0v6c0 5-5 8-8 5-2-2-2-5-2-11Z"></path><path d="M14 5c2 1 5 1 7-1v6c0 3-2 6-5 7M7 12h.1m4 0h.1m5-3h.1m3 0h.1M7 15c1 1 3 1 4 0"></path></svg>
 </span><span class="ce2-caption" lang="ja">エンターテ<wbr>インメント</span></a>
-<a class="ce2-card" href="./design.html" aria-label="デザインの作品を見る" aria-describedby="ce2-help" style="--ce2-order:1;--ce2-x:6px" data-ce-card="2-1"><span class="ce2-image">
+<a class="ce2-card" href="./design" aria-label="デザインの作品を見る" aria-describedby="ce2-help" style="--ce2-order:1;--ce2-x:6px" data-ce-card="2-1"><span class="ce2-image">
 <svg class="career-glyph" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="m3 21 6-2L21 7l-4-4L5 15l-2 6Zm2-6 4 4m5-13 4 4"></path></svg>
 </span><span class="ce2-caption" lang="ja">デザイン</span></a>
-<a class="ce2-card" href="./apparel.html" aria-label="アパレルの作品を見る" aria-describedby="ce2-help" style="--ce2-order:2;--ce2-x:6px" data-ce-card="2-2"><span class="ce2-image">
+<a class="ce2-card" href="./shop" aria-label="アパレルの作品を見る" aria-describedby="ce2-help" style="--ce2-order:2;--ce2-x:6px" data-ce-card="2-2"><span class="ce2-image">
 <svg class="career-glyph" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4-5 3-1 6 4 1v7h12v-7l4-1-1-6-5-3c-1 3-7 3-8 0Z"></path></svg>
 </span><span class="ce2-caption" lang="ja">アパレル</span></a>
-<a class="ce2-card" href="./artworks.html" aria-label="アート作品の作品を見る" aria-describedby="ce2-help" style="--ce2-order:3;--ce2-x:-6px" data-ce-card="2-3"><span class="ce2-image">
+<a class="ce2-card" href="./art" aria-label="アート作品の作品を見る" aria-describedby="ce2-help" style="--ce2-order:3;--ce2-x:-6px" data-ce-card="2-3"><span class="ce2-image">
 <svg class="career-glyph" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"></rect><path d="m3 16 5-5 4 4 3-3 6 6"></path><circle cx="15" cy="8" r="2"></circle></svg>
 </span><span class="ce2-caption" lang="ja">アート作品</span></a>
-<a class="ce2-card" href="./sns-management.html" aria-label="SNS運用の作品を見る" aria-describedby="ce2-help" style="--ce2-order:4;--ce2-x:-6px" data-ce-card="2-4"><span class="ce2-image">
+<a class="ce2-card" href="./sns" aria-label="SNS運用の作品を見る" aria-describedby="ce2-help" style="--ce2-order:4;--ce2-x:-6px" data-ce-card="2-4"><span class="ce2-image">
 <svg class="career-glyph" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"></rect><path d="M10 5h4M10 19h4"></path><path d="M9 9h6v5h-2l-2 2v-2H9z"></path></svg>
 </span><span class="ce2-caption" lang="ja">SNS運用</span></a>
 </div></div><div class="ce2-stem" aria-hidden="true"></div></li>
 <li class="ce2-stage" data-motion="cut"><div class="ce2-heading"><span class="ce2-number">04</span><h4 lang="en">VISUAL STORYTELLING</h4>
 <p lang="ja">視覚表現への展開</p>
 </div><div class="ce2-branch"><svg class="ce2-wires" aria-hidden="true" focusable="false"></svg><div class="ce2-cards" style="--ce2-columns:4">
-<a class="ce2-card" href="./snap.html" aria-label="写真の作品を見る" aria-describedby="ce2-help" style="--ce2-order:0;--ce2-x:6px" data-ce-card="3-0"><span class="ce2-image">
+<a class="ce2-card" href="./photo" aria-label="写真の作品を見る" aria-describedby="ce2-help" style="--ce2-order:0;--ce2-x:6px" data-ce-card="3-0"><span class="ce2-image">
 <svg class="career-glyph" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h5l2-3h4l2 3h5v14H3z"></path><circle cx="12" cy="14" r="4"></circle><path d="M17 10h1"></path></svg>
 </span><span class="ce2-caption" lang="ja">写真</span></a>
-<a class="ce2-card" href="./cinematic.html" aria-label="映像の作品を見る" aria-describedby="ce2-help" style="--ce2-order:1;--ce2-x:6px" data-ce-card="3-1"><span class="ce2-image">
+<a class="ce2-card" href="./film" aria-label="映像の作品を見る" aria-describedby="ce2-help" style="--ce2-order:1;--ce2-x:6px" data-ce-card="3-1"><span class="ce2-image">
 <svg class="career-glyph" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1"></rect><path d="M7 4v16m10-16v16M3 8h4M3 16h4m10-8h4m-4 8h4M10 9l5 3-5 3z"></path></svg>
 </span><span class="ce2-caption" lang="ja">映像</span></a>
-<a class="ce2-card" href="./storybooks.html" aria-label="絵本の作品を見る" aria-describedby="ce2-help" style="--ce2-order:2;--ce2-x:-6px" data-ce-card="3-2"><span class="ce2-image">
+<a class="ce2-card" href="./books" aria-label="絵本の作品を見る" aria-describedby="ce2-help" style="--ce2-order:2;--ce2-x:-6px" data-ce-card="3-2"><span class="ce2-image">
 <svg class="career-glyph" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 6 3 3 4v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1v15M6 8h3m6 0h3m-12 4h3m6 0h3"></path></svg>
 </span><span class="ce2-caption" lang="ja">絵本</span></a>
-<a class="ce2-card" href="./animation.html" aria-label="アニメーションの作品を見る" aria-describedby="ce2-help" style="--ce2-order:3;--ce2-x:-6px" data-ce-card="3-3"><span class="ce2-image">
+<a class="ce2-card" href="./anime" aria-label="アニメーションの作品を見る" aria-describedby="ce2-help" style="--ce2-order:3;--ce2-x:-6px" data-ce-card="3-3"><span class="ce2-image">
 <svg class="career-glyph" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="1"></rect><path d="m3 6 16-4 1 4M6 5l3-1m5 0 3-1M10 10l5 3-5 3z"></path></svg>
 </span><span class="ce2-caption" lang="ja">アニメーション</span></a>
 </div></div><div class="ce2-stem" aria-hidden="true"></div></li>
 <li class="ce2-stage" data-motion="convergence"><div class="ce2-heading"><span class="ce2-number">05</span><h4 lang="en">MULTIDISCIPLINARY CREATION</h4>
 <p lang="ja">複合的な創作活動</p>
 </div><div class="ce2-branch"><svg class="ce2-wires" aria-hidden="true" focusable="false"></svg><div class="ce2-cards" style="--ce2-columns:3">
-<a class="ce2-card" href="./sound.html" aria-label="音楽の作品を見る" aria-describedby="ce2-help" style="--ce2-order:0;--ce2-x:6px" data-ce-card="4-0"><span class="ce2-image">
+<a class="ce2-card" href="./music" aria-label="音楽の作品を見る" aria-describedby="ce2-help" style="--ce2-order:0;--ce2-x:6px" data-ce-card="4-0"><span class="ce2-image">
 <svg class="career-glyph" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-3v13M9 7l12-3"></path><ellipse cx="6" cy="18" rx="3" ry="2"></ellipse><ellipse cx="18" cy="15" rx="3" ry="2"></ellipse></svg>
 </span><span class="ce2-caption" lang="ja">音楽</span></a>
 <a class="ce2-card" href="./" aria-label="サイトデザインの作品を見る" aria-describedby="ce2-help" style="--ce2-order:1;--ce2-x:6px" data-ce-card="4-1"><span class="ce2-image">
 <svg class="career-glyph" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="1.5"></rect><path d="M2.5 8h19M5.5 6h.1m2.4 0h.1m2.4 0h.1M6 11h4v6H6zm7 0h5m-5 3h5m-5 3h5"></path></svg>
 </span><span class="ce2-caption" lang="ja">サイトデザイン</span></a>
-<a class="ce2-card" href="./design.html#character" aria-label="キャラクターデザインの作品を見る" aria-describedby="ce2-help" style="--ce2-order:2;--ce2-x:-6px" data-ce-card="4-2"><span class="ce2-image">
+<a class="ce2-card" href="./design#character" aria-label="キャラクターデザインの作品を見る" aria-describedby="ce2-help" style="--ce2-order:2;--ce2-x:-6px" data-ce-card="4-2"><span class="ce2-image">
 <svg class="career-glyph" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8c-2-4 0-6 3-3 2-1 4-1 6 0 3-3 5-1 3 3 2 2 2 4 2 6a8 8 0 0 1-16 0c0-2 0-4 2-6Z"></path><path d="M9 12h.1m6 0h.1M10 16q2 2 4 0"></path></svg>
 </span><span class="ce2-caption" lang="ja">キャラクター<wbr>デザイン</span></a>
 </div></div><div class="ce2-stem" aria-hidden="true"></div></li>
@@ -1000,7 +1007,7 @@ body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading
 </div>
 <div class="xen-qa-item">
 <h3 class="xen-qa-question">Q3. XENの作品はどこで見られますか？</h3>
-<p class="xen-qa-answer"><a href="./#creative-index">公式サイト「XEN CREATIVE INDEX」</a>の各作品ページでご覧いただけます。音楽は<a href="./sound.html">MUSIC</a>、映像は<a href="./cinematic.html">CINEMATIC</a>、キャラクターは<a href="./design.html">DESIGN</a>、アートは<a href="./artworks.html">ART GALLERY</a>で紹介しています。</p>
+<p class="xen-qa-answer"><a href="./#creative-index">公式サイト「XEN CREATIVE INDEX」</a>の各作品ページでご覧いただけます。音楽は<a href="./music">MUSIC</a>、映像は<a href="./film">CINEMATIC</a>、キャラクターは<a href="./design">DESIGN</a>、アートは<a href="./art">ART GALLERY</a>で紹介しています。</p>
 </div>
 <div class="xen-qa-item">
 <h3 class="xen-qa-question">Q4. シロワシは誰がデザインしたキャラクターですか？</h3>
@@ -1016,7 +1023,7 @@ body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading
 </div>
 <div class="xen-qa-item">
 <h3 class="xen-qa-question">Q7. XENの音楽はどこで聴けますか？</h3>
-<p class="xen-qa-answer"><a href="./sound.html">MUSICページ</a>にある再生ボタンや配信リンクからお聴きいただけます。SpotifyやApple Musicなど、作品ごとに掲載している配信先をご確認ください。</p>
+<p class="xen-qa-answer"><a href="./music">MUSICページ</a>にある再生ボタンや配信リンクからお聴きいただけます。SpotifyやApple Musicなど、作品ごとに掲載している配信先をご確認ください。</p>
 </div>
 <div class="xen-qa-item">
 <h3 class="xen-qa-question">Q8. XENにデザインや映像制作を依頼できますか？</h3>
@@ -1187,7 +1194,7 @@ body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading
 <h3><svg class="meet-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M19.5 11V6a3 3 0 0 0-3-3h-11a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3H6v3l4-3h1M7 7.5h8M7 11h3"></path><path d="M13 11h7a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 1-1.5 1.5h-1V21l-3.5-2.5H13a1.5 1.5 0 0 1-1.5-1.5v-4.5A1.5 1.5 0 0 1 13 11Z"></path></svg>ご依頼内容<small>18歳以上限定</small></h3>
 <ul class="meet-examples" role="list">
 <li><svg class="meet-scene" viewBox="0 0 56 56" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M8 24h35v4c0 11-6 17-14 17h-7C14 45 8 39 8 28zm35 3h3c8 0 8 11-1 11h-4M5 49h44M17 49l2 3h13l2-3"></path><path class="meet-light" d="M17 17c4-5-4-6 0-11m9 11c4-5-4-7 0-13m9 13c4-5-4-6 0-11"></path></svg><div><h4>カフェでおしゃべり</h4><p>「お茶をしながら、XENに動画の裏話を聞いてみたい」</p></div></li>
-<li><svg class="meet-scene" viewBox="0 0 56 56" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m16 22-11 4v25l15-6 16 6 15-6V20l-11 4M20 33v12m16-12v18"></path><path class="meet-light" d="M40 16c0 9-12 20-12 20S16 25 16 16a12 12 0 1 1 24 0Z"></path><path class="meet-light" d="m25 11 8 5-8 5Z"></path></svg><div><h4>一緒におでかけ</h4><p>「動画で見たあの場所に、XENと一緒に行ってみたい」</p><div class="meet-guides"><a class="meet-guide" href="./places.html#locations">動画のロケ地</a><a class="meet-guide" href="./places.html#guides">行きたい場所</a></div></div></li>
+<li><svg class="meet-scene" viewBox="0 0 56 56" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m16 22-11 4v25l15-6 16 6 15-6V20l-11 4M20 33v12m16-12v18"></path><path class="meet-light" d="M40 16c0 9-12 20-12 20S16 25 16 16a12 12 0 1 1 24 0Z"></path><path class="meet-light" d="m25 11 8 5-8 5Z"></path></svg><div><h4>一緒におでかけ</h4><p>「動画で見たあの場所に、XENと一緒に行ってみたい」</p><div class="meet-guides"><a class="meet-guide" href="./places#locations">動画のロケ地</a><a class="meet-guide" href="./places#guides">行きたい場所</a></div></div></li>
 <li><svg class="meet-scene" viewBox="0 0 56 56" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M26 35h-7L9 43l2-11a14 14 0 0 1-6-11C5 12 13 6 24 6s19 6 19 15v2"></path><path d="M32 45c-3-2-5-5-5-9 0-6 6-11 13-11s13 5 13 11c0 4-2 7-5 9l2 7-8-5h-2a16 16 0 0 1-8-2Z"></path><path class="meet-light" d="M24 27s-8-4.8-8-9a4.3 4.3 0 0 1 8-2 4.3 4.3 0 0 1 8 2c0 4.2-8 9-8 9Z"></path><path class="meet-light" d="M34.5 36h.2m5.2 0h.2m5.2 0h.2" stroke-width="3.2"></path></svg><div><h4>仕事・恋愛の相談</h4><p>「気になる人を食事に誘うメッセージを一緒に考えてほしい」</p></div></li>
 <li><svg class="meet-scene" viewBox="0 0 56 56" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 34h8v17H4zm8 2 5-3c2-1 5-1 7 0l10 4a3.3 3.3 0 0 1-2 6l-8-2.5m13-1.5 10-5a3.4 3.4 0 0 1 3.2 6l-15 9c-2 1-5 1.8-9 1L12 47"></path><g class="meet-light"><path d="M20 19h24v10H20zm-2-6h28v6H18zm14 0v16M32 13c-12 0-13-8-8-8 4 0 7 4 8 8Zm0 0c12 0 13-8 8-8-4 0-7 4-8 8Z"></path></g></svg><div><h4>ちょっとしたお手伝い</h4><p>「友達の誕生日プレゼントを一緒に選んでほしい」</p></div></li>
 <li><svg class="meet-scene" viewBox="0 0 56 56" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="15.5" cy="21" r="7.2"></circle><circle cx="40.5" cy="21" r="7.2"></circle><path d="M4 48v-4a11.5 11.5 0 0 1 23 0v4H4Zm25 0v-4a11.5 11.5 0 0 1 23 0v4H29Z"></path><path class="meet-light" d="M28 4v6m-8-4 3.2 5.5M36 6l-3.2 5.5"></path></svg><div><h4>友人役・付き添い</h4><p>「一人で行きづらいイベントに、友達として一緒に来てほしい」</p></div></li>
@@ -1225,7 +1232,7 @@ body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading
 <li><span><span>無断での撮影・録音・録画は</span><span>禁止です。</span></span></li>
 <li><span><span>SNSへの掲載には、</span><span>事前にXENによる</span><span>投稿内容の確認が必要です。</span></span></li>
 <li><span><span>個人情報の公開・拡散は</span><span>禁止です。</span></span></li>
-<li><span><span>動画出演・商用撮影・企業案件は、</span><span>別途<a href="./studio.html#contact" target="_blank" rel="noopener">制作相談</a>からご依頼ください。</span></span></li>
+<li><span><span>動画出演・商用撮影・企業案件は、</span><span>別途<a href="./studio#contact" target="_blank" rel="noopener">制作相談</a>からご依頼ください。</span></span></li>
 </ol>
 </div>
 </details>
@@ -1235,7 +1242,7 @@ body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading
 </details>
 </section>
 </div></div>
-<footer class="rv-footer" id="contact" data-footer-version="20261027-vertical1"><div class="rv-end"><nav aria-label="制作のご案内" class="rv-actions"><a class="rv-action rv-contact" href="./studio.html#contact"><svg class="rv-icon" width="21" height="21" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="m3 6 9 7 9-7"></path></svg><span>制作について相談する</span><svg class="rv-icon" width="17" height="17" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></a><a class="rv-action rv-price" href="./price-list.html"><svg class="rv-icon" width="21" height="21" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11Z"></path><circle cx="7.5" cy="7.5" r="1"></circle></svg><span>料金一覧を見る</span><svg class="rv-icon" width="17" height="17" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></a></nav><nav class="rv-shortcuts" aria-label="ページ移動"><button type="button" data-rv-menu=""><svg class="rv-icon" width="16" height="16" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg>ページ一覧</button><a href="#top" data-rv-up="">ページ上部へ<svg class="rv-icon" width="17" height="17" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 3v17l-6-6m6 6 6-6"></path></svg></a></nav><a class="rv-logo" href="./" aria-label="XEN トップページへ"><img src="./XEN_logo_fixed_black.svg" width="49" height="50" alt="XEN"></a><p>© XEN CREATIVE STUDIO JAPAN</p></div></footer><script src="./xen-shared.js?v=20261215-responsive" defer=""></script><script src="./xen-creator-motion.js?v=20261016-editorial1" defer=""></script>
+<footer class="rv-footer" id="contact" data-footer-version="20261027-vertical1"><div class="rv-end"><nav aria-label="制作のご案内" class="rv-actions"><a class="rv-action rv-contact" href="./studio#contact"><svg class="rv-icon" width="21" height="21" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="m3 6 9 7 9-7"></path></svg><span>制作について相談する</span><svg class="rv-icon" width="17" height="17" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></a><a class="rv-action rv-price" href="./price"><svg class="rv-icon" width="21" height="21" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11Z"></path><circle cx="7.5" cy="7.5" r="1"></circle></svg><span>料金一覧を見る</span><svg class="rv-icon" width="17" height="17" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></a></nav><nav class="rv-shortcuts" aria-label="ページ移動"><button type="button" data-rv-menu=""><svg class="rv-icon" width="16" height="16" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg>ページ一覧</button><a href="#top" data-rv-up="">ページ上部へ<svg class="rv-icon" width="17" height="17" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 3v17l-6-6m6 6 6-6"></path></svg></a></nav><a class="rv-logo" href="./" aria-label="XEN トップページへ"><img src="./XEN_logo_fixed_black.svg" width="49" height="50" alt="XEN"></a><p>© XEN CREATIVE STUDIO JAPAN</p></div></footer><script src="./xen-shared.js?v=20261215-responsive" defer=""></script><script src="./xen-creator-motion.js?v=20261016-editorial1" defer=""></script>
 <dialog class="xd-dialog xd-theme-dialog mies-dialog" id="mies-detail" aria-labelledby="mies-title" aria-modal="true">
   <div class="xd-work-bar"><span>CREATIVE ORIGIN — ARCHITECT</span><button type="button" class="xd-work-close mies-close" aria-label="人物解説を閉じる"><svg class="xd-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg><span>閉じる</span></button></div>
   <div class="xd-theme-scroll mies-scroll">
@@ -1248,7 +1255,7 @@ body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading
         <article><figure><img src="./mies-barcelona-chair-ottoman-20261029.jpg" alt="茶色の石材壁を背景に並ぶ白いバルセロナチェアとオットマン" width="1536" height="1024" loading="lazy" decoding="async"></figure><p class="mies-kicker">02 / BARCELONA CHAIR</p><h4>バルセロナチェア</h4><p>1929年、パビリオンのためにデザインされた椅子。交差する金属フレームと革張りのクッションが、簡潔な構成と優雅なプロポーションを形づくる。</p></article>
       </div>
     </section>
-    <section class="mies-section mies-artwork" aria-labelledby="mies-artwork-title"><h3 id="mies-artwork-title"><span lang="en">XEN ARTWORK</span><small>ミース・ファン・デル・ローエの肖像</small></h3><figure><img src="./xen-artwork-20261023-03.jpg" alt="XENによるミース・ファン・デル・ローエの肖像作品" width="1254" height="1254" loading="lazy" decoding="async"></figure><p>XENが建築への興味を深めるきっかけとなった、ミース・ファン・デル・ローエの肖像。インテリアを見ることが好きだった頃、バルセロナチェアのデザインに強く惹かれ、その作者を調べたことで、ドイツの建築家であるミースを知った。一脚の椅子との出会いは、絵を描くことから始まった創作への関心を、建築へと広げるきっかけとなった。</p><a class="mies-artwork-link" href="./artworks.html#artwork-20261023-03"><span lang="en">VIEW IN ARTWORKS</span><small>アートギャラリーで作品を見る ↗</small></a></section>
+    <section class="mies-section mies-artwork" aria-labelledby="mies-artwork-title"><h3 id="mies-artwork-title"><span lang="en">XEN ARTWORK</span><small>ミース・ファン・デル・ローエの肖像</small></h3><figure><img src="./xen-artwork-20261023-03.jpg" alt="XENによるミース・ファン・デル・ローエの肖像作品" width="1254" height="1254" loading="lazy" decoding="async"></figure><p>XENが建築への興味を深めるきっかけとなった、ミース・ファン・デル・ローエの肖像。インテリアを見ることが好きだった頃、バルセロナチェアのデザインに強く惹かれ、その作者を調べたことで、ドイツの建築家であるミースを知った。一脚の椅子との出会いは、絵を描くことから始まった創作への関心を、建築へと広げるきっかけとなった。</p><a class="mies-artwork-link" href="./art#artwork-20261023-03"><span lang="en">VIEW IN ARTWORKS</span><small>アートギャラリーで作品を見る ↗</small></a></section>
     <p class="mies-sources">参考：<a href="https://www.moma.org/artists/7166-ludwig-mies-van-der-rohe" target="_blank" rel="noopener noreferrer">MoMA</a> / <a href="https://miesbcn.com/the-pavilion/" target="_blank" rel="noopener noreferrer">Fundació Mies van der Rohe</a> / <a href="https://www.knoll.com/barcelona-chair" target="_blank" rel="noopener noreferrer">Knoll</a></p>
   </div>
 </dialog>
@@ -1329,7 +1336,7 @@ body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading
     const id = location.hash.slice(1);
     if (studioIds.has(id)) {
       const key = id === 'creator-fields' || id === 'creative-fields' ? 'studio-services' : id;
-      location.replace('./studio.html#' + key);
+      location.replace('./studio#' + key);
       return;
     }
     const target = document.getElementById(id);

@@ -8,7 +8,7 @@ const products=[
     "url": "https://xen.official.ec/items/159175661",
     "alt": "脚下照顧のTシャツの背面",
     "description": "幸運は、遠くにあるとは限らない。足元を見つめ直し、今ある豊かさや小さな幸せに気づく。",
-    "designUrl": "./design.html#graphic-kyakka-shoko",
+    "designUrl": "./design#graphic-kyakka-shoko",
     "status": "",
     "photos": [
       "kyakka-shoko-back.webp",
@@ -48,7 +48,7 @@ const products=[
     "url": "https://xen.official.ec/items/156850693",
     "alt": "K18イエローゴールドのシグネットリング",
     "description": "XENを象徴する幾何学的なシンボルを正面に刻んだ、K18イエローゴールドのシグネットリング。",
-    "designUrl": "./design.html#k18-signet-ring",
+    "designUrl": "./design#k18-signet-ring",
     "status": "",
     "photos": [
       "signet-ring.webp",
@@ -81,7 +81,7 @@ const products=[
     "url": "https://xen.official.ec/items/157783299",
     "alt": "胸元にタコレオを配し、背中には「ENJOY IT WHILE IT’S HOT.」のメッセージ",
     "description": "胸元にタコレオを配し、背中には「ENJOY IT WHILE IT’S HOT.」のメッセージ。",
-    "designUrl": "./design.html#takoleo",
+    "designUrl": "./design#takoleo",
     "status": "",
     "characterUrls": [
       "./takoleo.html"
@@ -102,7 +102,7 @@ const products=[
     "url": "https://xen.official.ec/items/156851036",
     "alt": "K18のチョーカー",
     "description": "K18イエローゴールドをゆるやかな曲線に仕上げたチョーカー。ひねりを加えた面が、動くたびに光を受け止めます。",
-    "designUrl": "./design.html#product",
+    "designUrl": "./design#product",
     "status": "",
     "photos": [
       "sculpted-choker.webp",
@@ -120,7 +120,7 @@ const products=[
     "url": "https://xen.official.ec/items/160077299",
     "alt": "日日是好日のスウェットの背面",
     "description": "何気ない今日が、かけがえのない一日になる。特別な日を待つより、何気ない今日の喜びや美しさを見つめる。",
-    "designUrl": "./design.html#graphic-nichinichi-kore-kojitsu",
+    "designUrl": "./design#graphic-nichinichi-kore-kojitsu",
     "status": "",
     "photos": [
       "nichinichi-kore-kojitsu-back.webp",
@@ -138,7 +138,7 @@ const products=[
     "url": "https://xen.official.ec/items/157787639",
     "alt": "胸元にシロワシをあしらった白いフルジップパーカー",
     "description": "胸元にシロワシをあしらった白いフルジップパーカー。",
-    "designUrl": "./design.html#shirowashi",
+    "designUrl": "./design#shirowashi",
     "status": "",
     "characterUrls": [
       "./shirowashi.html"
@@ -193,7 +193,7 @@ const products=[
     "url": "https://xen.official.ec/items/156851056",
     "alt": "K18のバングル",
     "description": "手首の輪郭に沿うK18イエローゴールドのバングル。角度によって鏡面の輝きと陰影が移ろいます。",
-    "designUrl": "./design.html#product",
+    "designUrl": "./design#product",
     "status": "",
     "photos": [
       "sculpted-bangle.webp",
@@ -211,7 +211,7 @@ const products=[
     "url": "https://xen.official.ec/items/163232279",
     "alt": "STATE OF MINDのTシャツの背面",
     "description": "心のあり方が変われば、世界の見え方も変わる。自分の心と向き合い、日常に新しい美しさや価値を見いだす。",
-    "designUrl": "./design.html#graphic-state-of-mind",
+    "designUrl": "./design#graphic-state-of-mind",
     "status": "",
     "photos": [
       "state-of-mind-back.webp",
@@ -229,7 +229,7 @@ const products=[
     "url": "https://xen.official.ec/items/156849283",
     "alt": "くろうさぎとバナナを背中に描いた黒いパーカー",
     "description": "くろうさぎとバナナを背中に描いた黒いパーカー。",
-    "designUrl": "./design.html#kuro-usagi",
+    "designUrl": "./design#kuro-usagi",
     "status": "",
     "photos": [
       "kuro-usagi-product.webp",
@@ -246,7 +246,7 @@ const products=[
     "url": "https://xen.official.ec/items/162561554",
     "alt": "善因善果のTシャツの背面",
     "description": "今日の行動が、明日の未来をつくる。一つひとつの選択と小さな思いやりが、より良い未来につながる。",
-    "designUrl": "./design.html#graphic-zenin-zenka",
+    "designUrl": "./design#graphic-zenin-zenka",
     "status": "",
     "photos": [
       "zenin-zenka-back.webp",
@@ -285,7 +285,7 @@ const products=[
     "url": null,
     "alt": "ラピスラズリとK18イエローゴールドのシグネットリング",
     "description": "深い青のラピスラズリに、XENの幾何学的なシンボルを重ねたK18イエローゴールドのシグネットリング。",
-    "designUrl": "./design.html#lapis-lazuli-ring",
+    "designUrl": "./design#lapis-lazuli-ring",
     "status": "販売準備中",
     "photos": [
       "lapis-ring.webp"
@@ -374,7 +374,7 @@ const products=[
       "store-160058456"
     ],
     "created_at": "2026-09-29T05:45:14Z",
-    "designUrl": "./design.html#graphic-nichinichi-kore-kojitsu"
+    "designUrl": "./design#graphic-nichinichi-kore-kojitsu"
   },
   {
     "id": "156945692",
