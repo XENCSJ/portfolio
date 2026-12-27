@@ -1427,8 +1427,7 @@
       ],
       "note": "Both official BASE product pages were verified. Date identifies this announcement, not the individual product release dates."
     }
-  }
-,
+  },
   {
     "id": "video-fB921T_TP68",
     "article": true,
@@ -1446,7 +1445,8 @@
       "video": "https://www.youtube.com/watch?v=fB921T_TP68"
     },
     "metadataEvidence": {
-      "video": "https://www.youtube.com/watch?v=fB921T_TP68"
+      "video": "https://www.youtube.com/watch?v=fB921T_TP68",
+      "playlist": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYuIs5YtItcCox9GrriivLA"
     }
   },
   {
