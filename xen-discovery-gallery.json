@@ -1,5 +1,5 @@
 {
-  "version": "20261226-pending1",
+  "version": "20261229-books",
   "sourceCommit": "e63824fc26ce7f49040e215b45f64e2c16522b61",
   "genres": [
     "YOUTUBE",
@@ -2473,9 +2473,26 @@
       "motionThumbnail": true
     },
     {
+      "id": "storybooks-haru-ni-nattara",
+      "genre": "STORYBOOKS",
+      "title": "雪だるまとたんぽぽの約束｜絵本アニメ『春になったら』",
+      "description": "雪だるまが山に向かって「おはよーう」と呼びかけると、足もとの雪の下から小さな返事が聞こえた。声の主は、花がひらくと目をあけるたんぽぽ。ふたりは毎日、声だけで相手の表情をあてっこしながら、はじめて会える春を待つ。",
+      "image": "https://i.ytimg.com/vi/smxjQYXl33A/maxresdefault.jpg",
+      "href": "./storybooks.html#discovery-work-haru-ni-nattara",
+      "position": "50% 50%",
+      "source": "storybooks.html",
+      "sourceAlt": "",
+      "titleSource": "existing heading or image alternative text",
+      "videoId": "smxjQYXl33A",
+      "videoUrl": "https://www.youtube.com/watch?v=smxjQYXl33A",
+      "date": "2026-12-29",
+      "originalImage": "https://i.ytimg.com/vi/smxjQYXl33A/maxresdefault.jpg",
+      "motionThumbnail": true
+    },
+    {
       "id": "storybooks-3cc02d342ccf",
       "genre": "STORYBOOKS",
-      "title": "よつばのしー",
+      "title": "しーの四つ葉が教えてくれた、小さな真実 | 絵本アニメ『よつばのしー』",
       "description": "みんなと違う四枚目の葉に悩む、四つ葉のクローバー「しー」。本当の幸せを探す旅を通して、自分らしさの大切さと、誰かを幸せにする喜びに気づいていく物語。",
       "image": "./xen-youtube-DslArGmxy7A.webp",
       "href": "./storybooks.html#discovery-work-3cc02d342ccf",
@@ -2492,7 +2509,7 @@
     {
       "id": "storybooks-034241c37215",
       "genre": "STORYBOOKS",
-      "title": "ちいさなミラとひろいうみ",
+      "title": "こわいけど美しい世界へ | 絵本アニメ『ちいさなミラとひろいうみ』",
       "description": "海を恐れていた小さなヤドカリ「ミラ」。勇気を出して未知の世界へ踏み出し、さまざまな出会いを通して、恐怖の向こうにある美しさを発見する物語。",
       "image": "./xen-youtube-jRWWBQFSa2w.webp",
       "href": "./storybooks.html#discovery-work-034241c37215",
@@ -2509,7 +2526,7 @@
     {
       "id": "storybooks-e2535eb14479",
       "genre": "STORYBOOKS",
-      "title": "ちいさくひかるぼく",
+      "title": "ちいさくひかるぼく |絵本アニメ『ランタンのパキー』",
       "description": "やさしい光を持つ「パキー」。誰かと比べる必要はなく、小さな光にも大切な意味がある。自分だけの輝きと、誰かの心を照らす温かさを描いた物語。",
       "image": "./xen-youtube-i4rhhybpecs.webp",
       "href": "./storybooks.html#discovery-work-e2535eb14479",
