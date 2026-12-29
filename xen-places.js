@@ -711,6 +711,19 @@ SOFTWARE. */
     });
   }
   document.querySelectorAll("main article.plwrap").forEach(article => {
+    // A published location video replaces the temporary cover and its credit.
+    // Keep original photos and guides that merely link to someone else's video.
+    const video = article.querySelector(
+      '.pl-cover .xen-cinema-cover[data-work-type="places"][data-work-id], .pl-watch a.movie[data-vid]'
+    );
+    if (video) {
+      article.querySelectorAll('figure[data-video-placeholder], .pl-cover > figure.pl-photo, .pl-body > figure.pl-photo')
+        .forEach(figure => {
+          const credit = figure.querySelector('figcaption')?.textContent.trim();
+          if (figure.hasAttribute('data-video-placeholder') || /^写真引用/.test(credit || '')) figure.remove();
+        });
+    }
+
     // Keep category names and return links in sync with the PLACES filters.
     const label = article.querySelector(".pl-backrow > span");
     if (label) {

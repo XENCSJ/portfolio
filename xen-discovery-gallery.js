@@ -128,7 +128,9 @@
   }
   const used=new Set(opening);
   slots.length=0;
-  slots.push(...opening,...unique.filter(w=>!used.has(w)));
+  // Shuffle the rest once too. VIEW MORE reveals the next part of the same
+  // deck without reordering the items the visitor is already browsing.
+  slots.push(...opening,...shuffle(unique.filter(w=>!used.has(w))));
   try{sessionStorage.setItem(previousKey,JSON.stringify(slots.slice(0,PAGE_SIZE).map(w=>w.id)))}catch{}
   releaseEntries();seen.clear();inView.clear();observation?.disconnect();
   render();document.documentElement.classList.remove('xd-preparing');measureFallback();
@@ -151,10 +153,25 @@
   node.setAttribute('aria-label',w.title+' — '+w.genre+'の詳細を表示');
   node.setAttribute('aria-haspopup','dialog');
  }
- function makeImage(w){
+ // YouTube hqdefault/sddefault images include a 16:9 frame in a 4:3 file.
+ // The square mosaic needs a second crop. Keep 16:9 files, portraits, and
+ // landscape detail/related frames at their original scale.
+ function frameVideoTile(img){
+  img.style.objectFit='cover';
+  img.style.objectPosition='50% 50%';
+  const crop=()=>{
+   const ratio=img.naturalWidth/img.naturalHeight;
+   // The small overscan also removes the compressed border at the seam.
+   img.style.scale=Math.abs(ratio-4/3)<0.02?'1.35':'';
+  };
+  img.addEventListener('load',crop);
+  if(img.complete&&img.naturalWidth)crop();
+ }
+ function makeImage(w,isRelated=false){
   const img=new Image();
   img.width=640;img.height=640;img.alt=w.title;img.decoding='async';
   img.style.objectPosition=tilePositions.get(w.id)||w.position||'50% 50%';
+  if(w.videoId&&!isRelated)frameVideoTile(img);
   return img;
  }
  function initialTile(w,i,isRelated=false){
@@ -162,7 +179,7 @@
   node.className='xd-tile gallery-item';setIdentity(node,w);
   node.dataset.xenEvent=isRelated?'xen_related_click':'xen_discover_click';
   node.dataset.placement=isRelated?'discover_related':'discover_gallery';
-  const img=makeImage(w);
+  const img=makeImage(w,isRelated);
   img.loading=!isRelated&&i<3?'eager':'lazy';img.src=w.tileImage||w.image;
   node.append(img);return node;
  }
@@ -222,7 +239,10 @@
     const tile=initialTile(w,i);
     if(node)node.replaceWith(tile);else grid.append(tile);
     node=tile;
-   }else setIdentity(node,w);
+   }else{
+    setIdentity(node,w);
+    if(w.videoId&&node.dataset.slot===undefined)frameVideoTile(node.firstElementChild);
+   }
    seen.add(w.id);node.dataset.slot=i;queueEntry(node);
    if(observation)observation.observe(node);
   }
@@ -242,7 +262,7 @@
   const pick=list=>list[Math.floor(Math.random()*list.length)];
   const genres=[...new Set(fresh.map(w=>w.genre))];
   const genre=pick(genres.length>1?genres.filter(g=>g!==lastGenre):genres);
-  return pick(fresh.filter(w=>w.genre===genre).slice(0,6));
+  return pick(fresh.filter(w=>w.genre===genre));
  }
  function chooseSlot(){
   const choices=[];
@@ -261,7 +281,7 @@
   return group[Math.floor(Math.random()*group.length)].i;
  }
  function state(){
-  if(!canAnimate||more.hidden||!slots.some((w,i)=>i>=grid.childElementCount&&smallEnough(w)))return 'static';
+  if(shown>PAGE_SIZE||!canAnimate||more.hidden||!slots.some((w,i)=>i>=grid.childElementCount&&smallEnough(w)))return 'static';
   if(motionLimited())return reduced.matches?'reduced':'paused';
   if(document.hidden||restoring)return 'hidden';
   if(document.querySelector('dialog[open]'))return 'details';
@@ -540,7 +560,7 @@
     // Do not re-import the retired gallery entry from YouTube.
     v&&v.id!=='yBNfm0PbP4Y'&&!v.membersOnly&&!known.has(v.id)&&/^[-_a-zA-Z0-9]{11}$/.test(v.id)&&v.title&&v.thumbnail&&v.url
   ).map(v=>({id:'video-'+v.id,genre:'YOUTUBE',title:v.title,description:'',image:v.thumbnail,
-    href:v.url,videoId:v.id,videoUrl:v.url,date:String(v.publishedAt||'').slice(0,10),source:'creator.html',position:'50% 50%'}));
+    href:v.url,videoId:v.id,videoUrl:v.url,motionThumbnail:true,date:String(v.publishedAt||'').slice(0,10),source:'creator.html',position:'50% 50%'}));
   works=ordered([...base,...updates]);
   gallery.dataset.changeCount='0';gallery.dataset.transitioning='0';
   deal();gallery.dataset.galleryReady='true';sync();schedule(1550);
