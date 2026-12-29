@@ -1466,5 +1466,56 @@
       "official": "https://shibuya-aonodokutsu.jp/"
     },
     "publishedAt": "2026-12-27T11:41:09Z"
+  },
+  {
+    "id": "video-IQS4srEpC1Y",
+    "article": true,
+    "category": "YOUTUBE",
+    "date": "2026-12-29",
+    "title": "スンスンを知らない相方を、いきなり専門店に連れてった【パペットスンスンストア】",
+    "url": "https://www.youtube.com/watch?v=IQS4srEpC1Y",
+    "thumbnail": "https://i.ytimg.com/vi/IQS4srEpC1Y/maxresdefault.jpg",
+    "contentIds": [
+      "youtube:IQS4srEpC1Y"
+    ],
+    "membersOnly": false,
+    "evidence": {
+      "video": "https://www.youtube.com/watch?v=IQS4srEpC1Y",
+      "channel": "https://www.youtube.com/@xen_csj/videos"
+    }
+  },
+  {
+    "id": "places-guide-sunsun-store",
+    "article": true,
+    "category": "PLACES",
+    "date": "2026-12-29",
+    "title": "パペットスンスンストアのおでかけガイドを追加",
+    "url": "./places-sunsun-store.html",
+    "contentIds": [
+      "place:sunsun-store"
+    ],
+    "thumbnail": "https://i.ytimg.com/vi/IQS4srEpC1Y/maxresdefault.jpg",
+    "evidence": {
+      "video": "https://www.youtube.com/watch?v=IQS4srEpC1Y",
+      "guide": "https://xencsj.github.io/portfolio/places-sunsun-store.html",
+      "official": "https://shop.chocolate-inc.com/pages/puppet-sunsun-store"
+    }
+  },
+  {
+    "id": "video-smxjQYXl33A",
+    "article": true,
+    "category": "YOUTUBE",
+    "date": "2026-12-29",
+    "title": "雪だるまとたんぽぽの約束｜短編アニメ『春になったら』",
+    "url": "https://www.youtube.com/watch?v=smxjQYXl33A",
+    "thumbnail": "https://i.ytimg.com/vi/smxjQYXl33A/maxresdefault.jpg",
+    "contentIds": [
+      "youtube:smxjQYXl33A"
+    ],
+    "membersOnly": false,
+    "evidence": {
+      "video": "https://www.youtube.com/watch?v=smxjQYXl33A",
+      "channel": "https://www.youtube.com/@XEN_AMT"
+    }
   }
 ]

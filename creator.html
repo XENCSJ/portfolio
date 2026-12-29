@@ -419,7 +419,8 @@ body#top.creator-page #main-content > section.cp-section {
   #cp-pickup .cp-picks,#latest-videos[data-fixed-videos] .xen-latest-grid {gap:22px 12px}
 }
 @media(min-width:980px) {
-  #cp-pickup .cp-picks,#latest-videos[data-fixed-videos] .xen-latest-grid {
+  #cp-pickup .cp-picks {column-gap:18px}
+  #latest-videos[data-fixed-videos] .xen-latest-grid {
     grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;
   }
 }
@@ -478,10 +479,8 @@ body#top.creator-page #cp-pickup {
   order:1;grid-column:1/-1;min-width:0;padding:16px 0 4px;margin:0;
   border-top:var(--cr-rule);scroll-margin:82px 0 16px;
 }
-@media(max-width:979.98px) {
-  #cp-pickup .cp-pick:nth-of-type(n+3) {order:2}
-  #cp-pickup .cp-drawer:nth-of-type(n+3) {order:3}
-}
+#cp-pickup .cp-pick:nth-of-type(n+3) {order:2}
+#cp-pickup .cp-drawer:nth-of-type(n+3) {order:3}
 /* Use the entire thumbnail row for every PICK UP description. */
 #cp-pickup .cp-picks .cp-drawer p {
   box-sizing:border-box;width:100%;max-width:none;max-inline-size:none;padding-inline:0;margin:6px 0 0;
@@ -822,17 +821,6 @@ body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading
  <section id="cp-pickup" aria-labelledby="cp-pickup-heading" data-placement="creator_pickup">
   <h2 class="cp-section-heading" id="cp-pickup-heading"><span lang="en"><svg class="xi-line" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3c.7 5.6 2.8 8 8.3 8.8-5.5.8-7.6 3.1-8.3 8.9-.8-5.8-2.9-8.1-8.3-8.9C7.1 11 9.2 8.6 10 3Zm9-.8v5.6M16.2 5h5.6M19 17v4.5M16.8 19.2h4.4"></path></svg>PICK UP</span><small lang="ja">作品ピックアップ</small></h2>
   <div class="cp-picks">
-   <article class="cp-pick" aria-labelledby="pickup-train-title">
-    <a class="xen-latest-play" href="https://www.youtube.com/watch?v=BkB7NxpB3jI" data-work-id="BkB7NxpB3jI" data-work-type="animation" aria-label="世界の果てまで、君と。｜15秒予告を再生">
-     <img src="./xen-youtube-BkB7NxpB3jI.webp" alt="短編アニメ『世界の果てまで、君と。』の15秒予告" width="1280" height="720" decoding="async">
-    </a>
-    <span class="cp-pick-genre" id="pickup-train-genre">短編アニメ</span>
-    <h3 id="pickup-train-title"><button type="button" aria-expanded="false" aria-controls="pickup-train-details" aria-describedby="pickup-train-genre" aria-label="世界の果てまで、君と。の詳細">世界の果てまで、君と。</button></h3>
-   </article>
-   <div class="cp-drawer" id="pickup-train-details" role="region" aria-labelledby="pickup-train-title" hidden="">
-    <p class="cp-genre">短編アニメ｜15秒予告</p>
-    <p>少年の初めての旅は、列車の最後の旅だった。</p>
-   </div>
    <article class="cp-pick" aria-labelledby="pickup-sento-title">
     <a class="xen-latest-play" href="https://youtu.be/hiUfmlXskM8" data-work-id="hiUfmlXskM8" data-work-type="animation" aria-label="シロワシとタコレオ｜クリスマスツリーに地球が混ざっていたを再生">
      <img src="./xen-youtube-hiUfmlXskM8.webp" data-thumbnail-source="https://i.ytimg.com/vi/hiUfmlXskM8/maxresdefault.jpg" alt="シロワシとタコレオのアニメコント「クリスマスツリーに地球が混ざっていた」のサムネイル" width="1280" height="720" decoding="async">
@@ -849,6 +837,31 @@ body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading
       <a href="./anime">アニメ一覧を見る</a>
     </nav>
    </div>
+   <article class="cp-pick" aria-labelledby="pickup-spring-title">
+    <a class="xen-latest-play" href="https://www.youtube.com/watch?v=smxjQYXl33A" data-work-id="smxjQYXl33A" data-work-type="animation" aria-label="春になったら｜短編アニメを再生">
+     <img src="https://i.ytimg.com/vi/smxjQYXl33A/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/smxjQYXl33A/mqdefault.jpg'" alt="短編アニメ『春になったら』のサムネイル" width="1280" height="720" decoding="async">
+    </a>
+    <span class="cp-pick-genre" id="pickup-spring-genre">短編アニメ</span>
+    <h3 id="pickup-spring-title"><button type="button" aria-expanded="false" aria-controls="pickup-spring-details" aria-describedby="pickup-spring-genre" aria-label="春になったらの詳細">春になったら</button></h3>
+   </article>
+   <div class="cp-drawer" id="pickup-spring-details" role="region" aria-labelledby="pickup-spring-title" hidden="">
+    <p class="cp-genre">短編アニメ｜雪だるまとたんぽぽの約束</p>
+    <p>毎朝「おはよう」を交わす雪だるまとたんぽぽ。声を聞けば、どんな顔をしているかだってわかる。なのに、ふたりはまだ一度も、お互いの顔を見たことがない。</p>
+    <nav class="cp-more-links" aria-label="春になったらの関連リンク">
+      <a href="./books">絵本の作品一覧を見る</a>
+    </nav>
+   </div>
+   <article class="cp-pick" aria-labelledby="pickup-train-title">
+    <a class="xen-latest-play" href="https://www.youtube.com/watch?v=BkB7NxpB3jI" data-work-id="BkB7NxpB3jI" data-work-type="animation" aria-label="世界の果てまで、君と。｜15秒予告を再生">
+     <img src="./xen-youtube-BkB7NxpB3jI.webp" alt="短編アニメ『世界の果てまで、君と。』の15秒予告" width="1280" height="720" decoding="async">
+    </a>
+    <span class="cp-pick-genre" id="pickup-train-genre">短編アニメ</span>
+    <h3 id="pickup-train-title"><button type="button" aria-expanded="false" aria-controls="pickup-train-details" aria-describedby="pickup-train-genre" aria-label="世界の果てまで、君と。の詳細">世界の果てまで、君と。</button></h3>
+   </article>
+   <div class="cp-drawer" id="pickup-train-details" role="region" aria-labelledby="pickup-train-title" hidden="">
+    <p class="cp-genre">短編アニメ｜15秒予告</p>
+    <p>少年の初めての旅は、列車の最後の旅だった。</p>
+   </div>
    <article class="cp-pick" aria-labelledby="pickup-tochu-title">
     <a class="xen-latest-play" href="https://www.youtube.com/watch?v=VkJ_Zfj7FVg" data-work-id="VkJ_Zfj7FVg" data-work-type="music" aria-label="途中のままで｜MVを再生">
      <img src="./xen-youtube-VkJ_Zfj7FVg.webp" alt="「途中のままで」MVのサムネイル。木漏れ日の中に浮かぶロゴ" width="1280" height="720" decoding="async">
@@ -862,21 +875,6 @@ body#top.creator-page :is(#main-content,#creation-support) h2.cp-section-heading
     <p>思い通りにいかなかった日々も、立ち止まった時間も、今の自分につながっている。XENが初めて作詞・作曲・歌唱を手がけた一曲に、未完成の自分を受け入れ、自分の歩幅で進んでいく思いを込めたアニメーションMV。</p>
     <nav class="cp-more-links" aria-label="途中のままでの関連リンク">
       <a href="./music#tochu-no-mamade">楽曲の詳細を見る</a>
-    </nav>
-   </div>
-   <article class="cp-pick" aria-labelledby="pickup-sora-title">
-    <a class="xen-latest-play" href="https://www.youtube.com/watch?v=MW9e26T_niw" data-work-id="MW9e26T_niw" data-work-type="music" aria-label="空に溶ける｜MVを再生">
-     <img src="./xen-youtube-MW9e26T_niw.webp" alt="「空に溶ける」MVのサムネイル。夕焼けを背景にした人物の横顔" width="1280" height="720" decoding="async">
-    </a>
-    <span class="cp-pick-genre" id="pickup-sora-genre">アニメMV</span>
-    <h3 id="pickup-sora-title"><button type="button" aria-expanded="false" aria-controls="pickup-sora-details" aria-describedby="pickup-sora-genre" aria-label="空に溶けるの詳細">空に溶ける</button></h3>
-   </article>
-   <div class="cp-drawer" id="pickup-sora-details" role="region" aria-labelledby="pickup-sora-title" hidden="">
-    <p class="cp-genre">アニメMV｜空に溶ける</p>
-    <p class="cp-credit">作詞・作曲・編曲・歌唱｜XEN</p>
-    <p>夕暮れの空とともに移り変わる、ふたりの何気ない時間。隣にいる温もりや交わした言葉が、いつか大切な記憶になる。過ぎていく一瞬の美しさと儚さを、音楽とアニメーションで描いたオリジナルMV。</p>
-    <nav class="cp-more-links" aria-label="空に溶けるの関連リンク">
-      <a href="./music#sora-ni-tokeru">楽曲の詳細を見る</a>
     </nav>
    </div>
   </div>

@@ -1,5 +1,71 @@
 [
   {
+    "id": "video-smxjQYXl33A",
+    "date": "2026-12-29",
+    "category": "YOUTUBE",
+    "publishedAt": "",
+    "url": "https://www.youtube.com/watch?v=smxjQYXl33A",
+    "contentIds": [
+      "youtube:smxjQYXl33A"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/smxjQYXl33A/maxresdefault.jpg",
+    "count": 1,
+    "title": "雪だるまとたんぽぽの約束｜短編アニメ『春になったら』",
+    "body": "",
+    "listed": true,
+    "displayCategory": "YouTube",
+    "topics": [
+      "animation"
+    ],
+    "label": "アニメ",
+    "preview": "https://i.ytimg.com/vi/smxjQYXl33A/maxresdefault.jpg"
+  },
+  {
+    "id": "video-IQS4srEpC1Y",
+    "date": "2026-12-29",
+    "category": "YOUTUBE",
+    "publishedAt": "",
+    "url": "https://www.youtube.com/watch?v=IQS4srEpC1Y",
+    "contentIds": [
+      "youtube:IQS4srEpC1Y"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/IQS4srEpC1Y/maxresdefault.jpg",
+    "count": 1,
+    "title": "スンスンを知らない相方を、いきなり専門店に連れてった【パペットスンスンストア】",
+    "body": "",
+    "listed": true,
+    "displayCategory": "YouTube",
+    "topics": [
+      "go"
+    ],
+    "label": "＆GO",
+    "preview": "https://i.ytimg.com/vi/IQS4srEpC1Y/maxresdefault.jpg"
+  },
+  {
+    "id": "places-guide-sunsun-store",
+    "date": "2026-12-29",
+    "category": "PLACES",
+    "publishedAt": "",
+    "url": "./places-sunsun-store.html",
+    "contentIds": [
+      "place:sunsun-store"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/IQS4srEpC1Y/maxresdefault.jpg",
+    "count": 1,
+    "title": "パペットスンスンストアのおでかけガイドを追加",
+    "body": "",
+    "listed": true,
+    "displayCategory": "PLACES",
+    "topics": [
+      "places"
+    ],
+    "label": "PLACES",
+    "preview": "https://i.ytimg.com/vi/IQS4srEpC1Y/maxresdefault.jpg"
+  },
+  {
     "id": "video-fB921T_TP68",
     "date": "2026-12-27",
     "category": "YOUTUBE",
