@@ -113,8 +113,9 @@ if (location.origin === 'https://xencsj.github.io' && location.pathname === '/po
 <script id="xen-news-display-order">
 (() => {
   const list = document.getElementById('news-results');
-  const spring = list?.querySelector('[data-news-id="video-smxjQYXl33A"]');
-  const sunsun = list?.querySelector('[data-news-id="video-IQS4srEpC1Y"]');
+  const entries = Array.from(list?.children || []);
+  const spring = entries.find(item => item.dataset.newsId === 'video-smxjQYXl33A');
+  const sunsun = entries.find(item => item.dataset.newsId === 'video-IQS4srEpC1Y');
   if (spring && sunsun && sunsun.nextElementSibling === spring) {
     list.insertBefore(spring, sunsun);
     const featured = spring.querySelector('img');

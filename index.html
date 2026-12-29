@@ -873,8 +873,9 @@ html:not(.original-index) #top #xen-news .xen-news-item:first-child .xen-news-ti
 (() => {
   const list = document.getElementById('xen-news-list');
   // Display-only editorial ordering for the two same-day releases.
-  const spring = list.querySelector('[data-news-id="video-smxjQYXl33A"]');
-  const sunsun = list.querySelector('[data-news-id="video-IQS4srEpC1Y"]');
+  const entries = Array.from(list?.children || []);
+  const spring = entries.find(item => item.dataset.newsId === 'video-smxjQYXl33A');
+  const sunsun = entries.find(item => item.dataset.newsId === 'video-IQS4srEpC1Y');
   if (spring && sunsun && sunsun.nextElementSibling === spring) list.insertBefore(spring, sunsun);
   function formatNews() {
     const rows = [...list.querySelectorAll('.xen-news-item')];
