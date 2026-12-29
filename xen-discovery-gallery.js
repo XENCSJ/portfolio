@@ -281,7 +281,7 @@
   return group[Math.floor(Math.random()*group.length)].i;
  }
  function state(){
-  if(shown>PAGE_SIZE||!canAnimate||more.hidden||!slots.some((w,i)=>i>=grid.childElementCount&&smallEnough(w)))return 'static';
+  if(!canAnimate||more.hidden||!slots.some((w,i)=>i>=grid.childElementCount&&smallEnough(w)))return 'static';
   if(motionLimited())return reduced.matches?'reduced':'paused';
   if(document.hidden||restoring)return 'hidden';
   if(document.querySelector('dialog[open]'))return 'details';
@@ -552,7 +552,7 @@
  function readJSON(path){
   return fetch(path).then(r=>{if(!r.ok)throw new Error('Catalog unavailable');return r.json()});
  }
- Promise.all([readJSON('./xen-discovery-gallery.json?v=20261226-pending1'),
+ Promise.all([readJSON('./xen-discovery-gallery.json?v=20261229-books1'),
    readJSON('./youtube-latest.json').catch(()=>null)]).then(([data,latest])=>{
   const base=Array.isArray(data.works)?data.works:[];
   const known=new Set(base.map(w=>w.videoId).filter(Boolean));
