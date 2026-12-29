@@ -1,5 +1,27 @@
 [
   {
+    "id": "video-IQS4srEpC1Y",
+    "date": "2026-12-29",
+    "category": "YOUTUBE",
+    "publishedAt": "2026-12-29T08:11:25Z",
+    "url": "https://www.youtube.com/watch?v=IQS4srEpC1Y",
+    "contentIds": [
+      "youtube:IQS4srEpC1Y"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/IQS4srEpC1Y/hqdefault.jpg",
+    "count": 1,
+    "title": "スンスンを知らない相方を、いきなり専門店に連れてった【パペットスンスンストア】",
+    "body": "",
+    "listed": true,
+    "displayCategory": "YouTube",
+    "topics": [
+      "go"
+    ],
+    "label": "＆GO",
+    "preview": "https://i.ytimg.com/vi/IQS4srEpC1Y/maxresdefault.jpg"
+  },
+  {
     "id": "video-smxjQYXl33A",
     "date": "2026-12-29",
     "category": "YOUTUBE",
@@ -20,28 +42,6 @@
     ],
     "label": "アニメ",
     "preview": "https://i.ytimg.com/vi/smxjQYXl33A/maxresdefault.jpg"
-  },
-  {
-    "id": "video-IQS4srEpC1Y",
-    "date": "2026-12-29",
-    "category": "YOUTUBE",
-    "publishedAt": "",
-    "url": "https://www.youtube.com/watch?v=IQS4srEpC1Y",
-    "contentIds": [
-      "youtube:IQS4srEpC1Y"
-    ],
-    "countKnown": true,
-    "thumbnail": "https://i.ytimg.com/vi/IQS4srEpC1Y/maxresdefault.jpg",
-    "count": 1,
-    "title": "スンスンを知らない相方を、いきなり専門店に連れてった【パペットスンスンストア】",
-    "body": "",
-    "listed": true,
-    "displayCategory": "YouTube",
-    "topics": [
-      "go"
-    ],
-    "label": "＆GO",
-    "preview": "https://i.ytimg.com/vi/IQS4srEpC1Y/maxresdefault.jpg"
   },
   {
     "id": "places-guide-sunsun-store",

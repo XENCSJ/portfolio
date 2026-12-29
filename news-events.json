@@ -1474,7 +1474,7 @@
     "date": "2026-12-29",
     "title": "スンスンを知らない相方を、いきなり専門店に連れてった【パペットスンスンストア】",
     "url": "https://www.youtube.com/watch?v=IQS4srEpC1Y",
-    "thumbnail": "https://i.ytimg.com/vi/IQS4srEpC1Y/maxresdefault.jpg",
+    "thumbnail": "https://i.ytimg.com/vi/IQS4srEpC1Y/hqdefault.jpg",
     "contentIds": [
       "youtube:IQS4srEpC1Y"
     ],
@@ -1482,7 +1482,12 @@
     "evidence": {
       "video": "https://www.youtube.com/watch?v=IQS4srEpC1Y",
       "channel": "https://www.youtube.com/@xen_csj/videos"
-    }
+    },
+    "metadataEvidence": {
+      "video": "https://www.youtube.com/watch?v=IQS4srEpC1Y",
+      "playlist": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYuIs5YtItcCox9GrriivLA"
+    },
+    "publishedAt": "2026-12-29T08:11:25Z"
   },
   {
     "id": "places-guide-sunsun-store",
