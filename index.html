@@ -185,7 +185,6 @@ header{z-index:100;position:sticky}header>a:first-child{font-size:clamp(10px,2.6
  .index{padding-top:32px!important;padding-bottom:48px!important}
  .index-link{min-height:clamp(36px,5.6vh,49px)!important;font-size:clamp(12px,3.45vw,16px)!important}
  .section-label{margin-bottom:18px!important;font-size:10px}
- .hero{padding-bottom:32px!important}
 }
 @media(prefers-reduced-motion:reduce){.hero:before,.wheel,.center-logo{animation:none!important}}
 </style><style>
@@ -574,6 +573,13 @@ body#top.home-page .orbit > a:is(:hover, :focus-visible, :active) > .orbit-ja { 
 
 /* DISCOVER shares the width, type and separators of the NEWS heading. */
 body#top.home-page #home > .hero { padding-bottom: 4px; }
+@media (max-width:600px) {
+  /* The circle has its own inset. Keep both links at least 44px tall. */
+  body#top.home-page #home > .hero { padding-block: 0; }
+  body#top.home-page #home .xen-index-discovery > a { min-height: 44px; }
+  html:not(.original-index) #top #home #xen-news .xen-news-label { min-height: 45px; }
+  html:not(.original-index) #top #home #xen-news .xen-news-list { padding-top: 10px; }
+}
 body#top.home-page .xen-index-discovery {
   position: relative;
   width: var(--directory-width, min(760px, 100% - 36px));
