@@ -825,7 +825,8 @@ html:not(.original-index) #top #home #creative-index .index-category:has(> .inde
 #creative-index .index-section-link:focus-visible { outline: 2px solid var(--directory-key, #d6b888); outline-offset: -2px; }
 </style>
 <style id="xen-index-news-featured">
-html:not(.original-index) #top #xen-news .xen-news-item:first-child .xen-news-title{font-size:clamp(15px,3.8vw,19px);line-height:1.55}
+html:not(.original-index) #top #xen-news .xen-news-item:first-child .xen-news-title{font-size:clamp(15px,3.8vw,16.5px);line-height:1.55}
+html:not(.original-index) #top #xen-news .xen-news-title .news-phrase{display:inline-block;max-width:100%;vertical-align:top}
 </style>
 </head><body id="top" class="xen-polished home-page" data-rv-key="index"><a class="skip-link" href="#home">本文へ移動</a>
 <header class="xen-header" id="xen-site-header"><a class="xen-header-home" href="./" aria-label="XEN CREATIVE INDEXへ"><img class="xen-header-logo" src="./xen-header-logo.png" alt="XEN" width="6731" height="1520" fetchpriority="high" decoding="async"></a><a class="xen-header-cart" href="https://xen.official.ec/" target="_blank" rel="noopener noreferrer" aria-label="XENオンラインストア（新しいタブで開く）"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><use href="./xen-shop-icon.svg#cart"></use></svg></a><button class="xen-header-toggle" type="button" aria-label="メニューを開く" aria-controls="xen-menu" aria-expanded="false"><span></span><span></span><span></span></button><nav class="xen-menu" id="xen-menu" aria-label="サイトメニュー" tabindex="-1" hidden="">
@@ -898,7 +899,7 @@ html:not(.original-index) #top #xen-news .xen-news-item:first-child .xen-news-ti
         category.append(tag);
         title.textContent = text.replace(label[0], '').trim();
       }
-      const suffix = title.textContent.match(/【[^】]+】$/);
+      const suffix = title.textContent.match(/(?:【[^】]+】|『[^』]+』)$/);
       if (suffix && suffix.index > 0) {
         const phrase = document.createElement('span');
         phrase.className = 'news-phrase';
