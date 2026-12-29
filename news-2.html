@@ -110,6 +110,19 @@ if (location.origin === 'https://xencsj.github.io' && location.pathname === '/po
 <li data-news-id="video-BkB7NxpB3jI"><a class="news-card" href="https://www.youtube.com/watch?v=BkB7NxpB3jI" data-video="true"><span class="news-thumb"><img src="./xen-youtube-BkB7NxpB3jI.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></span><span class="news-copy"><span class="news-meta"><time datetime="2026-12-14">2026.12.14</time><span class="news-tag" lang="ja">アニメ</span></span><span class="news-title">少年の初めての旅は、列車の最後の旅だった。｜短編アニメ『世界の果てまで、君と。』15秒予告</span></span></a></li></ul>
 <nav class="news-pages" aria-label="お知らせのページ切り替え"><a href="./news#news-list" aria-label="前のページ" rel="prev">〈</a><a href="./news#news-list" aria-label="1ページ目">1</a><span aria-current="page" aria-label="2ページ目">2</span><a href="./news-3.html#news-list" aria-label="3ページ目">3</a><a href="./news-4.html#news-list" aria-label="4ページ目">4</a><a href="./news-5.html#news-list" aria-label="5ページ目">5</a><a href="./news-3.html#news-list" aria-label="次のページ" rel="next">〉</a></nav>
 <!-- NEWS:GENERATED:END -->
+<script id="xen-news-display-order">
+(() => {
+  const list = document.getElementById('news-results');
+  const entries = Array.from(list?.children || []);
+  const spring = entries.find(item => item.dataset.newsId === 'video-smxjQYXl33A');
+  const sunsun = entries.find(item => item.dataset.newsId === 'video-IQS4srEpC1Y');
+  if (spring && sunsun && sunsun.nextElementSibling === spring) {
+    list.insertBefore(spring, sunsun);
+    const featured = spring.querySelector('img');
+    if (featured) { featured.loading = 'eager'; featured.fetchPriority = 'high'; }
+  }
+})();
+</script>
   </section>
 </main>
 <footer class="rv-footer" id="contact" data-footer-version="20261027-vertical1"><div class="rv-end"><nav aria-label="制作のご案内" class="rv-actions"><a class="rv-action rv-contact" href="./studio#contact"><svg class="rv-icon" width="21" height="21" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="m3 6 9 7 9-7"></path></svg><span>制作について相談する</span><svg class="rv-icon" width="17" height="17" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></a><a class="rv-action rv-price" href="./price"><svg class="rv-icon" width="21" height="21" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11Z"></path><circle cx="7.5" cy="7.5" r="1"></circle></svg><span>料金一覧を見る</span><svg class="rv-icon" width="17" height="17" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></a></nav><nav class="rv-shortcuts" aria-label="ページ移動"><button type="button" data-rv-menu=""><svg class="rv-icon" width="16" height="16" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg>ページ一覧</button><a href="#top" data-rv-up="">ページ上部へ<svg class="rv-icon" width="17" height="17" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 3v17l-6-6m6 6 6-6"></path></svg></a></nav><a class="rv-logo" href="./" aria-label="XEN トップページへ"><img src="./XEN_logo_fixed_black.svg" width="49" height="50" alt="XEN"></a><p>© XEN CREATIVE STUDIO JAPAN</p></div></footer>
