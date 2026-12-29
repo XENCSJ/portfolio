@@ -419,7 +419,6 @@ body#top.creator-page #main-content > section.cp-section {
   #cp-pickup .cp-picks,#latest-videos[data-fixed-videos] .xen-latest-grid {gap:22px 12px}
 }
 @media(min-width:980px) {
-  #cp-pickup .cp-picks {column-gap:18px}
   #latest-videos[data-fixed-videos] .xen-latest-grid {
     grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;
   }
@@ -473,7 +472,7 @@ body#top.creator-page #cp-pickup {
 #cp-pickup .cp-pick button[aria-expanded=true]::after {display:none}
 #cp-pickup .cp-pick button:is(:focus-visible,:hover,[aria-expanded=true]) {color:var(--cr-icon)}
 /* Place each disclosure after its visual row, keeping keyboard order beside the trigger. */
-#cp-pickup .cp-picks {overflow-anchor:none;row-gap:12px}
+#cp-pickup .cp-picks {--rv-cols:2;overflow-anchor:none;row-gap:12px}
 #cp-pickup .cp-drawer[hidden] {display:none}
 #cp-pickup .cp-drawer {
   order:1;grid-column:1/-1;min-width:0;padding:16px 0 4px;margin:0;
