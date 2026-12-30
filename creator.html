@@ -418,6 +418,10 @@ body#top.creator-page #main-content > section.cp-section {
 @media(max-width:600px) {
   #cp-pickup .cp-picks,#latest-videos[data-fixed-videos] .xen-latest-grid {gap:22px 12px}
 }
+@media(max-width:359px) {
+  #latest-videos[data-fixed-videos] .xen-latest-grid {--rv-cols:1}
+  .cp-jump a[href="#latest-videos"] > span {font-size:clamp(10px,3.3vw,11px);letter-spacing:0}
+}
 @media(min-width:980px) {
   #latest-videos[data-fixed-videos] .xen-latest-grid {
     grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;
