@@ -198,14 +198,19 @@
   const results = list.querySelector('#news-results');
   const picker = list.querySelector('.news-picker');
   const pager = list.querySelector('.news-pages');
-  const initialRows = Array.from(results.children);
+  // Match PAGE_SIZE and MAX_PAGES in news.py. Filter only within the newest 50.
+  const pageSize = 10;
+  const maxListed = pageSize * 5;
+  const originalControls = Array.from(pager.children);
+  const initialRows = Array.from(results.children).slice(0, pageSize);
+  if (results.childElementCount > pageSize) results.replaceChildren(...initialRows);
   results.style.setProperty('--story-count', String(Math.max(1, initialRows.length - 1)));
   const rows = new Map(initialRows.map(li => [li.dataset.newsId, li]));
   const archive = fetch('./news-archive.json?v=20261227-cover', { cache: 'no-cache' })
     .then(response => {
       if (!response.ok) throw new Error('NEWS archive unavailable');
       return response.json();
-    }).then(items => items.filter(item => item.listed && item.topics?.length))
+    }).then(items => items.filter(item => item.listed).slice(0, maxListed))
     .catch(() => []);
   const selection = async () => {
     const byId = new Map((await archive).map(item => [item.id, item]));
@@ -251,7 +256,7 @@
   window.addEventListener('pageshow', event => {
     if (event.persisted) start();
   });
-  // The paginated HTML is always usable. A selection searches the entire listed archive.
+  // Keep the static pages for All, with the same page size in each category.
   const groups = [
     ['all','すべて','すべてのニュース'],
     ['go','＆GO','おでかけ・ロケ動画'],
@@ -370,25 +375,59 @@
     report.setAttribute('role','status');
     picker.append(sub,report);
     picker.hidden = false;
-    let current, parent;
-    const select = (value, save = false) => {
+    function filterUrl(topic, page) {
+      const url = new URL(location.href);
+      if (topic === 'all') url.searchParams.delete('category');
+      else url.searchParams.set('category', topic);
+      if (page === 1) url.searchParams.delete('page');
+      else url.searchParams.set('page', page);
+      return url;
+    }
+    function showPager(topic, page, count) {
+      if (topic === 'all') {
+        pager.replaceChildren(...originalControls);
+        pager.hidden = false;
+        return;
+      }
+      pager.hidden = count < 2;
+      pager.replaceChildren();
+      if (pager.hidden) return;
+      function control(target, text, name, rel) {
+        const disabled = target < 1 || target > count;
+        const active = !rel && target === page;
+        const el = build(disabled || active ? 'span' : 'a', disabled ? 'disabled' : '', text);
+        el.setAttribute('aria-label', name);
+        if (disabled) el.setAttribute('aria-disabled', 'true');
+        else if (active) el.setAttribute('aria-current', 'page');
+        else {
+          const url = filterUrl(topic, target);
+          url.hash = 'news-list';
+          el.href = url.href;
+          el.dataset.filterPage = String(target);
+          if (rel) el.rel = rel;
+        }
+        pager.append(el);
+      }
+      control(page - 1, '〈', '前のページ', 'prev');
+      for (let n = 1; n <= count; n++) control(n, String(n), n + 'ページ目');
+      control(page + 1, '〉', '次のページ', 'next');
+    }
+    let current, parent, currentPage;
+    const select = (value, save = false, requested = 1) => {
       value = legacyTopics.get(value) || value;
       const group = groups.find(([id]) => id===value || subsets[id]?.some(([key]) => key===value)) || groups[0];
       const [id,label,heading] = group;
       const topic = group===groups[0] ? 'all' : value;
-      if (current===topic) return;
       const children = subsets[id] || [];
       const all = topic==='all';
       const selected = children.length && topic===id ? children.map(entry=>entry[0]) : [topic];
       const keys = selected.flatMap(key => topicSets[key] || [key]);
-      const matches = all ? items : items.filter(item=>item.topics.some(tag=>keys.includes(tag)));
+      const matches = all ? items : items.filter(item=>item.topics?.some(tag=>keys.includes(tag)));
+      const pageCount = Math.ceil(matches.length / pageSize);
+      const page = !all && Number.isInteger(requested) && requested >= 1 && requested <= pageCount ? requested : 1;
+      if (current === topic && currentPage === page) return;
       const focused = children.find(([key])=>key===topic);
-      if (save) {
-        const url = new URL(location.href);
-        if (all) url.searchParams.delete('category');
-        else url.searchParams.set('category',topic);
-        history.pushState(null,'',url);
-      }
+      if (save) history.pushState(null, '', filterUrl(topic, page));
       if (parent!==id) {
         display.textContent = all ? 'カテゴリー' : label;
         trigger.classList.toggle('is-active', !all);
@@ -400,18 +439,35 @@
       }
       for (const button of sub.children) button.setAttribute('aria-pressed',String(button.dataset.topic===topic));
       total.textContent = '全'+matches.length+'件';
-      report.textContent = (focused?.[1] || heading)+'、'+matches.length+'件';
+      report.textContent = (focused?.[1] || heading)+'、'+matches.length+'件'
+        + (!all && pageCount > 1 ? '、' + page + 'ページ目' : '');
       if (current || !all) {
-        results.replaceChildren(...(all ? initialRows : matches.map(article)));
-        pager.hidden = !all;
+        const offset = (page - 1) * pageSize;
+        const pageRows = all ? initialRows : matches.slice(offset, offset + pageSize).map(article);
+        results.replaceChildren(...pageRows);
+        showPager(topic, page, pageCount);
         window.XENMotion?.refresh();
       }
       results.style.setProperty('--story-count', String(Math.max(1, results.childElementCount - 1)));
       parent = id;
       current = topic;
+      currentPage = page;
       start();
     };
-    const restore = () => select(new URL(location.href).searchParams.get('category') || 'all');
+    const restore = () => {
+      const params = new URL(location.href).searchParams;
+      select(params.get('category') || 'all', false, Number(params.get('page')));
+    };
+    pager.addEventListener('click', event => {
+      const link = event.target.closest('a[data-filter-page]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
+          event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.pushState(null, '', link.href);
+      restore();
+      list.focus({preventScroll:true});
+      list.scrollIntoView({block:'start', behavior:'instant'});
+    });
     tabs.addEventListener('click', event => {
       const button = event.target.closest('[data-topic]');
       if (!button) return;

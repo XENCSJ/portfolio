@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { chromium, webkit } = require('playwright');
 const base = process.env.NEWS_TEST_URL || 'http://127.0.0.1:8765/';
-const expected = require('./news-archive.json').filter(record => record.listed);
+const expected = require('./news-archive.json').filter(record => record.listed).slice(0, 50);
 const configs = [
   ['desktop', chromium, 1440, 1000], ['iphone', webkit, 390, 844],
   ['small-phone', chromium, 320, 750], ['reduced', webkit, 390, 844],
@@ -25,7 +25,15 @@ async function verify(name, engine, width, height, baseURL = base) {
       return route.abort();
     });
     await page.goto(baseURL);
-    const homeIds = expected.slice(0, 6).map(record => record.id);
+    // The home and NEWS templates swap these adjacent same-day releases only with JS.
+    const displayOrder = records => {
+      const i = records.findIndex(row => row.id === 'video-IQS4srEpC1Y');
+      if (name !== 'no-js' && i >= 0 && records[i + 1]?.id === 'video-smxjQYXl33A') {
+        [records[i], records[i + 1]] = [records[i + 1], records[i]];
+      }
+      return records;
+    };
+    const homeIds = displayOrder(expected.slice(0, 6)).map(record => record.id);
     assert.deepEqual(await page.locator('#xen-news li').evaluateAll(rows => rows.map(row => row.dataset.newsId)), homeIds);
     // Exercise the paths a visitor can follow from the latest releases.
     if (['desktop', 'iphone', 'small-phone'].includes(name)) {
@@ -83,39 +91,59 @@ async function verify(name, engine, width, height, baseURL = base) {
       }
     }
     await page.goto(baseURL + 'news.html');
-    for (let start = 0; start < Math.min(50, Math.max(1, expected.length)); start += 10) {
+    for (let start = 0; start < Math.max(1, expected.length); start += 10) {
       const number = start / 10 + 1;
       if (start) await page.getByRole('link', { name: '次のページ' }).click();
       const list = page.locator('#news-list');
-      const records = expected.slice(start, number === 5 ? undefined : start + 10);
+      const records = displayOrder(expected.slice(start, start + 10));
+      const visibleIds = () => list.locator('#news-results > li').evaluateAll(rows => rows.map(row => row.dataset.newsId));
+      const total = list.locator('.ed-count');
       assert.equal(await list.locator('#news-results').count(), 1);
       if (name !== 'no-js' && expected.length) {
         const trigger = page.locator('.ed-head .ed-filter');
-        await trigger.waitFor({state:'visible'});
+        await total.waitFor({state:'visible'});
+        assert.equal(await total.textContent(), '全' + expected.length + '件');
         assert.ok(await page.locator('.ed-head h1 .rv-icon').isVisible());
         if (number === 1) {
           await trigger.click();
           const chooser = page.locator('#ed-choose[open]');
           assert.equal(await chooser.locator('[data-topic]').count(), 8);
+          const checkFilter = async (topic, topics) => {
+            const ids = expected.filter(entry => entry.topics.some(tag => topics.includes(tag))).map(entry => entry.id);
+            const pager = list.locator('.news-pages:visible');
+            const checkPage = async n => {
+              assert.equal(new URL(page.url()).searchParams.get('category'), topic);
+              assert.equal(await total.textContent(), '全' + ids.length + '件');
+              assert.deepEqual(await visibleIds(), ids.slice((n - 1) * 10, n * 10));
+              assert.equal(await pager.count(), ids.length > 10 ? 1 : 0);
+              if (ids.length > 10) assert.equal(await pager.locator('[aria-current]').textContent(), String(n));
+            };
+            await checkPage(1);
+            if (ids.length > 10) {
+              await pager.getByRole('link', {name:'次のページ'}).click();
+              await checkPage(2);
+              await pager.getByRole('link', {name:'前のページ'}).click();
+              await checkPage(1);
+            }
+          };
           await chooser.locator('[data-topic="go"]').click();
-          assert.deepEqual(await list.locator('li').evaluateAll(rows => rows.map(row => row.dataset.newsId)),
-            expected.filter(entry => entry.topics.includes('go')).map(entry => entry.id));
-          assert.ok(await list.locator('.news-pages').isHidden());
+          await checkFilter('go', ['go']);
           await trigger.click();
           await chooser.locator('[data-topic="works"]').click();
           const designTopics = ['design', 'shop', 'website'];
           const worksTopics = ['art', 'photo', 'animation', ...designTopics];
-          const idsFor = topics => expected.filter(entry => entry.topics.some(tag => topics.includes(tag))).map(entry => entry.id);
-          const visibleIds = () => list.locator('li').evaluateAll(rows => rows.map(row => row.dataset.newsId));
-          assert.deepEqual(await visibleIds(), idsFor(worksTopics));
+          await checkFilter('works', worksTopics);
           await page.locator('.news-narrow [data-topic="design"]').click();
-          assert.deepEqual(await visibleIds(), idsFor(designTopics));
+          await checkFilter('design', designTopics);
           await trigger.click();
           await chooser.locator('[data-topic="all"]').click();
+          assert.equal(await total.textContent(), '全' + expected.length + '件');
         }
       }
-      assert.deepEqual(await list.locator('li').evaluateAll(rows => rows.map(row => row.dataset.newsId)), records.map(row => row.id));
-      assert.equal(await page.locator('.news-pages [aria-current]').textContent(), String(number));
+      assert.deepEqual(await visibleIds(), records.map(row => row.id));
+      const pager = list.locator('.news-pages:visible');
+      assert.equal(await pager.locator('[aria-current]').textContent(), String(number));
+      assert.equal(await pager.getByRole('link', {name:'次のページ'}).count(), start + 10 < expected.length ? 1 : 0);
       // Slides replace their image nodes. Scroll the stable frame and inspect its current image.
       for (const record of records) {
         const frame = list.locator(`[data-news-id="${record.id}"] .news-thumb`);

@@ -169,10 +169,12 @@ class NewsTests(unittest.TestCase):
 
     def test_replaced_article_is_only_in_history(self):
         archive = news.articles(news.read('news-events.json'), news.PIN)
+        listed = [item for item in archive if item['listed']]
         shown = [item for page in news.paginate(archive) for item in page]
         self.assertTrue(any('youtube:X3DrK_IgSzg' in e.get('contentIds', []) for e in archive))
-        self.assertFalse(any('youtube:X3DrK_IgSzg' in e.get('contentIds', []) for e in shown))
-        self.assertEqual(sum('youtube:Df4ekWvuGng' in e.get('contentIds', []) for e in shown), 1)
+        self.assertFalse(any('youtube:X3DrK_IgSzg' in e.get('contentIds', []) for e in listed))
+        self.assertEqual(sum('youtube:Df4ekWvuGng' in e.get('contentIds', []) for e in listed), 1)
+        self.assertEqual(shown, listed[:50])
         self.assertEqual([e['date'] for e in shown], sorted((e['date'] for e in shown), reverse=True))
 
     def test_home_follows_the_six_latest_listed_news(self):
@@ -198,7 +200,7 @@ class NewsTests(unittest.TestCase):
                     if i not in (48, 49, 50): continue
                     (root / 'news-events.json').write_text(json.dumps(events))
                     pages = news.generate()
-                    self.assertEqual([len(page) for page in pages], [10]*4 + [i - 38])
+                    self.assertEqual([len(page) for page in pages], [10]*5)
                     self.assertEqual(len(news.read('news-archive.json')), len(events)+1)
                     index = (root / 'index.html').read_text().split('<!-- NEWS:GENERATED:START -->')[1].split('<!-- NEWS:GENERATED:END -->')[0]
                     self.assertEqual(index.count('data-news-id='), 6)
@@ -206,11 +208,12 @@ class NewsTests(unittest.TestCase):
                                      [item['id'] for item in pages[0][:6]])
                     self.assertNotIn('href=""', index)
                     html = (root / 'news-5.html').read_text()
-                    self.assertEqual(html.count('data-news-id='), i - 38)
+                    self.assertEqual(html.count('data-news-id='), 10)
                     self.assertEqual(html.count('id="news-results"'), 1)
                     self.assertEqual(html.count('class="news-picker"'), 1)
                     self.assertNotIn('rel="next"', html)
-                    self.assertIn('data-news-id="post-00"', html)
+                    self.assertEqual(re.findall(r'data-news-id="([^"]+)"', html),
+                                     [f'post-{j:02}' for j in range(i - 39, i - 49, -1)])
                     self.assertEqual(news.read('news-events.json'), events)
                     # Each generated page must describe itself, not inherit page one's URL.
                     for number in range(1, 6):
@@ -233,8 +236,8 @@ class NewsTests(unittest.TestCase):
         for url in ['javascript:alert(1)', 'https://youtu.be.evil.test/Df4ekWvuGng', 'https://youtu.be/Df4ekWvuGng?redirect=evil']:
             self.assertFalse(news.safe_url(url))
     def test_page_boundaries_and_archive_retention(self):
-        for count, sizes in [(0, [0]), (1,[1]), (10,[10]), (11,[10,1]), (50,[10]*5),
-                             (51,[10]*4+[11]), (52,[10]*4+[12])]:
+        for count, sizes in [(0, [0]), (1,[1]), (10,[10]), (11,[10,1]), (49,[10]*4+[9]),
+                             (50,[10]*5), (51,[10]*5), (52,[10]*5), (68,[10]*5)]:
             # Many independent announcements may share the same date and category.
             events = [dict(event(f'item-{i:03}', 'EVENT', '2026-10-01'), article=True,
                            title=f'Event {i}', url='') for i in range(count)]
@@ -245,9 +248,11 @@ class NewsTests(unittest.TestCase):
             self.assertEqual(len(archive), count)
             self.assertEqual(events, before)
             flat = [item['id'] for page in pages for item in page]
-            self.assertEqual(flat, [item['id'] for item in archive])
+            self.assertEqual(flat, [item['id'] for item in archive[:50]])
             if count == 51:
-                self.assertIn(archive[-1]['id'], flat)
+                self.assertNotIn(archive[-1]['id'], flat)
+                hidden = dict(archive[0], id='hidden', listed=False)
+                self.assertEqual(news.paginate([hidden, *archive]), pages)
                 self.assertNotIn('href=', news.card(archive[0]))
             for n in range(1, len(pages)+1):
                 markup = news.pager(n, len(pages))

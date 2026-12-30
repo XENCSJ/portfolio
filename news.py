@@ -230,10 +230,9 @@ def display_title(item, home=False):
 
 
 def paginate(archive):
-    visible = [item for item in archive if item['listed']]
-    # Keep the five existing page URLs. The final page also holds the oldest releases.
-    last = min(MAX_PAGES - 1, max(0, len(visible) - 1) // PAGE_SIZE) * PAGE_SIZE
-    return [visible[i:i + PAGE_SIZE] for i in range(0, last, PAGE_SIZE)] + [visible[last:]]
+    # Limit only the newest-first public listing; keep all records in the archive.
+    visible = [item for item in archive if item['listed']][:PAGE_SIZE * MAX_PAGES]
+    return [visible[i:i + PAGE_SIZE] for i in range(0, len(visible), PAGE_SIZE)] or [[]]
 
 class Gallery(HTMLParser):
     def __init__(self): super().__init__(); self.paths = set()
