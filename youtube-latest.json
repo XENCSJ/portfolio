@@ -5,6 +5,22 @@
   "channelUrl": "https://www.youtube.com/@xen_csj",
   "items": [
     {
+      "id": "ycuccECmzoU",
+      "title": "回転寿司で席を立つと、たこが売り切れる【アニメコント】",
+      "url": "https://www.youtube.com/watch?v=ycuccECmzoU",
+      "thumbnail": "https://i.ytimg.com/vi/ycuccECmzoU/hqdefault.jpg",
+      "publishedAt": "2026-12-30T10:00:00Z",
+      "membersOnly": false
+    },
+    {
+      "id": "7q0_JzwLjJ4",
+      "title": "1万円ずつガチャ嫌いとガチャ好きのミニマリストにひたすら回させた【渋谷シープラ】",
+      "url": "https://www.youtube.com/watch?v=7q0_JzwLjJ4",
+      "thumbnail": "https://i.ytimg.com/vi/7q0_JzwLjJ4/hqdefault.jpg",
+      "publishedAt": "2026-12-30T02:25:49Z",
+      "membersOnly": false
+    },
+    {
       "id": "IQS4srEpC1Y",
       "title": "スンスンを知らない相方を、いきなり専門店に連れてった【パペットスンスンストア】",
       "url": "https://www.youtube.com/watch?v=IQS4srEpC1Y",
@@ -35,22 +51,6 @@
       "thumbnail": "https://i.ytimg.com/vi/p8NfrwE_r4g/hqdefault.jpg",
       "publishedAt": "2026-12-21T16:33:20Z",
       "membersOnly": true
-    },
-    {
-      "id": "oYzvNs70dy4",
-      "title": "イルミより飯。「次、何食べる？」で忙しい【新豊洲クリスマスマーケット2026】",
-      "url": "https://www.youtube.com/watch?v=oYzvNs70dy4",
-      "thumbnail": "https://i.ytimg.com/vi/oYzvNs70dy4/hqdefault.jpg",
-      "publishedAt": "2026-12-21T16:33:07Z",
-      "membersOnly": false
-    },
-    {
-      "id": "czYyh9VmcUA",
-      "title": "クリスマスプレゼントって、動くっけ？【アニメコント】",
-      "url": "https://www.youtube.com/watch?v=czYyh9VmcUA",
-      "thumbnail": "https://i.ytimg.com/vi/czYyh9VmcUA/hqdefault.jpg",
-      "publishedAt": "2026-12-19T10:00:04Z",
-      "membersOnly": false
     }
   ]
 }
