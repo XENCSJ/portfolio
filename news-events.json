@@ -1522,5 +1522,38 @@
       "video": "https://www.youtube.com/watch?v=smxjQYXl33A",
       "channel": "https://www.youtube.com/@XEN_AMT"
     }
+  },
+  {
+    "id": "video-7q0_JzwLjJ4",
+    "article": true,
+    "category": "YOUTUBE",
+    "date": "2026-12-30",
+    "title": "1万円ずつガチャ嫌いとガチャ好きのミニマリストにひたすら回させた【渋谷シープラ】",
+    "url": "https://www.youtube.com/watch?v=7q0_JzwLjJ4",
+    "thumbnail": "https://i.ytimg.com/vi/7q0_JzwLjJ4/maxresdefault.jpg",
+    "contentIds": [
+      "youtube:7q0_JzwLjJ4"
+    ],
+    "membersOnly": false,
+    "evidence": {
+      "video": "https://www.youtube.com/watch?v=7q0_JzwLjJ4",
+      "channel": "https://www.youtube.com/@xen_csj/videos"
+    }
+  },
+  {
+    "id": "places-guide-shibuya-cpla",
+    "article": true,
+    "category": "PLACES",
+    "date": "2026-12-30",
+    "title": "渋谷シープラ3店舗巡りのおでかけガイドに本編を追加",
+    "url": "./places-shibuya-cpla.html",
+    "contentIds": [
+      "place:shibuya-cpla"
+    ],
+    "thumbnail": "https://i.ytimg.com/vi/7q0_JzwLjJ4/maxresdefault.jpg",
+    "evidence": {
+      "video": "https://www.youtube.com/watch?v=7q0_JzwLjJ4",
+      "guide": "https://xencsj.github.io/portfolio/places-shibuya-cpla.html"
+    }
   }
 ]
