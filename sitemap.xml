@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://xencsj.github.io/portfolio/</loc><lastmod>2026-12-30</lastmod><!-- content-sha256: f2735795942c2a0d3f7b5bf4f9d4b348d3346fc0f0492540cda10e5fb6b1f4a7 --></url>
+  <url><loc>https://xencsj.github.io/portfolio/</loc><lastmod>2026-12-30</lastmod><!-- content-sha256: 328e97e903f9f7928f4aa2dfa985296706e9f7e48c9acafaca634ba531c7dd2c --></url>
   <url><loc>https://xencsj.github.io/portfolio/discover</loc><lastmod>2026-12-29</lastmod><!-- content-sha256: 3372ebfd5263fa2fad5f3db27b74533f5e8c0b8058b59918c26498a267ad8422 --></url>
   <url><loc>https://xencsj.github.io/portfolio/shirowashi.html</loc><lastmod>2026-12-27</lastmod><!-- content-sha256: 1966f76c6b2715fe67b1ffe870d184294d14d9a5be214e731f4907ad88dbb21c --></url>
   <url><loc>https://xencsj.github.io/portfolio/takoleo.html</loc><lastmod>2026-12-27</lastmod><!-- content-sha256: 152501a4a9a877c40b30b4ba6536b620f15745482a61e1664e35276169a2f540 --></url>
   <url><loc>https://xencsj.github.io/portfolio/studio</loc><lastmod>2026-12-27</lastmod><!-- content-sha256: ba4e2f4d4ceac9fdb0dc88c4089861993bd8ef53a75a7db05e92e89779b6e086 --></url>
-  <url><loc>https://xencsj.github.io/portfolio/profile</loc><lastmod>2026-12-30</lastmod><!-- content-sha256: 6078d480af3091e1819a131d92ad37e0967c89d67f4e0e5fd43aea6ffe9425ac --></url>
+  <url><loc>https://xencsj.github.io/portfolio/profile</loc><lastmod>2026-12-30</lastmod><!-- content-sha256: 448185d2cec5349ad05053bc0dc53b20c64098c49b972e71e02f2d2bc505cd9d --></url>
   <url><loc>https://xencsj.github.io/portfolio/books</loc><lastmod>2026-12-29</lastmod><!-- content-sha256: 178ae5b0e1833d80b09b776c10494b49c04548cdd9a7d4d584c918b448dc0565 --></url>
   <url><loc>https://xencsj.github.io/portfolio/anime</loc><lastmod>2026-12-27</lastmod><!-- content-sha256: 11bb9815cee2b16a2baeb969a23c5cbda987255e355d6e01ab09ada010b3dae8 --></url>
   <url><loc>https://xencsj.github.io/portfolio/music</loc><lastmod>2026-12-27</lastmod><!-- content-sha256: e915c6268a5e542da4e599438ec17b626896503f90d8ee34cdef8c8630b8d9dc --></url>
@@ -18,13 +18,13 @@
   <url><loc>https://xencsj.github.io/portfolio/art</loc><lastmod>2026-12-27</lastmod><!-- content-sha256: 16c74db93a1957cbdb72dbd6e830d54fa017b01da8bff61a0086d2574a76b1ea --></url>
   <url><loc>https://xencsj.github.io/portfolio/sns</loc><lastmod>2026-12-27</lastmod><!-- content-sha256: 3f6a3fc09aa0a39c1d760676750947259e9f032e40a5d1bb6eb4f96ce879e97b --></url>
   <url><loc>https://xencsj.github.io/portfolio/price</loc><lastmod>2026-12-27</lastmod><!-- content-sha256: 661649ee7b55fc403c00d5f3f0c4001f7291a12a1772942124c1e0ab4e9c2129 --></url>
-  <url><loc>https://xencsj.github.io/portfolio/news</loc><lastmod>2026-12-30</lastmod><!-- content-sha256: 8e2920b929e4fe483d2c6e3912579b602a554512f4fd470d465ff18a455ca60f --></url>
-  <url><loc>https://xencsj.github.io/portfolio/news-2.html</loc><lastmod>2026-12-30</lastmod><!-- content-sha256: 7adf524e2d4448718e27c3789b53dc7c705fe76ce5fe6ab612afcf73ce7e6532 --></url>
-  <url><loc>https://xencsj.github.io/portfolio/news-3.html</loc><lastmod>2026-12-30</lastmod><!-- content-sha256: 4db95109e9f73350aec3999ad340b7b640436add6213c56a09940a54d77d4b05 --></url>
-  <url><loc>https://xencsj.github.io/portfolio/news-4.html</loc><lastmod>2026-12-30</lastmod><!-- content-sha256: 87921f95ab7e550d928840c70798569e9bd4997b7fcb2429460a7946375e076d --></url>
-  <url><loc>https://xencsj.github.io/portfolio/news-5.html</loc><lastmod>2026-12-30</lastmod><!-- content-sha256: 9333ec8aef62fa6c8988c8c33bd4d5a2d9be9d30bd76053d214fa36a2d52991a --></url>
-  <url><loc>https://xencsj.github.io/portfolio/places</loc><lastmod>2026-12-29</lastmod><!-- content-sha256: d1c53f5fdd0f3bedbdf408e4069db4485d9e197aa8f7cb8285d274eebe6f4a01 --></url>
-  <url><loc>https://xencsj.github.io/portfolio/places-shibuya-cpla.html</loc><lastmod>2026-12-29</lastmod><!-- content-sha256: c6202ad0c32d0a57da84861c045e7598d6c999db0050f67df790496f373f6894 --></url>
+  <url><loc>https://xencsj.github.io/portfolio/news</loc><lastmod>2026-12-30</lastmod><!-- content-sha256: bdf4f325f88dd75ecd4049e3cd746ea71a466de98544347bdcc43825f14605bf --></url>
+  <url><loc>https://xencsj.github.io/portfolio/news-2.html</loc><lastmod>2026-12-30</lastmod><!-- content-sha256: cebf835d9d19d5f01a19acc6bb652485493aaf1ec8491dee9b72fb3fd32ce3f4 --></url>
+  <url><loc>https://xencsj.github.io/portfolio/news-3.html</loc><lastmod>2026-12-30</lastmod><!-- content-sha256: 9c1b8a64f62921ffe38e1c5e136bc554fec2415a080a063490955e37cf610486 --></url>
+  <url><loc>https://xencsj.github.io/portfolio/news-4.html</loc><lastmod>2026-12-30</lastmod><!-- content-sha256: 14e5acddd8e2719f859ae80a376b431266c601d8b7e754c412dbeb6ac1badd28 --></url>
+  <url><loc>https://xencsj.github.io/portfolio/news-5.html</loc><lastmod>2026-12-30</lastmod><!-- content-sha256: 169db071490ea2d8661b855599b5c4ccb6f0d9476674feaa4e1cf7fee484767d --></url>
+  <url><loc>https://xencsj.github.io/portfolio/places</loc><lastmod>2026-12-30</lastmod><!-- content-sha256: 83e481fd477279ff3f5b84c4aedd46e96ec1bf5d8fdf8656124edfae1956ccf2 --></url>
+  <url><loc>https://xencsj.github.io/portfolio/places-shibuya-cpla.html</loc><lastmod>2026-12-30</lastmod><!-- content-sha256: e80a0914047e65ac1fb7c3db118e00df9421e8750cb120aacd2bb45bbc6a5d3b --></url>
   <url><loc>https://xencsj.github.io/portfolio/places-sunsun-store.html</loc><lastmod>2026-12-29</lastmod><!-- content-sha256: 60fcef5853312e8859045f96e25bdb26524286c3df2bfddd183e598d7531816b --></url>
   <url><loc>https://xencsj.github.io/portfolio/places-shibuya-aonodokutsu-2026.html</loc><lastmod>2026-12-27</lastmod><!-- content-sha256: c5e6cefacc18e45a014bf9bfc5bf0669cb86f2c26daceb308579e605bfe046d6 --></url>
   <url><loc>https://xencsj.github.io/portfolio/places-shintoyosu-christmas-2026.html</loc><lastmod>2026-12-27</lastmod><!-- content-sha256: fbe0293e134d84528588071ae06b92537fd75b0a3d1dc3221acca649d6f17344 --></url>
