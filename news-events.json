@@ -1530,7 +1530,7 @@
     "date": "2026-12-30",
     "title": "1万円ずつガチャ嫌いとガチャ好きのミニマリストにひたすら回させた【渋谷シープラ】",
     "url": "https://www.youtube.com/watch?v=7q0_JzwLjJ4",
-    "thumbnail": "https://i.ytimg.com/vi/7q0_JzwLjJ4/maxresdefault.jpg",
+    "thumbnail": "https://i.ytimg.com/vi/7q0_JzwLjJ4/hqdefault.jpg",
     "contentIds": [
       "youtube:7q0_JzwLjJ4"
     ],
@@ -1538,7 +1538,12 @@
     "evidence": {
       "video": "https://www.youtube.com/watch?v=7q0_JzwLjJ4",
       "channel": "https://www.youtube.com/@xen_csj/videos"
-    }
+    },
+    "metadataEvidence": {
+      "video": "https://www.youtube.com/watch?v=7q0_JzwLjJ4",
+      "playlist": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYuIs5YtItcCox9GrriivLA"
+    },
+    "publishedAt": "2026-12-30T02:25:49Z"
   },
   {
     "id": "places-guide-shibuya-cpla",
@@ -1554,6 +1559,28 @@
     "evidence": {
       "video": "https://www.youtube.com/watch?v=7q0_JzwLjJ4",
       "guide": "https://xencsj.github.io/portfolio/places-shibuya-cpla.html"
+    }
+  },
+  {
+    "id": "video-ycuccECmzoU",
+    "article": true,
+    "category": "YOUTUBE",
+    "date": "2026-12-30",
+    "publishedAt": "2026-12-30T10:00:00Z",
+    "title": "回転寿司で席を立つと、たこが売り切れる【アニメコント】",
+    "url": "https://www.youtube.com/watch?v=ycuccECmzoU",
+    "thumbnail": "https://i.ytimg.com/vi/ycuccECmzoU/hqdefault.jpg",
+    "contentIds": [
+      "youtube:ycuccECmzoU"
+    ],
+    "membersOnly": false,
+    "evidence": {
+      "video": "https://www.youtube.com/watch?v=ycuccECmzoU",
+      "playlist": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYuIs5YtItcCox9GrriivLA"
+    },
+    "metadataEvidence": {
+      "video": "https://www.youtube.com/watch?v=ycuccECmzoU",
+      "playlist": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYuIs5YtItcCox9GrriivLA"
     }
   }
 ]
