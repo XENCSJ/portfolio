@@ -1643,5 +1643,27 @@
       "guide": "https://xencsj.github.io/portfolio/places-kurukuru-wanko.html",
       "official": "https://kurukuruwanko.com/access/"
     }
+  },
+  {
+    "id": "video-YPNQB_j-Ats",
+    "article": true,
+    "category": "YOUTUBE",
+    "date": "2026-12-31",
+    "publishedAt": "2026-12-31T14:59:01Z",
+    "title": "あと1匹で年が明けるのに、羊が来ない【アニメコント】",
+    "url": "https://www.youtube.com/watch?v=YPNQB_j-Ats",
+    "thumbnail": "https://i.ytimg.com/vi/YPNQB_j-Ats/hqdefault.jpg",
+    "contentIds": [
+      "youtube:YPNQB_j-Ats"
+    ],
+    "membersOnly": false,
+    "evidence": {
+      "video": "https://www.youtube.com/watch?v=YPNQB_j-Ats",
+      "playlist": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYuIs5YtItcCox9GrriivLA"
+    },
+    "metadataEvidence": {
+      "video": "https://www.youtube.com/watch?v=YPNQB_j-Ats",
+      "playlist": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYuIs5YtItcCox9GrriivLA"
+    }
   }
 ]
