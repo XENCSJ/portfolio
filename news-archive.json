@@ -1,5 +1,72 @@
 [
   {
+    "id": "video-F_lNa5roZP8",
+    "date": "2026-12-31",
+    "category": "YOUTUBE",
+    "publishedAt": "2026-12-31T10:00:03Z",
+    "url": "https://www.youtube.com/watch?v=F_lNa5roZP8",
+    "contentIds": [
+      "youtube:F_lNa5roZP8"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/F_lNa5roZP8/hqdefault.jpg",
+    "count": 1,
+    "title": "年越しそば、何年分食べるんだよ！【回転わんこそば40分食べ放題】",
+    "body": "",
+    "listed": true,
+    "displayCategory": "YouTube",
+    "topics": [
+      "go"
+    ],
+    "label": "＆GO",
+    "preview": "https://i.ytimg.com/vi/F_lNa5roZP8/maxresdefault.jpg"
+  },
+  {
+    "id": "video-PEgw4LRBpsQ",
+    "date": "2026-12-31",
+    "category": "YOUTUBE",
+    "publishedAt": "2026-12-31T09:00:35Z",
+    "url": "https://www.youtube.com/watch?v=PEgw4LRBpsQ",
+    "contentIds": [
+      "youtube:PEgw4LRBpsQ"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/PEgw4LRBpsQ/hqdefault.jpg",
+    "count": 1,
+    "title": "除夜の鐘で、煩悩がいちいち喋ってから消える【アニメコント】",
+    "body": "",
+    "listed": true,
+    "displayCategory": "YouTube",
+    "topics": [
+      "comedy",
+      "animation"
+    ],
+    "label": "＆COMEDY",
+    "preview": "https://i.ytimg.com/vi/PEgw4LRBpsQ/hqdefault.jpg"
+  },
+  {
+    "id": "places-guide-kurukuru-wanko",
+    "date": "2026-12-31",
+    "category": "PLACES",
+    "publishedAt": "",
+    "url": "./places-kurukuru-wanko.html",
+    "contentIds": [
+      "place:kurukuru-wanko"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/F_lNa5roZP8/maxresdefault.jpg",
+    "count": 1,
+    "title": "回転わんこそば くるくるわんこのおでかけガイドを追加",
+    "body": "",
+    "listed": true,
+    "displayCategory": "PLACES",
+    "topics": [
+      "places"
+    ],
+    "label": "PLACES",
+    "preview": "https://i.ytimg.com/vi/F_lNa5roZP8/maxresdefault.jpg"
+  },
+  {
     "id": "video-ycuccECmzoU",
     "date": "2026-12-30",
     "category": "YOUTUBE",

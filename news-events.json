@@ -1582,5 +1582,66 @@
       "video": "https://www.youtube.com/watch?v=ycuccECmzoU",
       "playlist": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYuIs5YtItcCox9GrriivLA"
     }
+  },
+  {
+    "id": "video-F_lNa5roZP8",
+    "article": true,
+    "category": "YOUTUBE",
+    "date": "2026-12-31",
+    "publishedAt": "2026-12-31T10:00:03Z",
+    "title": "年越しそば、何年分食べるんだよ！【回転わんこそば40分食べ放題】",
+    "url": "https://www.youtube.com/watch?v=F_lNa5roZP8",
+    "thumbnail": "https://i.ytimg.com/vi/F_lNa5roZP8/hqdefault.jpg",
+    "contentIds": [
+      "youtube:F_lNa5roZP8"
+    ],
+    "membersOnly": false,
+    "evidence": {
+      "video": "https://www.youtube.com/watch?v=F_lNa5roZP8",
+      "channel": "https://www.youtube.com/@XEN_CSJ/videos"
+    },
+    "metadataEvidence": {
+      "video": "https://www.youtube.com/watch?v=F_lNa5roZP8",
+      "verifiedField": "datePublished"
+    }
+  },
+  {
+    "id": "video-PEgw4LRBpsQ",
+    "article": true,
+    "category": "YOUTUBE",
+    "date": "2026-12-31",
+    "publishedAt": "2026-12-31T09:00:35Z",
+    "title": "除夜の鐘で、煩悩がいちいち喋ってから消える【アニメコント】",
+    "url": "https://www.youtube.com/watch?v=PEgw4LRBpsQ",
+    "thumbnail": "https://i.ytimg.com/vi/PEgw4LRBpsQ/hqdefault.jpg",
+    "contentIds": [
+      "youtube:PEgw4LRBpsQ"
+    ],
+    "membersOnly": false,
+    "evidence": {
+      "video": "https://www.youtube.com/watch?v=PEgw4LRBpsQ",
+      "channel": "https://www.youtube.com/@XEN_CSJ/videos"
+    },
+    "metadataEvidence": {
+      "video": "https://www.youtube.com/watch?v=PEgw4LRBpsQ",
+      "verifiedField": "datePublished"
+    }
+  },
+  {
+    "id": "places-guide-kurukuru-wanko",
+    "article": true,
+    "category": "PLACES",
+    "date": "2026-12-31",
+    "title": "回転わんこそば くるくるわんこのおでかけガイドを追加",
+    "url": "./places-kurukuru-wanko.html",
+    "contentIds": [
+      "place:kurukuru-wanko"
+    ],
+    "thumbnail": "https://i.ytimg.com/vi/F_lNa5roZP8/maxresdefault.jpg",
+    "evidence": {
+      "video": "https://www.youtube.com/watch?v=F_lNa5roZP8",
+      "guide": "https://xencsj.github.io/portfolio/places-kurukuru-wanko.html",
+      "official": "https://kurukuruwanko.com/access/"
+    }
   }
 ]

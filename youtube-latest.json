@@ -5,6 +5,22 @@
   "channelUrl": "https://www.youtube.com/@xen_csj",
   "items": [
     {
+      "id": "F_lNa5roZP8",
+      "title": "年越しそば、何年分食べるんだよ！【回転わんこそば40分食べ放題】",
+      "url": "https://www.youtube.com/watch?v=F_lNa5roZP8",
+      "thumbnail": "https://i.ytimg.com/vi/F_lNa5roZP8/hqdefault.jpg",
+      "publishedAt": "2026-12-31T10:00:03Z",
+      "membersOnly": false
+    },
+    {
+      "id": "PEgw4LRBpsQ",
+      "title": "除夜の鐘で、煩悩がいちいち喋ってから消える【アニメコント】",
+      "url": "https://www.youtube.com/watch?v=PEgw4LRBpsQ",
+      "thumbnail": "https://i.ytimg.com/vi/PEgw4LRBpsQ/hqdefault.jpg",
+      "publishedAt": "2026-12-31T09:00:35Z",
+      "membersOnly": false
+    },
+    {
       "id": "ycuccECmzoU",
       "title": "回転寿司で席を立つと、たこが売り切れる【アニメコント】",
       "url": "https://www.youtube.com/watch?v=ycuccECmzoU",
@@ -35,22 +51,6 @@
       "thumbnail": "https://i.ytimg.com/vi/fB921T_TP68/hqdefault.jpg",
       "publishedAt": "2026-12-27T11:41:09Z",
       "membersOnly": false
-    },
-    {
-      "id": "Jgv3Lb8JrzI",
-      "title": "かわいいに耐性がない男、シナモロールの世界へ。",
-      "url": "https://www.youtube.com/watch?v=Jgv3Lb8JrzI",
-      "thumbnail": "https://i.ytimg.com/vi/Jgv3Lb8JrzI/hqdefault.jpg",
-      "publishedAt": "2026-12-21T18:05:46Z",
-      "membersOnly": false
-    },
-    {
-      "id": "p8NfrwE_r4g",
-      "title": "【未公開映像】銀座のクリスマス、想像以上にアートだった。",
-      "url": "https://www.youtube.com/watch?v=p8NfrwE_r4g",
-      "thumbnail": "https://i.ytimg.com/vi/p8NfrwE_r4g/hqdefault.jpg",
-      "publishedAt": "2026-12-21T16:33:20Z",
-      "membersOnly": true
     }
   ]
 }

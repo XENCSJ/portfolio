@@ -552,7 +552,7 @@
  function readJSON(path){
   return fetch(path).then(r=>{if(!r.ok)throw new Error('Catalog unavailable');return r.json()});
  }
- Promise.all([readJSON('./xen-discovery-gallery.json?v=20261229-books1'),
+ Promise.all([readJSON('./xen-discovery-gallery.json?v=20261231-media'),
    readJSON('./youtube-latest.json').catch(()=>null)]).then(([data,latest])=>{
   const base=Array.isArray(data.works)?data.works:[];
   const known=new Set(base.map(w=>w.videoId).filter(Boolean));
