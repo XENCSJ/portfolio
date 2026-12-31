@@ -1602,7 +1602,7 @@
     },
     "metadataEvidence": {
       "video": "https://www.youtube.com/watch?v=F_lNa5roZP8",
-      "verifiedField": "datePublished"
+      "playlist": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYuIs5YtItcCox9GrriivLA"
     }
   },
   {
@@ -1624,7 +1624,7 @@
     },
     "metadataEvidence": {
       "video": "https://www.youtube.com/watch?v=PEgw4LRBpsQ",
-      "verifiedField": "datePublished"
+      "playlist": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYuIs5YtItcCox9GrriivLA"
     }
   },
   {
