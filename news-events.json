@@ -1665,5 +1665,27 @@
       "video": "https://www.youtube.com/watch?v=YPNQB_j-Ats",
       "playlist": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYuIs5YtItcCox9GrriivLA"
     }
+  },
+  {
+    "id": "video-IZkL3XPufo4",
+    "article": true,
+    "category": "YOUTUBE",
+    "date": "2027-01-01",
+    "publishedAt": "2027-01-01T00:00:00Z",
+    "title": "初詣で神様を通して「金返せ」って言ってくるヤツ【アニメコント】",
+    "url": "https://www.youtube.com/watch?v=IZkL3XPufo4",
+    "thumbnail": "https://i.ytimg.com/vi/IZkL3XPufo4/hqdefault.jpg",
+    "contentIds": [
+      "youtube:IZkL3XPufo4"
+    ],
+    "membersOnly": false,
+    "evidence": {
+      "video": "https://www.youtube.com/watch?v=IZkL3XPufo4",
+      "playlist": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYuIs5YtItcCox9GrriivLA"
+    },
+    "metadataEvidence": {
+      "video": "https://www.youtube.com/watch?v=IZkL3XPufo4",
+      "playlist": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYuIs5YtItcCox9GrriivLA"
+    }
   }
 ]
