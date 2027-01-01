@@ -306,7 +306,7 @@
     },
     "artworks": {
       "title": "ART GALLERY",
-      "ja": "アート / ARTWORKS",
+      "ja": "アートギャラリー",
       "text": "XENのアート作品を紹介するART GALLERY。作品を並べたポートフォリオから、それぞれの表現をご覧いただけます。言葉を離れて、気になる作品から自由にお楽しみください。",
       "href": "./artworks.html",
       "source": "artworks.html",

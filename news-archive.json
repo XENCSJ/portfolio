@@ -19,7 +19,7 @@
     "topics": [
       "art"
     ],
-    "label": "アート",
+    "label": "アートギャラリー",
     "preview": "./xen-artwork-20270101-haru-dandelion.png",
     "slides": [
       "./xen-artwork-20270101-haru-dandelion.png",
@@ -608,7 +608,7 @@
     "topics": [
       "art"
     ],
-    "label": "アート",
+    "label": "アートギャラリー",
     "preview": "./xen-artwork-20261216-karappobus-hedgehog.png",
     "slides": [
       "./xen-artwork-20261216-karappobus-hedgehog.png",
@@ -925,7 +925,7 @@
     "topics": [
       "art"
     ],
-    "label": "アート",
+    "label": "アートギャラリー",
     "preview": "./xen-artwork-20261202-18-thumb.webp",
     "slides": [
       "./xen-artwork-20261202-01-thumb.webp",
@@ -1009,7 +1009,7 @@
     "topics": [
       "art"
     ],
-    "label": "アート",
+    "label": "アートギャラリー",
     "preview": "./xen-artwork-20261129-01.jpeg",
     "slides": [
       "./xen-artwork-20261129-01.jpeg",
@@ -1434,7 +1434,7 @@
     "topics": [
       "art"
     ],
-    "label": "アート",
+    "label": "アートギャラリー",
     "preview": "./news-images/2026-10-23-artworks.webp",
     "slides": [
       "./xen-artwork-20261023-02-thumb.webp",
@@ -1535,7 +1535,7 @@
     "topics": [
       "art"
     ],
-    "label": "アート",
+    "label": "アートギャラリー",
     "preview": "./news-images/2026-10-19-artworks.webp",
     "slides": [
       "./xen-artwork-20261019-01-thumb.jpg",

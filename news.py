@@ -142,7 +142,7 @@ def articles(events, pin, today=None, *, previous=()):
 
 TOPIC_LABELS = {
     'go': '＆GO', 'comedy': '＆COMEDY', 'talk': '＆TALK', 'music': '＆MUSIC',
-    'clover': '＆CLOVER', 'animation': 'アニメ', 'art': 'アート', 'design': 'デザイン',
+    'clover': '＆CLOVER', 'animation': 'アニメ', 'art': CATEGORY_TITLES['artworks']['ja'], 'design': 'デザイン',
     'photo': '写真', 'places': 'PLACES', 'shop': 'ショップ', 'website': 'サイト更新',
 }
 TOPIC_FOR = {'SNAP': 'photo', 'ARTWORKS': 'art', 'DESIGN': 'design', 'APPAREL': 'shop',

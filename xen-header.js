@@ -55,6 +55,9 @@ SOFTWARE. */
   const discoverLink=menu.querySelector('a[href="./discover"], a[href="./what-is-xen.html"]');
   const discoverLabel=discoverLink?.querySelector('.xen-menu-ja');
   if(discoverLabel) discoverLabel.textContent='全作品一覧';
+  const galleryLink=menu.querySelector('a[href="./art"], a[href="./artworks.html"]');
+  const galleryLabel=galleryLink?.querySelector('.xen-menu-ja');
+  if(galleryLabel) galleryLabel.textContent='アートギャラリー';
   // PLACES is a single top-level link, also on older pages with a WORKS list.
   let placesLink = menu.querySelector('a[href="./places"], a[href="./places.html"]');
   if (!placesLink?.classList.contains('xen-menu-category-link') && discoverLink) {

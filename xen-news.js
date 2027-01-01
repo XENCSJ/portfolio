@@ -206,7 +206,7 @@
   if (results.childElementCount > pageSize) results.replaceChildren(...initialRows);
   results.style.setProperty('--story-count', String(Math.max(1, initialRows.length - 1)));
   const rows = new Map(initialRows.map(li => [li.dataset.newsId, li]));
-  const archive = fetch('./news-archive.json?v=20261227-cover', { cache: 'no-cache' })
+  const archive = fetch('./news-archive.json?v=20270101-gallery', { cache: 'no-cache' })
     .then(response => {
       if (!response.ok) throw new Error('NEWS archive unavailable');
       return response.json();
@@ -268,7 +268,7 @@
     ['places','PLACES','おでかけガイド']
   ];
   const subsets = {
-    works: [['art','アート'],['design','デザイン'],['photo','写真'],['animation','アニメ']]
+    works: [['art','アートギャラリー'],['design','デザイン'],['photo','写真'],['animation','アニメ']]
   };
   // Keep the original story labels and links while grouping related items in the filter.
   const topicSets = { design: ['design','shop','website'] };

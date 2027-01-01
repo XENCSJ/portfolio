@@ -97,7 +97,7 @@ class NewsTests(unittest.TestCase):
                         title='新商品2点をオンラインストアに追加')]
         archive = news.articles(records,news.PIN,NOW)
         by_category = {item['category']: item for item in archive}
-        for category, title, label, tag in [('ARTWORKS','5作品追加','ART GALLERY','アート'),
+        for category, title, label, tag in [('ARTWORKS','5作品追加','ART GALLERY','アートギャラリー'),
                                             ('APPAREL','2商品追加','APPAREL','ショップ')]:
             item = by_category[category]
             self.assertEqual(item['title'], title)

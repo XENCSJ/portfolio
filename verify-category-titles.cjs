@@ -6,7 +6,7 @@ const titles = require('./category-titles.json');
 // The compact INDEX orbit uses shorter Japanese labels than the page headings.
 const orbitJapanese = {
  animation: 'アニメ', sound: '音楽', cinematic: '映像', architecture: '建築',
- artworks: 'アート', 'sns-management': 'SNS運用', 'price-list': '料金表',
+ 'sns-management': 'SNS運用', 'price-list': '料金表',
  studio: 'スタジオ'
 };
 // Page titles and navigation descriptions serve different roles.
