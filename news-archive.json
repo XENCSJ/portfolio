@@ -1,5 +1,32 @@
 [
   {
+    "id": "news-2027-01-01-artworks",
+    "date": "2027-01-01",
+    "category": "ARTWORKS",
+    "publishedAt": "2027-01-01T06:01:35Z",
+    "url": "./artworks.html",
+    "contentIds": [
+      "image:xen-artwork-20270101-haru-dandelion.png",
+      "image:xen-artwork-20270101-haru-snowman.png"
+    ],
+    "countKnown": true,
+    "count": 2,
+    "title": "2作品追加",
+    "body": "",
+    "listed": true,
+    "displayCategory": "ART GALLERY",
+    "thumbnail": "./xen-artwork-20270101-haru-dandelion.png",
+    "topics": [
+      "art"
+    ],
+    "label": "アート",
+    "preview": "./xen-artwork-20270101-haru-dandelion.png",
+    "slides": [
+      "./xen-artwork-20270101-haru-dandelion.png",
+      "./xen-artwork-20270101-haru-snowman.png"
+    ]
+  },
+  {
     "id": "video-IZkL3XPufo4",
     "date": "2027-01-01",
     "category": "YOUTUBE",

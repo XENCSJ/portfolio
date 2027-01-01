@@ -278,6 +278,8 @@
       "xen-artwork-20261216-karappobus-mame.png": "c46d0b4e14963bea113ae73b160146bcab0be113",
       "xen-artwork-20261216-karappobus-rabbit.png": "f484370f3ad9c033913ad43dea65d77e65009df2",
       "xen-artwork-20261216-karappobus-squirrel.png": "eb76a4beb8209cb5ac3c85cccf1009d865338ff3",
+      "xen-artwork-20270101-haru-dandelion.png": "c1fd9b903b05c7481706444df0c34de935289101",
+      "xen-artwork-20270101-haru-snowman.png": "28aca769bd1c9535db8b87230f0e881e6a7a0601",
       "xen-gallery-square-xen-artwork-20261019-07.png": "e2391fdcc3de95e13cf44e35e1c59a30bacd2c87",
       "xen-gallery-square-xen-artwork-20261023-01.png": "5152713f981816d6c1ce6b975f8f2e880abbc027",
       "xen-gallery-square-xen-artwork-20261023-11.png": "8d3f41b19e5003b72edb1400ea4a3f235ab1cb4b",
@@ -747,6 +749,8 @@
     "xen-artwork-20261216-karappobus-mame.png",
     "xen-artwork-20261216-karappobus-rabbit.png",
     "xen-artwork-20261216-karappobus-squirrel.png",
+    "xen-artwork-20270101-haru-dandelion.png",
+    "xen-artwork-20270101-haru-snowman.png",
     "xen-gallery-square-xen-artwork-20261019-07.png",
     "xen-gallery-square-xen-artwork-20261023-01.png",
     "xen-gallery-square-xen-artwork-20261023-11.png",
@@ -1026,6 +1030,7 @@
     "262b831cc54fc1a7644b40f25ccd53b8d97798b1",
     "2757df6788686650bcf0940ca1706652a642ba84",
     "2766e6d708a4ac4529d5b95e19faab9cf9376fdf",
+    "28aca769bd1c9535db8b87230f0e881e6a7a0601",
     "28e9c8e6bc7fd80cd3b0f0c501b9ed0072e83f3a",
     "28f4fb00cdf85f93d6beabda606d36323bb7457d",
     "2aae2dbadd7adbb8a19b0c257c7065168afae353",
@@ -1381,6 +1386,7 @@
     "c141bf89ffbb056ff255f79590e02070cb96ce4a",
     "c15d9b7844fef1292aec412ecd8699b43727acd0",
     "c1d2750e445993995730657684e9dd576bd41dba",
+    "c1fd9b903b05c7481706444df0c34de935289101",
     "c2af33d5281d77e75468b9075cfd0a50ab6e52e4",
     "c2caa8d4f5f7b72cc701c4de2db4f4202a8cd039",
     "c314dc422666ee3c3386617cf728576ab4fd03a2",
@@ -1558,7 +1564,8 @@
     "1163e937c232ddf7299b47a9b822bb3107907b4a",
     "b833f9d2f67ae3ad81e5af938c1a023860561c2a",
     "3013fc8688a3ec8f9cb177337e0b5a1710d10862",
-    "578a4b4d2916badebee58eb636778c152ba8699f"
+    "578a4b4d2916badebee58eb636778c152ba8699f",
+    "e3a0a5e811c1b2b1b13011753f5a9e27ea9505e2"
   ],
   "pending": [
     {
@@ -1642,8 +1649,8 @@
     }
   ],
   "lastPublication": {
-    "sha": "578a4b4d2916badebee58eb636778c152ba8699f",
-    "publishedAt": "2026-12-19T23:25:42Z",
-    "evidence": "https://github.com/XENCSJ/portfolio/actions/runs/50553409266/job/155987683591"
+    "sha": "e3a0a5e811c1b2b1b13011753f5a9e27ea9505e2",
+    "publishedAt": "2027-01-01T06:01:35Z",
+    "evidence": "https://github.com/XENCSJ/portfolio/actions/runs/53097678205/job/164423600886"
   }
 }

@@ -1687,5 +1687,17 @@
       "video": "https://www.youtube.com/watch?v=IZkL3XPufo4",
       "playlist": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYuIs5YtItcCox9GrriivLA"
     }
+  },
+  {
+    "id": "pages-e3a0a5e811c1b2b1b13011753f5a9e27ea9505e2-artworks",
+    "category": "ARTWORKS",
+    "date": "2027-01-01",
+    "publishedAt": "2027-01-01T06:01:35Z",
+    "url": "./artworks.html",
+    "contentIds": [
+      "image:xen-artwork-20270101-haru-dandelion.png",
+      "image:xen-artwork-20270101-haru-snowman.png"
+    ],
+    "evidence": "https://github.com/XENCSJ/portfolio/actions/runs/53097678205/job/164423600886"
   }
 ]
