@@ -1,5 +1,27 @@
 [
   {
+    "id": "video-75J6hA1ExLE",
+    "date": "2027-01-03",
+    "category": "YOUTUBE",
+    "publishedAt": "",
+    "url": "https://www.youtube.com/watch?v=75J6hA1ExLE",
+    "contentIds": [
+      "youtube:75J6hA1ExLE"
+    ],
+    "countKnown": true,
+    "thumbnail": "https://i.ytimg.com/vi/75J6hA1ExLE/maxresdefault.jpg",
+    "count": 1,
+    "title": "【オリジナルアニメ】世界の果てまで、君と。",
+    "body": "",
+    "listed": true,
+    "displayCategory": "YouTube",
+    "topics": [
+      "youtube"
+    ],
+    "label": "YouTube",
+    "preview": "https://i.ytimg.com/vi/75J6hA1ExLE/maxresdefault.jpg"
+  },
+  {
     "id": "news-2027-01-01-artworks",
     "date": "2027-01-01",
     "category": "ARTWORKS",
