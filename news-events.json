@@ -1699,5 +1699,22 @@
       "image:xen-artwork-20270101-haru-snowman.png"
     ],
     "evidence": "https://github.com/XENCSJ/portfolio/actions/runs/53097678205/job/164423600886"
+  },
+  {
+    "id": "video-75J6hA1ExLE",
+    "article": true,
+    "category": "YOUTUBE",
+    "date": "2027-01-03",
+    "title": "【オリジナルアニメ】世界の果てまで、君と。",
+    "url": "https://www.youtube.com/watch?v=75J6hA1ExLE",
+    "thumbnail": "https://i.ytimg.com/vi/75J6hA1ExLE/maxresdefault.jpg",
+    "contentIds": [
+      "youtube:75J6hA1ExLE"
+    ],
+    "membersOnly": false,
+    "evidence": {
+      "video": "https://www.youtube.com/watch?v=75J6hA1ExLE",
+      "channel": "https://www.youtube.com/@XEN_AMT"
+    }
   }
 ]
